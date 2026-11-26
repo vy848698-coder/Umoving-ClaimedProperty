@@ -215,7 +215,9 @@ const isOpen = ref(props.show)
 const step = ref('search') // 'search' | 'add' | 'invite'
 const email = ref('')
 const role = ref('')
-const grantHistoryAccess = ref(true)
+// Restricted by default — the owner opts a collaborator INTO seeing the
+// full passport history, rather than opting them out of it.
+const grantHistoryAccess = ref(false)
 const foundFirstName = ref('')
 const checkStatus = ref('')
 const isLoading = ref(false)
@@ -236,7 +238,7 @@ function resetForm() {
   step.value = 'search'
   email.value = ''
   role.value = ''
-  grantHistoryAccess.value = true
+  grantHistoryAccess.value = false
   foundFirstName.value = ''
   checkStatus.value = ''
   checkMessage.value = ''
