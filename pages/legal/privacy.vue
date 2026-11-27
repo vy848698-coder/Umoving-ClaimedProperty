@@ -64,11 +64,8 @@
           <li>Google Analytics: receives anonymised website usage data</li>
           <li>Mailchimp or equivalent: receives name and email if subscribed to updates</li>
           <li>OpenProperty Tech Ltd: receives property address and record data</li>
-          <li>Railway: hosts our live application servers, database and file storage today — this is
-            where your account and property data actually live</li>
-          <li>Microsoft Azure: a UK (London) region infrastructure environment we are setting up for a
-            future migration; it does not currently hold any live customer data</li>
-          <li>Vercel: hosts the website itself</li>
+          <li>Microsoft Azure (UK South, London): hosts our website, application servers, database and
+            file storage. Your account and property data are stored in the UK.</li>
           <li>Persona: verifies identity documents during KYC checks</li>
           <li>Stripe: processes payments</li>
           <li>Groq: powers the AI assistant and AI-generated summaries</li>
@@ -82,13 +79,11 @@
 
         <h2>06 · International transfers</h2>
         <p>
-          Railway, which hosts your account and property data today, runs in the United States. This
-          means personal data is processed outside the UK/EEA as part of providing the service. UK GDPR
-          requires an appropriate safeguard (such as the UK's International Data Transfer Addendum or
-          Standard Contractual Clauses) to be in place for this. We are in the process of confirming and
-          documenting the specific safeguard used with Railway; this section will be updated as that
-          review completes. We plan to migrate hosting to Microsoft Azure's UK (London) region; once
-          that migration completes, this section will be updated to reflect that change.
+          Your account and property data are stored in the UK, in Microsoft Azure's London region. Some
+          of the services listed above (for example Persona, Stripe, Groq, Sentry, Resend and Mapbox) may
+          process limited personal data outside the UK. Where they do, we rely on appropriate safeguards
+          required by UK GDPR, such as the UK International Data Transfer Addendum or Standard
+          Contractual Clauses.
         </p>
 
         <h2>07 · How long we keep your information</h2>
