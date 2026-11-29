@@ -4,6 +4,10 @@ import { useSession } from '~/composables/useSession'
 import { setSessionFlag } from '~/composables/useSessionFlag'
 import { consumeOnboardingAction, markJourney } from '~/utils/appFlow'
 
+// The sign-up form's saved fields (never the password), so "Edit email" can
+// send the customer back without making them retype everything.
+export const SIGNUP_DRAFT_KEY = 'umu-signup-draft'
+
 export const useVerificationCode = () => {
   const { verifyOtp, requestOtp, register } = useAuth()
   const { email, setPendingSignup, resolvePendingSignup } = useSession()
@@ -103,6 +107,7 @@ export const useVerificationCode = () => {
         storeTokens(regRes)
         setSessionFlag()
         sessionStorage.removeItem('umu-pending-email')
+        sessionStorage.removeItem(SIGNUP_DRAFT_KEY)
         setPendingSignup(null)
 
         // Which onboarding journey this signup came from - stashed by
@@ -151,6 +156,13 @@ export const useVerificationCode = () => {
     window.history.back()
   }
 
+  // Back to the sign-up form with everything still filled in and the email
+  // field selected. `replace` so the browser's Back doesn't return to a code
+  // page for the wrong address.
+  const editEmail = async (): Promise<void> => {
+    await navigateTo('/onboarding/signup?edit=email', { replace: true })
+  }
+
   return {
     email,
     verificationCode,
@@ -165,5 +177,6 @@ export const useVerificationCode = () => {
     verifyCode,
     resendCode,
     goBack,
+    editEmail,
   }
 }

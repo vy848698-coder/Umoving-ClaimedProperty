@@ -15,7 +15,7 @@
     <div v-if="email" class="otp-email-row">
       <span class="otp-email">{{ email }}</span>
       <span class="otp-email-divider" aria-hidden="true"></span>
-      <button type="button" class="otp-edit-email" @click="goBack">Edit email</button>
+      <button type="button" class="otp-edit-email" @click="editEmail">Edit email</button>
     </div>
 
     <!-- Code Input -->
@@ -75,6 +75,7 @@ const {
   verifyCode,
   resendCode,
   goBack,
+  editEmail,
 } = useVerificationCode()
 </script>
 
