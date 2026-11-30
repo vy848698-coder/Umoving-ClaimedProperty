@@ -1,47 +1,35 @@
 <template>
   <footer v-if="visible && signedIn" class="af" :class="zoomClass">
     <div class="af-shell">
-      <div class="af-grid">
-        <!-- Brand: the flow's own lockup (light mark for the dark band, as on
-             the preferences side panel). -->
-        <div class="af-intro">
-          <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
-            <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
-            <strong>umovingu</strong>
-          </NuxtLink>
-        </div>
-
-        <!-- Account: only routes inside the flow allowlist (utils/appFlow.ts)
-             that the flow already links to itself, so nothing here can
-             bounce. Settings is deliberately absent - unlinked everywhere on
-             client feedback, 2026-09-30 (see ProfileMenu.vue). -->
-        <nav class="af-col" aria-label="Your account">
-          <h2>
-            <span class="af-hicon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
-            </span>
-            Your account
-          </h2>
-          <NuxtLink v-for="link in accountLinks" :key="link.to" :to="link.to" class="af-link">
-            {{ link.label }}
-          </NuxtLink>
-        </nav>
-
-        <!-- Legal: the same column as the main website's footer. -->
-        <nav class="af-col" aria-label="Legal">
-          <h2>
-            <span class="af-hicon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 9 8 9s8-4 8-9V6z" /></svg>
-            </span>
-            Legal
-          </h2>
-          <NuxtLink v-for="link in legalLinks" :key="link.to" :to="link.to" class="af-link">
-            {{ link.label }}
-          </NuxtLink>
-        </nav>
+      <!-- Brand + copyright: the flow's own lockup (light mark for the dark
+           band, as on the preferences side panel). -->
+      <div class="af-brandcol">
+        <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
+          <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
+          <strong>umovingu</strong>
+        </NuxtLink>
+        <p class="af-copy">© {{ year }} umovingu. All rights reserved.</p>
       </div>
 
-      <div class="af-bottom">© {{ year }} umovingu. All rights reserved.</div>
+      <!-- Profile -> Claim & Passport -> Legal (client's order, 2026-11-30).
+           Every link is inside the flow allowlist (utils/appFlow.ts) and
+           already linked from the flow itself, so nothing here can bounce.
+           Settings is deliberately absent - unlinked everywhere on client
+           feedback, 2026-09-30 (see ProfileMenu.vue). -->
+      <nav v-for="group in groups" :key="group.title" class="af-col" :class="`af-col--${group.key}`" :aria-label="group.title">
+        <h2>
+          <span class="af-hicon" aria-hidden="true" v-html="group.icon" />
+          {{ group.title }}
+        </h2>
+        <div class="af-links">
+          <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
+            {{ link.label }}
+          </NuxtLink>
+        </div>
+      </nav>
+
+      <!-- Phones: the copyright moves to the bottom, under a rule. -->
+      <p class="af-copy af-copy--bottom">© {{ year }} umovingu. All rights reserved.</p>
     </div>
   </footer>
 </template>
@@ -72,8 +60,7 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 // composables/useSessionFlag.ts), so the first render - server and
 // hydration alike - uses that. After mount the real token state takes
 // over once it has settled: the refresh on page load succeeding, a sign-in,
-// a sign-out or a 401. Sign-out leaves the hint cookie behind, which is why
-// it is only trusted until then.
+// a sign-out or a 401.
 const sessionHint = useCookie('umu_has_session_integration')
 const mounted = ref(false)
 onMounted(() => {
@@ -84,17 +71,43 @@ const signedIn = computed(() => {
   return !!sessionHint.value
 })
 
-const accountLinks = [
-  { label: 'Claim a property', to: FLOW_HOME },
-  { label: 'My Passports', to: '/passport/collections' },
-  { label: 'Personal information', to: '/profile/personal-information' },
-  { label: 'Founding certificate', to: '/certificate' },
-]
+const ICON_PROFILE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>'
+const ICON_HOME =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>'
+const ICON_SHIELD =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 9 8 9s8-4 8-9V6z" /></svg>'
 
-const legalLinks = [
-  { label: 'Privacy', to: '/legal/privacy' },
-  { label: 'Terms', to: '/legal/terms' },
-  { label: 'Cookies', to: '/legal/cookies' },
+const groups = [
+  {
+    key: 'profile',
+    title: 'Profile',
+    icon: ICON_PROFILE,
+    links: [
+      { label: 'Personal information', to: '/profile/personal-information' },
+      { label: 'Founding certificate', to: '/certificate' },
+    ],
+  },
+  {
+    key: 'passport',
+    title: 'Claim & Passport',
+    icon: ICON_HOME,
+    links: [
+      { label: 'Claim a property', to: FLOW_HOME },
+      { label: 'My Passports', to: '/passport/collections' },
+    ],
+  },
+  {
+    // Same names as the main website's legal footer.
+    key: 'legal',
+    title: 'Legal',
+    icon: ICON_SHIELD,
+    links: [
+      { label: 'Terms of Service', to: '/legal/terms' },
+      { label: 'Privacy Policy', to: '/legal/privacy' },
+      { label: 'Cookie preferences', to: '/legal/cookies' },
+    ],
+  },
 ]
 
 const year = new Date().getFullYear()
@@ -133,10 +146,15 @@ const zoomClass = computed(() => {
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* Desktop: brand + copyright, then three equal columns - one row, no gap
+   in the middle. */
 .af-shell {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 48px 0 24px;
+  padding: 40px 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
+  gap: 32px;
 }
 
 @media (min-width: 1367px) {
@@ -150,22 +168,15 @@ const zoomClass = computed(() => {
   }
 }
 
-.af-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 36px;
-  padding-bottom: 32px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
 /* ── Brand ────────────────────────────────────────────────────────── */
-.af-intro {
+.af-brandcol {
   display: grid;
-  align-content: start;
+  align-content: space-between;
+  justify-items: start;
+  gap: 18px;
 }
 
 .af-brand {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -174,30 +185,40 @@ const zoomClass = computed(() => {
 }
 
 .af-brand-logo {
-  width: 40px;
+  width: 38px;
   height: auto;
   display: block;
 }
 
 .af-brand strong {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.4px;
   color: #fff;
+}
+
+.af-copy {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.af-copy--bottom {
+  display: none;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
 .af-col {
   display: grid;
   align-content: start;
-  justify-items: start;
+  gap: 16px;
 }
 
 .af-col h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 2px 0 16px;
+  margin: 0;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -211,48 +232,57 @@ const zoomClass = computed(() => {
   border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.75);
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
-.af-hicon svg {
+.af-hicon :deep(svg) {
   width: 11px;
   height: 11px;
 }
 
+.af-links {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
 .af-link {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 12px;
+  position: relative;
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.66);
+  color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   border-radius: 4px;
-  transition: color 0.18s ease;
+  transition: color 0.15s ease, padding-left 0.15s ease;
 }
 
 .af-link::before {
   content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
   width: 0;
   height: 1.5px;
   border-radius: 2px;
   background: var(--teal-bright);
-  transition: width 0.18s ease, margin-right 0.18s ease;
+  transition: width 0.15s ease;
 }
 
-.af-link:hover,
-.af-link[aria-current='page'] {
+.af-link:hover {
   color: #fff;
 }
 
-.af-link:hover::before,
+/* The page you're on: white, with a short teal dash in front. */
+.af-link[aria-current='page'] {
+  color: #fff;
+  padding-left: 16px;
+}
 .af-link[aria-current='page']::before {
-  width: 12px;
-  margin-right: 7px;
+  width: 10px;
 }
 
 .af-brand:focus-visible,
@@ -261,43 +291,49 @@ const zoomClass = computed(() => {
   outline-offset: 3px;
 }
 
-/* ── Bottom bar ───────────────────────────────────────────────────── */
-.af-bottom {
-  padding-top: 20px;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.42);
-}
-
-/* ── Responsive ───────────────────────────────────────────────────── */
-/* Tablet: brand on its own row, the two link columns side by side. */
+/* ── Tablet and phone ─────────────────────────────────────────────── */
+/* Brand on its own row, Profile and Claim & Passport side by side, Legal
+   underneath with its links in one line, copyright at the bottom. */
 @media (max-width: 860px) {
-  .af-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px 24px;
-  }
-  .af-intro {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 640px) {
   .af-shell {
     width: calc(100% - 32px);
-    padding: 36px 0 20px;
+    padding: 32px 0 22px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 26px 20px;
   }
-  .af-col h2 {
-    margin-bottom: 14px;
+  .af-brandcol {
+    grid-column: 1 / -1;
   }
-  /* Bigger touch targets on phones. */
+  .af-brandcol .af-copy {
+    display: none;
+  }
+  .af-col--legal {
+    grid-column: 1 / -1;
+  }
+  .af-col--legal .af-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+  }
+  .af-copy--bottom {
+    display: block;
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  /* Bigger touch targets. */
+  .af-links {
+    gap: 4px;
+  }
   .af-link {
-    margin-bottom: 4px;
-    padding: 6px 0;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 }
 
 /* Very narrow phones: one column. */
 @media (max-width: 340px) {
-  .af-grid {
+  .af-shell {
     grid-template-columns: minmax(0, 1fr);
   }
 }
