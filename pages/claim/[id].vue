@@ -149,7 +149,7 @@
                   <div class="cl-tile-v">{{ typeDisplay }}</div>
                 </div>
                 <div class="cl-tile">
-                  <div class="cl-tile-l">Registered</div>
+                  <div class="cl-tile-l">Added</div>
                   <div class="cl-tile-v">{{ registeredDisplay }}</div>
                 </div>
               </div>
@@ -1504,12 +1504,16 @@ async function startPersonaKyc() {
   // Safari (and several mobile browsers) only treat window.open() as
   // user-gesture-triggered when it's called SYNCHRONOUSLY inside the click
   // handler - any `await` beforehand breaks that chain and the popup gets
-  // silently blocked, even with noopener/_blank set correctly. Fix: open a
-  // blank tab right here, before any await, then redirect it to the real
-  // hosted URL once startKyc() (async) resolves below. `noopener` only
-  // severs the OPENED tab's `window.opener` back-reference - the `w`
-  // handle we keep here still works for `.location`/`.close()`.
-  const w = window.open("", "_blank", "noopener");
+  // silently blocked. Fix: open a blank tab right here, before any await,
+  // then redirect it to the real hosted URL once startKyc() (async)
+  // resolves below. Deliberately NOT passing "noopener" to window.open()
+  // here - browsers return null from window.open() itself whenever
+  // noopener is set, which broke this (w was always null, so every
+  // attempt showed "pop-ups blocked" even when the tab opened fine).
+  // Sever the opener reference by setting w.opener = null afterwards
+  // instead - same effect, but doesn't null out our own handle to the tab.
+  const w = window.open("", "_blank");
+  if (w) w.opener = null;
   const { startKyc } = useKyc();
   try {
     // The user is about to leave for the Persona hosted tab, possibly for
