@@ -230,6 +230,50 @@
               </p>
             </div>
 
+            <div class="cl-card-pale cl-mb-sm">
+              <div class="cl-fee-info-row">
+                <div class="cl-fee-info-ic" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="16" x2="12" y2="12" />
+                    <line x1="12" y1="8" x2="12.01" y2="8" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="cl-section-heading" style="margin-bottom: 4px">
+                    Before you pay
+                  </div>
+                  <p class="cl-body" style="margin: 0 0 10px">
+                    We'll check your name against HM Land Registry. The name
+                    on your ID must match the name on your property's title.
+                    If you've changed your name since buying, or the home is
+                    in joint names, please contact us before continuing.
+                  </p>
+                  <label
+                    for="claim-name-match-confirm"
+                    style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer"
+                  >
+                    <input
+                      id="claim-name-match-confirm"
+                      v-model="nameMatchConfirmed"
+                      type="checkbox"
+                      style="margin-top: 2px; flex-shrink: 0"
+                    />
+                    <span class="cl-body" style="margin: 0; font-weight: 600">
+                      I confirm my name matches the Land Registry record
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
             <div class="cl-card cl-mb-sm">
               <div class="cl-section-heading cl-mb-sm">Card details</div>
               <div id="claim-stripe-card-element" class="cl-stripe-box" />
@@ -241,7 +285,7 @@
 
             <button
               class="cl-btn-brand cl-w-full"
-              :disabled="paymentLoading || !cardReady"
+              :disabled="paymentLoading || !cardReady || !nameMatchConfirmed"
               @click="payClaimFee"
             >
               <span v-if="paymentLoading" class="cl-btn-spinner" />
@@ -544,81 +588,109 @@
               </div>
             </div>
 
-            <!-- Editable retry details - a rejection used to be retried by
-                 silently resending the exact same (possibly wrong)
-                 address; this lets the customer actually see and fix what's
-                 being sent. Name and postcode are deliberately NOT
-                 editable here (security fix, pre-launch 2026-11-30): a
-                 prior version let the identity and postcode sent to HMLR
-                 be overridden, which would have let anyone who passed
-                 their own KYC claim a different owner's property just by
-                 typing a different name/postcode. Only the house
-                 number/name, street and town can be corrected - the
-                 identity comes from the KYC check server-side, and the
-                 postcode is always the one on the claimed property. -->
-            <div
-              v-if="lrResult?.status !== 'IN_PROGRESS'"
-              class="cl-card cl-mb-sm cl-w-full"
-              style="max-width: 360px"
-            >
-              <div class="cl-eyebrow cl-mb-sm">
-                Check and correct the address before retrying
-              </div>
-              <div class="cl-edit-row">
-                <div class="cl-field-wrap" style="flex: 1">
-                  <div class="cl-field-label">House number</div>
-                  <input v-model="lrOverride.buildingNumber" class="cl-edit-input" type="text" placeholder="e.g. 9" />
-                </div>
-                <div class="cl-field-wrap" style="flex: 2">
-                  <div class="cl-field-label">House name (if no number)</div>
-                  <input v-model="lrOverride.buildingName" class="cl-edit-input" type="text" placeholder="e.g. Rose Cottage" />
-                </div>
-              </div>
-              <div class="cl-field-wrap">
-                <div class="cl-field-label">Street</div>
-                <input v-model="lrOverride.streetName" class="cl-edit-input" type="text" />
-              </div>
-              <div class="cl-field-wrap">
-                <div class="cl-field-label">Town/city</div>
-                <input v-model="lrOverride.cityName" class="cl-edit-input" type="text" />
-              </div>
-              <div class="cl-field-wrap">
-                <div class="cl-field-label">Postcode (fixed to this property)</div>
-                <div class="cl-edit-readonly">{{ lrOverride.postcode || "—" }}</div>
-              </div>
-            </div>
-
-            <div
-              class="cl-w-full"
-              style="max-width: 360px; display: flex; gap: 8px"
-            >
-              <button
-                class="cl-btn-ghost"
-                style="flex: 1"
-                @click="step = 'search'"
+            <!-- Attempts-exhausted (deployment-team fix, 2026-11-30): each
+                 HMLR call is billed, so the backend caps retries at 3 per
+                 property/user and returns ATTEMPTS_EXHAUSTED once hit. No
+                 further calls are made - show a dead end to support instead
+                 of a retry form that would just 403. -->
+            <template v-if="lrResult?.status === 'ATTEMPTS_EXHAUSTED'">
+              <div
+                class="cl-w-full"
+                style="max-width: 360px; display: flex; flex-direction: column; gap: 8px"
               >
-                Try another property
-              </button>
-              <button
-                class="cl-btn-brand"
-                style="flex: 1"
-                @click="runLrSearch()"
-              >
-                Retry
-              </button>
-            </div>
+                <NuxtLink
+                  to="/profile/support"
+                  class="cl-btn-brand"
+                  style="text-align: center; text-decoration: none"
+                >
+                  Contact support
+                </NuxtLink>
+                <button
+                  class="cl-btn-ghost"
+                  @click="step = 'search'"
+                >
+                  Try another property
+                </button>
+              </div>
+            </template>
 
-            <!-- Payment already ran before this point (see payClaimFee) -
-                 if ownership genuinely can't be confirmed after correcting
-                 the details above, point them at support rather than
-                 leaving them stuck with a charge and no way forward. -->
-            <p
-              class="cl-body"
-              style="text-align: center; max-width: 320px; margin-top: 16px; font-size: 0.8125rem; color: #64748b"
-            >
-              Still not working after double-checking the details?
-              <NuxtLink to="/profile/support" class="cl-refund-link">Contact us for help or a refund</NuxtLink>.
-            </p>
+            <template v-else>
+              <!-- Editable retry details - a rejection used to be retried by
+                   silently resending the exact same (possibly wrong)
+                   address; this lets the customer actually see and fix what's
+                   being sent. Name and postcode are deliberately NOT
+                   editable here (security fix, pre-launch 2026-11-30): a
+                   prior version let the identity and postcode sent to HMLR
+                   be overridden, which would have let anyone who passed
+                   their own KYC claim a different owner's property just by
+                   typing a different name/postcode. Only the house
+                   number/name, street and town can be corrected - the
+                   identity comes from the KYC check server-side, and the
+                   postcode is always the one on the claimed property. -->
+              <div
+                v-if="lrResult?.status !== 'IN_PROGRESS'"
+                class="cl-card cl-mb-sm cl-w-full"
+                style="max-width: 360px"
+              >
+                <div class="cl-eyebrow cl-mb-sm">
+                  Check and correct the address before retrying
+                </div>
+                <div class="cl-edit-row">
+                  <div class="cl-field-wrap" style="flex: 1">
+                    <div class="cl-field-label">House number</div>
+                    <input v-model="lrOverride.buildingNumber" class="cl-edit-input" type="text" placeholder="e.g. 9" />
+                  </div>
+                  <div class="cl-field-wrap" style="flex: 2">
+                    <div class="cl-field-label">House name (if no number)</div>
+                    <input v-model="lrOverride.buildingName" class="cl-edit-input" type="text" placeholder="e.g. Rose Cottage" />
+                  </div>
+                </div>
+                <div class="cl-field-wrap">
+                  <div class="cl-field-label">Street</div>
+                  <input v-model="lrOverride.streetName" class="cl-edit-input" type="text" />
+                </div>
+                <div class="cl-field-wrap">
+                  <div class="cl-field-label">Town/city</div>
+                  <input v-model="lrOverride.cityName" class="cl-edit-input" type="text" />
+                </div>
+                <div class="cl-field-wrap">
+                  <div class="cl-field-label">Postcode (fixed to this property)</div>
+                  <div class="cl-edit-readonly">{{ lrOverride.postcode || "—" }}</div>
+                </div>
+              </div>
+
+              <div
+                class="cl-w-full"
+                style="max-width: 360px; display: flex; gap: 8px"
+              >
+                <button
+                  class="cl-btn-ghost"
+                  style="flex: 1"
+                  @click="step = 'search'"
+                >
+                  Try another property
+                </button>
+                <button
+                  class="cl-btn-brand"
+                  style="flex: 1"
+                  @click="runLrSearch()"
+                >
+                  Retry
+                </button>
+              </div>
+
+              <!-- Payment already ran before this point (see payClaimFee) -
+                   if ownership genuinely can't be confirmed after correcting
+                   the details above, point them at support rather than
+                   leaving them stuck with a charge and no way forward. -->
+              <p
+                class="cl-body"
+                style="text-align: center; max-width: 320px; margin-top: 16px; font-size: 0.8125rem; color: #64748b"
+              >
+                Still not working after double-checking the details?
+                <NuxtLink to="/profile/support" class="cl-refund-link">Contact us for help or a refund</NuxtLink>.
+              </p>
+            </template>
           </div>
 
           <!-- ════════════════════════════ LR FOUND ════════════════════════════ -->
@@ -668,19 +740,12 @@
                     >✓ {{ proprietorDisplay }}</span
                   >
                 </div>
-                <div class="cl-lrf-row">
-                  <span class="cl-lrf-rowhead">
-                    <span class="cl-lrf-row-ic"><img src="/buyer-profile-icon/calendar.png" alt="" /></span>
-                    <span class="cl-lrf-l">Registered</span>
-                  </span>
-                  <span class="cl-lrf-v">{{ registeredDisplay }}</span>
-                </div>
                 <div class="cl-lrf-row cl-lrf-row-last">
                   <span class="cl-lrf-rowhead">
-                    <span class="cl-lrf-row-ic"><img src="/homescore-icon/lock-big.png" alt="" /></span>
-                    <span class="cl-lrf-l">Charges</span>
+                    <span class="cl-lrf-row-ic"><img src="/buyer-profile-icon/calendar.png" alt="" /></span>
+                    <span class="cl-lrf-l">Verified</span>
                   </span>
-                  <span class="cl-lrf-v">Not available</span>
+                  <span class="cl-lrf-v">{{ lrVerifiedDisplay }}</span>
                 </div>
               </div>
             </div>
@@ -1065,6 +1130,21 @@ const registeredDisplay = computed(() => {
     return "Not available";
   }
 });
+// For the "Land Registry title data" box on the lr-found screen only
+// (deployment-team fix, 2026-11-30): HMLR's Online Owner Verification
+// only answers "is this person the owner?" - it never returns a
+// registration or purchase date, so showing registeredDisplay's
+// createdAt there under a "Land Registry" heading wrongly implied it
+// came from the register. This shows when WE verified it instead, and
+// the row is relabelled "Verified" in the template to match.
+const lrVerifiedDisplay = computed(() => {
+  if (!lrVerifiedAt.value) return "Not available";
+  return lrVerifiedAt.value.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+});
 const proprietorDisplay = computed(
   () => userFullName.value || "Property owner",
 );
@@ -1219,6 +1299,12 @@ const claimAmountPence = ref<number | null>(null);
 const paymentError = ref("");
 const paymentLoading = ref(false);
 const cardReady = ref(false);
+// Required before paying (deployment-team fix, 2026-11-30): the HMLR check
+// only passes if the name on the customer's ID matches the name Land
+// Registry has on file. Surfacing that BEFORE the charge, with an explicit
+// tick, means a name-change/joint-ownership case gets caught before money
+// changes hands rather than discovered at the lr-failed screen.
+const nameMatchConfirmed = ref(false);
 let stripeInstance: Stripe | null = null;
 let cardElement: StripeCardElement | null = null;
 
@@ -1415,6 +1501,15 @@ function skipToLandRegistry() {
 async function startPersonaKyc() {
   personaError.value = "";
   personaPolling.value = true;
+  // Safari (and several mobile browsers) only treat window.open() as
+  // user-gesture-triggered when it's called SYNCHRONOUSLY inside the click
+  // handler - any `await` beforehand breaks that chain and the popup gets
+  // silently blocked, even with noopener/_blank set correctly. Fix: open a
+  // blank tab right here, before any await, then redirect it to the real
+  // hosted URL once startKyc() (async) resolves below. `noopener` only
+  // severs the OPENED tab's `window.opener` back-reference - the `w`
+  // handle we keep here still works for `.location`/`.close()`.
+  const w = window.open("", "_blank", "noopener");
   const { startKyc } = useKyc();
   try {
     // The user is about to leave for the Persona hosted tab, possibly for
@@ -1430,19 +1525,22 @@ async function startPersonaKyc() {
     const start = await startKyc();
     if (start.alreadyVerified || start.status === "approved") {
       personaPolling.value = false;
+      w?.close();
       skipToLandRegistry();
       return;
     }
     if (!start.hostedUrl) {
       personaError.value = "Could not open the verification page.";
       personaPolling.value = false;
+      w?.close();
       return;
     }
     personaInquiryId.value = start.inquiryId;
-    // Open the hosted flow in a new tab. Persona handles ID upload,
-    // liveness + AML inside their UI; we just wait for the result.
-    const w = window.open(start.hostedUrl, "_blank", "noopener");
-    if (!w) {
+    // Persona handles ID upload, liveness + AML inside their UI; we just
+    // wait for the result.
+    if (w) {
+      w.location.href = start.hostedUrl;
+    } else {
       // Still start polling even though the tab didn't open automatically -
       // the inquiry already exists on Persona's side, so if the user opens
       // the verification link another way (or already has it open from a
@@ -1453,6 +1551,7 @@ async function startPersonaKyc() {
     }
     runPolling();
   } catch (e: any) {
+    w?.close();
     personaError.value =
       e?.data?.message || e?.message || "Verification could not start.";
     personaPolling.value = false;
@@ -1536,7 +1635,12 @@ watch(
 );
 // Set by the real Business Gateway Online Owner Verification call below.
 interface LrCheckResult {
-  status: "VERIFIED" | "ADDITIONAL_INFO_NEEDED" | "FAILED" | "IN_PROGRESS";
+  status:
+    | "VERIFIED"
+    | "ADDITIONAL_INFO_NEEDED"
+    | "FAILED"
+    | "IN_PROGRESS"
+    | "ATTEMPTS_EXHAUSTED";
   matchResult?: string;
   titleNumber?: string;
   historical?: boolean;
@@ -1545,6 +1649,11 @@ interface LrCheckResult {
 }
 const lrResult = ref<LrCheckResult | null>(null);
 const lrErrorMessage = ref("");
+// Set the moment a check comes back VERIFIED - the HMLR OOV response itself
+// carries no registration/purchase date (it only confirms ownership), so
+// this is "when we verified it", not "when you bought it". Drives the
+// "Verified" row on the lr-found screen (see registeredDisplay below).
+const lrVerifiedAt = ref<Date | null>(null);
 
 // Launch-blocker fix (2026-11-30): a rejected check used to be retried by
 // just re-running runLrSearch() with the exact same (often wrong)
@@ -1661,9 +1770,17 @@ async function runLrSearch() {
   lrResult.value = result;
 
   if (result.status === "VERIFIED") {
+    lrVerifiedAt.value = new Date();
     lrStep.value = 3;
     await new Promise((r) => setTimeout(r, 500));
     if (step.value === "lr-searching") step.value = "lr-found";
+    return;
+  }
+
+  if (result.status === "ATTEMPTS_EXHAUSTED") {
+    lrErrorMessage.value =
+      "We couldn't verify your ownership automatically. Please contact support@umovingu.io.";
+    step.value = "lr-failed";
     return;
   }
 

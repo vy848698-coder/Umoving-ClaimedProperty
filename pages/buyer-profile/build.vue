@@ -1265,26 +1265,38 @@ async function startBuyerKyc() {
   kycPolling.value = true
   // Close any leftover sheet/overlay so the new state is visible.
   kycSheetOpen.value = false
+  // Safari (and several mobile browsers) only treat window.open() as
+  // user-gesture-triggered when it's called SYNCHRONOUSLY inside the click
+  // handler - any `await` beforehand breaks that chain and the popup gets
+  // silently blocked, even with noopener/_blank set correctly. Fix: open a
+  // blank tab right here, before any await, then redirect it to the real
+  // hosted URL once startKyc() (async) resolves below. `noopener` only
+  // severs the OPENED tab's `window.opener` back-reference - the `w`
+  // handle we keep here still works for `.location`/`.close()`.
+  const w = window.open('', '_blank', 'noopener')
   try {
     const { startKyc } = useKyc()
     const start = await startKyc()
     if (start.alreadyVerified || start.status === 'approved') {
+      w?.close()
       markKycComplete()
       return
     }
     if (!start.hostedUrl) {
       kycError.value = 'Could not open the verification page — please retry.'
+      w?.close()
       return
     }
     kycInquiryId.value = start.inquiryId
-    const w = window.open(start.hostedUrl, '_blank', 'noopener')
     if (!w) {
       kycError.value =
         'Pop-ups blocked — allow pop-ups for this site and try again.'
       return
     }
+    w.location.href = start.hostedUrl
     await runKycPolling()
   } catch (e: any) {
+    w?.close()
     kycError.value =
       e?.data?.message || e?.message || 'Verification could not start.'
   } finally {
