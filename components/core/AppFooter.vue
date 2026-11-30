@@ -1,11 +1,11 @@
 <template>
-  <footer v-if="visible" class="af" :class="zoomClass">
+  <footer v-if="visible && signedIn" class="af" :class="zoomClass">
     <div class="af-shell">
       <div class="af-grid">
         <!-- Brand: the flow's own lockup (light mark for the dark band, as on
              the preferences side panel). -->
         <div class="af-intro">
-          <NuxtLink :to="homePath" class="af-brand" aria-label="umovingu home">
+          <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
             <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
             <strong>umovingu</strong>
           </NuxtLink>
@@ -15,12 +15,12 @@
              that the flow already links to itself, so nothing here can
              bounce. Settings is deliberately absent - unlinked everywhere on
              client feedback, 2026-09-30 (see ProfileMenu.vue). -->
-        <nav class="af-col" :aria-label="signedIn ? 'Your account' : 'Get started'">
+        <nav class="af-col" aria-label="Your account">
           <h2>
             <span class="af-hicon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
             </span>
-            {{ signedIn ? 'Your account' : 'Get started' }}
+            Your account
           </h2>
           <NuxtLink v-for="link in accountLinks" :key="link.to" :to="link.to" class="af-link">
             {{ link.label }}
@@ -47,10 +47,12 @@
 </template>
 
 <script setup lang="ts">
-import { FLOW_HOME, LANDING_PATH, SIGNIN_PATH } from '~/utils/appFlow'
+import { FLOW_HOME } from '~/utils/appFlow'
 import { hasAccessToken } from '~/composables/useAuthToken'
 
-// Site-wide footer, mounted once in app.vue below <NuxtPage />.
+// Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
+// signed-in users only (client request, 2026-11-30) - signed-out visitors
+// (landing, sign-in, sign-up, legal pages, share links) get no footer.
 
 const route = useRoute()
 
@@ -82,22 +84,12 @@ const signedIn = computed(() => {
   return !!sessionHint.value
 })
 
-const homePath = computed(() => (signedIn.value ? FLOW_HOME : LANDING_PATH))
-
-const accountLinks = computed(() =>
-  signedIn.value
-    ? [
-        { label: 'Claim a property', to: FLOW_HOME },
-        { label: 'My Passports', to: '/passport/collections' },
-        { label: 'Personal information', to: '/profile/personal-information' },
-        { label: 'Founding certificate', to: '/certificate' },
-      ]
-    : [
-        { label: 'Founding Homeowners', to: LANDING_PATH },
-        { label: 'Sign in', to: SIGNIN_PATH },
-        { label: 'Create account', to: '/onboarding/signup' },
-      ],
-)
+const accountLinks = [
+  { label: 'Claim a property', to: FLOW_HOME },
+  { label: 'My Passports', to: '/passport/collections' },
+  { label: 'Personal information', to: '/profile/personal-information' },
+  { label: 'Founding certificate', to: '/certificate' },
+]
 
 const legalLinks = [
   { label: 'Privacy', to: '/legal/privacy' },
