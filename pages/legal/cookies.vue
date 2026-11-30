@@ -2,6 +2,7 @@
   <LegalPage
     greeting="No tracking nonsense"
     title="Cookie Policy"
+    :title-lines="['Cookie', 'Policy']"
     lede="The small set of cookies umovingu uses, what each one is for, how long it lasts, and how to turn the optional ones off."
     :meta="meta"
     :glance="glance"

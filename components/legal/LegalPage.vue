@@ -8,7 +8,16 @@
       <header class="lgp-hero">
         <div class="lgp-hero-main">
           <div class="lgp-greeting">{{ greeting }}</div>
-          <h1 class="lgp-h1">{{ title }}<span class="lgp-dot">.</span></h1>
+          <!-- Title split over two lines (titleLines) so it can be set large
+               beside the glance card; falls back to one line. -->
+          <h1 class="lgp-h1" :aria-label="title">
+            <template v-if="titleLines?.length">
+              <span v-for="(line, i) in titleLines" :key="i" class="lgp-h1-line" aria-hidden="true">
+                {{ line }}<span v-if="i === titleLines.length - 1" class="lgp-dot">.</span>
+              </span>
+            </template>
+            <template v-else>{{ title }}<span class="lgp-dot">.</span></template>
+          </h1>
           <p class="lgp-lede">{{ lede }}</p>
           <div class="lgp-meta">
             <span v-for="m in meta" :key="m.text"><Icon :name="m.icon" />{{ m.text }}</span>
@@ -90,6 +99,9 @@ interface Section { id: string; num: string; title: string }
 const props = defineProps<{
   greeting: string
   title: string
+  // The title broken into lines for the big hero heading, e.g.
+  // ['Terms of', 'Service'].
+  titleLines?: string[]
   lede: string
   meta: { icon: string; text: string }[]
   glance: { icon: string; strong: string; text: string }[]
@@ -185,35 +197,38 @@ onBeforeUnmount(() => {
 }
 
 /* ── Hero ───────────────────────────────────────────────── */
+/* Centred against the glance card (it was bottom-aligned, which left a big
+   empty gap under the navbar). Big two-line title, smaller subtext. */
 .lgp-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 400px;
   gap: 48px;
-  align-items: end;
+  align-items: center;
   margin-bottom: 44px;
 }
 .lgp-greeting {
-  font-size: 12.5px;
+  font-size: 13px;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: var(--brand);
   font-weight: 800;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .lgp-h1 {
-  font-size: 56px;
+  font-size: 78px;
   font-weight: 800;
   color: var(--ink);
-  letter-spacing: -2px;
-  line-height: 1.02;
+  letter-spacing: -3px;
+  line-height: 0.98;
   margin: 0;
 }
+.lgp-h1-line { display: block; }
 .lgp-dot { color: var(--brand); }
 .lgp-lede {
-  margin: 18px 0 0;
-  max-width: 58ch;
-  font-size: 17px;
-  line-height: 1.6;
+  margin: 20px 0 0;
+  max-width: 50ch;
+  font-size: 15.5px;
+  line-height: 1.65;
   color: var(--ink-2);
 }
 .lgp-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
@@ -569,6 +584,7 @@ onBeforeUnmount(() => {
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 1080px) {
   .lgp-hero { grid-template-columns: 1fr; gap: 26px; }
+  .lgp-h1 { font-size: 66px; letter-spacing: -2.4px; }
   .lgp-glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* Tablet / phone: one column; the contents list becomes a sideways-scrolling
@@ -596,8 +612,8 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 640px) {
   .lgp-body { width: calc(100% - 32px); padding: 24px 0 56px; }
-  .lgp-h1 { font-size: 38px; letter-spacing: -1.2px; }
-  .lgp-lede { font-size: 15.5px; }
+  .lgp-h1 { font-size: 46px; letter-spacing: -1.6px; }
+  .lgp-lede { font-size: 14.5px; }
   .lgp-glance { padding: 22px 20px; }
   .lgp-glance ul { grid-template-columns: 1fr; }
   .lgp-sec { padding: 22px 18px; }

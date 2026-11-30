@@ -2,6 +2,7 @@
   <LegalPage
     greeting="The legal bit"
     title="Terms of Service"
+    :title-lines="['Terms of', 'Service']"
     lede="The agreement between you and umovingu: what the platform does, what it does not, and what each of us is responsible for."
     :meta="meta"
     :glance="glance"

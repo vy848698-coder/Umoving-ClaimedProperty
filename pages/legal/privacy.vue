@@ -2,6 +2,7 @@
   <LegalPage
     greeting="How we handle your data"
     title="Privacy Policy"
+    :title-lines="['Privacy', 'Policy']"
     lede="What we collect, why we collect it, who sees it and how long we keep it, and the rights you have over all of it under UK GDPR."
     :meta="meta"
     :glance="glance"
