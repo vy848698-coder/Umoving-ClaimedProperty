@@ -1,3 +1,5 @@
+import { readonly, ref } from 'vue'
+
 // In-memory access-token store (security review finding #7, 2026-11-15).
 // The JWT used to live in localStorage, readable by ANY script running on
 // the page — an XSS bug anywhere in the app, or a compromised third-party
@@ -14,14 +16,24 @@
 // deliberate trade-off that makes the rest of it safe.
 let accessToken: string | null = null
 
+// Reactive mirror of "is there a token", for UI that has to follow sign-in
+// and sign-out live (the site footer's account links). Only a boolean, never
+// the token itself. null = not settled yet on this page load: the refresh in
+// plugins/auth-refresh.client.ts is fire-and-forget, so right after a reload
+// getToken() is briefly null even for a signed-in user.
+const tokenPresent = ref<boolean | null>(null)
+export const hasAccessToken = readonly(tokenPresent)
+
 export function getToken(): string | null {
   return accessToken
 }
 
 export function setToken(token: string | null): void {
   accessToken = token
+  tokenPresent.value = !!token
 }
 
 export function clearToken(): void {
   accessToken = null
+  tokenPresent.value = false
 }

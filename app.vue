@@ -2,6 +2,11 @@
   <div class="app">
     <NuxtPage />
 
+    <!-- Site footer - mounted once here so every page in the flow gets the
+         same one (client request, 2026-11-30). It hides itself on the few
+         routes where it makes no sense; see AppFooter.vue. -->
+    <AppFooter />
+
     <!-- Toast — mounted once here (not per-page). showToast() is a global
          reactive singleton (useCustomToast.ts), but nothing rendered it
          outside the handful of pages that happen to include <Toast>
@@ -33,6 +38,7 @@
 // certificate celebration remains, which lives on the Passport page itself
 // rather than globally here.
 import Toast from '~/components/ui/Toast.vue'
+import AppFooter from '~/components/core/AppFooter.vue'
 import { useAppToast } from '~/composables/useCustomToast'
 
 const { toastState, hideToast } = useAppToast()

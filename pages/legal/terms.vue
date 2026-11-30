@@ -115,31 +115,6 @@
       </div>
     </main>
 
-    <!-- ───────────────────────────── FOOTER ───────────────────────────── -->
-    <footer class="lg-site-foot">
-      <div class="lg-foot-grid">
-        <div class="lg-foot-intro">
-          <div class="lg-foot-brand">
-            <img src="/logo-new.png" alt="" class="lg-foot-logo" />
-            <strong>umovingu</strong>
-          </div>
-          <p>The consumer-side property passport. A solicitor-grade Passport, ready before your first viewing.</p>
-          <div class="lg-foot-chips">
-            <span>OPDA standard</span>
-            <span>Property Redress Scheme</span>
-            <span>HM Land Registry</span>
-          </div>
-        </div>
-
-        <div class="lg-foot-col">
-          <h5>Legal</h5>
-          <button type="button" @click="navigateTo('/legal/terms')">Terms of Service</button>
-          <button type="button" @click="navigateTo('/legal/privacy')">Privacy Policy</button>
-          <button type="button" @click="navigateTo('/legal/cookies')">Cookie preferences</button>
-        </div>
-      </div>
-      <div class="lg-foot-bottom">© 2026 umovingu. All rights reserved.</div>
-    </footer>
   </div>
 </template>
 
@@ -302,68 +277,10 @@ const goBack = useGoBack('/onboarding/signup')
   text-align: center;
 }
 
-/* ── Footer ─────────────────────────────────────────────── */
-.lg-site-foot {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(155deg, #1a1838 0%, #15132e 100%);
-  color: #fff;
-  padding: 56px 0 28px;
-}
-.lg-foot-grid,
-.lg-foot-bottom {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding-left: 22px;
-  padding-right: 22px;
-}
-.lg-foot-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
-  gap: 28px;
-  padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-.lg-foot-brand { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 14px; }
-.lg-foot-logo { height: 26px; width: auto; display: block; object-fit: contain; }
-.lg-foot-brand strong { font-size: 18px; font-weight: 800; color: #fff; }
-.lg-foot-intro p { font-size: 13px; line-height: 1.65; color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; max-width: 34ch; }
-.lg-foot-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.lg-foot-chips span {
-  font-size: 10.5px; font-weight: 700; color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; padding: 5px 9px;
-}
-.lg-foot-col h5 {
-  margin: 2px 0 14px;
-  font-size: 12px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
-}
-.lg-foot-col button {
-  display: block;
-  border: 0; background: transparent;
-  font-family: inherit; font-size: 13.5px; font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
-  padding: 0; margin-bottom: 11px; cursor: pointer;
-  text-align: left;
-  transition: color 0.15s;
-}
-.lg-foot-col button:hover { color: #2fe0bd; }
-.lg-foot-bottom {
-  padding-top: 22px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.45);
-}
-
 /* ── Responsive ─────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .lg-foot-grid { grid-template-columns: 1fr 1fr; }
-}
 @media (max-width: 560px) {
   .lg-body { padding: 16px 14px 40px; }
   .lg-h1 { font-size: 32px; }
   .lg-content { padding: 22px 18px; }
-  .lg-foot-grid { grid-template-columns: 1fr; gap: 22px; }
-  .lg-foot-grid, .lg-foot-bottom { padding-left: 16px; padding-right: 16px; }
 }
 </style>
