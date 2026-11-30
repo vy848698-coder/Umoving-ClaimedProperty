@@ -163,8 +163,8 @@ const zoomClass = computed(() => {
 .af-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto auto;
-  column-gap: clamp(48px, 7vw, 96px);
-  padding: 64px 0 48px;
+  column-gap: clamp(48px, 7vw, 104px);
+  padding: 68px 0 56px;
 }
 
 /* ── Brand ────────────────────────────────────────────────────────── */
@@ -172,19 +172,19 @@ const zoomClass = computed(() => {
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 14px;
+  gap: 16px;
 }
 
 .af-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
   border-radius: 8px;
 }
 
 .af-brand-logo {
-  width: 40px;
+  width: 46px;
   height: auto;
   display: block;
 }
@@ -192,34 +192,37 @@ const zoomClass = computed(() => {
 /* The wordmark keeps the flow's lockup (same as the navbar). */
 .af-brand strong {
   font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 20px;
+  font-size: 23px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   color: #fff;
 }
 
 .af-tagline {
   margin: 0;
-  max-width: 30ch;
-  font-size: 13px;
+  max-width: 26ch;
+  font-size: 16px;
   line-height: 1.55;
   color: #cdc9db;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
+/* Sizes back to the earlier, fuller footer (client: the website-size 13px
+   version read too small); font and colours stay the website's. */
 .af-col {
   display: grid;
   align-content: start;
-  gap: 18px;
+  gap: 22px;
 }
 
 /* Teal like the website's footer headings, but written normally rather
    than in capitals (client's choice, option B). */
 .af-col h2 {
-  margin: 2px 0 0;
-  font-size: 14px;
+  margin: 0;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: -0.1px;
   color: var(--af-teal);
   white-space: nowrap;
 }
@@ -227,11 +230,11 @@ const zoomClass = computed(() => {
 .af-links {
   display: grid;
   justify-items: start;
-  gap: 12px;
+  gap: 16px;
 }
 
 .af-link {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
   color: #f3f3f7;
@@ -242,8 +245,8 @@ const zoomClass = computed(() => {
 }
 
 .af-arrow {
-  margin-left: 5px;
-  font-size: 11px;
+  margin-left: 6px;
+  font-size: 12px;
 }
 
 /* Hover and the page you're on: the website's hover teal, no marker. */
@@ -264,14 +267,14 @@ const zoomClass = computed(() => {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 24px;
-  padding: 22px 0 26px;
+  gap: 8px 24px;
+  padding: 24px 0 30px;
   border-top: 1px solid rgba(255, 255, 255, 0.19);
 }
 
 .af-bottom p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13.5px;
   color: #c1bfd0;
 }
 
@@ -291,12 +294,15 @@ const zoomClass = computed(() => {
   }
   .af-top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px 20px;
-    padding: 44px 0 32px;
+    gap: 36px 20px;
+    padding: 48px 0 36px;
   }
   .af-brandcol {
     grid-column: 1 / -1;
     gap: 12px;
+  }
+  .af-tagline {
+    font-size: 15px;
   }
   .af-col--legal {
     grid-column: 1 / -1;
@@ -304,14 +310,17 @@ const zoomClass = computed(() => {
   .af-col--legal .af-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 22px;
+    gap: 8px 26px;
   }
   .af-col {
-    gap: 12px;
+    gap: 16px;
+  }
+  .af-col h2 {
+    font-size: 15px;
   }
   /* Bigger touch targets. */
   .af-links {
-    gap: 4px;
+    gap: 8px;
   }
   .af-link {
     padding-top: 6px;
@@ -320,6 +329,10 @@ const zoomClass = computed(() => {
   .af-bottom {
     flex-direction: column;
     align-items: flex-start;
+    padding: 20px 0 28px;
+  }
+  .af-bottom p {
+    font-size: 13px;
   }
 }
 
