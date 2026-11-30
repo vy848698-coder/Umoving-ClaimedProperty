@@ -18,10 +18,13 @@
              Settings is deliberately absent - unlinked everywhere on client
              feedback, 2026-09-30 (see ProfileMenu.vue). -->
         <nav v-for="group in groups" :key="group.title" class="af-col" :class="`af-col--${group.key}`" :aria-label="group.title">
-          <h2>{{ group.title }}</h2>
+          <h2>
+            <span class="af-hicon" aria-hidden="true" v-html="group.icon" />
+            {{ group.title }}
+          </h2>
           <div class="af-links">
             <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
-              {{ link.label }}<span v-if="group.arrow" class="af-arrow" aria-hidden="true">↗</span>
+              {{ link.label }}
             </NuxtLink>
           </div>
         </nav>
@@ -60,13 +63,20 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
 
-// No heading icons, headings in normal case (client, 2026-11-30); the legal
-// links carry the website footer's ↗.
+// Headings in small capitals with an icon box (2026-11-30, latest choice);
+// links turn the website's teal on hover. Static SVG strings, no user input.
+const ICON_PROFILE =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>'
+const ICON_HOME =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>'
+const ICON_SHIELD =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 9 8 9s8-4 8-9V6z" /></svg>'
+
 const groups = [
   {
     key: 'profile',
     title: 'Profile',
-    arrow: false,
+    icon: ICON_PROFILE,
     links: [
       { label: 'Personal information', to: '/profile/personal-information' },
       { label: 'Founding certificate', to: '/certificate' },
@@ -75,7 +85,7 @@ const groups = [
   {
     key: 'passport',
     title: 'Claim & Passport',
-    arrow: false,
+    icon: ICON_HOME,
     links: [
       { label: 'Claim a property', to: FLOW_HOME },
       { label: 'My Passports', to: '/passport/collections' },
@@ -85,7 +95,7 @@ const groups = [
     // Same names as the main website's legal footer.
     key: 'legal',
     title: 'Legal',
-    arrow: true,
+    icon: ICON_SHIELD,
     links: [
       { label: 'Terms of Service', to: '/legal/terms' },
       { label: 'Privacy Policy', to: '/legal/privacy' },
@@ -121,9 +131,9 @@ const zoomClass = computed(() => {
 </script>
 
 <style scoped>
-/* Matches the marketing website's footer (umovingu.io, client request
-   2026-11-30): Inter, flat navy, teal headings, near-white 13px links that
-   turn teal on hover, a small grey bottom line, no icons. */
+/* Font and colours from the marketing website's footer (umovingu.io):
+   Inter, flat navy, the website's teal for icons and link hover. Layout:
+   small-capital headings with an icon box, 15px links below them. */
 .af {
   --af-teal: #6adccc;
   --af-teal-hover: #66e5d7;
@@ -215,16 +225,36 @@ const zoomClass = computed(() => {
   gap: 22px;
 }
 
-/* Teal like the website's footer headings, but written normally rather
-   than in capitals (client's choice, option B). */
+/* Small capitals beside an icon box, smaller than the links below. */
 .af-col h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.1px;
-  color: var(--af-teal);
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #fff;
   white-space: nowrap;
+}
+
+.af-hicon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--af-teal);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.af-hicon :deep(svg) {
+  width: 13px;
+  height: 13px;
 }
 
 .af-links {
@@ -237,21 +267,18 @@ const zoomClass = computed(() => {
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
-  color: #f3f3f7;
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
   white-space: nowrap;
   border-radius: 4px;
   transition: color 0.15s ease;
 }
 
-.af-arrow {
-  margin-left: 6px;
-  font-size: 12px;
-}
-
-/* Hover and the page you're on: the website's hover teal, no marker. */
-.af-link:hover,
+/* The page you're on: bright white. Hover: the website's teal. */
 .af-link[aria-current='page'] {
+  color: #fff;
+}
+.af-link:hover {
   color: var(--af-teal-hover);
 }
 
@@ -315,8 +342,10 @@ const zoomClass = computed(() => {
   .af-col {
     gap: 16px;
   }
+  /* Keeps "CLAIM & PASSPORT" on one line in a half-width column. */
   .af-col h2 {
-    font-size: 15px;
+    font-size: 12px;
+    letter-spacing: 0.7px;
   }
   /* Bigger touch targets. */
   .af-links {
