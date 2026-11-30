@@ -151,10 +151,10 @@ const zoomClass = computed(() => {
 .af-shell {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 40px 0 28px;
+  padding: 64px 0 56px;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  gap: 40px;
 }
 
 @media (min-width: 1367px) {
@@ -173,7 +173,7 @@ const zoomClass = computed(() => {
   display: grid;
   align-content: space-between;
   justify-items: start;
-  gap: 18px;
+  gap: 32px;
 }
 
 .af-brand {
@@ -185,13 +185,13 @@ const zoomClass = computed(() => {
 }
 
 .af-brand-logo {
-  width: 38px;
+  width: 42px;
   height: auto;
   display: block;
 }
 
 .af-brand strong {
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.4px;
   color: #fff;
@@ -211,15 +211,15 @@ const zoomClass = computed(() => {
 .af-col {
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: 24px;
 }
 
 .af-col h2 {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -246,12 +246,12 @@ const zoomClass = computed(() => {
 .af-links {
   display: grid;
   justify-items: start;
-  gap: 12px;
+  gap: 18px;
 }
 
 .af-link {
   position: relative;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.7);
@@ -297,9 +297,9 @@ const zoomClass = computed(() => {
 @media (max-width: 860px) {
   .af-shell {
     width: calc(100% - 32px);
-    padding: 32px 0 22px;
+    padding: 44px 0 32px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 26px 20px;
+    gap: 36px 20px;
   }
   .af-brandcol {
     grid-column: 1 / -1;
@@ -313,17 +313,26 @@ const zoomClass = computed(() => {
   .af-col--legal .af-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 22px;
+    gap: 8px 24px;
   }
   .af-copy--bottom {
     display: block;
     grid-column: 1 / -1;
-    padding-top: 16px;
+    padding-top: 22px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .af-col {
+    gap: 16px;
+  }
+  /* Keeps "Claim & Passport" on one line in a half-width column. */
+  .af-col h2 {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
   }
   /* Bigger touch targets. */
   .af-links {
-    gap: 4px;
+    gap: 8px;
   }
   .af-link {
     padding-top: 6px;
