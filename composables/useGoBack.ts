@@ -13,8 +13,12 @@
 // Usage:
 //   const goBack = useGoBack('/profile')
 //   <button @click="goBack()">Back</button>
+//
+// The fallback can also be a getter, read at click time - for a fallback
+// that depends on state, e.g. signed in or not (FlowHeader on the legal
+// pages).
 
-export function useGoBack(fallbackPath: string = '/profile') {
+export function useGoBack(fallbackPath: string | (() => string) = '/profile') {
   const router = useRouter()
 
   return () => {
@@ -25,7 +29,7 @@ export function useGoBack(fallbackPath: string = '/profile') {
     if (hasInAppPrev) {
       router.back()
     } else {
-      router.replace(fallbackPath)
+      router.replace(typeof fallbackPath === 'function' ? fallbackPath() : fallbackPath)
     }
   }
 }

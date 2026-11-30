@@ -1,7 +1,7 @@
 <template>
-  <header class="fh-nav">
+  <header class="fh-nav" :class="{ 'fh-nav--wide': wide }">
     <div class="fh-inner">
-      <button class="fh-brand" type="button" @click="navigateTo(FLOW_HOME)">
+      <button class="fh-brand" type="button" @click="navigateTo(homePath ?? FLOW_HOME)">
         <img src="/op-icons/logo.png" alt="" class="fh-brand-logo" />
         <span>umovingu</span>
       </button>
@@ -24,9 +24,21 @@ import ProfileMenu from '~/components/core/ProfileMenu.vue'
 import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 
-// Header for the profile pages: brand, Back, and the account menu — no app
-// navigation, since the rest of the app is hidden (see utils/appFlow.ts).
-const goBack = useGoBack(FLOW_HOME)
+// Header for the profile and legal pages: brand, Back, and the account menu
+// — no app navigation, since the rest of the app is hidden (see
+// utils/appFlow.ts). Passport and Profile hide themselves when signed out.
+const props = defineProps<{
+  // Where the brand goes (default FLOW_HOME).
+  homePath?: string
+  // Where Back goes when there's no in-app page to return to (default
+  // FLOW_HOME).
+  backFallback?: string
+  // Scale with --wide-zoom (width / 1366, from 1367px) like the claim and
+  // legal pages, instead of the height-limited --desk-zoom.
+  wide?: boolean
+}>()
+
+const goBack = useGoBack(() => props.backFallback ?? FLOW_HOME)
 </script>
 
 <style scoped>
@@ -114,7 +126,10 @@ const goBack = useGoBack(FLOW_HOME)
 
 /* Big screens - the bar's row scales with the page below it. */
 @media (min-width: 1536px) {
-  .fh-inner { zoom: var(--desk-zoom); }
+  .fh-nav:not(.fh-nav--wide) .fh-inner { zoom: var(--desk-zoom); }
+}
+@media (min-width: 1367px) {
+  .fh-nav--wide .fh-inner { zoom: var(--wide-zoom, 1); }
 }
 
 @media (max-width: 640px) {

@@ -1,286 +1,171 @@
 <template>
-  <div class="lg-page">
+  <LegalPage
+    greeting="The legal bit"
+    title="Terms of Service"
+    lede="The agreement between you and umovingu: what the platform does, what it does not, and what each of us is responsible for."
+    :meta="meta"
+    :glance="glance"
+    :sections="sections"
+    contact-title="Questions about these terms?"
+    contact-sub="Email us. Most issues are resolved with a direct conversation."
+    fineprint="umovingu Limited · 116 Yardley Road, Birmingham, B27 6LG · Company No. 13321548 · ICO ZC111880"
+  >
+    <section id="who-we-are" class="lgp-sec">
+      <h2><span class="lgp-num">01</span>Who we are and what we provide</h2>
+      <p>
+        umovingu Limited is registered in England and Wales, Company No. 13321548, 116 Yardley Road,
+        Birmingham, B27 6LG. The company operates the Property Passport platform, allowing homeowners
+        and buyers to build, store and share property documents, certificates and history. The service
+        is currently in early access with features still being developed.
+      </p>
+    </section>
 
-    <main class="lg-body">
-      <button class="lg-back-btn" type="button" @click="goBack">
-        <span aria-hidden="true">&larr;</span>
-        Back
-      </button>
+    <section id="accepting" class="lgp-sec">
+      <h2><span class="lgp-num">02</span>Accepting these terms</h2>
+      <p>
+        By creating an account, submitting contact forms, joining early access, or using any service
+        component, you agree to these terms. Users must be at least 18 years old.
+      </p>
+    </section>
 
-      <div class="lg-hero">
-        <div class="lg-greeting">The legal bit</div>
-        <h1 class="lg-h1">Terms of Service</h1>
-        <div class="lg-meta">Last updated March 2025 · Governing law: England &amp; Wales · ICO ZC111880</div>
-      </div>
-
-      <div class="lg-content">
-        <h2>01 · Who we are and what we provide</h2>
-        <p>
-          umovingu Limited is registered in England and Wales, Company No. 13321548, 116 Yardley Road,
-          Birmingham, B27 6LG. The company operates the Property Passport platform, allowing homeowners
-          and buyers to build, store and share property documents, certificates and history. The service
-          is currently in early access with features still being developed.
-        </p>
-
-        <h2>02 · Accepting these terms</h2>
-        <p>
-          By creating an account, submitting contact forms, joining early access, or using any service
-          component, you agree to these terms. Users must be at least 18 years old.
-        </p>
-
-        <h2>03 · What we provide, and what we do not</h2>
-        <p>
-          umovingu provides a platform for organising, storing and sharing property-related documents and
-          information. The company is not solicitors, conveyancers, financial advisers, surveyors or
-          estate agents. Nothing constitutes legal, financial, mortgage or property advice.
-        </p>
-        <p>
+    <section id="what-we-provide" class="lgp-sec">
+      <h2><span class="lgp-num">03</span>What we provide, and what we do not</h2>
+      <p>
+        umovingu provides a platform for organising, storing and sharing property-related documents and
+        information. The company is not solicitors, conveyancers, financial advisers, surveyors or
+        estate agents. Nothing constitutes legal, financial, mortgage or property advice.
+      </p>
+      <p class="lgp-callout">
+        <Icon name="i-lucide-info" />
+        <span>
           The service does not guarantee faster sales, prevent transaction failures, or ensure lender
           acceptance. It functions as a preparation tool only, with outcomes depending on factors beyond
           the company's control.
-        </p>
+        </span>
+      </p>
+    </section>
 
-        <h2>04 · Your account and your responsibilities</h2>
-        <p>Users must:</p>
-        <ul>
-          <li>Provide accurate personal and property information</li>
-          <li>Keep login credentials secure and not share them</li>
-          <li>Notify us immediately if accounts are compromised</li>
-          <li>Only upload documents you have rights to share</li>
-        </ul>
-        <p>
-          Users must not misrepresent property conditions, store others' documents without permission,
-          or use the service unlawfully.
-        </p>
+    <section id="your-account" class="lgp-sec">
+      <h2><span class="lgp-num">04</span>Your account and your responsibilities</h2>
+      <p>Users must:</p>
+      <ul class="lgp-list">
+        <li>Provide accurate personal and property information</li>
+        <li>Keep login credentials secure and not share them</li>
+        <li>Notify us immediately if accounts are compromised</li>
+        <li>Only upload documents you have rights to share</li>
+      </ul>
+      <p>
+        Users must not misrepresent property conditions, store others' documents without permission,
+        or use the service unlawfully.
+      </p>
+    </section>
 
-        <h2>05 · Your content</h2>
-        <p>
-          Users own uploaded documents and information. By uploading, users grant the company licences
-          to store, process and share content per instructions and these terms. The company claims no
-          ownership. Deleted accounts result in content deletion per the Privacy Policy.
-        </p>
+    <section id="your-content" class="lgp-sec">
+      <h2><span class="lgp-num">05</span>Your content</h2>
+      <p>
+        Users own uploaded documents and information. By uploading, users grant the company licences
+        to store, process and share content per instructions and these terms. The company claims no
+        ownership. Deleted accounts result in content deletion per the
+        <NuxtLink to="/legal/privacy">Privacy Policy</NuxtLink>.
+      </p>
+    </section>
 
-        <h2>06 · Sharing your Passport</h2>
-        <p>
-          Users control Property Passport visibility and duration. Access can be revoked anytime. The
-          company is not responsible for third-party use of shared information. Transferring Passports
-          to new owners upon completion requires confirmation of rights and accuracy.
-        </p>
+    <section id="sharing" class="lgp-sec">
+      <h2><span class="lgp-num">06</span>Sharing your Passport</h2>
+      <p>
+        Users control Property Passport visibility and duration. Access can be revoked anytime. The
+        company is not responsible for third-party use of shared information. Transferring Passports
+        to new owners upon completion requires confirmation of rights and accuracy.
+      </p>
+    </section>
 
-        <h2>07 · Pricing and payment</h2>
-        <p>
-          Early access is currently free. Paid features may be introduced with clear advance notice and
-          explicit user agreement before charges apply.
-        </p>
+    <section id="pricing" class="lgp-sec">
+      <h2><span class="lgp-num">07</span>Pricing and payment</h2>
+      <p>
+        Early access is currently free. Paid features may be introduced with clear advance notice and
+        explicit user agreement before charges apply.
+      </p>
+    </section>
 
-        <h2>08 · Availability and service changes</h2>
-        <p>
-          The company aims for constant availability but cannot guarantee uninterrupted access. Features
-          may be added, changed or removed. Significant changes receive reasonable notice.
-        </p>
+    <section id="availability" class="lgp-sec">
+      <h2><span class="lgp-num">08</span>Availability and service changes</h2>
+      <p>
+        The company aims for constant availability but cannot guarantee uninterrupted access. Features
+        may be added, changed or removed. Significant changes receive reasonable notice.
+      </p>
+    </section>
 
-        <h2>09 · Our liability to you</h2>
-        <p>
-          The company is not liable for unforeseeable losses, losses from user actions, losses from
-          inaccurate uploaded information, or business losses including lost profits or interruption.
-          For free services, total liability per claim is limited to £100. Nothing limits liability for
-          death, personal injury from negligence, fraud, or non-excludable liabilities.
-        </p>
+    <section id="liability" class="lgp-sec">
+      <h2><span class="lgp-num">09</span>Our liability to you</h2>
+      <p>
+        The company is not liable for unforeseeable losses, losses from user actions, losses from
+        inaccurate uploaded information, or business losses including lost profits or interruption.
+        For free services, total liability per claim is limited to £100. Nothing limits liability for
+        death, personal injury from negligence, fraud, or non-excludable liabilities.
+      </p>
+    </section>
 
-        <h2>10 · Intellectual property</h2>
-        <p>
-          All website and platform content, including text, design, graphics, software and the Property
-          Passport concept, belongs to umovingu Limited or licensors. The umovingu name, logo and
-          branding are protected. Use requires prior written consent.
-        </p>
+    <section id="ip" class="lgp-sec">
+      <h2><span class="lgp-num">10</span>Intellectual property</h2>
+      <p>
+        All website and platform content, including text, design, graphics, software and the Property
+        Passport concept, belongs to umovingu Limited or licensors. The umovingu name, logo and
+        branding are protected. Use requires prior written consent.
+      </p>
+    </section>
 
-        <h2>11 · Closing your account</h2>
-        <p>
-          Users can close accounts anytime by emailing
-          <a href="mailto:hello@umovingu.io">hello@umovingu.io</a>. Requests are actioned within
-          10 working days.
-        </p>
+    <section id="closing" class="lgp-sec">
+      <h2><span class="lgp-num">11</span>Closing your account</h2>
+      <p>
+        Users can close accounts anytime by emailing
+        <a href="mailto:hello@umovingu.io">hello@umovingu.io</a>. Requests are actioned within
+        10 working days.
+      </p>
+    </section>
 
-        <h2>12 · Governing law and disputes</h2>
-        <p>
-          These terms are governed by England and Wales law. Disputes fall under exclusive jurisdiction
-          of English and Welsh courts. Complaints should first go to
-          <a href="mailto:hello@umovingu.io">hello@umovingu.io</a>, as direct conversation resolves
-          most issues.
-        </p>
-
-        <p class="lg-fineprint">
-          umovingu Limited · 116 Yardley Road, Birmingham, B27 6LG · Company No. 13321548 · ICO ZC111880
-        </p>
-      </div>
-    </main>
-
-  </div>
+    <section id="governing-law" class="lgp-sec">
+      <h2><span class="lgp-num">12</span>Governing law and disputes</h2>
+      <p>
+        These terms are governed by England and Wales law. Disputes fall under exclusive jurisdiction
+        of English and Welsh courts. Complaints should first go to
+        <a href="mailto:hello@umovingu.io">hello@umovingu.io</a>, as direct conversation resolves
+        most issues.
+      </p>
+    </section>
+  </LegalPage>
 </template>
 
 <script setup lang="ts">
+import LegalPage from '~/components/legal/LegalPage.vue'
+
 definePageMeta({ title: 'Terms of Service · UMovingU' })
 
-const goBack = useGoBack('/onboarding/signup')
+const meta = [
+  { icon: 'i-lucide-calendar', text: 'Last updated March 2025' },
+  { icon: 'i-lucide-scale', text: 'Governing law: England & Wales' },
+  { icon: 'i-lucide-badge-check', text: 'ICO ZC111880' },
+]
+
+// Each line restates something in the terms below.
+const glance = [
+  { icon: 'i-lucide-gift', strong: 'Free during early access.', text: 'Any paid feature needs your explicit agreement first.' },
+  { icon: 'i-lucide-folder-lock', strong: 'You own your content.', text: 'We claim no ownership of what you upload.' },
+  { icon: 'i-lucide-share-2', strong: 'You control sharing', text: 'and can revoke access to your Passport any time.' },
+  { icon: 'i-lucide-log-out', strong: 'Close your account any time.', text: 'Requests are actioned within 10 working days.' },
+]
+
+const sections = [
+  { id: 'who-we-are', num: '01', title: 'Who we are' },
+  { id: 'accepting', num: '02', title: 'Accepting these terms' },
+  { id: 'what-we-provide', num: '03', title: 'What we provide' },
+  { id: 'your-account', num: '04', title: 'Your account' },
+  { id: 'your-content', num: '05', title: 'Your content' },
+  { id: 'sharing', num: '06', title: 'Sharing your Passport' },
+  { id: 'pricing', num: '07', title: 'Pricing and payment' },
+  { id: 'availability', num: '08', title: 'Availability' },
+  { id: 'liability', num: '09', title: 'Our liability' },
+  { id: 'ip', num: '10', title: 'Intellectual property' },
+  { id: 'closing', num: '11', title: 'Closing your account' },
+  { id: 'governing-law', num: '12', title: 'Governing law' },
+]
 </script>
-
-<style scoped>
-.lg-page {
-  --fx-aqua: #00a19a;
-  --fx-blue: #2f9bdf;
-  --fx-indigo: #4f4ff2;
-  min-height: 100dvh;
-  background: #f3f2ef;
-  color: #1f2b3f;
-  position: relative;
-  font-family: 'Plus Jakarta Sans', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
-
-.mesh {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image:
-    linear-gradient(rgba(90, 126, 170, 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(90, 126, 170, 0.7) 1px, transparent 1px);
-  background-size: 38px 38px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72), transparent 92%);
-}
-.ambient {
-  position: fixed;
-  border-radius: 999px;
-  filter: blur(44px);
-  pointer-events: none;
-  opacity: 0.24;
-}
-.ambient-a { width: 260px; height: 260px; top: 120px; left: -60px; background: rgba(0, 161, 154, 0.3); }
-.ambient-b { width: 280px; height: 280px; top: 160px; right: -80px; background: rgba(95, 139, 255, 0.26); }
-
-/* ── Nav action buttons ─────────────────────────────────── */
-.lg-quick-btn {
-  border-radius: 12px;
-  border: 1px solid #d4dfeb;
-  background: #fff;
-  color: #1f2b3f;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  padding: 10px 14px;
-  font-size: 14px;
-}
-.lg-quick-btn.solid {
-  border: 1px solid transparent;
-  color: #fff;
-  background: linear-gradient(120deg, var(--fx-aqua) 0%, var(--fx-blue) 48%, var(--fx-indigo) 100%);
-  box-shadow: 0 12px 24px rgba(26, 121, 200, 0.2);
-}
-
-/* ── Body ───────────────────────────────────────────────── */
-.lg-body {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 20px 22px 56px;
-}
-.lg-back-btn {
-  border: 1px solid #d4dfeb;
-  background: #fff;
-  color: #1f2b3f;
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 9px 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  margin-bottom: 22px;
-}
-
-/* ── Hero ───────────────────────────────────────────────── */
-.lg-hero { margin-bottom: 24px; }
-.lg-greeting {
-  font-size: 12px;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-  color: var(--fx-aqua);
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.lg-h1 {
-  font-size: 42px;
-  font-weight: 750;
-  color: #231d45;
-  letter-spacing: -1.3px;
-  line-height: 1.03;
-  margin: 0;
-}
-.lg-meta {
-  font-size: 13px;
-  font-weight: 600;
-  color: #5b6f88;
-  margin-top: 12px;
-}
-
-/* ── Content ────────────────────────────────────────────── */
-.lg-content {
-  position: relative;
-  z-index: 1;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(173, 201, 231, 0.5);
-  border-radius: 22px;
-  padding: 28px 30px;
-  box-shadow: 0 18px 48px rgba(18, 55, 88, 0.08);
-}
-.lg-content h2 {
-  font-size: 17px;
-  font-weight: 800;
-  color: #231d45;
-  letter-spacing: -0.4px;
-  margin: 28px 0 10px;
-}
-.lg-content h2:first-child { margin-top: 0; }
-.lg-content p {
-  font-size: 15px;
-  font-weight: 500;
-  color: #4a5868;
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
-.lg-content ul { margin: 0 0 12px 20px; padding: 0; }
-.lg-content li {
-  font-size: 15px;
-  font-weight: 500;
-  color: #4a5868;
-  line-height: 1.65;
-  margin-bottom: 6px;
-}
-.lg-content a {
-  color: #067a74;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(6, 122, 116, 0.4);
-}
-.lg-content a:hover { border-bottom-color: #067a74; }
-.lg-fineprint {
-  margin-top: 30px !important;
-  padding-top: 18px;
-  border-top: 1px solid #e8eceb;
-  font-size: 12.5px !important;
-  color: #8a95a0 !important;
-  font-weight: 600 !important;
-  text-align: center;
-}
-
-/* ── Responsive ─────────────────────────────────────────── */
-@media (max-width: 560px) {
-  .lg-body { padding: 16px 14px 40px; }
-  .lg-h1 { font-size: 32px; }
-  .lg-content { padding: 22px 18px; }
-}
-</style>

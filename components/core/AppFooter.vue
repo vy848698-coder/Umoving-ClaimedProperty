@@ -1,42 +1,48 @@
 <template>
   <footer v-if="visible && signedIn" class="af" :class="zoomClass">
     <div class="af-shell">
-      <!-- Brand + copyright: the flow's own lockup (light mark for the dark
-           band, as on the preferences side panel). -->
-      <div class="af-brandcol">
-        <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
-          <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
-          <strong>umovingu</strong>
-        </NuxtLink>
-        <p class="af-copy">© {{ year }} umovingu. All rights reserved.</p>
+      <div class="af-top">
+        <!-- Brand: the flow's own lockup (light mark for the dark band, as on
+             the preferences side panel) and the line from the sign-in page. -->
+        <div class="af-brandcol">
+          <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
+            <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
+            <strong>umovingu</strong>
+          </NuxtLink>
+          <p class="af-tagline">You own the home. Own its story.</p>
+        </div>
+
+        <!-- Profile -> Claim & Passport -> Legal (client's order, 2026-11-30).
+             Every link is inside the flow allowlist (utils/appFlow.ts) and
+             already linked from the flow itself, so nothing here can bounce.
+             Settings is deliberately absent - unlinked everywhere on client
+             feedback, 2026-09-30 (see ProfileMenu.vue). -->
+        <nav v-for="group in groups" :key="group.title" class="af-col" :class="`af-col--${group.key}`" :aria-label="group.title">
+          <h2>
+            <span class="af-hicon" aria-hidden="true" v-html="group.icon" />
+            {{ group.title }}
+          </h2>
+          <div class="af-links">
+            <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
+              {{ link.label }}
+            </NuxtLink>
+          </div>
+        </nav>
       </div>
 
-      <!-- Profile -> Claim & Passport -> Legal (client's order, 2026-11-30).
-           Every link is inside the flow allowlist (utils/appFlow.ts) and
-           already linked from the flow itself, so nothing here can bounce.
-           Settings is deliberately absent - unlinked everywhere on client
-           feedback, 2026-09-30 (see ProfileMenu.vue). -->
-      <nav v-for="group in groups" :key="group.title" class="af-col" :class="`af-col--${group.key}`" :aria-label="group.title">
-        <h2>
-          <span class="af-hicon" aria-hidden="true" v-html="group.icon" />
-          {{ group.title }}
-        </h2>
-        <div class="af-links">
-          <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
-            {{ link.label }}
-          </NuxtLink>
-        </div>
-      </nav>
-
-      <!-- Phones: the copyright moves to the bottom, under a rule. -->
-      <p class="af-copy af-copy--bottom">© {{ year }} umovingu. All rights reserved.</p>
+      <!-- Bottom bar: copyright, and the registered company details from the
+           legal pages. -->
+      <div class="af-bottom">
+        <p>© {{ year }} umovingu Limited. All rights reserved.</p>
+        <p>Registered in England and Wales · Company No. 13321548 · ICO ZC111880</p>
+      </div>
     </div>
   </footer>
 </template>
 
 <script setup lang="ts">
 import { FLOW_HOME } from '~/utils/appFlow'
-import { hasAccessToken } from '~/composables/useAuthToken'
+import { useSignedIn } from '~/composables/useSignedIn'
 
 // Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
 // signed-in users only (client request, 2026-11-30) - signed-out visitors
@@ -55,21 +61,7 @@ const path = computed(() => {
 const HIDDEN: RegExp[] = [/^\/auth\//, /^\/passport$/, /^\/offline$/]
 const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
-// ── Signed in or not ──────────────────────────────────────────────────
-// The server only sees the non-secret routing-hint cookie (see
-// composables/useSessionFlag.ts), so the first render - server and
-// hydration alike - uses that. After mount the real token state takes
-// over once it has settled: the refresh on page load succeeding, a sign-in,
-// a sign-out or a 401.
-const sessionHint = useCookie('umu_has_session_integration')
-const mounted = ref(false)
-onMounted(() => {
-  mounted.value = true
-})
-const signedIn = computed(() => {
-  if (mounted.value && hasAccessToken.value !== null) return hasAccessToken.value
-  return !!sessionHint.value
-})
+const signedIn = useSignedIn()
 
 const ICON_PROFILE =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>'
@@ -117,7 +109,12 @@ const year = new Date().getFullYear()
 // variables (see nuxt.config.ts, key 'desk-zoom'); the footer follows the
 // page it sits under so the two read as one piece. Pages not listed don't
 // scale, and neither does the footer under them.
-const WIDE_ZOOM: RegExp[] = [/^\/claim(\/[^/]+)?$/, /^\/founding-homeowners$/, /^\/passportview\//]
+const WIDE_ZOOM: RegExp[] = [
+  /^\/claim(\/[^/]+)?$/,
+  /^\/founding-homeowners$/,
+  /^\/passportview\//,
+  /^\/legal\//,
+]
 const DESK_ZOOM: RegExp[] = [
   /^\/onboarding\/(signin|signup|verification|preferences|welcome)$/,
   /^\/certificate$/,
@@ -146,15 +143,9 @@ const zoomClass = computed(() => {
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
-/* Desktop: brand + copyright, then three equal columns - one row, no gap
-   in the middle. */
 .af-shell {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 64px 0 56px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) repeat(3, minmax(0, 1fr));
-  gap: 40px;
 }
 
 @media (min-width: 1367px) {
@@ -168,50 +159,59 @@ const zoomClass = computed(() => {
   }
 }
 
+/* Desktop: brand on the left; the three link columns sit to the right with
+   the last one ending on the shell's right edge, so the left and right
+   margins match (equal-width columns left a big empty strip on the right). */
+.af-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: clamp(48px, 7vw, 104px);
+  padding: 64px 0 52px;
+}
+
 /* ── Brand ────────────────────────────────────────────────────────── */
 .af-brandcol {
   display: grid;
-  align-content: space-between;
+  align-content: start;
   justify-items: start;
-  gap: 32px;
+  gap: 16px;
 }
 
 .af-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
   border-radius: 8px;
 }
 
 .af-brand-logo {
-  width: 42px;
+  width: 46px;
   height: auto;
   display: block;
 }
 
 .af-brand strong {
-  font-size: 21px;
+  font-size: 23px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
   color: #fff;
 }
 
-.af-copy {
+.af-tagline {
   margin: 0;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.af-copy--bottom {
-  display: none;
+  max-width: 24ch;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
 .af-col {
   display: grid;
   align-content: start;
-  gap: 24px;
+  gap: 22px;
 }
 
 .af-col h2 {
@@ -219,42 +219,44 @@ const zoomClass = computed(() => {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.1px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
+  color: #fff;
+  white-space: nowrap;
 }
 
 .af-hicon {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--teal-bright);
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .af-hicon :deep(svg) {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
 }
 
 .af-links {
   display: grid;
   justify-items: start;
-  gap: 18px;
+  gap: 16px;
 }
 
 .af-link {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
+  white-space: nowrap;
   border-radius: 4px;
   transition: color 0.15s ease;
 }
@@ -272,21 +274,46 @@ const zoomClass = computed(() => {
   outline-offset: 3px;
 }
 
+/* ── Bottom bar ───────────────────────────────────────────────────── */
+.af-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 22px 0 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.af-bottom p {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ── Laptop-narrow: columns get closer before anything wraps ──────── */
+@media (max-width: 1100px) {
+  .af-top {
+    column-gap: 48px;
+  }
+}
+
 /* ── Tablet and phone ─────────────────────────────────────────────── */
 /* Brand on its own row, Profile and Claim & Passport side by side, Legal
-   underneath with its links in one line, copyright at the bottom. */
+   underneath with its links in one line, then the bottom bar stacked. */
 @media (max-width: 860px) {
   .af-shell {
     width: calc(100% - 32px);
-    padding: 44px 0 32px;
+  }
+  .af-top {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 36px 20px;
+    padding: 48px 0 36px;
   }
   .af-brandcol {
     grid-column: 1 / -1;
-  }
-  .af-brandcol .af-copy {
-    display: none;
+    gap: 12px;
   }
   .af-col--legal {
     grid-column: 1 / -1;
@@ -294,22 +321,15 @@ const zoomClass = computed(() => {
   .af-col--legal .af-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
-  }
-  .af-copy--bottom {
-    display: block;
-    grid-column: 1 / -1;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 8px 26px;
   }
   .af-col {
     gap: 16px;
   }
   /* Keeps "Claim & Passport" on one line in a half-width column. */
   .af-col h2 {
-    font-size: 11px;
-    letter-spacing: 0.6px;
-    white-space: nowrap;
+    font-size: 12px;
+    letter-spacing: 0.7px;
   }
   /* Bigger touch targets. */
   .af-links {
@@ -319,12 +339,23 @@ const zoomClass = computed(() => {
     padding-top: 6px;
     padding-bottom: 6px;
   }
+  .af-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px 0 28px;
+  }
+  .af-bottom p {
+    font-size: 13px;
+  }
 }
 
 /* Very narrow phones: one column. */
-@media (max-width: 340px) {
-  .af-shell {
+@media (max-width: 360px) {
+  .af-top {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .af-link {
+    white-space: normal;
   }
 }
 </style>
