@@ -24,7 +24,7 @@
           </h2>
           <div class="af-links">
             <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
-              {{ link.label }}
+              {{ link.label }}<span v-if="group.arrow" class="af-arrow" aria-hidden="true">↗</span>
             </NuxtLink>
           </div>
         </nav>
@@ -77,6 +77,7 @@ const groups = [
     key: 'profile',
     title: 'Profile',
     icon: ICON_PROFILE,
+    arrow: false,
     links: [
       { label: 'Personal information', to: '/profile/personal-information' },
       { label: 'Founding certificate', to: '/certificate' },
@@ -86,6 +87,7 @@ const groups = [
     key: 'passport',
     title: 'Claim & Passport',
     icon: ICON_HOME,
+    arrow: false,
     links: [
       { label: 'Claim a property', to: FLOW_HOME },
       { label: 'My Passports', to: '/passport/collections' },
@@ -96,6 +98,8 @@ const groups = [
     key: 'legal',
     title: 'Legal',
     icon: ICON_SHIELD,
+    // The website footer's ↗ after each policy link.
+    arrow: true,
     links: [
       { label: 'Terms of Service', to: '/legal/terms' },
       { label: 'Privacy Policy', to: '/legal/privacy' },
@@ -274,7 +278,13 @@ const zoomClass = computed(() => {
   transition: color 0.15s ease;
 }
 
-/* The page you're on: bright white. Hover: the website's teal. */
+.af-arrow {
+  margin-left: 6px;
+  font-size: 12px;
+}
+
+/* The page you're on: bright white. Hover: the website's teal (the ↗
+   follows the text colour). */
 .af-link[aria-current='page'] {
   color: #fff;
 }
