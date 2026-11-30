@@ -250,39 +250,20 @@ const zoomClass = computed(() => {
 }
 
 .af-link {
-  position: relative;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   border-radius: 4px;
-  transition: color 0.15s ease, padding-left 0.15s ease;
+  transition: color 0.15s ease;
 }
 
-.af-link::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 0;
-  height: 1.5px;
-  border-radius: 2px;
-  background: var(--teal-bright);
-  transition: width 0.15s ease;
-}
-
-.af-link:hover {
-  color: #fff;
-}
-
-/* The page you're on: white, with a short teal dash in front. */
+/* Hover and the page you're on: white text, no marker (client: no
+   dashes in the footer, 2026-11-30). */
+.af-link:hover,
 .af-link[aria-current='page'] {
   color: #fff;
-  padding-left: 16px;
-}
-.af-link[aria-current='page']::before {
-  width: 10px;
 }
 
 .af-brand:focus-visible,
