@@ -441,27 +441,27 @@
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
               <polyline
                 points="3,6 5,6 21,6"
-                stroke="#e53e3e"
+                stroke="#00a19a"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
               <path
                 d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"
-                stroke="#e53e3e"
+                stroke="#00a19a"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
               <path
                 d="M10 11v6M14 11v6"
-                stroke="#e53e3e"
+                stroke="#00a19a"
                 stroke-width="2"
                 stroke-linecap="round"
               />
               <path
                 d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"
-                stroke="#e53e3e"
+                stroke="#00a19a"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -2357,7 +2357,7 @@ const executeDelete = async () => {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #fff5f5;
+  background: #e6f6f5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2366,7 +2366,7 @@ const executeDelete = async () => {
 .delete-modal-title {
   font-size: 20px;
   font-weight: 800;
-  color: var(--navy);
+  color: #231d45;
   margin: 0 0 10px;
 }
 .delete-modal-body {
@@ -2408,7 +2408,7 @@ const executeDelete = async () => {
   padding: 13px;
   border-radius: 12px;
   border: none;
-  background: #e53e3e;
+  background: #00a19a;
   font-size: 15px;
   font-weight: 700;
   color: white;
