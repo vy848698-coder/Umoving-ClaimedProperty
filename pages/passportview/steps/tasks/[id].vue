@@ -402,7 +402,11 @@ import HelpDrawer from '~/components/passport-view/HelpDrawer.vue'
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
 import OnboardingTour from '~/components/ui/OnboardingTour.vue'
 import { toSentenceCase } from '~/utils/titleCase'
-import { normalizeUploadUrl, normalizeUploadUrls } from '~/utils/normalizeUploadUrl'
+import {
+  normalizeUploadUrl,
+  normalizeUploadUrls,
+  toStoredUploadPath,
+} from '~/utils/normalizeUploadUrl'
 import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import PathwayStepCard from '~/components/passport-view/PathwayStepCard.vue'
 import PathwayOutcomeCard from '~/components/passport-view/PathwayOutcomeCard.vue'
@@ -708,6 +712,12 @@ const propertyUploadErrors = ref([])
 // more useful than a dead "Image unavailable" picture.
 const propertyFileTiles = ref(new Set())
 
+// What gets saved is the bare /uploads/<bucket>/<file> path - never the
+// display URL (apiBase-prefixed, signed, expiring).
+function toStoredPaths(urls) {
+  return urls.map((u) => toStoredUploadPath(u, uploadApiBase))
+}
+
 function isPropertyFileTile(url) {
   return isPdfUpload(url) || propertyFileTiles.value.has(url)
 }
@@ -771,7 +781,7 @@ async function handlePropertyImageUpload(event) {
       const newImages = [...propertyImages.value, ...added]
       propertyImages.value = newImages
       try {
-        await updatePropertyImages(passportId, newImages)
+        await updatePropertyImages(passportId, toStoredPaths(newImages))
       } catch (err) {
         console.error('Failed to save property images:', err)
         errors.push("Your files uploaded but we couldn't save them to your property. Please try again.")
@@ -813,7 +823,7 @@ async function removePropertyImage(index) {
   const updated = propertyImages.value.filter((_, i) => i !== index)
   propertyImages.value = updated
   try {
-    await updatePropertyImages(passportId, updated)
+    await updatePropertyImages(passportId, toStoredPaths(updated))
   } catch (err) {
     console.error('Failed to update property images:', err)
   }
