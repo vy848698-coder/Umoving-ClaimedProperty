@@ -2,36 +2,44 @@
   <footer v-if="visible && signedIn" class="af" :class="zoomClass">
     <div class="af-shell">
       <div class="af-top">
-        <!-- Brand: the flow's own lockup (light mark for the dark band, as on
-             the preferences side panel) and the line from the sign-in page. -->
+        <!-- Brand: the website footer's own logo (mark, wordmark and tagline
+             in one image), its line underneath and its Claim button. -->
         <div class="af-brandcol">
           <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
-            <img src="/op-icons/logo.svg" alt="" class="af-brand-logo" width="43" height="33" />
-            <strong>umovingu</strong>
+            <img
+              src="/op-icons/umu-footer-logo.png"
+              alt="UmovingU — You own the home. Own its story."
+              class="af-brand-logo"
+              width="440"
+              height="127"
+            />
           </NuxtLink>
-          <p class="af-tagline">You own the home. Own its story.</p>
+          <p class="af-tagline">One home. One record. Your information, your rules.</p>
+          <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property ↗</NuxtLink>
         </div>
 
-        <!-- Profile -> Claim & Passport -> Legal (client's order, 2026-11-30).
-             Every link is inside the flow allowlist (utils/appFlow.ts) and
-             already linked from the flow itself, so nothing here can bounce.
-             Settings is deliberately absent - unlinked everywhere on client
-             feedback, 2026-09-30 (see ProfileMenu.vue). -->
-        <nav v-for="group in groups" :key="group.title" class="af-col" :class="`af-col--${group.key}`" :aria-label="group.title">
-          <h2>
-            <span class="af-hicon" aria-hidden="true" v-html="group.icon" />
-            {{ group.title }}
-          </h2>
-          <div class="af-links">
-            <NuxtLink v-for="link in group.links" :key="link.to" :to="link.to" class="af-link">
-              {{ link.label }}<span v-if="group.arrow" class="af-arrow" aria-hidden="true">↗</span>
+        <!-- Columns follow the website footer (client sample, 2026-12-01),
+             keeping only links that land somewhere real: website pages open
+             umovingu.io (hash-routed - every #page below exists there), app
+             pages stay inside the flow allowlist (utils/appFlow.ts). -->
+        <nav v-for="group in groups" :key="group.title" class="af-col" :aria-label="group.title">
+          <h2>{{ group.title }}</h2>
+          <template v-for="link in group.links" :key="link.label">
+            <NuxtLink v-if="link.to" :to="link.to" class="af-link">
+              {{ link.label }}<span v-if="link.arrow" class="af-arrow" aria-hidden="true">↗</span>
             </NuxtLink>
-          </div>
+            <a
+              v-else
+              :href="link.href"
+              class="af-link"
+              v-bind="link.href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}"
+            >
+              {{ link.label }}
+            </a>
+          </template>
         </nav>
       </div>
 
-      <!-- Bottom bar: copyright, and the registered company details from the
-           legal pages. -->
       <div class="af-bottom">
         <p>© {{ year }} umovingu Limited. All rights reserved.</p>
         <p>Registered in England and Wales · Company No. 13321548 · ICO ZC111880</p>
@@ -63,47 +71,48 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
 
-// Headings in small capitals with an icon box (2026-11-30, latest choice);
-// links turn the website's teal on hover. Static SVG strings, no user input.
-const ICON_PROFILE =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>'
-const ICON_HOME =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>'
-const ICON_SHIELD =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 9 8 9s8-4 8-9V6z" /></svg>'
+type FooterLink = { label: string; to?: string; href?: string; arrow?: boolean }
 
-const groups = [
+const SITE = 'https://umovingu.io/'
+
+// The website footer's columns and names. Settings is deliberately absent -
+// unlinked everywhere on client feedback, 2026-09-30 (see ProfileMenu.vue).
+const groups: { title: string; links: FooterLink[] }[] = [
   {
-    key: 'profile',
-    title: 'Profile',
-    icon: ICON_PROFILE,
-    arrow: false,
+    title: 'Explore',
     links: [
+      { label: 'Home', href: `${SITE}#home` },
+      { label: 'Why now', href: `${SITE}#why` },
+      { label: 'The product', href: `${SITE}#product` },
+      { label: 'Our story', href: `${SITE}#story` },
+    ],
+  },
+  {
+    title: 'Get involved',
+    links: [
+      { label: 'Founding Homeowners', href: `${SITE}#founders` },
+      { label: 'Claim your property', to: FLOW_HOME },
+      { label: 'Contact us', href: `${SITE}#contact` },
+      { label: 'Product demo', href: `${SITE}#product-demo` },
+    ],
+  },
+  {
+    // This app's own pages - not on the website, kept from the earlier
+    // Profile / Claim & Passport columns.
+    title: 'Your account',
+    links: [
+      { label: 'My Passports', to: '/passport/collections' },
       { label: 'Personal information', to: '/profile/personal-information' },
       { label: 'Founding certificate', to: '/certificate' },
     ],
   },
   {
-    key: 'passport',
-    title: 'Claim & Passport',
-    icon: ICON_HOME,
-    arrow: false,
+    title: 'Useful links',
     links: [
-      { label: 'Claim a property', to: FLOW_HOME },
-      { label: 'My Passports', to: '/passport/collections' },
-    ],
-  },
-  {
-    // Same names as the main website's legal footer.
-    key: 'legal',
-    title: 'Legal',
-    icon: ICON_SHIELD,
-    // The website footer's ↗ after each policy link.
-    arrow: true,
-    links: [
-      { label: 'Terms of Service', to: '/legal/terms' },
-      { label: 'Privacy Policy', to: '/legal/privacy' },
-      { label: 'Cookie preferences', to: '/legal/cookies' },
+      { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
+      { label: 'Terms of service', to: '/legal/terms', arrow: true },
+      { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
+      { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' },
     ],
   },
 ]
@@ -135,12 +144,10 @@ const zoomClass = computed(() => {
 </script>
 
 <style scoped>
-/* Font and colours from the marketing website's footer (umovingu.io):
-   Inter, flat navy, the website's teal for icons and link hover. Layout:
-   small-capital headings with an icon box, 15px links below them. */
+/* Copied from the website footer's CSS (umovingu.io, 2026-12-01): Inter,
+   flat navy, teal headings, 13px links in #f3f3f7 turning teal on hover.
+   One change on client request: headings in sentence case, not capitals. */
 .af {
-  --af-teal: #6adccc;
-  --af-teal-hover: #66e5d7;
   position: relative;
   z-index: 1;
   flex-shrink: 0;
@@ -171,14 +178,11 @@ const zoomClass = computed(() => {
   }
 }
 
-/* Desktop: brand on the left; the three link columns sit to the right with
-   the last one ending on the shell's right edge, so the left and right
-   margins match. */
 .af-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  column-gap: clamp(48px, 7vw, 104px);
-  padding: 68px 0 56px;
+  grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr));
+  gap: 40px;
+  padding: 64px 0 36px;
 }
 
 /* ── Brand ────────────────────────────────────────────────────────── */
@@ -186,92 +190,67 @@ const zoomClass = computed(() => {
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 16px;
 }
 
 .af-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  text-decoration: none;
-  border-radius: 8px;
+  display: block;
+  width: min(240px, 100%);
+  margin-bottom: 6px;
+  border-radius: 4px;
 }
 
 .af-brand-logo {
-  width: 46px;
-  height: auto;
   display: block;
-}
-
-/* The wordmark keeps the flow's lockup (same as the navbar). */
-.af-brand strong {
-  font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: #fff;
+  width: 100%;
+  height: auto;
 }
 
 .af-tagline {
-  margin: 0;
-  max-width: 26ch;
-  font-size: 16px;
-  line-height: 1.55;
+  margin: 0 0 16px;
+  max-width: 310px;
+  font-size: 13px;
+  line-height: 1.6;
   color: #cdc9db;
 }
 
+.af-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: 8px;
+  background: #fff;
+  color: #231d45;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.af-cta:hover {
+  background: #e9fbf8;
+}
+
 /* ── Link columns ─────────────────────────────────────────────────── */
-/* Sizes back to the earlier, fuller footer (client: the website-size 13px
-   version read too small); font and colours stay the website's. */
 .af-col {
   display: grid;
   align-content: start;
-  gap: 22px;
+  justify-items: start;
 }
 
-/* Small capitals beside an icon box, smaller than the links below. */
 .af-col h2 {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
+  margin: 8px 0 8px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-  color: #fff;
+  color: #6adccc;
   white-space: nowrap;
 }
 
-.af-hicon {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--af-teal);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.af-hicon :deep(svg) {
-  width: 13px;
-  height: 13px;
-}
-
-.af-links {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
-}
-
 .af-link {
-  font-size: 15px;
-  font-weight: 500;
+  display: block;
+  margin: 8px 0;
+  font-size: 13px;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.72);
+  color: #f3f3f7;
   text-decoration: none;
   white-space: nowrap;
   border-radius: 4px;
@@ -279,22 +258,17 @@ const zoomClass = computed(() => {
 }
 
 .af-arrow {
-  margin-left: 6px;
-  font-size: 12px;
+  margin-left: 4px;
 }
 
-/* The page you're on: bright white. Hover: the website's teal (the ↗
-   follows the text colour). */
-.af-link[aria-current='page'] {
-  color: #fff;
-}
 .af-link:hover {
-  color: var(--af-teal-hover);
+  color: #66e5d7;
 }
 
 .af-brand:focus-visible,
+.af-cta:focus-visible,
 .af-link:focus-visible {
-  outline: 2px solid var(--af-teal);
+  outline: 2px solid #6adccc;
   outline-offset: 3px;
 }
 
@@ -304,74 +278,49 @@ const zoomClass = computed(() => {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 24px 0 30px;
+  gap: 6px 24px;
+  padding: 22px 0 26px;
   border-top: 1px solid rgba(255, 255, 255, 0.19);
 }
 
 .af-bottom p {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 11px;
   color: #c1bfd0;
 }
 
-/* ── Laptop-narrow: columns get closer before anything wraps ──────── */
+/* ── Laptop-narrow: brand on its own row, four columns under it ───── */
 @media (max-width: 1100px) {
   .af-top {
-    column-gap: 48px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+  .af-brandcol {
+    grid-column: 1 / -1;
   }
 }
 
-/* ── Tablet and phone ─────────────────────────────────────────────── */
-/* Brand on its own row, Profile and Claim & Passport side by side, Legal
-   underneath with its links in one line, then the bottom bar stacked. */
-@media (max-width: 860px) {
+/* ── Tablet and phone: two columns ────────────────────────────────── */
+@media (max-width: 760px) {
   .af-shell {
     width: calc(100% - 32px);
   }
   .af-top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 36px 20px;
-    padding: 48px 0 36px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+    padding: 48px 0 28px;
   }
-  .af-brandcol {
-    grid-column: 1 / -1;
-    gap: 12px;
-  }
-  .af-tagline {
-    font-size: 15px;
-  }
-  .af-col--legal {
-    grid-column: 1 / -1;
-  }
-  .af-col--legal .af-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 26px;
-  }
-  .af-col {
-    gap: 16px;
-  }
-  /* Keeps "CLAIM & PASSPORT" on one line in a half-width column. */
-  .af-col h2 {
-    font-size: 12px;
-    letter-spacing: 0.7px;
+  .af-brand {
+    width: min(210px, 100%);
   }
   /* Bigger touch targets. */
-  .af-links {
-    gap: 8px;
-  }
   .af-link {
-    padding-top: 6px;
-    padding-bottom: 6px;
+    margin: 2px 0;
+    padding: 6px 0;
   }
   .af-bottom {
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px 0 28px;
-  }
-  .af-bottom p {
-    font-size: 13px;
   }
 }
 
