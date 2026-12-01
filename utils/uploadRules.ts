@@ -30,6 +30,14 @@ export const UPLOAD_ACCEPT_IMAGES_AND_PDF = [
 
 export const UPLOAD_HINT_IMAGES_AND_PDF = `JPG, PNG, WEBP or PDF · up to ${UPLOAD_MAX_MB} MB each`
 
+/**
+ * Photos only - for buckets the backend limits to images (property-images
+ * accepts JPEG/PNG/WEBP/HEIC only; a PDF there fails server-side).
+ */
+export const UPLOAD_ACCEPT_IMAGES = [...IMAGE_TYPES, ...IMAGE_EXT].join(',')
+
+export const UPLOAD_HINT_IMAGES = `JPG, PNG or WEBP · up to ${UPLOAD_MAX_MB} MB each`
+
 function extOf(name: string): string {
   const clean = name.split(/[?#]/)[0].toLowerCase()
   const dot = clean.lastIndexOf('.')
@@ -44,19 +52,24 @@ export function formatFileSize(bytes: number): string {
 /**
  * Returns a user-facing reason the file can't be uploaded, or null if it's
  * fine. Checks type by MIME first, then extension (some browsers leave
- * `file.type` empty).
+ * `file.type` empty). Pass `allowPdf: false` for photo-only uploads.
  */
-export function validateUploadFile(file: File): string | null {
+export function validateUploadFile(
+  file: File,
+  { allowPdf = true }: { allowPdf?: boolean } = {},
+): string | null {
   const ext = extOf(file.name)
   const typeOk =
     IMAGE_TYPES.includes(file.type) ||
-    file.type === PDF_TYPE ||
-    (!file.type && (IMAGE_EXT.includes(ext) || PDF_EXT.includes(ext)))
+    (allowPdf && file.type === PDF_TYPE) ||
+    (!file.type && (IMAGE_EXT.includes(ext) || (allowPdf && PDF_EXT.includes(ext))))
   if (!typeOk) {
     if (ext === '.heic' || ext === '.heif' || /hei[cf]/i.test(file.type)) {
       return `"${file.name}" is a HEIC photo. Please save it as JPG or PNG and try again.`
     }
-    return `"${file.name}" isn't a supported file. Please upload a JPG, PNG, WEBP or PDF.`
+    return allowPdf
+      ? `"${file.name}" isn't a supported file. Please upload a JPG, PNG, WEBP or PDF.`
+      : `"${file.name}" isn't a photo. Please upload a JPG, PNG or WEBP image.`
   }
   if (file.size > UPLOAD_MAX_BYTES) {
     return `"${file.name}" is ${formatFileSize(file.size)}. The limit is ${UPLOAD_MAX_MB} MB per file.`
@@ -65,6 +78,25 @@ export function validateUploadFile(file: File): string | null {
     return `"${file.name}" is empty. Please choose a different file.`
   }
   return null
+}
+
+const EXT_MIME: Record<string, string> = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.webp': 'image/webp',
+  '.pdf': PDF_TYPE,
+}
+
+/**
+ * Some browsers leave `file.type` empty; the multipart part then goes out
+ * as application/octet-stream and the backend's MIME allow-list rejects
+ * it. Re-wrap such a file with the type its extension implies.
+ */
+export function withInferredType(file: File): File {
+  if (file.type) return file
+  const type = EXT_MIME[extOf(file.name)]
+  return type ? new File([file], file.name, { type }) : file
 }
 
 /** True when a stored upload URL (or file name) points at a PDF. */

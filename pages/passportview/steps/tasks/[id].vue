@@ -85,10 +85,10 @@
           >
             <h3 class="property-photos-title">Property Photos</h3>
             <p class="property-photos-sub">
-              Upload photos of your property (outside, rooms, garden), or a PDF such as a
-              floor plan or brochure. Photos will appear in your listing.
+              Upload photos of your property (outside, rooms, garden). Photos will
+              appear in your listing.
             </p>
-            <p class="property-photos-hint">{{ UPLOAD_HINT_IMAGES_AND_PDF }}</p>
+            <p class="property-photos-hint">{{ UPLOAD_HINT_IMAGES }}</p>
 
             <div v-if="propertyImages.length > 0" class="property-photos-grid">
               <div
@@ -137,10 +137,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                 </svg>
-                {{ uploadingImages ? 'Uploading...' : 'Add Photos or PDF' }}
+                {{ uploadingImages ? 'Uploading...' : 'Add Photos' }}
                 <input
                   type="file"
-                  :accept="UPLOAD_ACCEPT_IMAGES_AND_PDF"
+                  :accept="UPLOAD_ACCEPT_IMAGES"
                   multiple
                   class="hidden-file-input"
                   :disabled="uploadingImages"
@@ -377,10 +377,11 @@
 <script setup>
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
 import {
-  UPLOAD_ACCEPT_IMAGES_AND_PDF,
-  UPLOAD_HINT_IMAGES_AND_PDF,
+  UPLOAD_ACCEPT_IMAGES,
+  UPLOAD_HINT_IMAGES,
   UPLOAD_MAX_MB,
   validateUploadFile,
+  withInferredType,
   isPdfUpload,
   uploadFileName,
 } from '~/utils/uploadRules'
@@ -706,10 +707,9 @@ const uploadApiBase = String(useRuntimeConfig().public.apiBase ?? '')
 const propertyImages = ref([])
 const uploadingImages = ref(false)
 const propertyUploadErrors = ref([])
-// URLs to render as a file tile instead of an <img>: PDFs we uploaded this
-// session (the backend may not keep a .pdf extension in the URL) plus any
-// stored upload whose thumbnail failed to load - a tappable "Open" tile is
-// more useful than a dead "Image unavailable" picture.
+// URLs to render as a file tile instead of an <img>: any stored upload
+// whose thumbnail failed to load - a tappable "Open" tile is more useful
+// than a dead "Image unavailable" picture.
 const propertyFileTiles = ref(new Set())
 
 // What gets saved is the bare /uploads/<bucket>/<file> path - never the
@@ -749,9 +749,10 @@ async function handlePropertyImageUpload(event) {
   const errors = []
   const valid = []
   for (const file of files) {
-    const problem = validateUploadFile(file)
+    // Photos only: the backend's property-images bucket rejects PDFs.
+    const problem = validateUploadFile(file, { allowPdf: false })
     if (problem) errors.push(problem)
-    else valid.push(file)
+    else valid.push(withInferredType(file))
   }
   propertyUploadErrors.value = errors
   event.target.value = ''
@@ -767,11 +768,7 @@ async function handlePropertyImageUpload(event) {
     results.forEach((r, i) => {
       const file = valid[i]
       if (r.status === 'fulfilled' && r.value?.url) {
-        const url = normalizeUploadUrl(r.value.url, uploadApiBase)
-        if (file.type === 'application/pdf' || /pdf/i.test(r.value.mimeType ?? '')) {
-          markPropertyFileTile(url)
-        }
-        added.push(url)
+        added.push(normalizeUploadUrl(r.value.url, uploadApiBase))
       } else {
         console.error('Failed to upload property file:', r.reason)
         errors.push(uploadFailureMessage(file, r.reason))

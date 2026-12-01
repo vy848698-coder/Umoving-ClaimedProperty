@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   validateUploadFile,
+  withInferredType,
   isPdfUpload,
   uploadFileName,
   UPLOAD_MAX_BYTES,
@@ -48,5 +49,30 @@ describe('isPdfUpload / uploadFileName', () => {
 
   it('extracts a readable file name', () => {
     expect(uploadFileName('https://api.x/uploads/abc/floor%20plan.pdf')).toBe('floor plan.pdf')
+  })
+})
+
+describe('photo-only uploads (allowPdf: false)', () => {
+  it('accepts images', () => {
+    expect(validateUploadFile(fakeFile('a.png', 'image/png', 1000), { allowPdf: false })).toBeNull()
+    expect(validateUploadFile(fakeFile('a.JPG', '', 1000), { allowPdf: false })).toBeNull()
+  })
+
+  it('rejects PDFs with a photo-specific message', () => {
+    expect(validateUploadFile(fakeFile('plan.pdf', 'application/pdf', 1000), { allowPdf: false })).toMatch(/isn't a photo/)
+    expect(validateUploadFile(fakeFile('plan.pdf', '', 1000), { allowPdf: false })).toMatch(/isn't a photo/)
+  })
+})
+
+describe('withInferredType', () => {
+  it('fills an empty type from the extension', () => {
+    const f = new File(['x'], 'main (2).PNG', { type: '' })
+    expect(withInferredType(f).type).toBe('image/png')
+    expect(withInferredType(f).name).toBe('main (2).PNG')
+  })
+
+  it('leaves a typed file alone', () => {
+    const f = new File(['x'], 'a.jpg', { type: 'image/jpeg' })
+    expect(withInferredType(f)).toBe(f)
   })
 })
