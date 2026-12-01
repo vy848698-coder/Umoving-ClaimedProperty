@@ -355,19 +355,8 @@
                   class="prop-card"
                   @click="openPassport(passport.id)"
                 >
-                  <button
-                    class="prop-trash"
-                    title="Delete passport"
-                    @click.stop="confirmDelete(passport)"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="3 6 5 6 21 6" />
-                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-                      <path d="M10 11v6M14 11v6" />
-                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-                    </svg>
-                  </button>
-
+                  <!-- No delete on a passport: the app doesn't let users
+                       delete one, only collections. -->
                   <div class="prop-card-top">
                     <div class="prop-book">
                       <PassportCard
@@ -477,15 +466,6 @@
                 {{ collectionToDelete.items.length === 1 ? 'passport' : 'passports' }}
                 in it won't be deleted. They go back to your list.
               </template>
-            </p>
-          </template>
-          <template v-else>
-            <h3 class="delete-modal-title">Delete Passport?</h3>
-            <p class="delete-modal-body">
-              Are you sure you want to delete
-              <strong>{{ passportToDelete?.addressLine1 }}</strong
-              >? This action cannot be undone and all passport data will be
-              permanently removed.
             </p>
           </template>
           <p v-if="deleteError" class="delete-modal-error" role="alert">{{ deleteError }}</p>
@@ -599,7 +579,6 @@ function passportStatusLabel(p) {
 
 // Delete state
 const showDeleteModal = ref(false)
-const passportToDelete = ref(null)
 const collectionToDelete = ref(null)
 const deleteError = ref('')
 const deleting = ref(false)
@@ -922,20 +901,12 @@ const stackStyle = (index) => {
   }
 }
 
-const confirmDelete = (passport) => {
-  collectionToDelete.value = null
-  passportToDelete.value = passport
-  deleteError.value = ''
-  showDeleteModal.value = true
-}
-
 // Opened from the trash icon on a collection card, or from "Delete
 // collection" inside the collection sheet (which closes so the confirm sits
 // on its own).
 const confirmDeleteCollection = (collection) => {
   if (!collection) return
   showDetailModal.value = false
-  passportToDelete.value = null
   collectionToDelete.value = collection
   deleteError.value = ''
   showDeleteModal.value = true
@@ -944,7 +915,6 @@ const confirmDeleteCollection = (collection) => {
 const closeDeleteModal = () => {
   if (deleting.value) return
   showDeleteModal.value = false
-  passportToDelete.value = null
   collectionToDelete.value = null
   deleteError.value = ''
 }
@@ -969,35 +939,24 @@ async function deleteCollection(collection, headers) {
 }
 
 const executeDelete = async () => {
-  if (!passportToDelete.value && !collectionToDelete.value) return
+  if (!collectionToDelete.value) return
   deleting.value = true
   deleteError.value = ''
-  const isCollection = !!collectionToDelete.value
   try {
     const headers = { Authorization: `Bearer ${getToken()}` }
-    if (isCollection) {
-      await deleteCollection(collectionToDelete.value, headers)
-    } else {
-      await $fetch(`${config.public.apiBase}/passport/${passportToDelete.value.id}`, {
-        method: 'DELETE',
-        headers,
-      })
-    }
+    await deleteCollection(collectionToDelete.value, headers)
     showDeleteModal.value = false
-    passportToDelete.value = null
     collectionToDelete.value = null
     await load()
   } catch (e) {
-    console.error(`Failed to delete ${isCollection ? 'collection' : 'passport'}`, e)
-    deleteError.value = `We couldn't delete this ${isCollection ? 'collection' : 'passport'}. Please try again.`
-    // A collection may be half-emptied by now - refresh so the page shows
+    console.error('Failed to delete collection', e)
+    deleteError.value = "We couldn't delete this collection. Please try again."
+    // The collection may be half-emptied by now - refresh so the page shows
     // where things really stand, and so a retry only removes what is left.
-    if (isCollection) {
-      const id = collectionToDelete.value.id
-      await load()
-      const fresh = collections.value.find((c) => c.id === id)
-      if (fresh) collectionToDelete.value = fresh
-    }
+    const id = collectionToDelete.value.id
+    await load()
+    const fresh = collections.value.find((c) => c.id === id)
+    if (fresh) collectionToDelete.value = fresh
   } finally {
     deleting.value = false
   }
