@@ -85,10 +85,10 @@
           >
             <h3 class="property-photos-title">Property Photos</h3>
             <p class="property-photos-sub">
-              Upload photos of your property (outside, rooms, garden). Photos will
-              appear in your listing.
+              Upload photos of your property (outside, rooms, garden), or a PDF such as a
+              floor plan or brochure. Photos will appear in your listing.
             </p>
-            <p class="property-photos-hint">{{ UPLOAD_HINT_IMAGES }}</p>
+            <p class="property-photos-hint">{{ UPLOAD_HINT_IMAGES_AND_PDF }}</p>
 
             <div v-if="propertyImages.length > 0" class="property-photos-grid">
               <div
@@ -137,10 +137,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
                 </svg>
-                {{ uploadingImages ? 'Uploading...' : 'Add Photos' }}
+                {{ uploadingImages ? 'Uploading...' : 'Add Photos or PDF' }}
                 <input
                   type="file"
-                  :accept="UPLOAD_ACCEPT_IMAGES"
+                  :accept="UPLOAD_ACCEPT_IMAGES_AND_PDF"
                   multiple
                   class="hidden-file-input"
                   :disabled="uploadingImages"
@@ -377,8 +377,8 @@
 <script setup>
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
 import {
-  UPLOAD_ACCEPT_IMAGES,
-  UPLOAD_HINT_IMAGES,
+  UPLOAD_ACCEPT_IMAGES_AND_PDF,
+  UPLOAD_HINT_IMAGES_AND_PDF,
   UPLOAD_MAX_MB,
   validateUploadFile,
   withInferredType,
@@ -749,8 +749,7 @@ async function handlePropertyImageUpload(event) {
   const errors = []
   const valid = []
   for (const file of files) {
-    // Photos only: the backend's property-images bucket rejects PDFs.
-    const problem = validateUploadFile(file, { allowPdf: false })
+    const problem = validateUploadFile(file)
     if (problem) errors.push(problem)
     else valid.push(withInferredType(file))
   }
