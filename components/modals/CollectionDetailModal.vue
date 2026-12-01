@@ -22,27 +22,25 @@
               :key="item.id"
               class="cdm-row"
             >
-              <!-- Thumbnail -->
+              <!-- Thumbnail - landlord and seller passports use distinct covers -->
               <div class="cdm-thumb">
-                <div class="cdm-thumb-inner">
-                  <img src="/op-icons/passportview/umu-passport.png" class="cdm-thumb-img" alt="" />
-                </div>
+                <img :src="passportImage(item.passport?.type)" class="cdm-thumb-img" alt="" />
               </div>
 
-              <div class="cdm-addr" @click="$emit('navigate', item.passport.id)">
-                <span class="cdm-addr1">{{ item.passport.addressLine1 }}</span>
-                <span class="cdm-addr2">{{ item.passport.postcode }}</span>
+              <div class="cdm-addr" role="button" tabindex="0" @click="$emit('navigate', item.passport.id)" @keydown.enter="$emit('navigate', item.passport.id)" @keydown.space.prevent="$emit('navigate', item.passport.id)">
+                <span class="cdm-addr1">{{ formatAddressLine(item.passport.addressLine1) }}</span>
+                <span class="cdm-addr2">{{ formatPostcodeDisplay(item.passport.postcode) }}</span>
               </div>
 
               <!-- Open -->
-              <button class="cdm-open-btn" @click="$emit('navigate', item.passport.id)">
+              <button class="cdm-open-btn" aria-label="Open passport" @click="$emit('navigate', item.passport.id)">
                 <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
                   <path d="M9 6l6 6-6 6" stroke="#00a19a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </button>
 
               <!-- Remove -->
-              <button class="cdm-remove-btn" @click="removePassport(item.passport.id)" :disabled="removing === item.passport.id">
+              <button class="cdm-remove-btn" aria-label="Remove from collection" @click="removePassport(item.passport.id)" :disabled="removing === item.passport.id">
                 <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
                   <path d="M18 6L6 18M6 6l12 12" stroke="#ff3b30" stroke-width="2" stroke-linecap="round"/>
                 </svg>
@@ -61,17 +59,15 @@
               class="cdm-row"
             >
               <div class="cdm-thumb">
-                <div class="cdm-thumb-inner">
-                  <img src="/op-icons/passportview/umu-passport.png" class="cdm-thumb-img" alt="" />
-                </div>
+                <img :src="passportImage(p?.type)" class="cdm-thumb-img" alt="" />
               </div>
 
               <div class="cdm-addr">
-                <span class="cdm-addr1">{{ p.addressLine1 }}</span>
-                <span class="cdm-addr2">{{ p.postcode }}</span>
+                <span class="cdm-addr1">{{ formatAddressLine(p.addressLine1) }}</span>
+                <span class="cdm-addr2">{{ formatPostcodeDisplay(p.postcode) }}</span>
               </div>
 
-              <button class="cdm-add-btn" @click="addPassport(p)" :disabled="adding === p.id">
+              <button class="cdm-add-btn" aria-label="Add to collection" @click="addPassport(p)" :disabled="adding === p.id">
                 <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
                   <path d="M12 5v14M5 12h14" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
                 </svg>
@@ -81,7 +77,7 @@
 
           <!-- Close -->
           <div class="cdm-close-wrap">
-            <button class="cdm-close-btn" @click="$emit('close')">
+            <button class="cdm-close-btn" aria-label="Close" @click="$emit('close')">
               <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
                 <path d="M18 6L6 18M6 6l12 12" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
               </svg>
@@ -96,6 +92,15 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue'
+import { formatAddressLine, formatPostcodeDisplay } from '~/utils/addressDisplay'
+
+// Cover art is type-aware: landlord passports get the dedicated landlord
+// book, everything else the seller book - same as the grid behind it.
+function passportImage(type) {
+  return String(type || '').toUpperCase() === 'LANDLORD'
+    ? '/op-icons/passport-covers/landlord_front_no_tile.png'
+    : '/op-icons/passport-covers/seller_front_no_tile.png'
+}
 
 const props = defineProps({
   show: Boolean,
@@ -154,7 +159,7 @@ const addPassport = async (passport) => {
     // Add to localItems so it disappears from "Add passports" list
     localItems.value.push({
       id: `temp-${passport.id}`,
-      passport: { id: passport.id, addressLine1: passport.addressLine1, postcode: passport.postcode, property: passport.property },
+      passport: { id: passport.id, addressLine1: passport.addressLine1, postcode: passport.postcode, type: passport.type, property: passport.property },
     })
     emit('updated')
   } catch (e) {
@@ -189,6 +194,15 @@ const addPassport = async (passport) => {
   flex-direction: column;
 }
 
+/* Big screens - scale with the collections page behind it (--desk-zoom),
+   with the height cap divided back so it still fits the window. */
+@media (min-width: 1536px) {
+  .cdm-sheet {
+    zoom: var(--desk-zoom, 1);
+    max-height: calc(85vh / var(--desk-zoom, 1));
+  }
+}
+
 .cdm-handle {
   width: 36px;
   height: 4px;
@@ -199,8 +213,8 @@ const addPassport = async (passport) => {
 
 .cdm-title {
   font-size: 20px;
-  font-weight: 700;
-  color: #1a1a1a;
+  font-weight: 800;
+  color: #231d45;
   margin: 0 0 16px;
   text-align: center;
 }
@@ -243,23 +257,14 @@ const addPassport = async (passport) => {
   width: 40px;
   height: 52px;
   flex-shrink: 0;
-  overflow: hidden;
-  border-radius: 4px;
-  position: relative;
-}
-
-.cdm-thumb-inner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 360px;
-  transform: scale(0.111);
-  transform-origin: top left;
+  display: grid;
+  place-items: center;
 }
 
 .cdm-thumb-img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   display: block;
 }
 
