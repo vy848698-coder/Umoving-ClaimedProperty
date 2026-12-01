@@ -796,6 +796,9 @@ function uploadFailureMessage(file, err) {
   if (status === 403) {
     return `"${file.name}" couldn't be uploaded: you don't have permission to add files to this property.`
   }
+  if (status === 502 || status === 503 || status === 504) {
+    return `"${file.name}" couldn't be uploaded because our server didn't respond. Please try again in a moment (error ${status}).`
+  }
   if (status) {
     // Show the backend's own reason (and code) rather than guessing - a
     // generic message here hid the real cause during client testing.
