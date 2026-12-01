@@ -12,7 +12,6 @@
             <strong class="af-brand-name">umovingu</strong>
           </NuxtLink>
           <p class="af-tagline">One home. One record. Your information, your rules.</p>
-          <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property</NuxtLink>
         </div>
 
         <!-- Styled after the website footer (client sample, 2026-12-01).
@@ -161,37 +160,32 @@ const zoomClass = computed(() => {
 
 .af-top {
   display: grid;
-  grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
   gap: 40px;
-  padding: 52px 0 40px;
+  padding: 48px 0 36px;
 }
 
-/* ── Brand panel ──────────────────────────────────────────────────── */
-/* Logo, line and the Claim button grouped in one soft panel (option B,
-   picked 2026-12-01) so the left side reads as one piece. */
+/* ── Brand ────────────────────────────────────────────────────────── */
+/* Logo lockup with its line underneath, open on the navy (no panel, no
+   button - "Claim your property" is already under Explore; 2026-12-01). */
 .af-brandcol {
   display: grid;
   align-content: start;
   justify-items: start;
-  margin-right: 24px;
-  padding: 26px 26px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.05);
+  gap: 14px;
 }
 
 .af-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 16px;
   text-decoration: none;
   border-radius: 4px;
 }
 
 .af-brand-mark {
   display: block;
-  width: 50px;
+  width: 48px;
   height: auto;
   flex-shrink: 0;
 }
@@ -200,7 +194,7 @@ const zoomClass = computed(() => {
    to sit with the mark. */
 .af-brand-name {
   font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.3px;
@@ -208,31 +202,11 @@ const zoomClass = computed(() => {
 }
 
 .af-tagline {
-  margin: 0 0 22px;
+  margin: 0;
+  max-width: 270px;
   font-size: 14px;
-  line-height: 1.65;
-  color: #a9a4c2;
-}
-
-/* Opens the claim form. Brand teal, full width of the panel. */
-.af-cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px 22px;
-  border-radius: 10px;
-  background: #00a19a;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color 0.15s ease;
-}
-.af-cta:hover {
-  background: #00b5ad;
+  line-height: 1.6;
+  color: #bdb8d3;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
@@ -242,11 +216,9 @@ const zoomClass = computed(() => {
   justify-items: start;
 }
 
-/* Bold white headings, sentence case, a short teal line underneath. */
+/* Bold white headings, sentence case. */
 .af-col h2 {
-  position: relative;
-  margin: 4px 0 12px;
-  padding-bottom: 12px;
+  margin: 2px 0 8px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
@@ -254,21 +226,11 @@ const zoomClass = computed(() => {
   color: #fff;
   white-space: nowrap;
 }
-.af-col h2::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: #6adccc;
-}
 
 /* Links a step smaller and softer than the headings; teal on hover. */
 .af-link {
   display: block;
-  margin: 9px 0;
+  margin: 7px 0;
   font-size: 14px;
   line-height: 1.4;
   color: #bdb8d3;
@@ -287,7 +249,6 @@ const zoomClass = computed(() => {
 }
 
 .af-brand:focus-visible,
-.af-cta:focus-visible,
 .af-link:focus-visible {
   outline: 2px solid #6adccc;
   outline-offset: 3px;
@@ -300,13 +261,13 @@ const zoomClass = computed(() => {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 24px;
-  padding: 22px 0 26px;
+  padding: 20px 0 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.19);
 }
 
 .af-bottom p {
   margin: 0;
-  font-size: 11px;
+  font-size: 13px;
   color: #c1bfd0;
 }
 
@@ -318,9 +279,6 @@ const zoomClass = computed(() => {
   }
   .af-brandcol {
     grid-column: 1 / -1;
-    width: min(420px, 100%);
-    box-sizing: border-box;
-    margin-right: 0;
   }
 }
 
