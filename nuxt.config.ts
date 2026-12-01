@@ -210,6 +210,16 @@ export default defineNuxtConfig({
     // icons are served from the bundle rather than fetched from Iconify's API
     // at runtime - no third-party request on render, and they work offline.
     serverBundle: 'local',
+    // Icons first drawn after an in-app navigation (e.g. the legal pages'
+    // "At a glance" card, reached from the sign-up form or the footer) used to
+    // be fetched one batch at a time from /api/_nuxt_icon; when that request
+    // failed on the deployed site the boxes rendered empty. Scanning the source
+    // ships every icon the app names inside the client bundle, so nothing is
+    // fetched at runtime.
+    clientBundle: {
+      scan: true,
+      sizeLimitKb: 512,
+    },
   },
 
   // Tailwind runs through Nuxt's own PostCSS pipeline. It used to be pulled in
