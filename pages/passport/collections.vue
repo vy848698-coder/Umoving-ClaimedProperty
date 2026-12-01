@@ -234,7 +234,7 @@
                   </select>
                   <svg class="ppw-sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
                 </div>
-                <!-- New Collection - beside search and sort, the first thing
+                <!-- Create Collection - beside search and sort, the first thing
                      above the list. Hidden until there are passports to group. -->
                 <button
                   v-if="!loading && !loadError && hasAnyItems"
@@ -244,7 +244,7 @@
                   @click="showCreateModal = true"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-                  New Collection
+                  Create Collection
                 </button>
               </div>
 
