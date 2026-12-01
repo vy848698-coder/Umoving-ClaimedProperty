@@ -18,13 +18,18 @@
           <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property ↗</NuxtLink>
         </div>
 
-        <!-- One column (client request, 2026-12-01): only the website
-             footer's two links that have a page in this app. -->
-        <nav class="af-col" aria-label="Explore">
-          <h2>Explore</h2>
-          <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="af-link">
-            {{ link.label }}
-          </NuxtLink>
+        <!-- Styled after the website footer (client sample, 2026-12-01).
+             Every link stays inside this app and inside the flow allowlist
+             (utils/appFlow.ts), so nothing here can bounce; the email link
+             is the only one that leaves. -->
+        <nav v-for="group in groups" :key="group.title" class="af-col" :aria-label="group.title">
+          <h2>{{ group.title }}</h2>
+          <template v-for="link in group.links" :key="link.label">
+            <NuxtLink v-if="link.to" :to="link.to" class="af-link">
+              {{ link.label }}<span v-if="link.arrow" class="af-arrow" aria-hidden="true">↗</span>
+            </NuxtLink>
+            <a v-else :href="link.href" class="af-link">{{ link.label }}</a>
+          </template>
         </nav>
       </div>
 
@@ -59,12 +64,41 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
 
-// Both open inside this app. The footer is signed-in only, and a signed-in
-// visit to /founding-homeowners always redirects to MEMBER_HOME
-// (middleware/founding-guest.ts), so link there directly.
-const links = [
-  { label: 'Founding Homeowners', to: MEMBER_HOME },
-  { label: 'Claim your property', to: FLOW_HOME },
+type FooterLink = { label: string; to?: string; href?: string; arrow?: boolean }
+
+// The website footer's columns and names. Settings is deliberately absent -
+// unlinked everywhere on client feedback, 2026-09-30 (see ProfileMenu.vue).
+const groups: { title: string; links: FooterLink[] }[] = [
+  {
+    // Both stay inside this app (client request, 2026-12-01). Founding
+    // Homeowners goes straight to the member hub: /founding-homeowners
+    // itself bounces signed-in users there (middleware/founding-guest.ts),
+    // and this footer is only ever shown signed in.
+    title: 'Explore',
+    links: [
+      { label: 'Founding Homeowners', to: MEMBER_HOME },
+      { label: 'Claim your property', to: FLOW_HOME },
+    ],
+  },
+  {
+    // This app's own pages - not on the website, kept from the earlier
+    // Profile / Claim & Passport columns.
+    title: 'Your account',
+    links: [
+      { label: 'My Passports', to: '/passport/collections' },
+      { label: 'Personal information', to: '/profile/personal-information' },
+      { label: 'Founding certificate', to: '/certificate' },
+    ],
+  },
+  {
+    title: 'Useful links',
+    links: [
+      { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
+      { label: 'Terms of service', to: '/legal/terms', arrow: true },
+      { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
+      { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' },
+    ],
+  },
 ]
 
 const year = new Date().getFullYear()
@@ -130,7 +164,7 @@ const zoomClass = computed(() => {
 
 .af-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
   gap: 40px;
   padding: 64px 0 36px;
 }
@@ -239,14 +273,25 @@ const zoomClass = computed(() => {
   color: #c1bfd0;
 }
 
-/* ── Tablet and phone: Explore under the brand ────────────────────── */
+/* ── Laptop-narrow: brand on its own row, three columns under it ──── */
+@media (max-width: 1100px) {
+  .af-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+  .af-brandcol {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Tablet and phone: two columns ────────────────────────────────── */
 @media (max-width: 760px) {
   .af-shell {
     width: calc(100% - 32px);
   }
   .af-top {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
     padding: 48px 0 28px;
   }
   .af-brand {
@@ -260,6 +305,16 @@ const zoomClass = computed(() => {
   .af-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Very narrow phones: one column. */
+@media (max-width: 360px) {
+  .af-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .af-link {
+    white-space: normal;
   }
 }
 </style>
