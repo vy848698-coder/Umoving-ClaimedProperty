@@ -189,18 +189,6 @@
                 </button>
               </div>
 
-              <!-- Create Collection -->
-              <div v-if="!loading && !loadError && hasAnyItems" class="coll-create-row">
-                <button
-                  class="create-collection-btn"
-                  type="button"
-                  data-tour="create-collection"
-                  @click="showCreateModal = true"
-                >
-                  <span class="create-collection-plus">+</span> Create Collection
-                </button>
-              </div>
-
               <!-- The "Watching" list used to sit here. It is the buyer side of
                    the product - each card opened /buyer-passport/:id - so it is
                    hidden along with every other route into the buyer view. -->
@@ -246,6 +234,18 @@
                   </select>
                   <svg class="ppw-sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
                 </div>
+                <!-- New Collection - beside search and sort, the first thing
+                     above the list. Hidden until there are passports to group. -->
+                <button
+                  v-if="!loading && !loadError && hasAnyItems"
+                  class="create-collection-btn"
+                  type="button"
+                  data-tour="create-collection"
+                  @click="showCreateModal = true"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                  New Collection
+                </button>
               </div>
 
               <!-- Loading -->
@@ -2196,42 +2196,35 @@ const executeDelete = async () => {
   background: #fff;
 }
 
-/* Create Collection - right-aligned under the filter chips. */
-.coll-create-row {
-  display: flex;
-  justify-content: flex-end;
-}
+/* New Collection - third control in the search/sort row. Same 50px height
+   and 14px corners as its neighbours, filled teal so it reads as the action. */
 .create-collection-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: 24px;
-  padding: 10px 18px;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--teal);
+  color: #fff;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 700;
-  color: var(--navy);
+  font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(35, 29, 69, 0.05);
-  transition: border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
+  transition: background 0.15s, transform 0.15s;
 }
 .create-collection-btn:hover {
-  border-color: rgba(0, 161, 154, 0.45);
-  color: var(--teal-dark);
+  background: var(--teal-dark);
   transform: translateY(-1px);
-  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.12);
 }
 .create-collection-btn:focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--navy);
   outline-offset: 2px;
-}
-.create-collection-plus {
-  font-size: 17px;
-  line-height: 1;
-  font-weight: 600;
 }
 
 /* Watching */
