@@ -458,7 +458,7 @@ import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 import { formatAddressLine, formatPostcodeDisplay } from '~/utils/addressDisplay'
 
-const { profile } = useProfile()
+const { profile, fetchProfile } = useProfile()
 
 definePageMeta({ middleware: 'auth' })
 
@@ -733,7 +733,16 @@ const formatPurchasedAt = (iso) => {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  load()
+  // The hero greets the user by first name from the shared profile state,
+  // but nothing on this page ever loaded it - only the Personal information
+  // page does - so a fresh visit always read "welcome back, there" (client
+  // screenshot, 2026-12-01). Load it here too; alongside the passports, not
+  // before them. fetchProfile() swallows its own errors, so a failure just
+  // leaves the "there" fallback.
+  if (!profile.value?.firstName) fetchProfile()
+})
 
 const onCollectionCreated = () => {
   load()
