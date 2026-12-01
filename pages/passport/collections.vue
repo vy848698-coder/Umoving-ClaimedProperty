@@ -300,6 +300,21 @@
                   class="prop-card prop-card--collection"
                   @click="openCollection(collection)"
                 >
+                  <button
+                    class="prop-trash"
+                    type="button"
+                    title="Delete collection"
+                    aria-label="Delete collection"
+                    @click.stop="confirmDeleteCollection(collection)"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6M14 11v6" />
+                      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    </svg>
+                  </button>
+
                   <div class="prop-card-top">
                     <div class="prop-book prop-book--stack">
                       <div
@@ -315,7 +330,7 @@
                         />
                       </div>
                       <div v-if="collection.items.length === 0" class="prop-book-layer">
-                        <PassportCard line1="Empty" line2="Add a passport" />
+                        <PassportCard line1="Empty collection" line2="" />
                       </div>
                     </div>
                     <div class="prop-card-info">
@@ -411,6 +426,7 @@
       @close="showDetailModal = false"
       @navigate="openPassport"
       @updated="load"
+      @delete="confirmDeleteCollection"
     />
 
     <!-- Delete confirmation modal -->
@@ -418,7 +434,7 @@
       <div
         v-if="showDeleteModal"
         class="delete-overlay"
-        @click.self="showDeleteModal = false"
+        @click.self="closeDeleteModal"
       >
         <div class="delete-modal">
           <div class="delete-modal-icon">
@@ -452,17 +468,31 @@
               />
             </svg>
           </div>
-          <h3 class="delete-modal-title">Delete Passport?</h3>
-          <p class="delete-modal-body">
-            Are you sure you want to delete
-            <strong>{{ passportToDelete?.addressLine1 }}</strong
-            >? This action cannot be undone and all passport data will be
-            permanently removed.
-          </p>
+          <template v-if="collectionToDelete">
+            <h3 class="delete-modal-title">Delete Collection?</h3>
+            <p class="delete-modal-body">
+              Delete the collection <strong>{{ collectionToDelete.name }}</strong>?
+              <template v-if="collectionToDelete.items?.length">
+                The {{ collectionToDelete.items.length }}
+                {{ collectionToDelete.items.length === 1 ? 'passport' : 'passports' }}
+                in it won't be deleted. They go back to your list.
+              </template>
+            </p>
+          </template>
+          <template v-else>
+            <h3 class="delete-modal-title">Delete Passport?</h3>
+            <p class="delete-modal-body">
+              Are you sure you want to delete
+              <strong>{{ passportToDelete?.addressLine1 }}</strong
+              >? This action cannot be undone and all passport data will be
+              permanently removed.
+            </p>
+          </template>
+          <p v-if="deleteError" class="delete-modal-error" role="alert">{{ deleteError }}</p>
           <div class="delete-modal-actions">
             <button
               class="delete-btn-cancel"
-              @click="showDeleteModal = false"
+              @click="closeDeleteModal"
               :disabled="deleting"
             >
               Cancel
@@ -570,6 +600,8 @@ function passportStatusLabel(p) {
 // Delete state
 const showDeleteModal = ref(false)
 const passportToDelete = ref(null)
+const collectionToDelete = ref(null)
+const deleteError = ref('')
 const deleting = ref(false)
 
 function passportMatchesCity(p) {
@@ -891,27 +923,81 @@ const stackStyle = (index) => {
 }
 
 const confirmDelete = (passport) => {
+  collectionToDelete.value = null
   passportToDelete.value = passport
+  deleteError.value = ''
   showDeleteModal.value = true
 }
 
+// Opened from the trash icon on a collection card, or from "Delete
+// collection" inside the collection sheet (which closes so the confirm sits
+// on its own).
+const confirmDeleteCollection = (collection) => {
+  if (!collection) return
+  showDetailModal.value = false
+  passportToDelete.value = null
+  collectionToDelete.value = collection
+  deleteError.value = ''
+  showDeleteModal.value = true
+}
+
+const closeDeleteModal = () => {
+  if (deleting.value) return
+  showDeleteModal.value = false
+  passportToDelete.value = null
+  collectionToDelete.value = null
+  deleteError.value = ''
+}
+
+// Deleting a collection must never delete the passports in it. The backend's
+// DELETE /collection/:id isn't used anywhere else, so rather than rely on how
+// it treats the collection's items, each passport is taken out first with the
+// same /remove call the collection sheet uses. By the time the collection is
+// deleted it is empty, and its passports are back in the main list.
+async function deleteCollection(collection, headers) {
+  const base = config.public.apiBase
+  for (const item of collection.items ?? []) {
+    const passportId = item?.passport?.id
+    if (!passportId) continue
+    await $fetch(`${base}/collection/${collection.id}/remove`, {
+      method: 'POST',
+      headers,
+      body: { passportId },
+    })
+  }
+  await $fetch(`${base}/collection/${collection.id}`, { method: 'DELETE', headers })
+}
+
 const executeDelete = async () => {
-  if (!passportToDelete.value) return
+  if (!passportToDelete.value && !collectionToDelete.value) return
   deleting.value = true
+  deleteError.value = ''
+  const isCollection = !!collectionToDelete.value
   try {
-    const token = getToken()
-    await $fetch(
-      `${config.public.apiBase}/passport/${passportToDelete.value.id}`,
-      {
+    const headers = { Authorization: `Bearer ${getToken()}` }
+    if (isCollection) {
+      await deleteCollection(collectionToDelete.value, headers)
+    } else {
+      await $fetch(`${config.public.apiBase}/passport/${passportToDelete.value.id}`, {
         method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      },
-    )
+        headers,
+      })
+    }
     showDeleteModal.value = false
     passportToDelete.value = null
+    collectionToDelete.value = null
     await load()
   } catch (e) {
-    console.error('Failed to delete passport', e)
+    console.error(`Failed to delete ${isCollection ? 'collection' : 'passport'}`, e)
+    deleteError.value = `We couldn't delete this ${isCollection ? 'collection' : 'passport'}. Please try again.`
+    // A collection may be half-emptied by now - refresh so the page shows
+    // where things really stand, and so a retry only removes what is left.
+    if (isCollection) {
+      const id = collectionToDelete.value.id
+      await load()
+      const fresh = collections.value.find((c) => c.id === id)
+      if (fresh) collectionToDelete.value = fresh
+    }
   } finally {
     deleting.value = false
   }
@@ -1823,8 +1909,17 @@ const executeDelete = async () => {
   transition: opacity 0.18s ease, background 0.18s;
 }
 
-.prop-card:hover .prop-trash {
+.prop-card:hover .prop-trash,
+.prop-trash:focus-visible {
   opacity: 1;
+}
+
+/* Phones and tablets have no hover, so a hover-only icon could never be
+   found there - keep it showing. */
+@media (hover: none) {
+  .prop-trash {
+    opacity: 1;
+  }
 }
 
 .prop-trash:hover {
@@ -2289,6 +2384,12 @@ const executeDelete = async () => {
 }
 .delete-modal-body strong {
   color: var(--navy);
+}
+.delete-modal-error {
+  margin: -12px 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c53030;
 }
 .delete-modal-actions {
   display: flex;
