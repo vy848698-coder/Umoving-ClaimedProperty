@@ -785,12 +785,21 @@ async function handlePropertyImageUpload(event) {
 
 function uploadFailureMessage(file, err) {
   const status = err?.statusCode ?? err?.status ?? err?.response?.status
-  const serverMsg = err?.data?.message
+  const raw = err?.data?.message ?? err?.data?.error
+  const serverMsg = Array.isArray(raw) ? raw.join(', ') : raw
   if (status === 413) {
     return `"${file.name}" is too large to upload. The limit is ${UPLOAD_MAX_MB} MB per file.`
   }
-  if (status === 415 || (status === 400 && serverMsg)) {
-    return `"${file.name}" couldn't be uploaded: ${Array.isArray(serverMsg) ? serverMsg.join(', ') : serverMsg}`
+  if (status === 401) {
+    return `"${file.name}" couldn't be uploaded because your session expired. Please refresh the page and try again.`
+  }
+  if (status === 403) {
+    return `"${file.name}" couldn't be uploaded: you don't have permission to add files to this property.`
+  }
+  if (status) {
+    // Show the backend's own reason (and code) rather than guessing - a
+    // generic message here hid the real cause during client testing.
+    return `"${file.name}" couldn't be uploaded${serverMsg ? `: ${serverMsg}` : ''} (error ${status}).`
   }
   return `"${file.name}" couldn't be uploaded. Please check your connection and try again.`
 }
