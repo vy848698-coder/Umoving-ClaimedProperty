@@ -163,37 +163,44 @@ const zoomClass = computed(() => {
   display: grid;
   grid-template-columns: 1.45fr repeat(3, minmax(0, 1fr));
   gap: 40px;
-  padding: 64px 0 36px;
+  padding: 52px 0 40px;
 }
 
-/* ── Brand ────────────────────────────────────────────────────────── */
+/* ── Brand panel ──────────────────────────────────────────────────── */
+/* Logo, line and the Claim button grouped in one soft panel (option B,
+   picked 2026-12-01) so the left side reads as one piece. */
 .af-brandcol {
   display: grid;
   align-content: start;
   justify-items: start;
+  margin-right: 24px;
+  padding: 26px 26px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .af-brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 16px;
   text-decoration: none;
   border-radius: 4px;
 }
 
 .af-brand-mark {
   display: block;
-  width: 40px;
+  width: 50px;
   height: auto;
   flex-shrink: 0;
 }
 
-/* The navbar's wordmark (FlowHeader.vue): the app font at 800, a touch
-   larger than the navbar's 20px to sit with the bigger mark. */
+/* The navbar's wordmark (FlowHeader.vue): the app font at 800, scaled up
+   to sit with the mark. */
 .af-brand-name {
   font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 22px;
+  font-size: 27px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.3px;
@@ -201,21 +208,23 @@ const zoomClass = computed(() => {
 }
 
 .af-tagline {
-  margin: 0 0 20px;
-  max-width: 300px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #cdc9db;
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a9a4c2;
 }
 
-/* Text only on the white button - bigger and bolder than the links. */
+/* Opens the claim form. Brand teal, full width of the panel. */
 .af-cta {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 11px 20px;
-  border-radius: 8px;
-  background: #fff;
-  color: #231d45;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: #00a19a;
+  color: #fff;
   font-size: 15px;
   font-weight: 700;
   line-height: 1.2;
@@ -223,7 +232,7 @@ const zoomClass = computed(() => {
   transition: background-color 0.15s ease;
 }
 .af-cta:hover {
-  background: #e9fbf8;
+  background: #00b5ad;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
@@ -233,21 +242,36 @@ const zoomClass = computed(() => {
   justify-items: start;
 }
 
+/* Bold white headings, sentence case, a short teal line underneath. */
 .af-col h2 {
-  margin: 8px 0 8px;
-  font-size: 13px;
-  font-weight: 600;
+  position: relative;
+  margin: 4px 0 12px;
+  padding-bottom: 12px;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.3;
-  color: #6adccc;
+  letter-spacing: -0.1px;
+  color: #fff;
   white-space: nowrap;
 }
+.af-col h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: #6adccc;
+}
 
+/* Links a step smaller and softer than the headings; teal on hover. */
 .af-link {
   display: block;
-  margin: 8px 0;
-  font-size: 13px;
+  margin: 9px 0;
+  font-size: 14px;
   line-height: 1.4;
-  color: #f3f3f7;
+  color: #bdb8d3;
   text-decoration: none;
   white-space: nowrap;
   border-radius: 4px;
@@ -259,7 +283,7 @@ const zoomClass = computed(() => {
 }
 
 .af-link:hover {
-  color: #66e5d7;
+  color: #6adccc;
 }
 
 .af-brand:focus-visible,
@@ -294,6 +318,9 @@ const zoomClass = computed(() => {
   }
   .af-brandcol {
     grid-column: 1 / -1;
+    width: min(420px, 100%);
+    box-sizing: border-box;
+    margin-right: 0;
   }
 }
 
