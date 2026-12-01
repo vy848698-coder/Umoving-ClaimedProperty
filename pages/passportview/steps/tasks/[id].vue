@@ -707,9 +707,10 @@ const uploadApiBase = String(useRuntimeConfig().public.apiBase ?? '')
 const propertyImages = ref([])
 const uploadingImages = ref(false)
 const propertyUploadErrors = ref([])
-// URLs to render as a file tile instead of an <img>: any stored upload
-// whose thumbnail failed to load - a tappable "Open" tile is more useful
-// than a dead "Image unavailable" picture.
+// URLs to render as a file tile instead of an <img>: PDFs we uploaded this
+// session (the backend may not keep a .pdf extension in the URL) plus any
+// stored upload whose thumbnail failed to load - a tappable "Open" tile is
+// more useful than a dead "Image unavailable" picture.
 const propertyFileTiles = ref(new Set())
 
 // What gets saved is the bare /uploads/<bucket>/<file> path - never the
@@ -767,7 +768,11 @@ async function handlePropertyImageUpload(event) {
     results.forEach((r, i) => {
       const file = valid[i]
       if (r.status === 'fulfilled' && r.value?.url) {
-        added.push(normalizeUploadUrl(r.value.url, uploadApiBase))
+        const url = normalizeUploadUrl(r.value.url, uploadApiBase)
+        if (file.type === 'application/pdf' || /pdf/i.test(r.value.mimeType ?? '')) {
+          markPropertyFileTile(url)
+        }
+        added.push(url)
       } else {
         console.error('Failed to upload property file:', r.reason)
         errors.push(uploadFailureMessage(file, r.reason))

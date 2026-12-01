@@ -30,10 +30,7 @@ export const UPLOAD_ACCEPT_IMAGES_AND_PDF = [
 
 export const UPLOAD_HINT_IMAGES_AND_PDF = `JPG, PNG, WEBP or PDF · up to ${UPLOAD_MAX_MB} MB each`
 
-/**
- * Photos only - for buckets the backend limits to images (property-images
- * accepts JPEG/PNG/WEBP/HEIC only; a PDF there fails server-side).
- */
+/** Photos only - for an upload control that must not take PDFs. */
 export const UPLOAD_ACCEPT_IMAGES = [...IMAGE_TYPES, ...IMAGE_EXT].join(',')
 
 export const UPLOAD_HINT_IMAGES = `JPG, PNG or WEBP · up to ${UPLOAD_MAX_MB} MB each`
