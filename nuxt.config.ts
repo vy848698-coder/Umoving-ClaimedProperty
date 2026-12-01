@@ -130,8 +130,16 @@ export default defineNuxtConfig({
         // this (and the connect-src gap below) was missing even from this
         // app's own "resource-by-resource audited" CSP, found via a full
         // grep of actual $fetch/img usage rather than assumed (2026-10-19).
+        // BACKEND_ORIGIN: user uploads (property photos, profile photos,
+        // document thumbnails) are served from the backend's /uploads/.
+        // Missing from this list, every uploaded image was blocked in
+        // production and showed as "Image unavailable" (client report,
+        // 2026-12-01). Dev never showed it: there apiBase is the
+        // same-origin /__backend proxy, which 'self' already covers.
+        // connect-src/frame-src already trust this origin.
         'img-src': [
           "'self'",
+          BACKEND_ORIGIN,
           'data:',
           'blob:',
           'https://api.mapbox.com',
