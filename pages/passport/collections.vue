@@ -441,27 +441,27 @@
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
               <polyline
                 points="3,6 5,6 21,6"
-                stroke="#00a19a"
+                stroke="#f87171"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
               <path
                 d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"
-                stroke="#00a19a"
+                stroke="#f87171"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
               <path
                 d="M10 11v6M14 11v6"
-                stroke="#00a19a"
+                stroke="#f87171"
                 stroke-width="2"
                 stroke-linecap="round"
               />
               <path
                 d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"
-                stroke="#00a19a"
+                stroke="#f87171"
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -2329,7 +2329,17 @@ const executeDelete = async () => {
 }
 
 /* ── Delete modal ─────────────────────────────────────────────────── */
+/* Teleported to <body>, so it sits outside .pp-root and would miss the
+   page's font and colour tokens - restate them here so the dialog matches
+   the passport cards behind it. */
 .delete-overlay {
+  --navy: #231d45;
+  --ink-soft: #5a5570;
+  --ink-faint: #8b8799;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: var(--navy);
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
@@ -2357,7 +2367,7 @@ const executeDelete = async () => {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: #e6f6f5;
+  background: #fef2f2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2366,12 +2376,15 @@ const executeDelete = async () => {
 .delete-modal-title {
   font-size: 20px;
   font-weight: 800;
-  color: #231d45;
-  margin: 0 0 10px;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0 0 8px;
 }
 .delete-modal-body {
   font-size: 14px;
-  color: var(--ink-soft);
+  font-weight: 600;
+  color: var(--ink-faint);
   line-height: 1.5;
   margin: 0 0 24px;
 }
@@ -2397,6 +2410,7 @@ const executeDelete = async () => {
   font-size: 15px;
   font-weight: 700;
   color: var(--ink-soft);
+  font-family: inherit;
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -2412,6 +2426,7 @@ const executeDelete = async () => {
   font-size: 15px;
   font-weight: 700;
   color: white;
+  font-family: inherit;
   cursor: pointer;
   display: flex;
   align-items: center;
