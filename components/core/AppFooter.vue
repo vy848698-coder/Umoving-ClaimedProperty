@@ -3,17 +3,13 @@
     <div class="af-shell">
       <div class="af-top">
         <!-- Brand: the website logo's house mark (cropped from its footer
-             image) with the wordmark and its line as real Inter text, so
-             they're as sharp as the rest of the footer and share its left
-             edge (client feedback, 2026-12-01: the text baked into the
-             image didn't match). -->
+             image) beside the navbar's wordmark - same lowercase "umovingu",
+             font and weight as FlowHeader.vue, in white for the dark band
+             (2026-12-01). -->
         <div class="af-brandcol">
           <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
-            <span class="af-brand-text">
-              <strong>UmovingU</strong>
-              <span>You own the home. Own its story.</span>
-            </span>
+            <strong class="af-brand-name">umovingu</strong>
           </NuxtLink>
           <p class="af-tagline">One home. One record. Your information, your rules.</p>
           <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property</NuxtLink>
@@ -180,7 +176,7 @@ const zoomClass = computed(() => {
 .af-brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-bottom: 18px;
   text-decoration: none;
   border-radius: 4px;
@@ -188,30 +184,20 @@ const zoomClass = computed(() => {
 
 .af-brand-mark {
   display: block;
-  width: 46px;
+  width: 40px;
   height: auto;
   flex-shrink: 0;
 }
 
-.af-brand-text {
-  display: grid;
-  gap: 3px;
-}
-
-/* Wordmark at the column-heading weight, a step up in size; its line in
-   the same muted tone as the tagline below. */
-.af-brand-text strong {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.2px;
+/* The navbar's wordmark (FlowHeader.vue): the app font at 800, a touch
+   larger than the navbar's 20px to sit with the bigger mark. */
+.af-brand-name {
+  font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.3px;
   color: #fff;
-}
-
-.af-brand-text span {
-  font-size: 13px;
-  line-height: 1.4;
-  color: #cdc9db;
 }
 
 .af-tagline {
