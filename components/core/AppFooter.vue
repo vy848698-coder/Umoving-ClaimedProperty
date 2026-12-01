@@ -2,20 +2,21 @@
   <footer v-if="visible && signedIn" class="af" :class="zoomClass">
     <div class="af-shell">
       <div class="af-top">
-        <!-- Brand: the website footer's own logo (mark, wordmark and tagline
-             in one image), its line underneath and its Claim button. -->
+        <!-- Brand: the website logo's house mark (cropped from its footer
+             image) with the wordmark and its line as real Inter text, so
+             they're as sharp as the rest of the footer and share its left
+             edge (client feedback, 2026-12-01: the text baked into the
+             image didn't match). -->
         <div class="af-brandcol">
           <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
-            <img
-              src="/op-icons/umu-footer-logo.png"
-              alt="UmovingU — You own the home. Own its story."
-              class="af-brand-logo"
-              width="440"
-              height="127"
-            />
+            <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
+            <span class="af-brand-text">
+              <strong>UmovingU</strong>
+              <span>You own the home. Own its story.</span>
+            </span>
           </NuxtLink>
           <p class="af-tagline">One home. One record. Your information, your rules.</p>
-          <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property ↗</NuxtLink>
+          <NuxtLink :to="FLOW_HOME" class="af-cta">Claim your property</NuxtLink>
         </div>
 
         <!-- Styled after the website footer (client sample, 2026-12-01).
@@ -177,35 +178,61 @@ const zoomClass = computed(() => {
 }
 
 .af-brand {
-  display: block;
-  width: min(240px, 100%);
-  margin-bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  text-decoration: none;
   border-radius: 4px;
 }
 
-.af-brand-logo {
+.af-brand-mark {
   display: block;
-  width: 100%;
+  width: 46px;
   height: auto;
+  flex-shrink: 0;
+}
+
+.af-brand-text {
+  display: grid;
+  gap: 3px;
+}
+
+/* Wordmark at the column-heading weight, a step up in size; its line in
+   the same muted tone as the tagline below. */
+.af-brand-text strong {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  color: #fff;
+}
+
+.af-brand-text span {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #cdc9db;
 }
 
 .af-tagline {
-  margin: 0 0 16px;
-  max-width: 310px;
+  margin: 0 0 20px;
+  max-width: 300px;
   font-size: 13px;
   line-height: 1.6;
   color: #cdc9db;
 }
 
+/* Text only on the white button - bigger and bolder than the links. */
 .af-cta {
   display: inline-flex;
   align-items: center;
-  padding: 9px 16px;
+  padding: 11px 20px;
   border-radius: 8px;
   background: #fff;
   color: #231d45;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
   transition: background-color 0.15s ease;
 }
@@ -293,9 +320,6 @@ const zoomClass = computed(() => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 20px;
     padding: 48px 0 28px;
-  }
-  .af-brand {
-    width: min(210px, 100%);
   }
   /* Bigger touch targets. */
   .af-link {
