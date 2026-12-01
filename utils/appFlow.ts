@@ -43,6 +43,13 @@ const APP_ROUTES: RegExp[] = [
   // ("What would you like to do now?"), the interests picker, the account
   // hub, and the Passport explainer reached from it.
   /^\/onboarding\/(next-steps|interests|member|passport-story)$/,
+  // Vault drill-down (ported from umu-mobile-webapp, 2026-12-01): the four
+  // tiles on passportview's Vault tab (Property documents/My private
+  // documents/Home records/Shared with me) link here - missing from this
+  // allowlist meant every click bounced straight back into the flow
+  // instead of opening the page (client report, 2026-12-01).
+  /^\/vault\/document\/[^/]+$/,
+  /^\/vault\/[^/]+(\/[^/]+)?$/,
 ]
 
 const PUBLIC_ROUTES: RegExp[] = [
