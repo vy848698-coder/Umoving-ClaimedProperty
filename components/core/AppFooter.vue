@@ -9,9 +9,11 @@
         <div class="af-brandcol">
           <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
-            <strong class="af-brand-name">umovingu</strong>
+            <span class="af-brand-lock">
+              <strong class="af-brand-name">umovingu</strong>
+              <span class="af-tagline">You own the home. Own its story.</span>
+            </span>
           </NuxtLink>
-          <p class="af-tagline">One home. One record. Your information, your rules.</p>
         </div>
 
         <!-- Styled after the website footer (client sample, 2026-12-01).
@@ -166,8 +168,9 @@ const zoomClass = computed(() => {
 }
 
 /* ── Brand ────────────────────────────────────────────────────────── */
-/* Logo lockup with its line underneath, open on the navy (no panel, no
-   button - "Claim your property" is already under Explore; 2026-12-01). */
+/* Logo lockup open on the navy: the website logo's line tucked under the
+   wordmark, beside the mark (option A, 2026-12-01). No panel, no button -
+   "Claim your property" is already under Explore. */
 .af-brandcol {
   display: grid;
   align-content: start;
@@ -185,7 +188,7 @@ const zoomClass = computed(() => {
 
 .af-brand-mark {
   display: block;
-  width: 48px;
+  width: 46px;
   height: auto;
   flex-shrink: 0;
 }
@@ -194,19 +197,23 @@ const zoomClass = computed(() => {
    to sit with the mark. */
 .af-brand-name {
   font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 26px;
+  font-size: 23px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.3px;
   color: #fff;
 }
 
+.af-brand-lock {
+  display: grid;
+  gap: 5px;
+}
+
 .af-tagline {
-  margin: 0;
-  max-width: 270px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.3;
   color: #bdb8d3;
+  white-space: nowrap;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
