@@ -5,10 +5,10 @@
 // new flat/emoji icons.
 export const VAULT_CATEGORIES = [
   { key: 'property_information', label: 'Property information', icon: '/op-icons/investment/house.png' },
-  { key: 'ownership_legal', label: 'Ownership & legal', icon: '/op-icons/yourDocuments/legal.jpeg' },
-  { key: 'energy_utilities', label: 'Energy & utilities', icon: '/op-icons/yourDocuments/energy.jpeg' },
+  { key: 'ownership_legal', label: 'Ownership & legal', icon: '/property-cards/legal.jpeg' },
+  { key: 'energy_utilities', label: 'Energy & utilities', icon: '/property-cards/energy.jpeg' },
   { key: 'compliance', label: 'Compliance', icon: '/op-icons/calendar/shield.png' },
-  { key: 'improvements_maintenance', label: 'Improvements & maintenance', icon: '/op-icons/misc/wrench.png' },
+  { key: 'improvements_maintenance', label: 'Improvements & maintenance', icon: '/homescore-icon/wrench.png' },
   { key: 'appliances_warranties', label: 'Appliances & warranties', icon: '/op-icons/investment/armchair.png' },
   { key: 'manuals', label: 'Manuals', icon: '/op-icons/misc/book.png' },
   { key: 'photos', label: 'Photos', icon: '/op-icons/misc/camera.png' },
@@ -37,7 +37,7 @@ export const VAULT_PROVENANCE_STYLE: Record<string, { icon: string; className: s
   source_confirmed: { icon: '/op-icons/passportview/pendingCircle.svg', className: 'bg-blue-50 text-blue-700' },
   checked: { icon: '/op-icons/calendar/shield.png', className: 'bg-green-50 text-green-700' },
   needs_checking: { icon: '/op-icons/calendar/shield.png', className: 'bg-amber-50 text-amber-700' },
-  expired: { icon: '/op-icons/misc/wrench.png', className: 'bg-red-50 text-red-700' },
+  expired: { icon: '/homescore-icon/wrench.png', className: 'bg-red-50 text-red-700' },
 }
 
 export const useVault = () => {
