@@ -338,6 +338,9 @@
             </svg>
             {{ isSaving ? 'Saving…' : 'Save and go to next question' }}
           </button>
+          <p v-if="saveError" class="submit-error" role="alert">
+            {{ saveError }}
+          </p>
           <p v-if="!isAnswerValid && submitHint" class="submit-hint">
             {{ submitHint }}
           </p>
@@ -441,6 +444,18 @@ const totalPointsBefore = ref(0)
 const totalPointsAfter = ref(0)
 const isSaving = ref(false)
 
+// A failed save used to be logged to the console only - the button went back
+// to "Save" and nothing else happened, so the question just looked stuck.
+const saveError = ref('')
+function saveErrorMessage(err) {
+  const status = err?.response?.status ?? err?.statusCode
+  if (status === 401) return 'Your session has expired. Please sign in again.'
+  const msg = err?.data?.message
+  const text = Array.isArray(msg) ? msg.join(', ') : msg
+  if (typeof text === 'string' && text.trim()) return `Couldn't save: ${text}`
+  return "Couldn't save your answer. Please check your connection and try again."
+}
+
 // Resolution pathway opened by the last-saved answer, if any (client
 // handoff, 2026-09-29). null for the overwhelming majority of questions,
 // which aren't mapped to pathway content yet — see usePathways.ts.
@@ -528,6 +543,7 @@ watch(
   currentQuestion,
   async (q) => {
     activePathway.value = null
+    saveError.value = ''
     if (!q?.id || !q?.answer) return
     try {
       const { journey, pathway } = await getGuidanceAndPathway(q.id, '')
@@ -557,7 +573,14 @@ async function checkPathwayThenFinish(questionId, answerValueForGuidance) {
       typeof answerValueForGuidance === 'string'
         ? answerValueForGuidance
         : JSON.stringify(answerValueForGuidance)
-    const { journey, pathway } = await getGuidanceAndPathway(questionId, value)
+    // The answer is already saved by now - this lookup only decides whether a
+    // pathway opens. Capped so a slow reply can't hold "Saving…" up forever.
+    const { journey, pathway } = await Promise.race([
+      getGuidanceAndPathway(questionId, value),
+      sleep(8000).then(() => {
+        throw new Error('Pathway lookup timed out')
+      }),
+    ])
     if (journey && pathway) {
       activePathway.value = { pathway, journey }
       pendingFinishAfterSaveQuestionId = questionId
@@ -1462,20 +1485,18 @@ const updateAnswer = async (answer) => {
     // for the real outcome before deciding where to go — guessing from a
     // pre-save question-count snapshot would navigate away early and drop the
     // celebration.
+    // finishAfterSave waits for the real task/section outcome and otherwise
+    // moves on to the next question - it used to send the user back to the
+    // section page instead, so reading the notes never led into Question 1.
     isSaving.value = true
+    saveError.value = ''
     try {
       const { pointsAwarded } = await apiSaveAnswer(currentId, answer)
       recordPointsEarned(pointsAwarded)
-      const taskResult = await maybeCompleteTask(currentId)
-      if (taskResult?.sectionCompleted) {
-        await showSectionCompleteWithRealPoints(taskResult)
-      } else {
-        router.push(
-          `/passportview/steps/${stepId}?propertyId=${route.query.propertyId}`,
-        )
-      }
+      await finishAfterSave(currentId)
     } catch (error) {
       console.error('Error completing NOTE question:', error)
+      saveError.value = saveErrorMessage(error)
     } finally {
       isSaving.value = false
     }
@@ -1485,6 +1506,7 @@ const updateAnswer = async (answer) => {
   // Auto-save plain RADIO questions immediately on selection
   if (isAutoSaveType.value) {
     isSaving.value = true
+    saveError.value = ''
     try {
       const { pointsAwarded } = await apiSaveAnswer(
         currentQuestion.value.id,
@@ -1494,6 +1516,7 @@ const updateAnswer = async (answer) => {
       await checkPathwayThenFinish(currentQuestion.value.id, answer)
     } catch (error) {
       console.error('Error auto-saving RADIO answer:', error)
+      saveError.value = saveErrorMessage(error)
     } finally {
       isSaving.value = false
     }
@@ -1533,6 +1556,7 @@ const updateAnswer = async (answer) => {
     // happened when the other option already auto-saves.
     if (value === '*' || triggerPartAnswer === value) {
       isSaving.value = true
+      saveError.value = ''
       try {
         const { pointsAwarded } = await apiSaveAnswer(
           currentQuestion.value.id,
@@ -1542,6 +1566,7 @@ const updateAnswer = async (answer) => {
         await checkPathwayThenFinish(currentQuestion.value.id, triggerPartAnswer)
       } catch (error) {
         console.error('Error auto-saving answer:', error)
+        saveError.value = saveErrorMessage(error)
       } finally {
         isSaving.value = false
       }
@@ -1554,9 +1579,10 @@ const updateAdditionalInfo = (data) => {
 }
 
 const saveAnswer = async () => {
-  if (!isAnswerValid.value || !currentQuestion.value) return
+  if (!isAnswerValid.value || !currentQuestion.value || isSaving.value) return
 
   isSaving.value = true
+  saveError.value = ''
   try {
     let answerValue = currentQuestion.value.answer
 
@@ -1580,6 +1606,7 @@ const saveAnswer = async () => {
     await checkPathwayThenFinish(currentQuestion.value.id, currentQuestion.value.answer)
   } catch (error) {
     console.error('Error saving answer:', error)
+    saveError.value = saveErrorMessage(error)
   } finally {
     isSaving.value = false
   }
@@ -2183,6 +2210,14 @@ const handleContinue = () => {
   font-size: 13px;
   font-weight: 600;
   color: #a5a1b4;
+}
+
+.submit-error {
+  text-align: center;
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c0392b;
 }
 
 /* ── Property Photos Upload ────────────────────────────────────────── */

@@ -219,13 +219,32 @@ const blocks = computed((): Block[] => {
   overflow: hidden;
 }
 
+/* Laptop and up - a centred dialog instead of a sheet pinned to the bottom
+   edge. Phones keep the bottom sheet (and its drag handle). */
+@media (min-width: 768px) {
+  .help-drawer-overlay {
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .help-drawer {
+    max-height: 80vh;
+    max-height: 80dvh;
+    border-radius: 20px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  }
+  .help-drawer-handle { display: none; }
+  .help-drawer-header { padding-top: 18px; }
+  .help-drawer-body { padding-bottom: 24px; }
+}
+
 /* Big screens - scale with the page behind it (--wide-zoom = width / 1366,
    nuxt.config.ts), so it keeps its laptop size relative to the window.
    Zoom multiplies dvh too, so the height cap divides it back out. */
 @media (min-width: 1367px) {
   .help-drawer {
     zoom: var(--wide-zoom, 1);
-    max-height: calc(85dvh / var(--wide-zoom, 1));
+    max-height: calc(80dvh / var(--wide-zoom, 1));
   }
 }
 
@@ -417,4 +436,10 @@ const blocks = computed((): Block[] => {
 .drawer-leave-to { opacity: 0; }
 .drawer-enter-from .help-drawer,
 .drawer-leave-to .help-drawer { transform: translateY(100%); }
+
+/* The centred dialog fades and lifts in rather than sliding up a full height. */
+@media (min-width: 768px) {
+  .drawer-enter-from .help-drawer,
+  .drawer-leave-to .help-drawer { transform: translateY(16px) scale(0.98); }
+}
 </style>
