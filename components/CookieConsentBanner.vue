@@ -36,8 +36,8 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
   gap: 12px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: #16211c;
-  color: #f2f5f3;
+  background: var(--purple-main500, #231d45);
+  color: #ffffff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
 
@@ -49,7 +49,7 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
 }
 
 .ccb-link {
-  color: #8fe3b8;
+  color: #5fd3cd;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -72,13 +72,13 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
 
 .ccb-btn--ghost {
   background: transparent;
-  color: #f2f5f3;
-  border: 1px solid rgba(242, 245, 243, 0.35);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .ccb-btn--primary {
-  background: #2f9e6b;
-  color: #0b140f;
+  background: var(--brand-alt-aqua, #00a19a);
+  color: #ffffff;
 }
 
 .ccb-slide-enter-active,
