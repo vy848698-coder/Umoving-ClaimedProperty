@@ -36,7 +36,7 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
   gap: 12px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: var(--purple-main500, #231d45);
+  background: linear-gradient(135deg, #241e4c, #14102f 70%);
   color: #ffffff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
