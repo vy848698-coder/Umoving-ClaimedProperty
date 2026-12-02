@@ -25,6 +25,14 @@ export const LANDING_PATH = '/founding-homeowners'
 // signed-in visitor re-arriving at LANDING_PATH from the marketing site
 // lands here (middleware/founding-guest.ts) instead of straight into /claim.
 export const MEMBER_HOME = '/onboarding/member'
+// Where a signed-in user who already has at least one claimed passport lands
+// instead of the generic FLOW_HOME/MEMBER_HOME fallback (client feedback,
+// 2026-12-02: logging back in dropped an existing Founding Homeowner onto the
+// "which property are you claiming" search screen, or the join-umu member
+// hub, instead of the properties they'd already claimed). See
+// redirectAfterAuth() in onboarding/signin.vue and onboarding/welcome.vue,
+// which check for existing passports before falling back to this function.
+export const PASSPORT_LIST_PATH = '/passport/collections'
 
 // Signed-in screens — also the only valid "return here after sign-in" targets.
 const APP_ROUTES: RegExp[] = [

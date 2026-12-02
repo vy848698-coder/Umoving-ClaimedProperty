@@ -1378,10 +1378,43 @@ async function openPaymentStep(passportId: string) {
     await nextTick();
     await mountClaimStripe();
   } catch (e: any) {
+    const serverMessage: string = e?.data?.message || e?.message || "";
+    // A successful payment for this passport already exists (e.g. the user
+    // paid, then navigated away or retried before reaching the next step).
+    // The backend's message is a developer instruction ("call .../activate")
+    // aimed at API callers, not something to show a real user - recover
+    // silently by calling activate ourselves and routing wherever it says
+    // the claim actually needs to go next.
+    if (/successful payment already exists/i.test(serverMessage)) {
+      await recoverAlreadyPaidClaim(passportId);
+      return;
+    }
     paymentError.value =
-      e?.data?.message ||
-      e?.message ||
-      "Could not start payment. Please try again.";
+      serverMessage || "Could not start payment. Please try again.";
+  }
+}
+
+// Resumes a claim whose payment already succeeded but didn't finish
+// activating - routes the user to whichever step the backend says is still
+// outstanding (KYC, the HM Land Registry check, or straight to the passport
+// if everything's already done) instead of showing a technical error.
+async function recoverAlreadyPaidClaim(passportId: string) {
+  paymentError.value = "";
+  try {
+    const { activatePassport } = usePassportClaim();
+    await activatePassport(passportId);
+    await navigateTo(`/passportview/${passportId}`, { replace: true });
+  } catch (e: any) {
+    const msg: string = e?.data?.message || e?.message || "";
+    if (/identity verification|kyc/i.test(msg)) {
+      step.value = "kyc-explainer";
+    } else if (/land registry/i.test(msg)) {
+      claimPassportId.value = passportId;
+      skipToLandRegistry();
+    } else {
+      paymentError.value =
+        "You've already paid for this claim. Please try again in a moment, or contact support if this keeps happening.";
+    }
   }
 }
 

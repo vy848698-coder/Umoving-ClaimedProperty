@@ -545,7 +545,8 @@ import { ref, computed } from "vue";
 import FounderPromo from "~/components/core/FounderPromo.vue";
 import { useAuth, storeTokens } from "~/composables/useAuth";
 import { setSessionFlag } from "~/composables/useSessionFlag";
-import { resolvePostAuthPath } from "~/utils/appFlow";
+import { resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
+import { getToken } from "~/composables/useAuthToken";
 
 definePageMeta({
   title: "Sign In | UmovingU",
@@ -606,10 +607,26 @@ const loginLoading = ref(false);
 const redirectAfterAuth = async () => {
   // Existing users go straight to claiming a property (or back to the claim
   // step they were bounced from).
-  const redirectPath = resolvePostAuthPath(
+  let redirectPath = resolvePostAuthPath(
     localStorage.getItem("redirectAfterLogin"),
   );
   localStorage.removeItem("redirectAfterLogin");
+  // A plain fallback (no in-flow step being resumed) for someone who already
+  // has at least one claimed passport should land them on their passport
+  // list, not the "which property are you claiming" search screen or the
+  // join-umu member hub — see PASSPORT_LIST_PATH.
+  if (redirectPath === FLOW_HOME || redirectPath === MEMBER_HOME) {
+    try {
+      const passports = await $fetch<any[]>(`${config.public.apiBase}/passport/my`, {
+        headers: { Authorization: `Bearer ${getToken()}` },
+      });
+      if (Array.isArray(passports) && passports.length > 0) {
+        redirectPath = PASSPORT_LIST_PATH;
+      }
+    } catch {
+      // Non-fatal — fall back to the existing FLOW_HOME/MEMBER_HOME behaviour.
+    }
+  }
   // replace: true — sign-in is a detour, not a page the user should ever land
   // back on by pressing back.
   await navigateTo(redirectPath, { replace: true });
