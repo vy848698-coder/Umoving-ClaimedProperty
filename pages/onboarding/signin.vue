@@ -1,5 +1,21 @@
 ﻿<template>
   <div class="signin-split">
+    <NuxtLink :to="LANDING_PATH" class="signin-home">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      Back to home
+    </NuxtLink>
+
     <!-- ── Left brand panel (light) ── -->
     <aside class="signin-aside">
       <div class="signin-aside-top">
@@ -9,11 +25,13 @@
           /></span>
           <strong>umovingu</strong>
         </div>
-        <p class="signin-tagline">You own the home. Own its story.</p>
+        <div class="signin-aside-intro">
+          <p class="signin-eyebrow signin-eyebrow--marked">Your umovingu</p>
+          <p class="signin-tagline">You own the home. Own its story.</p>
+        </div>
       </div>
 
       <div class="signin-aside-body">
-        <p class="signin-eyebrow signin-eyebrow--marked">Your umovingu</p>
         <h1 class="signin-welcome">
           Make yourself <span class="signin-welcome-accent">at home</span>
         </h1>
@@ -572,7 +590,7 @@ import { ref, computed } from "vue";
 import FounderPromo from "~/components/core/FounderPromo.vue";
 import { useAuth, storeTokens } from "~/composables/useAuth";
 import { setSessionFlag } from "~/composables/useSessionFlag";
-import { resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
+import { LANDING_PATH, resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
 import { getToken } from "~/composables/useAuthToken";
 
 definePageMeta({
@@ -825,6 +843,7 @@ const onPrimary = () => {
 <style scoped>
 /* ── Split-screen layout ── */
 .signin-split {
+  position: relative;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -839,20 +858,50 @@ const onPrimary = () => {
   /* Scale of the side-by-side layout: 1 on a laptop, window width / 1366 above
      it (set below), so a big monitor shows the laptop page, only larger. */
   --signin-zoom: 1;
-  /* Panel padding and the gap under the logo row. The form panel adds up the
-     same amounts, so the two small headings start on one line. Taller windows
-     get more of both. vh is divided by the zoom because it is used inside
-     zoomed blocks. */
+  /* Panel padding. Taller windows get more. vh is divided by the zoom because
+     it is used inside zoomed blocks. */
   --signin-pad: clamp(
-    18px,
-    calc((100vh / var(--signin-zoom) - 607px) * 0.15 + 18px),
-    40px
+    28px,
+    calc((100vh / var(--signin-zoom) - 607px) * 0.1 + 28px),
+    48px
   );
-  --signin-lead: clamp(
-    18px,
-    calc((100vh / var(--signin-zoom) - 607px) * 0.24 + 18px),
-    110px
-  );
+}
+
+/* Back to the Founding Homeowners page. Top right of the page; stacked layouts
+   give it its own row above the logo (see below). */
+.signin-home {
+  position: absolute;
+  z-index: 1;
+  top: calc(20px * var(--signin-zoom));
+  right: calc(40px * var(--signin-zoom));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #231d45;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #dddbe4;
+  border-radius: 10px;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.signin-home:hover {
+  color: #00857f;
+  border-color: #00a19a;
+}
+.signin-home:focus-visible {
+  outline: 2px solid #00a19a;
+  outline-offset: 2px;
+}
+.signin-home svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 /* ── Left brand panel (light) ── */
@@ -925,9 +974,16 @@ const onPrimary = () => {
   letter-spacing: -0.5px;
   color: #231d45;
 }
+/* Top right, across from the logo. */
+.signin-aside-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
 .signin-tagline {
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: #8d89a0;
   text-align: right;
@@ -1046,34 +1102,24 @@ const onPrimary = () => {
 }
 
 /* Side by side: the brand copy fills its panel from the logo's edge to the
-   tagline's edge - the heading on one line, the passports under it, and the
-   two notes next to each other - so no empty strip is left beside the form.
-   Sizes follow the column's own width (cqi). The passports take the height
-   that is left, which keeps the whole panel on one screen, up to 72% of the
-   column: any bigger and they outweigh the form on a large monitor. Only tall
-   windows (a sideways iPad Pro) let them grow past that. */
+   tagline's edge. Every section keeps a clear gap from the next, so on a short
+   window the page scrolls instead of squeezing them together. Sizes follow the
+   column's own width (cqi). */
 @media (min-width: 881px) and (orientation: landscape) {
   .signin-aside {
     padding: calc(var(--signin-pad) * var(--signin-zoom))
       calc(48px * var(--signin-zoom));
   }
   .signin-aside-top {
-    height: 42px;
-    margin-bottom: var(--signin-lead);
+    min-height: 42px;
+    margin-bottom: 44px;
   }
   .signin-aside-body {
     max-width: none;
     container-type: inline-size;
-    /* Sized from the window (less the logo row and the footnote), not from the
-       panel: an error message makes the form taller, and the passports would
-       slide down with it. */
-    flex: none;
-    min-height: calc(
-      100vh / var(--signin-zoom) - 2 * var(--signin-pad) - 42px -
-        var(--signin-lead) - 38px
-    );
   }
   .signin-welcome {
+    margin-top: 0;
     font-size: 9.5cqi;
     white-space: nowrap;
   }
@@ -1081,26 +1127,53 @@ const onPrimary = () => {
     display: inline;
   }
   .signin-welcome-sub {
-    margin-top: 10px;
+    margin-top: 16px;
     max-width: none;
     font-size: clamp(14.5px, 2.6cqi, 17px);
   }
+  /* Takes any spare height on a tall window, split above and below. */
   .signin-passports {
-    max-width: min(
-      max(72%, min(100%, 100vh / var(--signin-zoom) - 437px)),
-      max(300px, calc((100vh / var(--signin-zoom) - 420px) * 2))
-    );
+    max-width: 72%;
     margin: auto;
-    padding-top: 12px;
+    padding: 40px 0;
+  }
+  .signin-passports figcaption {
+    margin-top: 18px;
+  }
+  .signin-split .signin-extras {
+    margin-top: 0;
+    padding-top: 32px;
   }
   .signin-split .signin-aside-foot {
-    margin-top: 10px;
+    margin-top: 36px;
   }
+
+  /* The form sits on a white card, centred in the first screen. The offset is
+     worked out from the window, not the panel, so the card stays in view when
+     the left side scrolls and does not jump when an error message appears. */
   .signin-split .signin-main {
     padding: calc(
-        (var(--signin-pad) + 42px + var(--signin-lead)) * var(--signin-zoom)
+        max(76px, (100vh / var(--signin-zoom) - 541px) / 2) * var(--signin-zoom)
       )
-      calc(40px * var(--signin-zoom)) calc(18px * var(--signin-zoom));
+      calc(40px * var(--signin-zoom)) calc(28px * var(--signin-zoom));
+  }
+  .signin-split .signin-main-inner {
+    max-width: 468px;
+    padding: 34px 36px 30px;
+    background: #fff;
+    border: 1px solid #e9e7ee;
+    border-radius: 20px;
+    box-shadow:
+      0 1px 2px rgba(35, 29, 69, 0.04),
+      0 18px 44px rgba(35, 29, 69, 0.07);
+  }
+  .signin-main .signin-form-title {
+    font-size: 33px;
+  }
+  .signin-main .signin-footer {
+    margin-top: 24px;
+    padding: 22px 0 0;
+    border-top-color: #eceaf1;
   }
 }
 /* The two notes share a row wherever there is width for it. */
@@ -1127,7 +1200,7 @@ const onPrimary = () => {
 @container (max-width: 539px) {
   .signin-extras {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 24px;
   }
 }
 
@@ -1671,6 +1744,12 @@ const onPrimary = () => {
   .signin-split {
     --signin-zoom: var(--wide-zoom, 1);
   }
+  /* Offsets are scaled by the zoom itself here. */
+  .signin-home {
+    top: 20px;
+    right: 40px;
+    zoom: var(--signin-zoom);
+  }
   .signin-aside-top,
   .signin-aside-body,
   .signin-aside-foot,
@@ -1701,7 +1780,15 @@ const onPrimary = () => {
     grid-template-columns: 1fr;
     /* Brand band sized to its content, form panel takes the rest of the
        viewport so short states still paint to the bottom edge. */
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
+    /* Shows behind the Back to home row - the brand panel's top colour. */
+    background: #f7f7f4;
+  }
+  .signin-home {
+    position: static;
+    justify-self: end;
+    min-height: 44px;
+    margin: 14px 20px 0;
   }
   .signin-aside {
     padding: 28px 28px 32px;
@@ -1753,6 +1840,10 @@ const onPrimary = () => {
   .signin-split {
     --signin-tab: 1;
   }
+  .signin-home {
+    margin: 20px 48px 0;
+    zoom: var(--signin-tab);
+  }
   .signin-aside {
     padding: calc(28px * var(--signin-tab)) calc(48px * var(--signin-tab))
       calc(22px * var(--signin-tab));
@@ -1765,7 +1856,7 @@ const onPrimary = () => {
     zoom: var(--signin-tab);
   }
   .signin-aside-top {
-    margin-bottom: 18px;
+    margin-bottom: 28px;
   }
   .signin-aside-body {
     display: grid;
@@ -1790,6 +1881,8 @@ const onPrimary = () => {
   }
   .signin-extras {
     grid-column: 1 / -1;
+    margin-top: 20px;
+    padding-top: 18px;
   }
   .signin-aside-foot {
     margin-top: 14px;
@@ -1936,6 +2029,12 @@ const onPrimary = () => {
   }
   .signin-main {
     padding: 22px 16px 36px;
+  }
+  .signin-eyebrow--marked {
+    gap: 8px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    white-space: nowrap;
   }
   .signin-welcome {
     font-size: 24px;
