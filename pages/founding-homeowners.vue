@@ -2,11 +2,19 @@
   <div class="fhp-root">
     <LandingNav />
 
-    <!-- Redesign in progress (client sample, 2026-12-03): navbar, footer and
-         hero are in; the sections below the hero come next. The footer is
+    <!-- Redesign in progress (client sample, 2026-12-03): navbar, footer,
+         hero and trust section are in; the rest comes next. The footer is
          AppFooter, mounted in app.vue. -->
     <main class="fhp-main">
       <LandingHero />
+      <LandingTicker label="Founding Homeowners campaign" :items="campaign" :seconds="26" />
+      <LandingTrust />
+      <LandingTicker
+        label="Industry collaboration and verification"
+        :items="credibility"
+        :seconds="38"
+        slim
+      />
     </main>
   </div>
 </template>
@@ -14,6 +22,8 @@
 <script setup lang="ts">
 import LandingHero from "~/components/landing/LandingHero.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
+import LandingTicker from "~/components/landing/LandingTicker.vue";
+import LandingTrust from "~/components/landing/LandingTrust.vue";
 import { stashOnboardingAction } from "~/utils/appFlow";
 
 definePageMeta({
@@ -25,6 +35,18 @@ definePageMeta({
   // straight into a form (2026-09-29 — see middleware/founding-guest.ts).
   middleware: "founding-guest",
 });
+
+const campaign = [
+  { title: "1,000,000", text: "Founding places", sub: "Once they’re gone, they’re gone" },
+  { title: "One home.", text: "One evolving", sub: "property record" },
+  { title: "Your control.", text: "Choose what you", sub: "want to share" },
+];
+const credibility = [
+  { text: "Industry collaboration for a more connected property market." },
+  { text: "Helping shape the future of home buying and selling." },
+  { text: "Registered ownership checked against official records." },
+  { text: "Identity and ownership checked separately." },
+];
 
 // The marketing site links here with ?action=claim-property or
 // ?action=join-umu (client request, 2026-09-29) — stashed now so it
