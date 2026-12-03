@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="signin-split">
-    <NuxtLink :to="LANDING_PATH" class="signin-home">
+    <button type="button" class="signin-back" @click="goBack">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -13,8 +13,8 @@
         <line x1="19" y1="12" x2="5" y2="12" />
         <polyline points="12 19 5 12 12 5" />
       </svg>
-      Back to home
-    </NuxtLink>
+      Back
+    </button>
 
     <!-- ── Left brand panel (light) ── -->
     <aside class="signin-aside">
@@ -589,8 +589,9 @@
 import { ref, computed } from "vue";
 import FounderPromo from "~/components/core/FounderPromo.vue";
 import { useAuth, storeTokens } from "~/composables/useAuth";
+import { useAuthBack } from "~/composables/useAuthBack";
 import { setSessionFlag } from "~/composables/useSessionFlag";
-import { LANDING_PATH, resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
+import { resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
 import { getToken } from "~/composables/useAuthToken";
 
 definePageMeta({
@@ -605,6 +606,13 @@ const route = useRoute();
 // ── Form copy depending on step
 type ResetStep = "idle" | "email" | "sent" | "otp" | "newPassword" | "success";
 const resetStep = ref<ResetStep>("idle");
+
+// Part-way through a password reset, Back returns to the sign-in form.
+const leavePage = useAuthBack();
+const goBack = () => {
+  if (resetStep.value !== "idle") resetStep.value = "idle";
+  else leavePage();
+};
 
 // Heading shown above the form (right panel)
 const formTitle = computed(() => {
@@ -873,9 +881,8 @@ const onPrimary = () => {
   );
 }
 
-/* Back to the Founding Homeowners page. Top right of the page, level with the
-   logo; stacked layouts give it its own row above the logo (see below). */
-.signin-home {
+/* Top right of the page, level with the logo, in every layout. */
+.signin-back {
   position: absolute;
   z-index: 1;
   top: var(--signin-pad);
@@ -885,10 +892,11 @@ const onPrimary = () => {
   gap: 9px;
   min-height: 42px;
   padding: 0 18px 0 15px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   color: #231d45;
-  text-decoration: none;
+  cursor: pointer;
   background: #fff;
   border: 1px solid #e3e1ea;
   border-radius: 12px;
@@ -898,7 +906,7 @@ const onPrimary = () => {
     background 0.18s,
     border-color 0.18s;
 }
-.signin-home svg {
+.signin-back svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -907,16 +915,16 @@ const onPrimary = () => {
     color 0.18s,
     transform 0.18s;
 }
-.signin-home:hover {
+.signin-back:hover {
   color: #fff;
   background: #00857f;
   border-color: #00857f;
 }
-.signin-home:hover svg {
+.signin-back:hover svg {
   color: #fff;
   transform: translateX(-3px);
 }
-.signin-home:focus-visible {
+.signin-back:focus-visible {
   outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
@@ -1724,6 +1732,11 @@ const onPrimary = () => {
    wide and the tagline had no room beside the logo, so it ran into it. */
 @media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
   .signin-tagline {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 881px) and (max-width: 989px) and (orientation: landscape) {
+  .signin-tagline {
     display: none;
   }
 }
@@ -1736,7 +1749,7 @@ const onPrimary = () => {
     --signin-zoom: var(--wide-zoom, 1);
   }
   /* Offsets are scaled by the zoom itself here. */
-  .signin-home {
+  .signin-back {
     zoom: var(--signin-zoom);
   }
   .signin-aside-top,
@@ -1769,15 +1782,28 @@ const onPrimary = () => {
     grid-template-columns: 1fr;
     /* Brand band sized to its content, form panel takes the rest of the
        viewport so short states still paint to the bottom edge. */
-    grid-template-rows: auto auto 1fr;
-    /* Shows behind the Back to home row - the brand panel's top colour. */
-    background: #f7f7f4;
+    grid-template-rows: auto 1fr;
   }
-  .signin-home {
-    position: static;
-    justify-self: end;
-    min-height: 44px;
-    margin: 14px 20px 0;
+  /* Across from the logo, on the same right edge as the content column. */
+  .signin-back {
+    top: 18px;
+    right: max(20px, calc((100% - 460px) / 2));
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 13px 0 10px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .signin-back svg {
+    width: 15px;
+    height: 15px;
+  }
+  /* Thumb-sized hit area without changing how it looks. */
+  .signin-back::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
   }
   .signin-aside {
     padding: 28px 28px 32px;
@@ -1829,8 +1855,9 @@ const onPrimary = () => {
   .signin-split {
     --signin-tab: 1;
   }
-  .signin-home {
-    margin: 20px 48px 0;
+  .signin-back {
+    top: 30px;
+    right: 48px;
     zoom: var(--signin-tab);
   }
   .signin-aside {
@@ -1844,8 +1871,14 @@ const onPrimary = () => {
     max-width: none;
     zoom: var(--signin-tab);
   }
+  /* Leaves room for the Back button; the tagline drops under the logo when
+     the row runs out of width. */
   .signin-aside-top {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 14px 32px;
     margin-bottom: 28px;
+    padding-right: 110px;
   }
   .signin-aside-body {
     display: grid;
@@ -1920,8 +1953,12 @@ const onPrimary = () => {
   .signin-aside {
     padding: 20px 20px 22px;
   }
+  /* Tagline on its own line under the logo. */
   .signin-aside-top {
-    margin-bottom: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
   }
   .signin-logo {
     gap: 10px;
@@ -1934,7 +1971,7 @@ const onPrimary = () => {
     font-size: 20px;
   }
   .signin-tagline {
-    display: none;
+    font-size: 14px;
   }
 
   .signin-eyebrow {
@@ -2019,10 +2056,9 @@ const onPrimary = () => {
   .signin-main {
     padding: 22px 16px 36px;
   }
-  .signin-aside-intro .signin-eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 1px;
-    white-space: nowrap;
+  .signin-back {
+    top: 14px;
+    right: 16px;
   }
   .signin-welcome {
     font-size: 24px;

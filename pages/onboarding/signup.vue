@@ -1,12 +1,12 @@
 <template>
   <div class="signup-split">
-    <NuxtLink :to="LANDING_PATH" class="signup-home">
+    <button type="button" class="signup-back" @click="goBack">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="19" y1="12" x2="5" y2="12" />
         <polyline points="12 19 5 12 12 5" />
       </svg>
-      Back to home
-    </NuxtLink>
+      Back
+    </button>
 
     <!-- ── Left brand panel (light) ── -->
     <aside class="signup-aside">
@@ -219,9 +219,9 @@
 <script setup lang="ts">
 import { ref, reactive, onMounted, nextTick } from 'vue'
 import { useAuth } from '~/composables/useAuth'
+import { useAuthBack } from '~/composables/useAuthBack'
 import { useSession } from '~/composables/useSession'
 import { toTitleCase } from '~/utils/form-helpres'
-import { LANDING_PATH } from '~/utils/appFlow'
 import FounderPromo from '~/components/core/FounderPromo.vue'
 import PhoneInput from '~/components/form/PhoneInput.vue'
 import PropertySearchInput from '~/components/property/PropertySearchInput.vue'
@@ -235,6 +235,7 @@ definePageMeta({
 
 const config = useRuntimeConfig()
 const { requestOtp } = useAuth()
+const goBack = useAuthBack()
 const { email, setPendingSignup } = useSession()
 
 const form = reactive({
@@ -437,9 +438,8 @@ const handleSubmit = async () => {
   );
 }
 
-/* Back to the Founding Homeowners page. Top right of the page, level with the
-   logo; stacked layouts give it its own row above the logo (see below). */
-.signup-home {
+/* Top right of the page, level with the logo, in every layout. */
+.signup-back {
   position: absolute;
   z-index: 1;
   top: var(--signup-pad);
@@ -449,10 +449,11 @@ const handleSubmit = async () => {
   gap: 9px;
   min-height: 42px;
   padding: 0 18px 0 15px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 700;
   color: #231d45;
-  text-decoration: none;
+  cursor: pointer;
   background: #fff;
   border: 1px solid #e3e1ea;
   border-radius: 12px;
@@ -462,7 +463,7 @@ const handleSubmit = async () => {
     background 0.18s,
     border-color 0.18s;
 }
-.signup-home svg {
+.signup-back svg {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
@@ -471,16 +472,16 @@ const handleSubmit = async () => {
     color 0.18s,
     transform 0.18s;
 }
-.signup-home:hover {
+.signup-back:hover {
   color: #fff;
   background: #00857f;
   border-color: #00857f;
 }
-.signup-home:hover svg {
+.signup-back:hover svg {
   color: #fff;
   transform: translateX(-3px);
 }
-.signup-home:focus-visible {
+.signup-back:focus-visible {
   outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
@@ -1133,6 +1134,11 @@ const handleSubmit = async () => {
    wide and the tagline had no room beside the logo, so it ran into it. */
 @media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
   .signup-tagline {
+    font-size: 12.5px;
+  }
+}
+@media (min-width: 881px) and (max-width: 989px) and (orientation: landscape) {
+  .signup-tagline {
     display: none;
   }
 }
@@ -1145,7 +1151,7 @@ const handleSubmit = async () => {
     --signup-zoom: var(--wide-zoom, 1);
   }
   /* Offsets are scaled by the zoom itself here. */
-  .signup-home {
+  .signup-back {
     zoom: var(--signup-zoom);
   }
   .signup-aside-top,
@@ -1180,15 +1186,28 @@ const handleSubmit = async () => {
     grid-template-columns: 1fr;
     /* Brand band sized to its content, form panel takes the rest of the
        viewport so short states still paint to the bottom edge. */
-    grid-template-rows: auto auto 1fr;
-    /* Shows behind the Back to home row - the brand panel's top colour. */
-    background: #f7f7f4;
+    grid-template-rows: auto 1fr;
   }
-  .signup-home {
-    position: static;
-    justify-self: end;
-    min-height: 44px;
-    margin: 14px 20px 0;
+  /* Across from the logo, on the same right edge as the content column. */
+  .signup-back {
+    top: 18px;
+    right: max(20px, calc((100% - 460px) / 2));
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 13px 0 10px;
+    font-size: 13.5px;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .signup-back svg {
+    width: 15px;
+    height: 15px;
+  }
+  /* Thumb-sized hit area without changing how it looks. */
+  .signup-back::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
   }
   .signup-aside {
     padding: 28px 28px 32px;
@@ -1239,8 +1258,9 @@ const handleSubmit = async () => {
   .signup-split {
     --signup-tab: 1;
   }
-  .signup-home {
-    margin: 20px 48px 0;
+  .signup-back {
+    top: 30px;
+    right: 48px;
     zoom: var(--signup-tab);
   }
   .signup-aside {
@@ -1254,8 +1274,14 @@ const handleSubmit = async () => {
     max-width: none;
     zoom: var(--signup-tab);
   }
+  /* Leaves room for the Back button; the tagline drops under the logo when
+     the row runs out of width. */
   .signup-aside-top {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 14px 32px;
     margin-bottom: 28px;
+    padding-right: 110px;
   }
   .signup-aside-body {
     display: grid;
@@ -1330,8 +1356,12 @@ const handleSubmit = async () => {
   .signup-aside {
     padding: 20px 20px 22px;
   }
+  /* Tagline on its own line under the logo. */
   .signup-aside-top {
-    margin-bottom: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
   }
   .signup-logo {
     gap: 10px;
@@ -1344,7 +1374,7 @@ const handleSubmit = async () => {
     font-size: 20px;
   }
   .signup-tagline {
-    display: none;
+    font-size: 14px;
   }
 
   .signup-eyebrow {
@@ -1438,10 +1468,9 @@ const handleSubmit = async () => {
   .signup-main {
     padding: 22px 16px 36px;
   }
-  .signup-aside-intro .signup-eyebrow {
-    font-size: 10.5px;
-    letter-spacing: 1px;
-    text-wrap: balance;
+  .signup-back {
+    top: 14px;
+    right: 16px;
   }
   .signup-welcome {
     font-size: 24px;
