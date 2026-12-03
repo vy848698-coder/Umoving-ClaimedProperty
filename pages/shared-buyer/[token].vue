@@ -282,7 +282,7 @@ function normaliseSof(raw: any): { label: string; amount: number }[] {
 <style scoped>
 .sb-page {
   min-height: 100vh;
-  background: #fafafa;
+  background: #f3f2ef;
   padding: 16px;
   max-width: 480px;
   margin: 0 auto;

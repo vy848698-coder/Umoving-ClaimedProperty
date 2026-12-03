@@ -1636,7 +1636,7 @@ const handleContinue = () => {
 .tk-root {
   min-height: 100dvh;
   color: #231d45;
-  background: #f7f6f3;
+  background: #f3f2ef;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
     'Segoe UI', Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -1659,7 +1659,7 @@ const handleContinue = () => {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 246, 243, 0.9);
+  background: rgba(243, 242, 239, 0.9);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(35, 29, 69, 0.07);
 }

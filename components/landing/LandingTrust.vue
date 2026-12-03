@@ -209,7 +209,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .tr {
   overflow-x: clip;
-  background: #f8faf9;
+  background: #f3f2ef;
 }
 .tr-inner {
   width: min(1180px, calc(100% - 48px));

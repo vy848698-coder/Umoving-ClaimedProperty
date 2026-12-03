@@ -71,7 +71,7 @@ definePageMeta({
 .jn-root {
   min-height: 100dvh;
   color: #231d45;
-  background: #fefcfa;
+  background: #f3f2ef;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -85,7 +85,7 @@ definePageMeta({
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(254, 252, 250, 0.88);
+  background: rgba(243, 242, 239, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(35, 29, 69, 0.07);
 }

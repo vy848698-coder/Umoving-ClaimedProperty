@@ -345,7 +345,7 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.vlt-page { min-height: 100vh; background: #fafafa; padding: 16px 16px 32px; }
+.vlt-page { min-height: 100vh; background: #f3f2ef; padding: 16px 16px 32px; }
 .vlt-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .vlt-back { display: flex; align-items: center; gap: 4px; background: none; border: none; color: #00a19a; font-weight: 600; font-size: 0.9375rem; cursor: pointer; padding: 0; }
 .vlt-back svg { width: 20px; height: 20px; }

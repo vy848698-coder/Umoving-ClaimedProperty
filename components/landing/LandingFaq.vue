@@ -60,7 +60,7 @@ const questions = [
 
 <style scoped>
 .lq {
-  background: #f8faf9;
+  background: #f3f2ef;
   /* Keeps the first line clear of the navbar. */
   scroll-margin-top: 40px;
 }

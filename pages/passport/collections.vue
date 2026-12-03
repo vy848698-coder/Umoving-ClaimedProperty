@@ -62,7 +62,6 @@
 
           <!-- Passport visual -->
           <div class="ppw-visual" aria-hidden="true">
-            <span class="ppw-dots" />
             <div class="ppw-visual-glow" />
             <article class="ppw-book">
               <PassportCard
@@ -974,8 +973,8 @@ const executeDelete = async () => {
   --ink: #231d45;
   --ink-soft: #5a5570;
   --ink-faint: #8b8799;
-  --line: #e7e2d6;
-  --bg: #f2efe6;
+  --line: #e5e3df;
+  --bg: #f3f2ef;
   --card: #ffffff;
 
   min-height: 100dvh;
@@ -999,7 +998,7 @@ const executeDelete = async () => {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(242, 239, 230, 0.86);
+  background: rgba(243, 242, 239, 0.86);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(35, 29, 69, 0.07);
 }
@@ -1302,19 +1301,6 @@ const executeDelete = async () => {
   z-index: 0;
 }
 
-/* Decorative dot grid (top-left of the visual) */
-.ppw-dots {
-  position: absolute;
-  top: 8px;
-  left: 4px;
-  width: 64px;
-  height: 36px;
-  z-index: 0;
-  background-image: radial-gradient(rgba(35, 29, 69, 0.16) 2px, transparent 2px);
-  background-size: 13px 13px;
-  opacity: 0.7;
-}
-
 .ppw-book {
   position: relative;
   z-index: 1;
@@ -1525,8 +1511,6 @@ const executeDelete = async () => {
 
 /* ── Library body ─────────────────────────────────────────────────── */
 .ppw-body {
-  background: #ece8dd;
-  border-top: 1px solid var(--line);
   padding: 40px 0 56px;
 }
 

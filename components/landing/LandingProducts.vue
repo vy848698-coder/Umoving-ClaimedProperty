@@ -228,7 +228,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .lp {
   overflow-x: clip;
-  background: radial-gradient(ellipse at 50% 66%, #cce8e2 0%, #edf5f1 39%, transparent 71%) #f8faf9;
+  background: radial-gradient(ellipse at 50% 66%, #cce8e2 0%, #edf5f1 39%, transparent 71%) #f3f2ef;
   /* Keeps the first line clear of the navbar. */
   scroll-margin-top: 40px;
 }

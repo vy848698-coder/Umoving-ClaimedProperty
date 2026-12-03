@@ -112,7 +112,7 @@ onMounted(async () => {
 <style scoped>
 .st-page {
   min-height: 100dvh;
-  background: #fafaf8;
+  background: #f3f2ef;
   color: #0e2840;
   position: relative;
   padding: 14px 0 32px;

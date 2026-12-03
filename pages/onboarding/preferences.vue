@@ -1141,7 +1141,7 @@ onMounted(() => {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #faf9f5;
+  background: #f3f2ef;
   color: var(--text);
   font-family:
     'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
@@ -1341,7 +1341,7 @@ onMounted(() => {
 .pf-main {
   flex: 1;
   min-width: 0;
-  background: #faf9f5;
+  background: #f3f2ef;
   padding: 40px 48px 64px;
 }
 .pf-main-inner {

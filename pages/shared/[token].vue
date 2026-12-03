@@ -157,7 +157,7 @@ function formatPrice(price: number) {
 
 <style scoped>
 .shared-page {
-  background: #f2f6f6;
+  background: #f3f2ef;
   padding-bottom: 40px;
 }
 

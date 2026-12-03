@@ -56,7 +56,7 @@ import { scrollToSection } from '~/utils/landingSections'
 
 <style scoped>
 .lh {
-  background: linear-gradient(180deg, #f8faf9 0%, #eef7f5 100%);
+  background: #f3f2ef;
 }
 .lh-inner {
   width: min(1180px, calc(100% - 48px));

@@ -201,7 +201,7 @@ function runConfetti() {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background-color: #faf9f5;
+  background-color: #f3f2ef;
 }
 
 .wl-hero {

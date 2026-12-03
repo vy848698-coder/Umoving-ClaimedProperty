@@ -73,7 +73,7 @@ stashOnboardingAction(route.query.action as string | undefined);
   display: flex;
   flex-direction: column;
   color: #231d45;
-  background: #f8faf9;
+  background: #f3f2ef;
   font-family:
     "Plus Jakarta Sans",
     -apple-system,

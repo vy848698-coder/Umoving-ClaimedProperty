@@ -92,7 +92,7 @@ onMounted(async () => {
 <style scoped>
 .vlt-page {
   min-height: 100vh;
-  background: #fafafa;
+  background: #f3f2ef;
   padding: 16px 16px 32px;
 }
 .vlt-header {
