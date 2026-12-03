@@ -566,7 +566,6 @@ function select(id?: string, moveFocus = false) {
   max-height: 190px;
   object-fit: contain;
   transform: scale(0.8);
-  will-change: transform;
   transition: transform 0.24s ease-out;
 }
 /* The picture grows in as the card opens. */
