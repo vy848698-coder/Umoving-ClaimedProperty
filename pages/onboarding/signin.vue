@@ -895,14 +895,13 @@ const onPrimary = () => {
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  color: #231d45;
+  color: #fff;
   cursor: pointer;
-  background: #fff;
-  border: 1px solid #e3e1ea;
+  background: #00a19a;
+  border: 1px solid #00a19a;
   border-radius: 12px;
   box-shadow: 0 4px 14px rgba(35, 29, 69, 0.07);
   transition:
-    color 0.18s,
     background 0.18s,
     border-color 0.18s;
 }
@@ -910,18 +909,13 @@ const onPrimary = () => {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
-  color: #00a19a;
-  transition:
-    color 0.18s,
-    transform 0.18s;
+  transition: transform 0.18s;
 }
 .signin-back:hover {
-  color: #fff;
   background: #00857f;
   border-color: #00857f;
 }
 .signin-back:hover svg {
-  color: #fff;
   transform: translateX(-3px);
 }
 .signin-back:focus-visible {
