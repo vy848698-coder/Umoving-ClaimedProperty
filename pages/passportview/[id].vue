@@ -768,6 +768,7 @@
     <OnboardingTour
       ref="passportTourRef"
       :steps="passportTourSteps"
+      :auto-start="tourAutoStart"
       storage-key="umu_tour_passportview_v1"
     />
 
@@ -890,9 +891,20 @@ const showPropertiesModal = ref(false)
 
 // Founding Homeowner congrats popup, for a claim that just completed and
 // redirected here - see useFounderCelebration.
-const { takePending: takePendingFounderCelebration } = useFounderCelebration()
+const { takePending: takePendingFounderCelebration, peekPending: peekPendingFounderCelebration } = useFounderCelebration()
 const founderCelebration = ref(null)
 const showFounderModal = ref(false)
+
+// The onboarding tour auto-starts 350ms after OnboardingTour itself mounts
+// (well before this page's own onMounted runs, let alone the 1500ms-delayed
+// Founding Homeowner popup) - so without this, the tour was already running
+// underneath/on top of that popup (client report, 2026-12-03). Checked
+// synchronously here, not inside onMounted, specifically so it's known
+// before OnboardingTour's own onMounted evaluates its autoStart prop.
+const tourAutoStart = ref(true)
+if (import.meta.client) {
+  tourAutoStart.value = !peekPendingFounderCelebration(String(route.params.id))
+}
 
 const passportAddress = ref({ line1: '', line2: '' })
 const passportTown = ref('')
@@ -945,6 +957,18 @@ function matchStrokeColor(score) {
   if (score >= 55) return '#4CBFB4'
   return '#7FD0CB'
 }
+
+// Resumes the tour (held back by tourAutoStart above) the moment the
+// Founding Homeowner popup closes, rather than racing it. Only if the
+// tour genuinely hasn't been seen yet - start() itself doesn't check
+// that (only the component's own auto-start path does), so a returning
+// user who already dismissed the tour on an earlier passport doesn't get
+// it forced back on them just because this one popped the celebration.
+watch(showFounderModal, (now, was) => {
+  if (was && !now && !tourAutoStart.value && !passportTourRef.value?.hasSeen?.()) {
+    nextTick(() => passportTourRef.value?.start?.())
+  }
+})
 
 onMounted(async () => {
   // A just-completed claim redirected here with a pending celebration -

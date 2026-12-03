@@ -118,24 +118,24 @@
                    "Not verified yet" read as though the check had passed —
                    only the badge's background changed between the two, and
                    those two greens are all but identical. -->
-              <div class="pi-verify-badge" :class="{ done: profile?.isVerified }">
+              <div class="pi-verify-badge" :class="{ done: isIdentityVerified }">
                 <Icon
-                  :name="profile?.isVerified ? 'heroicons:shield-check-solid' : 'heroicons:shield-exclamation'"
+                  :name="isIdentityVerified ? 'heroicons:shield-check-solid' : 'heroicons:shield-exclamation'"
                   class="pi-verify-badge-ic"
                 />
               </div>
               <div class="pi-verify-title">
-                {{ profile?.isVerified ? 'Verified' : 'Not verified yet' }}
+                {{ isIdentityVerified ? 'Verified' : 'Not verified yet' }}
               </div>
               <p class="pi-verify-sub">
-                {{ profile?.isVerified
-                  ? 'Your identity has been verified by Onfido.'
+                {{ isIdentityVerified
+                  ? 'Your identity has been verified by Persona.'
                   : 'Available when you claim a property - identity verification happens as part of that process.' }}
               </p>
               <!-- Real link into the actual KYC flow (which only runs in the
                    context of claiming a property - client confirmed,
                    2026-09-30), not a dead disabled button. -->
-              <NuxtLink v-if="!profile?.isVerified" to="/claim" class="pi-verify-btn">
+              <NuxtLink v-if="!isIdentityVerified" to="/claim" class="pi-verify-btn">
                 Claim a property
                 <Icon name="heroicons:arrow-right" class="pi-verify-btn-ic" />
               </NuxtLink>
@@ -359,7 +359,26 @@ const {
 } = useProfile()
 const { showToast } = useAppToast()
 
-onMounted(fetchProfile)
+// profile.isVerified is NOT a KYC signal - it's set on email/OTP signup too
+// (see umu-backend's src/common/kyc.ts: "isVerified is overloaded, so any
+// consumer that reads it expecting 'passed KYC' will silently trust an
+// OTP-only user"). This card was doing exactly that, so every signed-up
+// user showed as identity-verified regardless of whether they'd actually
+// been through Persona (client report, 2026-12-03). The real signal is
+// GET /kyc/status's own `status` field.
+const { getKycStatus } = useKyc()
+const kycStatus = ref(null)
+const isIdentityVerified = computed(() => kycStatus.value === 'approved')
+
+onMounted(async () => {
+  fetchProfile()
+  try {
+    const r = await getKycStatus()
+    kycStatus.value = r.status
+  } catch {
+    kycStatus.value = 'not_started'
+  }
+})
 
 const saving = ref(false)
 
@@ -397,9 +416,25 @@ const avatarError = ref('')
 // (client feedback, 2026-09-30).
 const avatarDisplayUrl = computed(() => avatarPreview.value || profile.value?.avatarUrl || '')
 
+// /profile/avatar enforces 5MB server-side (profile.controller.ts's
+// createUploadStorage maxMb: 5). This used to show that rejection as an
+// error AFTER already rendering the oversized file's local FileReader
+// preview and letting "Save picture" be clicked - so a too-large file
+// looked like it had uploaded (the preview changed) right next to the
+// error saying it hadn't (client report, 2026-12-03). Reject it up front
+// instead: no preview, no stage file, nothing to "Save".
+const AVATAR_MAX_BYTES = 5 * 1024 * 1024
+
 const onFileSelected = (e) => {
   const file = e.target.files?.[0]
+  e.target.value = ''
   if (!file) return
+  if (file.size > AVATAR_MAX_BYTES) {
+    avatarFile.value = null
+    avatarPreview.value = ''
+    avatarError.value = 'File too large - please choose an image under 5MB.'
+    return
+  }
   avatarFile.value = file
   avatarError.value = ''
   const reader = new FileReader()
@@ -407,7 +442,6 @@ const onFileSelected = (e) => {
     avatarPreview.value = ev.target.result
   }
   reader.readAsDataURL(file)
-  e.target.value = ''
 }
 
 const saveAvatar = async () => {
@@ -573,7 +607,7 @@ const completionSteps = computed(() => [
   { label: 'Add email address', art: '/build/email.png', done: !!profile.value?.email },
   { label: 'Add phone number', art: '/build/phone.png', done: !!profile.value?.phone },
   { label: 'Add current address', art: '/op-icons/matched-buyers/pin.png', done: !!profile.value?.addresses?.length },
-  { label: 'Verify your identity', art: '/build/shield.png', done: !!profile.value?.isVerified },
+  { label: 'Verify your identity', art: '/build/shield.png', done: isIdentityVerified.value },
 ])
 
 const profileCompletion = computed(() => {

@@ -300,7 +300,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey)
 })
 
-defineExpose({ start, finish, skip })
+defineExpose({ start, finish, skip, hasSeen })
 </script>
 
 <style scoped>
