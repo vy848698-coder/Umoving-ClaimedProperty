@@ -14,7 +14,7 @@
             type="button"
             title="Take a quick tour"
             aria-label="Take a quick tour"
-            @click="passportTourRef?.start?.()"
+            @click="openTour"
           >
             ?
           </button>
@@ -769,9 +769,10 @@
     <OnboardingTour
       ref="passportTourRef"
       :steps="passportTourSteps"
-      :auto-start="tourAutoStart"
-      :ready="!sectionsLoading && steps.length > 0"
+      :ready="!sectionsLoading && steps.length > 0 && !founderPopupDue && !leavingPage"
       storage-key="umu_tour_passportview_v1"
+      @done="showFounderPopup"
+      @skipped="showFounderPopup"
     />
 
   </div>
@@ -904,16 +905,37 @@ const { takePending: takePendingFounderCelebration, peekPending: peekPendingFoun
 const founderCelebration = ref(null)
 const showFounderModal = ref(false)
 
-// The onboarding tour auto-starts 350ms after OnboardingTour itself mounts
-// (well before this page's own onMounted runs, let alone the 1500ms-delayed
-// Founding Homeowner popup) - so without this, the tour was already running
-// underneath/on top of that popup (client report, 2026-12-03). Checked
-// synchronously here, not inside onMounted, specifically so it's known
-// before OnboardingTour's own onMounted evaluates its autoStart prop.
-const tourAutoStart = ref(true)
-if (import.meta.client) {
-  tourAutoStart.value = !peekPendingFounderCelebration(String(route.params.id))
+// The tour and the Founding Homeowner popup must never be open together
+// (client report, 2026-12-03). True from landing here after a claim until the
+// popup has been closed; the tour's auto-start waits for it. Set during setup,
+// not in onMounted, so it's known before OnboardingTour mounts.
+const founderPopupDue = ref(
+  import.meta.client && peekPendingFounderCelebration(String(route.params.id)),
+)
+let founderPopupTimer
+
+function showFounderPopup() {
+  if (founderPopupDue.value) showFounderModal.value = true
 }
+
+// The "?" button. The tour takes over from an open popup; a popup that hasn't
+// appeared yet waits for the tour to end.
+function openTour() {
+  clearTimeout(founderPopupTimer)
+  showFounderModal.value = false
+  passportTourRef.value?.start?.()
+}
+
+watch(showFounderModal, (open) => {
+  if (!open) founderPopupDue.value = false
+})
+
+// "View certificate now" closes the popup while navigating away; without this
+// the tour would start on the page being left.
+const leavingPage = ref(false)
+onBeforeRouteLeave(() => {
+  leavingPage.value = true
+})
 
 const passportAddress = ref({ line1: '', line2: '' })
 const passportTown = ref('')
@@ -967,18 +989,6 @@ function matchStrokeColor(score) {
   return '#7FD0CB'
 }
 
-// Resumes the tour (held back by tourAutoStart above) the moment the
-// Founding Homeowner popup closes, rather than racing it. Only if the
-// tour genuinely hasn't been seen yet - start() itself doesn't check
-// that (only the component's own auto-start path does), so a returning
-// user who already dismissed the tour on an earlier passport doesn't get
-// it forced back on them just because this one popped the celebration.
-watch(showFounderModal, (now, was) => {
-  if (was && !now && !tourAutoStart.value && !passportTourRef.value?.hasSeen?.()) {
-    nextTick(() => passportTourRef.value?.start?.())
-  }
-})
-
 onMounted(async () => {
   // A just-completed claim redirected here with a pending celebration -
   // show it a beat after landing rather than the instant the page mounts,
@@ -986,9 +996,7 @@ onMounted(async () => {
   const pending = takePendingFounderCelebration(String(route.params.id))
   if (pending) {
     founderCelebration.value = pending
-    setTimeout(() => {
-      showFounderModal.value = true
-    }, 1500)
+    founderPopupTimer = setTimeout(showFounderPopup, 1500)
   }
 
   // The landlord hand-off that used to run here has been removed: this app
