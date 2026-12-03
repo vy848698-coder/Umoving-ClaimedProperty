@@ -3,8 +3,8 @@
     <LandingNav />
 
     <!-- Redesign in progress (client sample, 2026-12-03): navbar, footer,
-         hero, trust and founding release are in; the rest comes next. The footer is
-         AppFooter, mounted in app.vue. -->
+         hero, trust, founding release and journey are in; the rest comes next.
+         The footer is AppFooter, mounted in app.vue. -->
     <main class="fhp-main">
       <LandingHero />
       <LandingTicker label="Founding Homeowners campaign" :items="campaign" :seconds="26" />
@@ -16,12 +16,14 @@
         slim
       />
       <LandingRelease />
+      <LandingJourney />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import LandingHero from "~/components/landing/LandingHero.vue";
+import LandingJourney from "~/components/landing/LandingJourney.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
 import LandingRelease from "~/components/landing/LandingRelease.vue";
 import LandingTicker from "~/components/landing/LandingTicker.vue";
