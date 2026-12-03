@@ -43,12 +43,12 @@
         </figure>
 
         <div class="signup-extras">
-          <div class="signup-free">
-            <strong class="signup-free-word">Free</strong>
-            <div>
-              <p class="signup-free-title">One umovingu account</p>
-              <p class="signup-free-text">No payment needed to create your account.</p>
-            </div>
+          <div class="signup-note">
+            <p class="signup-note-title">One account. More possibilities.</p>
+            <p class="signup-note-text">
+              Access your available property tools and continue where you left
+              off.
+            </p>
           </div>
 
           <FounderPromo
@@ -186,7 +186,7 @@
 
           <button type="submit" class="btn-primary btn-primary--futuristic" :disabled="isLoading">
             <span v-if="isLoading" class="spinner" />
-            {{ isLoading ? 'Creating account…' : 'Create account' }}
+            {{ isLoading ? 'Creating account…' : 'Create free account' }}
             <svg v-if="!isLoading" class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
@@ -642,27 +642,14 @@ const handleSubmit = async () => {
   color: #6b6783;
 }
 
-/* Client's "Free" note: the word itself carries the weight. */
-.signup-free {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.signup-free-word {
-  font-size: 36px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #231d45;
-}
-.signup-free-title {
+/* Same two notes as the sign-in panel. */
+.signup-note-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
-  line-height: 1.35;
   color: #00857f;
 }
-.signup-free-text {
+.signup-note-text {
   margin: 3px 0 0;
   font-size: 13.5px;
   font-weight: 500;
@@ -688,9 +675,9 @@ const handleSubmit = async () => {
 @media (min-width: 701px) {
   .signup-extras {
     display: grid;
-    grid-template-columns: 250px 1fr;
+    grid-template-columns: 244px 1fr;
     align-items: center;
-    gap: 24px;
+    gap: 30px;
   }
   .signup-aside .signup-extras .signup-founder-promo {
     margin: 0;
@@ -1382,8 +1369,12 @@ const handleSubmit = async () => {
     margin-inline: -30px;
     font-size: 11.5px;
   }
-  .signup-free-word {
-    font-size: 34px;
+  /* Hidden on phones, as on sign-in, so the form starts higher. */
+  .signup-note {
+    display: none;
+  }
+  .signup-aside .signup-founder-promo {
+    margin-top: 0;
   }
   /* Art beside the copy rather than above it - half the height. */
   .signup-aside .signup-founder-promo {
