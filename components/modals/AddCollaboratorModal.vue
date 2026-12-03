@@ -19,7 +19,9 @@
           <div class="ac-list-head">
             <p class="ac-lede ac-lede--flush">People who have access to this passport.</p>
             <button type="button" class="ac-add-fab" aria-label="Add collaborator" @click="step = 'role'">
-              <span>+</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
             </button>
           </div>
 
@@ -1401,6 +1403,7 @@ function initials(name) {
 .ac-add-fab {
   width: 40px;
   height: 40px;
+  padding: 0;
   flex-shrink: 0;
   border: none;
   border-radius: 50%;
