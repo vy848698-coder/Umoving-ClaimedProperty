@@ -23,7 +23,7 @@
           class="hw-tab"
           :inert="slotOf(card.id) === 0"
           :aria-label="`Show ${card.label} card`"
-          @click="show(card.id, true)"
+          @click="select(card.id, true)"
         >
           <span class="hw-label">{{ card.label }}</span>
           <span class="hw-tab-desc">{{ card.summary }}</span>
@@ -108,15 +108,15 @@
           :class="{ 'is-on': order[0] === card.id }"
           :aria-label="`Show ${card.label} card`"
           :aria-current="order[0] === card.id ? 'true' : undefined"
-          @click="show(card.id)"
+          @click="select(card.id)"
         >
           <!-- The filling bar is also the clock: when it is full, the next
-               card comes up. Pausing it (hover, focus) pauses the deck. -->
-          <span :class="{ 'is-timing': playing && order[0] === card.id }" @animationend="next" />
+               card comes up. Pausing it (keyboard focus) pauses the deck. -->
+          <span :class="{ 'is-timing': playing && order[0] === card.id }" @animationend="show(order[1])" />
         </button>
       </div>
       <div class="hw-ctrls">
-        <button type="button" aria-label="Previous card" @click="previous">
+        <button type="button" aria-label="Previous card" @click="select(order.at(-1))">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 6 9 12 15 18" /></svg>
         </button>
         <button
@@ -129,7 +129,7 @@
             <path :d="playing ? 'M9 6v12M15 6v12' : 'M9 6l9 6-9 6z'" />
           </svg>
         </button>
-        <button type="button" aria-label="Next card" @click="next">
+        <button type="button" aria-label="Next card" @click="select(order[1])">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18" /></svg>
         </button>
       </div>
@@ -278,26 +278,20 @@ function setCardEl(id: string, el: unknown) {
   cardEls[id] = el as HTMLElement | null
 }
 
-// Brings a card to the top; the open one goes to the bottom of the stack.
-function show(id: string, moveFocus = false) {
-  const [open, ...rest] = order.value
-  if (!open || id === open) return
-  leaving.value = open
-  order.value = [id, ...rest.filter((c) => c !== id), open]
-  // The tab that was pressed is now hidden, so keep focus on its card.
-  if (moveFocus) nextTick(() => cardEls[id]?.focus({ preventScroll: true }))
-}
-
-function next() {
-  const id = order.value[1]
-  if (id) show(id)
-}
-
-function previous() {
-  const id = order.value.at(-1)
-  if (!id) return
+// Turns the deck until this card is on top, like a wheel.
+function show(id?: string) {
+  const at = order.value.indexOf(id ?? '')
+  if (at < 1) return
   leaving.value = order.value[0] ?? null
-  order.value = [id, ...order.value.slice(0, -1)]
+  order.value = [...order.value.slice(at), ...order.value.slice(0, at)]
+}
+
+// Choosing a card stops the deck; the play button starts it again.
+function select(id?: string, moveFocus = false) {
+  playing.value = false
+  show(id)
+  // The tab that was pressed is now hidden, so keep focus on its card.
+  if (moveFocus && id) nextTick(() => cardEls[id]?.focus({ preventScroll: true }))
 }
 </script>
 
@@ -355,11 +349,20 @@ function previous() {
     0 22px 32px rgba(20, 58, 60, 0.25);
   transform: translateY(0) scale(1);
 }
-/* Sinks behind the others as it folds. Slow to start, so no gap opens up before
-   the rising card covers it. */
+/* Folds as it drops, then sinks behind the others to its new place. */
 .hw-card.is-leaving:not(.is-active) {
-  transition-duration: var(--speed), 0.95s, 0.95s, 0.95s;
-  transition-timing-function: cubic-bezier(0.65, 0, 0.3, 1), cubic-bezier(0.6, 0, 0.6, 1);
+  transition-duration: var(--speed), 0.667s, 0.667s, 0.667s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.3, 1), cubic-bezier(0.33, 0, 0.67, 1);
+  /* The client's two-part drop; the line above is for browsers without linear(). */
+  transition-timing-function:
+    linear(0.000 0.0%, 0.010 4.6%, 0.036 9.2%, 0.074 13.8%, 0.120 18.4%, 0.170 23.0%, 0.220 27.6%, 0.266 32.2%, 0.304 36.8%, 0.330 41.4%, 0.340 46.0%, 0.429 48.2%, 0.518 50.3%, 0.619 53.0%, 0.716 56.3%, 0.798 60.0%, 0.869 64.9%, 0.924 70.8%, 0.965 78.4%, 0.991 88.1%, 1.000 100.0%),
+    cubic-bezier(0.33, 0, 0.67, 1);
+  animation: hw-sway var(--speed);
+}
+@keyframes hw-sway {
+  46% {
+    translate: -8px 0;
+  }
 }
 
 /* ── Colours ── */
@@ -519,8 +522,11 @@ function previous() {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.75s 0.35s ease-out,
-    transform 0.84s 0.35s ease-out;
+    opacity 0.70s 0.22s cubic-bezier(0.2, 0.3, 0.6, 1),
+    transform 0.70s 0.22s cubic-bezier(0.2, 0.3, 0.6, 1);
+}
+.is-leaving:not(.is-active) .hw-face {
+  transform: translateY(-8px);
 }
 
 .hw-body {
@@ -560,12 +566,13 @@ function previous() {
   max-height: 190px;
   object-fit: contain;
   transform: scale(0.8);
+  will-change: transform;
   transition: transform 0.24s ease-out;
 }
 /* The picture grows in as the card opens. */
 .is-active .hw-art {
   transform: none;
-  transition: transform 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 1.1s 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* This picture's shadow runs off its edge - fade it out. */
 .hw-card--gold .hw-art {
@@ -755,17 +762,11 @@ function previous() {
   transform: none;
 }
 .hw-dot.is-on .is-timing::after {
-  animation: hw-fill 3s linear both;
+  animation: hw-fill 5.9s linear both;
 }
 @keyframes hw-fill {
   from {
     transform: scaleX(0);
-  }
-}
-/* Hold the card while it is being read. */
-@media (hover: hover) {
-  .hw:has(.hw-deck:hover) .is-timing::after {
-    animation-play-state: paused;
   }
 }
 .hw:has(:focus-visible) .is-timing::after {
@@ -923,8 +924,9 @@ function previous() {
   .hw-card * {
     transition: none !important;
   }
+  .hw-card,
   .hw-dot.is-on .is-timing::after {
-    animation: none;
+    animation: none !important;
   }
   .hw-pause {
     display: none !important;
