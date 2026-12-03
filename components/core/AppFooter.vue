@@ -57,7 +57,18 @@ const path = computed(() => {
 // Not on the OAuth callback spinners or the /passport redirect stub (both
 // are gone in a blink), nor the offline fallback - with no network every
 // footer link would fail.
-const HIDDEN: RegExp[] = [/^\/auth\//, /^\/passport$/, /^\/offline$/]
+//
+// Never on sign-in / sign-up either, whatever the sign-in state says: the
+// routing-hint cookie can be gone while the refresh cookie is still valid, so
+// guest.ts lets the page open and auth-refresh.client.ts then signs the user
+// back in underneath it. It would also pop in between a successful sign-in
+// and the redirect.
+const HIDDEN: RegExp[] = [
+  /^\/auth\//,
+  /^\/passport$/,
+  /^\/offline$/,
+  /^\/onboarding\/(signin|signup|verification)$/,
+]
 const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
@@ -113,7 +124,7 @@ const WIDE_ZOOM: RegExp[] = [
   /^\/legal\//,
 ]
 const DESK_ZOOM: RegExp[] = [
-  /^\/onboarding\/(signin|signup|verification|preferences|welcome)$/,
+  /^\/onboarding\/(preferences|welcome)$/,
   /^\/certificate$/,
   /^\/passport\/collections$/,
   /^\/profile\//,
