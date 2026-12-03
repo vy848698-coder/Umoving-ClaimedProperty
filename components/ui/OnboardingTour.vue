@@ -1,29 +1,35 @@
 <template>
   <Teleport to="body">
     <Transition name="tour-fade">
+      <!-- The page holds still while the tour is open; it scrolls itself to
+           each step. -->
       <div
         v-if="visible && currentStep"
         class="tour-root"
-        @click.self="skip"
+        @wheel="onWheel"
+        @touchmove="onTouchMove"
       >
-        <!-- Transparent click-capture (full viewport) -->
-        <div class="tour-overlay" :style="overlayStyle" />
         <!-- Spotlight rect: dims OUTSIDE via inverted box-shadow, leaving the
-             target perfectly visible. Pulsing the ring keeps the card still. -->
-        <div class="tour-spotlight tour-spotlight-pulse" :style="spotlightStyle" />
+             target perfectly visible. -->
+        <div class="tour-spotlight" :style="spotlightStyle" />
 
         <!-- Tip card -->
-        <div class="tour-tip" :style="tipStyle" :class="{ above: tipAbove }">
-          <div class="tour-arrow" :class="{ above: tipAbove }" />
+        <div ref="tipEl" class="tour-tip" :style="tipStyle">
+          <div
+            v-if="placement !== 'over'"
+            class="tour-arrow"
+            :class="{ above: placement === 'above' }"
+            :style="arrowStyle"
+          />
           <div class="tour-content">
             <div class="tour-step-num">
-              <span class="step-text">{{ index + 1 }} of {{ steps.length }}</span>
+              <span class="step-text">{{ position }} of {{ total }}</span>
               <span class="step-dots">
                 <span
-                  v-for="(_, i) in steps"
+                  v-for="i in total"
                   :key="i"
                   class="step-dot"
-                  :class="{ active: i === index }"
+                  :class="{ active: i === position }"
                 />
               </span>
             </div>
@@ -31,11 +37,11 @@
             <div class="tour-body">{{ currentStep.body }}</div>
             <div class="tour-actions">
               <button class="tour-skip" @click="skip">Skip</button>
-              <button v-if="index > 0" class="tour-back" @click="back">
+              <button v-if="position > 1" class="tour-back" @click="back">
                 ← Back
               </button>
               <button class="tour-next" @click="next">
-                {{ index === steps.length - 1 ? 'Got it ✓' : 'Next →' }}
+                {{ position >= total ? 'Got it ✓' : 'Next →' }}
               </button>
             </div>
           </div>
@@ -49,197 +55,246 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
 
 const props = defineProps({
-  /** Array of `{ selector, title, body, padding? }`. */
+  /** Array of `{ selector, title, body, padding? }`, in page order. */
   steps: { type: Array, required: true },
-  /** localStorage key — when set, the tour auto-runs once per browser. */
+  /** localStorage key - when set, the tour auto-runs once per browser. */
   storageKey: { type: String, default: '' },
-  /** Force the tour to start on mount, ignoring storageKey. */
+  /** Start on mount if the tour hasn't been seen yet. */
   autoStart: { type: Boolean, default: true },
+  /** Hold the auto-start until the page's content has loaded. */
+  ready: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['done', 'skipped'])
 
+const GAP = 18 // between the target and the tip
+const EDGE = 10 // between the tip and the screen edge
+const NAV = 72 // room kept clear for the sticky navbar
+const MOVE_MS = 420
+
 const visible = ref(false)
 const index = ref(0)
-const targetRect = ref({ x: 0, y: 0, w: 0, h: 0 })
+const tipEl = ref(null)
+// Where the highlight and the tip are drawn right now, in screen pixels.
+const box = ref({ x: 0, y: 0, w: 0, h: 0, tipX: 0, tipY: 0, tipW: 0, zoom: 1 })
+// Tip sits 'below' or 'above' the target, or 'over' it when neither fits.
+const placement = ref('below')
+// Indexes of the steps whose target is on the page, so "2 of 5" counts only
+// what the user will actually see.
+const available = ref([])
 
 const currentStep = computed(() => props.steps[index.value] ?? null)
-
-// Click-capture only — fully transparent so the spotlight underneath
-// dims everything *except* the target via its inverted box-shadow. A
-// full-screen background here would re-dim the target and defeat the
-// point of having a spotlight.
-const overlayStyle = computed(() => ({
-  position: 'fixed',
-  inset: 0,
-  background: 'transparent',
-  zIndex: 9998,
-}))
+const total = computed(() => available.value.length || props.steps.length)
+const position = computed(() => {
+  const at = available.value.indexOf(index.value)
+  return at >= 0 ? at + 1 : index.value + 1
+})
 
 const spotlightStyle = computed(() => {
-  const r = targetRect.value
+  const b = box.value
   const pad = currentStep.value?.padding ?? 8
   return {
-    position: 'fixed',
-    top: `${r.y - pad}px`,
-    left: `${r.x - pad}px`,
-    width: `${r.w + pad * 2}px`,
-    height: `${r.h + pad * 2}px`,
-    background: 'transparent',
-    borderRadius: '14px',
-    // The 9999px shadow paints the dim over everything outside the target.
-    // The 3px + 22px rings give the active card a clear, glowing focus state.
-    boxShadow:
-      '0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 3px rgba(245, 158, 11, 0.95), 0 0 22px 4px rgba(245, 158, 11, 0.5)',
-    zIndex: 9999,
-    pointerEvents: 'none',
-    transition:
-      'top 0.45s cubic-bezier(.2,.8,.2,1), left 0.45s cubic-bezier(.2,.8,.2,1), width 0.45s cubic-bezier(.2,.8,.2,1), height 0.45s cubic-bezier(.2,.8,.2,1)',
+    top: `${b.y - pad}px`,
+    left: `${b.x - pad}px`,
+    width: `${b.w + pad * 2}px`,
+    height: `${b.h + pad * 2}px`,
   }
 })
 
-const tipAbove = ref(false)
+// Some pages scale up with CSS zoom on big screens. The tip lives on <body>,
+// outside that, so it takes the same zoom - and its own top/left/width get
+// multiplied by it, hence the division.
+const tipStyle = computed(() => {
+  const b = box.value
+  return {
+    top: `${b.tipY / b.zoom}px`,
+    left: `${b.tipX / b.zoom}px`,
+    width: `${b.tipW / b.zoom}px`,
+    zoom: b.zoom,
+  }
+})
 
-// The zoom of the page region the tip points at. Pages scale by either
-// --desk-zoom or --wide-zoom, so read it off the target (or the page shell)
-// itself; the CSS variable is only the fallback for browsers without
-// currentCSSZoom.
-function deskZoom() {
-  if (typeof window === 'undefined') return 1
-  const sel = currentStep.value?.selector
-  const el = (sel && document.querySelector(sel)) || document.querySelector('.hsw-shell')
-  if (el && el.currentCSSZoom > 0) return el.currentCSSZoom
-  const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desk-zoom'))
+const arrowStyle = computed(() => {
+  const b = box.value
+  const x = b.x + b.w / 2 - b.tipX
+  return { left: `${Math.max(24, Math.min(x, b.tipW - 24)) / b.zoom}px` }
+})
+
+function targetOf(step) {
+  const el = step?.selector ? document.querySelector(step.selector) : null
+  // No client rects = hidden (e.g. inside an inactive tab).
+  return el && el.getClientRects().length ? el : null
+}
+
+function refreshAvailable() {
+  const found = props.steps.flatMap((s, i) => (targetOf(s) ? [i] : []))
+  if (found.join() !== available.value.join()) available.value = found
+}
+
+// --desk-zoom is only the fallback for browsers without currentCSSZoom.
+function zoomOf(el) {
+  if (el.currentCSSZoom > 0) return el.currentCSSZoom
+  const z = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--desk-zoom'),
+  )
   return z > 0 ? z : 1
 }
 
-const tipStyle = computed(() => {
-  const r = targetRect.value
-  const vh = typeof window !== 'undefined' ? window.innerHeight : 800
-  const vw = typeof window !== 'undefined' ? window.innerWidth : 400
-  // On big screens the pages scale up with CSS zoom. The tip
-  // lives on <body>, outside that, so it takes the same zoom to match the
-  // page it points at. Everything below is worked out in screen pixels, then
-  // divided by the zoom because the tip's own top/left/width get multiplied.
-  const zoom = deskZoom()
-  const tipHeight = 200 * zoom
-  const tipWidth = Math.min(340 * zoom, vw - 32)
-  const spaceBelow = vh - (r.y + r.h)
-  const showAbove = spaceBelow < tipHeight + 24 && r.y > tipHeight + 24
-  tipAbove.value = showAbove
-  const top = showAbove ? Math.max(20, r.y - tipHeight - 24) : r.y + r.h + 24
-  // Centre horizontally over the target, clamped to the viewport.
-  const idealLeft = r.x + r.w / 2 - tipWidth / 2
-  const left = Math.max(16, Math.min(idealLeft, vw - tipWidth - 16))
+function tipHeight(zoom) {
+  return tipEl.value?.getBoundingClientRect().height || 200 * zoom
+}
+
+function choosePlacement(top, height, tipH) {
+  if (top + height + GAP + tipH + EDGE <= window.innerHeight) return 'below'
+  if (top - GAP - tipH >= EDGE) return 'above'
+  return 'over'
+}
+
+// Where everything belongs for the target's position on screen this instant.
+function layout(el) {
+  const r = el.getBoundingClientRect()
+  const zoom = zoomOf(el)
+  const vw = document.documentElement.clientWidth
+  const tipW = Math.min(340 * zoom, vw - EDGE * 2)
+  const tipH = tipHeight(zoom)
+  const tipY = placement.value === 'above' ? r.top - GAP - tipH : r.bottom + GAP
+  const tipX = r.left + r.width / 2 - tipW / 2
   return {
-    position: 'fixed',
-    top: `${top / zoom}px`,
-    left: `${left / zoom}px`,
-    width: `${tipWidth / zoom}px`,
+    x: r.left,
+    y: r.top,
+    w: r.width,
+    h: r.height,
+    tipX: Math.max(EDGE, Math.min(tipX, vw - tipW - EDGE)),
+    tipY: Math.max(EDGE, Math.min(tipY, window.innerHeight - tipH - EDGE)),
+    tipW,
     zoom,
-    zIndex: 10000,
-    transition:
-      'top 0.45s cubic-bezier(.2,.8,.2,1), left 0.45s cubic-bezier(.2,.8,.2,1)',
   }
-})
+}
 
-let resizeRaf = null
-// Pure measurement — never side-effects scroll. Used by resize/scroll
-// listeners so the spotlight tracks the target without snapping the page.
-function measure() {
-  const sel = currentStep.value?.selector
-  if (!sel) return
-  const el = document.querySelector(sel)
+// Already on screen inside a sticky/fixed bar: scrolling wouldn't move it.
+function isPinned(el, r) {
+  if (r.top < 0 || r.bottom > window.innerHeight) return false
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (['fixed', 'sticky'].includes(getComputedStyle(n).position)) return true
+  }
+  return false
+}
+
+// The scroll position that shows the target and its tip together.
+function scrollGoal(el, r, tipH, zoom) {
+  const nav = NAV * zoom
+  const from = window.scrollY
+  if (isPinned(el, r)) return from
+  const needed = r.height + GAP + tipH
+  const room = window.innerHeight - nav - EDGE
+  if (r.top >= nav && r.top + needed <= window.innerHeight - EDGE) return from
+  const top = nav + Math.max(0, (room - needed) / 2)
+  const max = document.documentElement.scrollHeight - window.innerHeight
+  return Math.max(0, Math.min(from + r.top - top, max))
+}
+
+let frame = 0
+let move = null
+
+// Page scroll, highlight and tip are all driven from this one loop, so they
+// stay locked together, and the highlight keeps hugging its target if the
+// page moves or resizes underneath it.
+function tick(now) {
+  if (!visible.value) return
+  frame = requestAnimationFrame(tick)
+  const el = targetOf(currentStep.value)
   if (!el) return
-  const rect = el.getBoundingClientRect()
-  targetRect.value = {
-    x: rect.left,
-    y: rect.top,
-    w: rect.width,
-    h: rect.height,
+
+  let ease = 1
+  if (move) {
+    const t = Math.min(1, Math.max(0, (now - move.start) / move.ms))
+    ease = 1 - (1 - t) ** 3
+    if (move.scrollTo !== move.scrollFrom) {
+      window.scrollTo({
+        top: move.scrollFrom + (move.scrollTo - move.scrollFrom) * ease,
+        behavior: 'instant',
+      })
+    }
+  }
+
+  const goal = layout(el)
+  if (move) {
+    for (const key of ['x', 'y', 'w', 'h', 'tipX', 'tipY', 'tipW']) {
+      goal[key] = move.from[key] + (goal[key] - move.from[key]) * ease
+    }
+    if (ease === 1) move = null
+  } else {
+    refreshAvailable()
+    // The page shifted (late content, a resize): glide to the side that fits.
+    const side = choosePlacement(goal.y, goal.h, tipHeight(goal.zoom))
+    if (side !== placement.value) {
+      startMove(box.value, window.scrollY)
+      placement.value = side
+      return
+    }
+  }
+  if (Object.keys(goal).some((k) => goal[k] !== box.value[k])) box.value = goal
+}
+
+function startMove(from, scrollTo) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  move = {
+    from: { ...from },
+    scrollFrom: window.scrollY,
+    scrollTo,
+    start: performance.now(),
+    ms: reduced ? 1 : MOVE_MS,
   }
 }
 
-// Returns true if the step at `i` exists in the current DOM (or has no
-// selector — selectorless steps are centered/standalone tips). Skipping
-// missing targets lets a single tour definition cover role/view-variant
-// pages without showing a stuck spotlight when something isn't rendered.
-function stepHasTarget(i) {
-  const s = props.steps[i]
-  if (!s) return false
-  if (!s.selector) return true
-  return !!document.querySelector(s.selector)
+async function showStep(i, opening = false) {
+  index.value = i
+  refreshAvailable()
+  // Let the new text render first, so the tip is measured at its real height.
+  await nextTick()
+  const el = targetOf(currentStep.value)
+  if (!el || !visible.value) return
+  const r = el.getBoundingClientRect()
+  const zoom = zoomOf(el)
+  const tipH = tipHeight(zoom)
+  const scrollTo = scrollGoal(el, r, tipH, zoom)
+  placement.value = choosePlacement(
+    r.top - (scrollTo - window.scrollY),
+    r.height,
+    tipH,
+  )
+  // Opening: start on the target rather than flying in from the corner.
+  if (opening) box.value = layout(el)
+  startMove(box.value, scrollTo)
+  cancelAnimationFrame(frame)
+  frame = requestAnimationFrame(tick)
 }
 
-// Walk `index` forward/back through steps that don't have a visible
-// target on the current page. Returns null if no step is reachable.
-function nextRenderableIndex(start, direction) {
-  let i = start
-  const step = direction
-  while (i >= 0 && i < props.steps.length) {
-    if (stepHasTarget(i)) return i
-    i += step
+// Steps whose target isn't on the page are skipped, so one tour definition
+// can cover role/view variants.
+function nextAvailable(from, direction) {
+  for (let i = from; i >= 0 && i < props.steps.length; i += direction) {
+    if (targetOf(props.steps[i])) return i
   }
   return null
 }
 
-// Step-change measurement — also pulls the target into view if needed.
-// Only called from start/next/back so the user can scroll freely without
-// the tour snapping them back.
-function focusStep() {
-  const sel = currentStep.value?.selector
-  if (!sel) {
-    measure()
-    return
-  }
-  const el = document.querySelector(sel)
-  if (!el) {
-    // No target on this page — auto-advance to the next renderable step.
-    const j = nextRenderableIndex(index.value + 1, 1)
-    if (j !== null) {
-      index.value = j
-      nextTick(focusStep)
-    } else {
-      finish()
-    }
-    return
-  }
-  const rect = el.getBoundingClientRect()
-  if (rect.top < 0 || rect.bottom > window.innerHeight) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    // Re-measure after the smooth scroll settles, then once more to catch
-    // any layout the scroll triggered.
-    setTimeout(measure, 320)
-    setTimeout(measure, 600)
-  } else {
-    measure()
-  }
-}
-
 function start() {
-  // Jump to the first step whose target is on the current page.
-  const j = nextRenderableIndex(0, 1)
-  if (j === null) return
-  index.value = j
+  const i = nextAvailable(0, 1)
+  if (i === null) return
   visible.value = true
-  nextTick(focusStep)
+  showStep(i, true)
 }
 
 function next() {
-  const j = nextRenderableIndex(index.value + 1, 1)
-  if (j === null) {
-    finish()
-    return
-  }
-  index.value = j
-  nextTick(focusStep)
+  const i = nextAvailable(index.value + 1, 1)
+  if (i === null) finish()
+  else showStep(i)
 }
 
 function back() {
-  const j = nextRenderableIndex(index.value - 1, -1)
-  if (j === null) return
-  index.value = j
-  nextTick(focusStep)
+  const i = nextAvailable(index.value - 1, -1)
+  if (i !== null) showStep(i)
 }
 
 function skip() {
@@ -272,31 +327,49 @@ function hasSeen() {
   }
 }
 
-function onResize() {
-  if (resizeRaf) cancelAnimationFrame(resizeRaf)
-  resizeRaf = requestAnimationFrame(measure)
+// Ctrl+wheel and two-finger pinch still zoom the page.
+function onWheel(e) {
+  if (!e.ctrlKey) e.preventDefault()
 }
+function onTouchMove(e) {
+  if (e.touches.length < 2 && e.cancelable) e.preventDefault()
+}
+
+const SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']
 function onKey(e) {
-  if (e.key === 'Escape' && visible.value) skip()
+  if (!visible.value) return
+  if (e.key === 'Escape') skip()
+  else if (SCROLL_KEYS.includes(e.key)) e.preventDefault()
+  // Space still presses the tour's own buttons.
+  else if (e.key === ' ' && !tipEl.value?.contains(e.target)) e.preventDefault()
 }
 
-watch(
-  () => index.value,
-  () => nextTick(focusStep),
-)
+watch(visible, (on) => {
+  if (!on) cancelAnimationFrame(frame)
+})
 
+let autoStartTimer
 onMounted(() => {
-  window.addEventListener('resize', onResize)
-  window.addEventListener('scroll', onResize, true)
   window.addEventListener('keydown', onKey)
   if (props.autoStart && !hasSeen()) {
-    // Defer one tick so target nodes have rendered.
-    setTimeout(start, 350)
+    const stop = watch(
+      () => props.ready,
+      (ready) => {
+        clearTimeout(autoStartTimer)
+        if (!ready) return
+        // Give target nodes a moment to render.
+        autoStartTimer = setTimeout(() => {
+          stop()
+          if (!visible.value && !hasSeen()) start()
+        }, 350)
+      },
+      { immediate: true },
+    )
   }
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', onResize)
-  window.removeEventListener('scroll', onResize, true)
+  clearTimeout(autoStartTimer)
+  cancelAnimationFrame(frame)
   window.removeEventListener('keydown', onKey)
 })
 
@@ -308,13 +381,26 @@ defineExpose({ start, finish, skip, hasSeen })
   position: fixed;
   inset: 0;
   z-index: 9997;
+  touch-action: pinch-zoom;
+}
+
+/* The 9999px shadow softly dims everything outside the target; the thin ring
+   frames it. Deliberately calm: no glow, no pulse. */
+.tour-spotlight {
+  position: fixed;
+  border-radius: 14px;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 9999px rgba(35, 29, 69, 0.32);
 }
 
 .tour-tip {
+  position: fixed;
   background: #fff;
   border-radius: 16px;
   padding: 16px 18px 14px;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35);
+  box-shadow: 0 12px 32px rgba(35, 29, 69, 0.18);
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -437,22 +523,4 @@ defineExpose({ start, finish, skip, hasSeen })
   opacity: 0;
 }
 
-/* Subtle ring pulse on the spotlight — adds a "look here" cue without
-   modifying the dim, so the target image stays rock-still. */
-.tour-spotlight-pulse {
-  animation: tour-spotlightPulse 1.9s ease-in-out infinite;
-}
-@keyframes tour-spotlightPulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 0 rgba(245, 158, 11, 0));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.55));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tour-spotlight-pulse {
-    animation: none;
-  }
-}
 </style>

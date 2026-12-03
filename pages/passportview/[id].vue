@@ -208,6 +208,7 @@
             :key="step.id"
             class="step-card"
             :class="{ 'step-card--done': step.progress >= 100 }"
+            :data-tour-section="step.id"
             @click="navigateToStep(step.id)"
           >
             <div class="step-card-top">
@@ -769,6 +770,7 @@
       ref="passportTourRef"
       :steps="passportTourSteps"
       :auto-start="tourAutoStart"
+      :ready="!sectionsLoading && steps.length > 0"
       storage-key="umu_tour_passportview_v1"
     />
 
@@ -796,36 +798,43 @@ import { useAppToast } from '~/composables/useCustomToast'
 import { useFounderCelebration } from '~/composables/useFounderCelebration'
 import { usePathways } from '~/composables/usePathways'
 import { toSmartTitleCase, toSentenceCase } from '~/utils/titleCase'
+import { sectionTourBody } from '~/utils/passportSectionTourCopy'
 
 // Guided tour — auto-runs once per browser, replays from the "?" button.
 const passportTourRef = ref(null)
-const passportTourSteps = [
+const passportTourSteps = computed(() => [
   {
     selector: '.pp-hero',
     title: 'Your Property Passport',
     body: 'This card shows your address, document count and overall progress at a glance.',
   },
   {
-    selector: '.pp-resume-cta',
-    title: 'Pick up where you left off',
-    body: 'Tap here anytime to jump straight back to the next task waiting for you.',
-  },
-  {
     selector: '.pp-hero-actions',
-    title: 'Share your Passport',
-    body: 'When you\'re ready, share a read-only link to your verified record and choose which documents go with it.',
+    title: 'Collaborators and visibility',
+    body: 'Invite people to help fill this in, and choose whether your Passport is private or public.',
   },
   {
     selector: '.pp-subtabs',
-    title: 'Sections, Street, Buyers',
-    body: 'Three tabs: complete your sections, see how you compare to your street, and review matched buyers.',
+    title: 'Sections, Street, Vault, History',
+    body: 'Four tabs: complete your sections, see who on your street has a Passport, find your documents, and check what has changed.',
   },
   {
     selector: '.view-toggle',
     title: 'List or Map view',
     body: 'Tap the map view for an isometric tour through every section of your Passport.',
   },
-]
+  {
+    selector: '.pp-resume-cta',
+    title: 'Pick up where you left off',
+    body: 'Tap here anytime to jump straight back to the next task waiting for you.',
+  },
+  // Then one step per section this passport actually has.
+  ...steps.value.map((s) => ({
+    selector: `[data-tour-section="${s.id}"]`,
+    title: toSmartTitleCase(s.title),
+    body: sectionTourBody(s),
+  })),
+])
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
 import { usePassportCollaborators } from '~/composables/usePassportCollaborators'
 import { usePassportClaim } from '~/composables/usePassportClaim'
@@ -835,7 +844,7 @@ definePageMeta({
   middleware: 'auth',
 })
 
-const { steps, loadPassport, loadAccess, isOwner } = usePassportRuntime()
+const { steps, loading: sectionsLoading, loadPassport, loadAccess, isOwner } = usePassportRuntime()
 const { activatePassport } = usePassportClaim()
 
 // Sections are seeded by /activate, which the claim flow calls on a
