@@ -13,28 +13,42 @@
       </div>
 
       <div class="signin-aside-body">
-        <h1
-          class="signin-welcome"
-          :class="{ 'signin-welcome--long': heroTitle.length > 14 }"
-        >
-          {{ heroTitle }}
+        <p class="signin-eyebrow signin-eyebrow--marked">Your umovingu</p>
+        <h1 class="signin-welcome">
+          Make yourself <span class="signin-welcome-accent">at home</span>
         </h1>
         <p class="signin-welcome-sub">
-          Good to see you again. Your Property Passport is right where you left
-          it.
+          Your passports, your homes, your property journey. Pick up where you
+          left off.
         </p>
 
-        <img
-          src="/op-icons/passport-covers/seller_tilted_right_on_tile.png"
-          alt="Property Passport"
-          class="signin-passport-illus"
-        />
+        <figure class="signin-passports">
+          <img
+            src="/signin/passport-all.webp"
+            alt="Property, Landlord, Buyer and Tenant Passports"
+            width="1381"
+            height="689"
+          />
+          <figcaption>
+            One home. Many passports. More possibilities coming soon.
+          </figcaption>
+        </figure>
 
-        <FounderPromo
-          title="Join the million and help change home moving."
-          :show-link="false"
-          class="signin-founder-promo"
-        />
+        <div class="signin-extras">
+          <div class="signin-note">
+            <p class="signin-note-title">One account. More possibilities.</p>
+            <p class="signin-note-text">
+              Access your available property tools and continue where you left
+              off.
+            </p>
+          </div>
+
+          <FounderPromo
+            title="Join the million and help change home moving."
+            :show-link="false"
+            class="signin-founder-promo"
+          />
+        </div>
       </div>
 
       <p class="signin-aside-foot">
@@ -84,6 +98,7 @@
               </div>
 
               <div class="signin-form-head">
+                <p class="signin-eyebrow">Your account</p>
                 <h2 class="signin-form-title">{{ formTitle }}</h2>
                 <p class="signin-form-sub">{{ formSub }}</p>
               </div>
@@ -189,6 +204,16 @@
                     </div>
                   </div>
 
+                  <div class="signin-forgot">
+                    <button
+                      type="button"
+                      class="btn-text"
+                      @click="startForgotPassword"
+                    >
+                      Forgot password?
+                    </button>
+                  </div>
+
                   <div v-if="loginError" class="error-banner">
                     {{ loginError }}
                   </div>
@@ -200,14 +225,20 @@
                   >
                     <span v-if="loginLoading" class="spinner" />
                     {{ loginLoading ? "Signing in…" : "Sign in" }}
-                  </button>
-
-                  <button
-                    type="button"
-                    class="btn-text"
-                    @click="startForgotPassword"
-                  >
-                    Forgot password?
+                    <svg
+                      v-if="!loginLoading"
+                      class="btn-arrow"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
                   </button>
                 </template>
 
@@ -455,10 +486,6 @@
                 </template>
               </form>
 
-              <div v-if="resetStep === 'idle'" class="signin-divider">
-                <span>new to UMU?</span>
-              </div>
-
               <div
                 v-if="resetStep === 'idle'"
                 class="auth-footer signin-footer"
@@ -557,28 +584,20 @@ const config = useRuntimeConfig();
 const { login } = useAuth();
 const route = useRoute();
 
-// ── Hero copy depending on step
+// ── Form copy depending on step
 type ResetStep = "idle" | "email" | "sent" | "otp" | "newPassword" | "success";
 const resetStep = ref<ResetStep>("idle");
 
-const heroTitle = computed(() => {
-  if (resetStep.value === "idle") return "Welcome back.";
-  if (resetStep.value === "email") return "No worries.";
-  if (resetStep.value === "otp") return "Check your email.";
-  if (resetStep.value === "newPassword") return "Choose a strong one.";
-  return "";
-});
-
 // Heading shown above the form (right panel)
 const formTitle = computed(() => {
-  if (resetStep.value === "idle") return "Sign in";
+  if (resetStep.value === "idle") return "Welcome back.";
   if (resetStep.value === "email") return "Reset your password";
   if (resetStep.value === "otp") return "Verify the code";
   if (resetStep.value === "newPassword") return "Set a new password";
   return "";
 });
 const formSub = computed(() => {
-  if (resetStep.value === "idle") return "Pick up where you left off.";
+  if (resetStep.value === "idle") return "Sign in to your UmovingU account.";
   if (resetStep.value === "email")
     return "Enter your email and we'll send you a code to set a new password.";
   if (resetStep.value === "otp")
@@ -817,6 +836,23 @@ const onPrimary = () => {
     "Segoe UI",
     sans-serif;
   color: #231d45;
+  /* Scale of the side-by-side layout: 1 on a laptop, window width / 1366 above
+     it (set below), so a big monitor shows the laptop page, only larger. */
+  --signin-zoom: 1;
+  /* Panel padding and the gap under the logo row. The form panel adds up the
+     same amounts, so the two small headings start on one line. Taller windows
+     get more of both. vh is divided by the zoom because it is used inside
+     zoomed blocks. */
+  --signin-pad: clamp(
+    18px,
+    calc((100vh / var(--signin-zoom) - 607px) * 0.15 + 18px),
+    40px
+  );
+  --signin-lead: clamp(
+    18px,
+    calc((100vh / var(--signin-zoom) - 607px) * 0.24 + 18px),
+    110px
+  );
 }
 
 /* ── Left brand panel (light) ── */
@@ -898,177 +934,200 @@ const onPrimary = () => {
   white-space: nowrap;
 }
 
+/* Left-aligned column, same as the sign-up panel. */
 .signin-aside-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  max-width: 500px;
-  text-align: center;
-  /* Centred between the logo row and the footnote. From 1200px it becomes a
-     two-column grid (copy + passport); see the min-width: 1200px block. */
-}
-
-.signin-welcome {
-  margin: 0;
-  font-size: clamp(46px, 4.7vw, 62px);
-  font-weight: 800;
-  line-height: 0.97;
-  letter-spacing: -0.035em;
-  color: #231d45;
-}
-.signin-welcome-sub {
-  margin: 15px auto 0;
-  font-size: 18px;
-  line-height: 1.52;
-  color: #635f7b;
-  max-width: 32ch;
-}
-
-/* Real 3D render, already tilted right with its own tile/shadow baked in -
-   no CSS transform needed. */
-.signin-passport-illus {
+  align-items: flex-start;
   width: 100%;
-  max-width: 260px;
-  height: auto;
-  display: block;
-  margin: 32px auto 0;
-  object-fit: contain;
-}
-
-.signin-founder-promo {
-  align-self: stretch;
-  margin: 28px 0 0;
+  max-width: 500px;
   text-align: left;
 }
 
-/* Side by side: one centred column across the whole brand panel - the
-   heading on one line, the subline under it, the passport centred below.
-   The render is ~1:1.22 portrait, so at a fixed size it made the column
-   taller than a laptop window and shoved the heading up against the logo.
-   Its width is what the window height leaves after the logo row, heading,
-   subline, footnote and breathing room (~340px plus the panel padding), capped at 300px. Inside
-   the zoomed body every length is multiplied by --desk-zoom, so vh is
-   divided back out. */
-@media (min-width: 881px) {
-  .signin-aside-body {
-    align-items: center;
-    text-align: center;
-    max-width: none;
-    /* 32px more above than below: the group sits a little under the
-       middle, clear of the logo row. The form gets the same 32px (below). */
-    padding: calc(clamp(8px, 3vh, 32px) + 32px) 0 clamp(8px, 3vh, 32px);
-  }
-  /* The heading leads - clearly bigger than the subline under it. */
-  .signin-welcome {
-    font-size: clamp(48px, 5.3vw, 74px);
-  }
-  .signin-welcome-sub {
-    margin: 12px auto 0;
-    max-width: 36ch;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-  .signin-passport-illus {
-    max-width: none;
-    width: clamp(
-      120px,
-      calc(((100vh - 80px) / var(--desk-zoom, 1) - 376px) / 1.22),
-      300px
-    );
-    margin: clamp(14px, 3.5vh, 32px) auto 0;
-  }
+/* Small heading above each panel's title - same style as sign-up. */
+.signin-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #00a19a;
+}
+.signin-eyebrow--marked {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+/* The rotated square sign-up uses as its marker, in gold. */
+.signin-eyebrow--marked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 1px;
+  flex-shrink: 0;
+  background: #c8912f;
+  transform: rotate(45deg);
 }
 
-/* Side by side, the brand column centres its hero between the logo row
-   (~66px) and the footnote (~46px), which puts that centre ~10px below the
-   panel's middle. The form centred in the plain panel therefore sat ~10px
-   high next to it (more on big screens, where both are zoomed). The extra
-   top padding (20px for that, plus the 32px the hero is lowered by) -
-   zoomed like the rows it mirrors - puts the two
-   centres on one line. */
-@media (min-width: 881px) {
-  .signin-split .signin-main {
-    padding-top: calc(48px + 52px * var(--desk-zoom, 1));
-    padding-bottom: 48px;
-  }
+.signin-welcome {
+  margin: 8px 0 0;
+  font-size: clamp(46px, 4.4vw, 60px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #231d45;
 }
-/* Short laptop windows: the form (~505px) plus 48px above and below ran just
-   past a ~600px browser window and the page scrolled by a few pixels. */
-@media (min-width: 881px) and (max-height: 700px) {
-  .signin-split .signin-main {
-    /* 32px for the shorter footnote row here, plus the 24px the hero is
-       lowered by (see below). */
-    padding-top: calc(28px + 56px * var(--desk-zoom, 1));
-    padding-bottom: 28px;
+.signin-welcome-accent {
+  display: block;
+  color: #00a19a;
+}
+.signin-welcome-sub {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #635f7b;
+  max-width: 40ch;
+  text-wrap: balance;
+}
+
+.signin-passports {
+  width: 100%;
+  max-width: 460px;
+  margin: 18px 0 0;
+}
+.signin-passports img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.signin-passports figcaption {
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+  color: #6b6783;
+}
+
+.signin-extras {
+  width: 100%;
+}
+.signin-note {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(0, 161, 154, 0.32);
+}
+.signin-note-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #00857f;
+}
+.signin-note-text {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #635f7b;
+}
+
+.signin-aside .signin-founder-promo {
+  align-self: stretch;
+  margin: 16px 0 0;
+  text-align: left;
+}
+.signin-founder-promo :deep(.fp-compact-title) {
+  text-wrap: balance;
+}
+
+/* Side by side: the brand copy fills its panel from the logo's edge to the
+   tagline's edge - the heading on one line, the passports under it, and the
+   two notes next to each other - so no empty strip is left beside the form.
+   Sizes follow the column's own width (cqi). The passports take the height
+   that is left, which keeps the whole panel on one screen, up to 72% of the
+   column: any bigger and they outweigh the form on a large monitor. Only tall
+   windows (a sideways iPad Pro) let them grow past that. */
+@media (min-width: 881px) and (orientation: landscape) {
+  .signin-aside {
+    padding: calc(var(--signin-pad) * var(--signin-zoom))
+      calc(48px * var(--signin-zoom));
   }
-  /* The brand column tightens too, so on a laptop-height window the
-     passport keeps a good size instead of shrinking to a thumbnail. */
-  .signin-split .signin-aside {
-    padding-block: 24px;
+  .signin-aside-top {
+    height: 42px;
+    margin-bottom: var(--signin-lead);
   }
-  .signin-split .signin-aside-body {
-    padding: 24px 0 0;
+  .signin-aside-body {
+    max-width: none;
+    container-type: inline-size;
+    /* Sized from the window (less the logo row and the footnote), not from the
+       panel: an error message makes the form taller, and the passports would
+       slide down with it. */
+    flex: none;
+    min-height: calc(
+      100vh / var(--signin-zoom) - 2 * var(--signin-pad) - 42px -
+        var(--signin-lead) - 38px
+    );
   }
-  .signin-split .signin-welcome {
-    font-size: clamp(48px, 4.6vw, 60px);
+  .signin-welcome {
+    font-size: 9.5cqi;
+    white-space: nowrap;
   }
-  .signin-split .signin-welcome-sub {
-    margin-top: 8px;
-    font-size: 15px;
+  .signin-welcome-accent {
+    display: inline;
+  }
+  .signin-welcome-sub {
+    margin-top: 10px;
+    max-width: none;
+    font-size: clamp(14.5px, 2.6cqi, 17px);
+  }
+  .signin-passports {
+    max-width: min(
+      max(72%, min(100%, 100vh / var(--signin-zoom) - 437px)),
+      max(300px, calc((100vh / var(--signin-zoom) - 420px) * 2))
+    );
+    margin: auto;
+    padding-top: 12px;
   }
   .signin-split .signin-aside-foot {
-    margin-top: 16px;
+    margin-top: 10px;
   }
-  .signin-split .signin-passport-illus {
-    width: clamp(
-      120px,
-      calc((100vh / var(--desk-zoom, 1) - 330px) / 1.22),
-      300px
-    );
-    margin-top: 12px;
+  .signin-split .signin-main {
+    padding: calc(
+        (var(--signin-pad) + 42px + var(--signin-lead)) * var(--signin-zoom)
+      )
+      calc(40px * var(--signin-zoom)) calc(18px * var(--signin-zoom));
   }
 }
-/* Very short windows (a browser that isn't maximised, or with a bookmarks
-   bar and devtools open): the form itself is taller than the window, so the
-   page scrolled and cut its heading off. Its vertical rhythm tightens so it
-   still fits in one screen - nothing is hidden, only the gaps shrink. */
-@media (min-width: 881px) and (max-height: 620px) {
-  .signin-split .signin-main {
-    padding-top: calc(14px + 56px * var(--desk-zoom, 1));
-    padding-bottom: 14px;
+/* The two notes share a row wherever there is width for it. */
+@media (min-width: 701px) {
+  .signin-extras {
+    display: grid;
+    grid-template-columns: 244px 1fr;
+    align-items: center;
+    gap: 30px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 161, 154, 0.32);
   }
-  .signin-split .signin-form-head {
-    margin-bottom: 14px;
+  .signin-extras .signin-note {
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
-  .signin-split .signin-form-title {
-    font-size: 25px;
+  .signin-aside .signin-extras .signin-founder-promo {
+    margin: 0;
   }
-  .signin-split .signin-form-sub {
-    margin-top: 4px;
-  }
-  .signin-split .signin-panel-wrap .form-field {
-    margin-bottom: 12px;
-  }
-  .signin-split .signin-panel-wrap .form-label {
-    margin-bottom: 6px;
-  }
-  .signin-split .signin-panel-wrap .form-input {
-    padding-block: 11px;
-  }
-  .signin-split .signin-panel .btn-primary--futuristic {
-    padding-block: 13px;
-  }
-  .signin-split .signin-panel .btn-text {
-    padding-block: 6px;
-    margin-top: 4px;
-  }
-  .signin-split .signin-divider {
-    margin: 12px 0 2px;
-  }
-  .signin-split .logged-out-toast {
-    margin-bottom: 14px;
+}
+/* Narrow panels (tablet landscape): no room for two notes in a row. */
+@container (max-width: 539px) {
+  .signin-extras {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 
@@ -1090,7 +1149,7 @@ const onPrimary = () => {
 /* ── Right form panel ── */
 .signin-main {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 48px 40px;
   background: #f3f2ef;
@@ -1131,15 +1190,16 @@ const onPrimary = () => {
   margin-bottom: 24px;
 }
 .signin-form-title {
-  margin: 0;
-  font-size: 28px;
+  margin: 8px 0 0;
+  font-size: 36px;
   font-weight: 800;
-  letter-spacing: -0.8px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: #231d45;
 }
 .signin-form-sub {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: #6b6783;
 }
@@ -1221,24 +1281,25 @@ const onPrimary = () => {
   color: #00857f;
 }
 
-/* Divider */
-.signin-divider {
+/* Sits under the password field, right-aligned with it. */
+.signin-forgot {
   display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 22px 0 6px;
-  color: #a39fb2;
-  font-size: 12px;
+  justify-content: flex-end;
+  margin: -8px 0 14px;
 }
-.signin-divider::before,
-.signin-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #dddbe4;
+.signin-forgot .btn-text {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 13.5px;
+  color: #00857f;
 }
-.signin-divider span {
-  padding: 0 14px;
+.signin-forgot .btn-text:hover {
+  color: #231d45;
+}
+.btn-arrow {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }
 
 .signin-footer {
@@ -1246,7 +1307,9 @@ const onPrimary = () => {
   font-size: 14px;
   font-weight: 600;
   color: #6b6783;
-  padding: 8px 0 0;
+  margin-top: 26px;
+  padding: 22px 0 0;
+  border-top: 1px solid #dddbe4;
 }
 .signin-footer a {
   color: #00a19a;
@@ -1277,7 +1340,7 @@ const onPrimary = () => {
 
 /* Logged-out / session toast */
 .logged-out-toast {
-  margin: 6px 24px 18px 3px;
+  margin: 0 0 20px;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 12px;
@@ -1593,40 +1656,26 @@ const onPrimary = () => {
   }
 }
 
-/* The reset steps' headings ("Check your email.", "Choose a strong one.") are
-   half as long again as "Welcome back."; at the same size they wrapped to two
-   lines and pushed the column past the bottom of the window. They take a
-   smaller size so they stay on one line. */
-@media (min-width: 881px) {
-  .signin-split .signin-welcome.signin-welcome--long {
-    font-size: clamp(36px, 3.4vw, 48px);
-  }
-}
-
 /* Split layout on a narrow window (tablet landscape): each panel is ~450-550px
    wide and the tagline had no room beside the logo, so it ran into it. */
-@media (min-width: 881px) and (max-width: 1099px) {
+@media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
   .signin-tagline {
     display: none;
   }
 }
 
 /* ── Big screens ──
-   Scale each content block by the shared desktop factor rather than the
-   full-height columns, and let the brand column's side padding grow with the
-   screen so the scaled hero sits in the panel instead of hugging its edge. */
-@media (min-width: 1536px) {
+   The laptop page scaled by window width, like the claim pages, so the empty
+   space beside the content keeps its laptop share on every monitor. */
+@media (min-width: 1367px) and (orientation: landscape) {
+  .signin-split {
+    --signin-zoom: var(--wide-zoom, 1);
+  }
   .signin-aside-top,
   .signin-aside-body,
   .signin-aside-foot,
   .signin-main-inner {
-    zoom: var(--desk-zoom);
-  }
-  .signin-aside {
-    padding: 40px clamp(48px, 5.5vw, 150px);
-  }
-  .signin-main {
-    padding-inline: clamp(40px, 5vw, 140px);
+    zoom: var(--signin-zoom);
   }
 }
 
@@ -1635,7 +1684,7 @@ const onPrimary = () => {
    half-screen. Its content is trimmed step by step so the form's heading and
    first field stay on the fold — on a 640px-tall phone the full-size panel
    pushed them clean off the screen. */
-@media (max-width: 880px) {
+@media (max-width: 880px), (orientation: portrait) {
   /* Touch screens: 16px is the floor that stops iOS Safari zooming the page
      in when a field is tapped (tablets included, not just phones). */
   .signin-panel-wrap .form-input {
@@ -1669,12 +1718,6 @@ const onPrimary = () => {
   .signin-aside-top {
     margin-bottom: 20px;
   }
-  /* Top-aligned in the stacked band, so the upward bias the desktop column
-     needs would only add dead space above the footnote here. */
-  .signin-aside-body {
-    justify-content: flex-start;
-    padding-bottom: 0;
-  }
   .signin-aside-foot {
     display: flex;
     margin-top: 20px;
@@ -1688,15 +1731,105 @@ const onPrimary = () => {
     max-width: none;
     font-size: 16.5px;
   }
-  .signin-passport-illus {
-    max-width: 220px;
-    margin-top: 24px;
+  .signin-passports,
+  .signin-note {
+    max-width: none;
   }
   .signin-main {
     padding: 32px 24px 48px;
   }
   .signin-main-inner {
     max-width: 460px;
+  }
+}
+
+/* ── Tablets ──
+   Upright tablets of any size, plus narrow windows. Two half-width columns
+   left a tall empty strip in both, so the brand band goes on top - heading
+   beside the passports - and the form under it, both the full width of the
+   screen. Bigger tablets get the same page scaled up. */
+@media (min-width: 601px) and (max-width: 880px),
+  (min-width: 601px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1;
+  }
+  .signin-aside {
+    padding: calc(28px * var(--signin-tab)) calc(48px * var(--signin-tab))
+      calc(22px * var(--signin-tab));
+  }
+  .signin-aside-top,
+  .signin-aside-body,
+  .signin-aside-foot,
+  .signin-main-inner {
+    max-width: none;
+    zoom: var(--signin-tab);
+  }
+  .signin-aside-top {
+    margin-bottom: 18px;
+  }
+  .signin-aside-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+  }
+  .signin-welcome {
+    font-size: min(46px, calc((100vw - 124px) / 13.6));
+  }
+  .signin-welcome-sub {
+    margin-top: 10px;
+    font-size: 15.5px;
+  }
+  .signin-passports {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .signin-passports figcaption {
+    font-size: 12px;
+  }
+  .signin-extras {
+    grid-column: 1 / -1;
+  }
+  .signin-aside-foot {
+    margin-top: 14px;
+  }
+  .signin-main {
+    align-items: center;
+    padding: calc(24px * var(--signin-tab)) calc(48px * var(--signin-tab));
+  }
+  .signin-form-head {
+    margin-bottom: 20px;
+  }
+}
+@media (min-width: 820px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.07;
+  }
+}
+@media (min-width: 900px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.17;
+  }
+}
+@media (min-width: 960px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.25;
+  }
+}
+@media (min-width: 1020px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.33;
+  }
+}
+@media (min-width: 1200px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.56;
+  }
+}
+@media (min-width: 1440px) and (orientation: portrait) {
+  .signin-split {
+    --signin-tab: 1.87;
   }
 }
 
@@ -1722,20 +1855,40 @@ const onPrimary = () => {
     display: none;
   }
 
+  .signin-eyebrow {
+    font-size: 11px;
+  }
+  /* One line on a phone, so the form stays close to the fold. */
   .signin-welcome {
-    font-size: clamp(25px, 7.4vw, 31px);
+    margin-top: 6px;
+    font-size: clamp(25px, 7.6vw, 33px);
     line-height: 1.08;
-    letter-spacing: -0.025em;
+  }
+  .signin-welcome-accent {
+    display: inline;
   }
   .signin-welcome-sub {
     margin-top: 8px;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 14px;
   }
 
-  .signin-passport-illus {
-    max-width: 124px;
-    margin-top: 14px;
+  .signin-passports {
+    max-width: 290px;
+    margin: 14px auto 0;
+  }
+  .signin-passports figcaption {
+    margin-inline: -30px;
+    font-size: 11.5px;
+  }
+  /* Says much the same as the line under the heading; without it the form
+     starts about a tenth of a screen higher. */
+  .signin-note {
+    display: none;
+  }
+  /* Art beside the copy rather than above it - half the height. */
+  .signin-aside .signin-founder-promo {
+    flex-direction: row;
+    align-items: center;
   }
   .signin-aside-foot {
     margin-top: 16px;
@@ -1750,11 +1903,10 @@ const onPrimary = () => {
     margin-bottom: 18px;
   }
   .signin-form-title {
-    font-size: 23px;
-    letter-spacing: -0.6px;
+    font-size: 28px;
   }
   .signin-form-sub {
-    font-size: 13.5px;
+    font-size: 14px;
   }
   .signin-panel-wrap .form-field {
     margin-bottom: 14px;
@@ -1791,11 +1943,11 @@ const onPrimary = () => {
   .signin-welcome-sub {
     font-size: 13px;
   }
-  .signin-passport-illus {
-    max-width: 108px;
+  .signin-passports {
+    max-width: 240px;
   }
   .signin-form-title {
-    font-size: 21px;
+    font-size: 25px;
   }
   .otp-boxes {
     gap: 6px;
