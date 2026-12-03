@@ -11,10 +11,10 @@
     <!-- ── Left brand panel (light) ── -->
     <aside class="signup-aside">
       <div class="signup-aside-top">
-        <div class="signup-logo">
+        <NuxtLink :to="LANDING_PATH" class="signup-logo">
           <span class="signup-logo-mark"><img src="/op-icons/logo.png" alt="umu" /></span>
           <strong>umovingu</strong>
-        </div>
+        </NuxtLink>
         <div class="signup-aside-intro">
           <p class="signup-eyebrow">Welcome to umovingu</p>
           <p class="signup-tagline">You own the home. Own its story.</p>

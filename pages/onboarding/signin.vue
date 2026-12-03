@@ -19,12 +19,12 @@
     <!-- ── Left brand panel (light) ── -->
     <aside class="signin-aside">
       <div class="signin-aside-top">
-        <div class="signin-logo">
+        <NuxtLink :to="LANDING_PATH" class="signin-logo">
           <span class="signin-logo-mark"
             ><img src="/op-icons/logo.png" alt="umu"
           /></span>
           <strong>umovingu</strong>
-        </div>
+        </NuxtLink>
         <div class="signin-aside-intro">
           <p class="signin-eyebrow">Your umovingu</p>
           <p class="signin-tagline">You own the home. Own its story.</p>
