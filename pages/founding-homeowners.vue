@@ -2,14 +2,17 @@
   <div class="fhp-root">
     <LandingNav />
 
-    <!-- Redesign in progress (client sample, 2026-12-03): navbar and footer
-         first, then the hero and the sections below it. The footer is
+    <!-- Redesign in progress (client sample, 2026-12-03): navbar, footer and
+         hero are in; the sections below the hero come next. The footer is
          AppFooter, mounted in app.vue. -->
-    <main class="fhp-main"></main>
+    <main class="fhp-main">
+      <LandingHero />
+    </main>
   </div>
 </template>
 
 <script setup lang="ts">
+import LandingHero from "~/components/landing/LandingHero.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
 import { stashOnboardingAction } from "~/utils/appFlow";
 
@@ -51,6 +54,5 @@ stashOnboardingAction(route.query.action as string | undefined);
 
 .fhp-main {
   flex: 1;
-  min-height: 420px;
 }
 </style>
