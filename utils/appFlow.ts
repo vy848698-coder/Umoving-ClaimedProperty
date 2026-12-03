@@ -97,6 +97,17 @@ export function stashOnboardingAction(action: string | null | undefined): void {
   }
 }
 
+// For landing-page links that go to sign-in and then on to the claim. The
+// stashed action does the same for someone who creates an account from there.
+export function stashClaimIntent(): void {
+  stashOnboardingAction('claim-property')
+  try {
+    localStorage.setItem('redirectAfterLogin', FLOW_HOME)
+  } catch {
+    // Storage blocked: sign-in still works and picks its usual page.
+  }
+}
+
 // Reads and clears in one go — the action should only ever steer the one
 // post-verification redirect, not linger and affect some later signup.
 export function consumeOnboardingAction(): OnboardingAction {

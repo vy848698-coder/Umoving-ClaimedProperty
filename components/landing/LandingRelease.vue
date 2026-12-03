@@ -20,7 +20,7 @@
             services may cost extra. Once the first million eligible claims are reached, the
             founding offer closes.
           </p>
-          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="startClaim">
+          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
             Become a Founding Homeowner <span aria-hidden="true">→</span>
           </NuxtLink>
         </article>
@@ -46,7 +46,7 @@
             Proposed offer: £60 of qualifying future benefits, not cash or an investment return.
             Delivery partner, eligibility, funding and expiry still to be agreed before launch.
           </p>
-          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="startClaim">
+          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
             Claim my Property Passport <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>
@@ -122,7 +122,7 @@
             applicable.
           </p>
         </div>
-        <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="startClaim">
+        <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
           Claim my Property Passport <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
@@ -131,7 +131,7 @@
 </template>
 
 <script setup lang="ts">
-import { FLOW_HOME, SIGNIN_PATH, stashOnboardingAction } from '~/utils/appFlow'
+import { SIGNIN_PATH, stashClaimIntent } from '~/utils/appFlow'
 
 const benefits = [
   {
@@ -172,17 +172,6 @@ const steps = [
     text: 'Build a record over time, ready to share with your future buyer and property professionals. Checks and updates may still be needed.',
   },
 ]
-
-// Claiming needs an account: sign in, then on to the claim. The stashed action
-// does the same for someone who creates an account from the sign-in page.
-function startClaim() {
-  stashOnboardingAction('claim-property')
-  try {
-    localStorage.setItem('redirectAfterLogin', FLOW_HOME)
-  } catch {
-    // Storage blocked: sign-in still works and picks its usual page.
-  }
-}
 </script>
 
 <style scoped>
