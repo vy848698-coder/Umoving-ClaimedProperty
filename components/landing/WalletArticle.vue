@@ -9,7 +9,6 @@
     @close="emit('close')"
   >
     <header class="wa-bar">
-      <p>{{ id === 'story' ? 'A real story' : 'Why moves fail' }}</p>
       <button type="button" aria-label="Close" @click="dialog?.close()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
@@ -17,7 +16,7 @@
 
     <!-- Copy is the client's sample (2026-12-03). -->
     <div v-if="id === 'story'" class="wa-body" tabindex="0">
-      <p class="wa-eyebrow">A real story · Coventry, March 2026</p>
+      <p class="wa-eyebrow">An example story · Coventry, March 2026</p>
       <h2 id="wa-title">Aisha sold her <span>two-bed</span> in <span class="wa-accent">fourteen days.</span></h2>
       <p>Aisha Patel · Seller · 5 min read</p>
 
@@ -318,14 +317,8 @@ onMounted(() => dialog.value?.showModal())
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px 16px 14px 36px;
-  border-bottom: 1px solid #dfebe8;
-}
-.wa-bar p {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 800;
+  justify-content: flex-end;
+  padding: 14px 14px 4px;
 }
 .wa-bar button {
   display: grid;
@@ -354,7 +347,7 @@ onMounted(() => dialog.value?.showModal())
 
 .wa-body {
   min-height: 0;
-  padding: 30px 36px 36px;
+  padding: 0 36px 36px;
   overflow-y: auto;
   overscroll-behavior: contain;
   outline: none;
@@ -560,11 +553,8 @@ onMounted(() => dialog.value?.showModal())
     border-radius: 24px 24px 0 0;
     animation-name: wa-up;
   }
-  .wa-bar {
-    padding: 12px 14px 12px 20px;
-  }
   .wa-body {
-    padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+    padding: 0 20px calc(24px + env(safe-area-inset-bottom));
   }
   .wa h2 {
     font-size: 30px;

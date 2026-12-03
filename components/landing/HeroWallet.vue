@@ -256,7 +256,7 @@ const CARDS: WalletCard[] = [
   {
     id: 'story',
     tone: 'gold',
-    label: 'A real story',
+    label: 'An example story',
     summary: 'See how UMU is helping homeowners.',
     badge: '5 min read',
     title: 'Aisha sold in 14 days.',
