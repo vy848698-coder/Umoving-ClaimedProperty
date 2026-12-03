@@ -1,5 +1,5 @@
 <template>
-  <header class="ln-nav">
+  <header ref="nav" class="ln-nav" @keydown.esc="closeMenu">
     <div class="ln-inner">
       <!-- Same lockup as sign-in and sign-up. -->
       <NuxtLink :to="LANDING_PATH" class="ln-brand" aria-label="umovingu home">
@@ -34,8 +34,35 @@
             <polyline points="8 7 17 7 17 16" />
           </svg>
         </NuxtLink>
+
+        <!-- Phones only: the two text links move in here. -->
+        <button
+          ref="menuButton"
+          type="button"
+          class="ln-menu-btn"
+          :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
+          :aria-expanded="menuOpen"
+          aria-controls="ln-menu"
+          @click="menuOpen = !menuOpen"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path :d="menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16'" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav v-show="menuOpen" id="ln-menu" class="ln-menu" aria-label="Account">
+      <NuxtLink to="/onboarding/signin">Sign in</NuxtLink>
+      <NuxtLink to="/onboarding/signup" @click="startFreeAccount">Create account</NuxtLink>
+    </nav>
   </header>
 </template>
 
@@ -44,6 +71,22 @@ import { LANDING_PATH, stashOnboardingAction } from '~/utils/appFlow'
 
 // Navbar for the signed-out Founding Homeowners landing page.
 const route = useRoute()
+
+const nav = ref<HTMLElement | null>(null)
+const menuButton = ref<HTMLButtonElement | null>(null)
+const menuOpen = ref(false)
+
+function closeMenu() {
+  if (!menuOpen.value) return
+  menuOpen.value = false
+  menuButton.value?.focus()
+}
+
+function closeOnOutsideTap(e: PointerEvent) {
+  if (!nav.value?.contains(e.target as Node)) menuOpen.value = false
+}
+onMounted(() => document.addEventListener('pointerdown', closeOnOutsideTap))
+onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutsideTap))
 
 // "Join the million" starts a claim; "Create account" is the free account,
 // unless the marketing site sent the visitor here to claim (?action=...).
@@ -142,7 +185,9 @@ function startFreeAccount() {
 
 .ln-brand:focus-visible,
 .ln-link:focus-visible,
-.ln-join:focus-visible {
+.ln-join:focus-visible,
+.ln-menu-btn:focus-visible,
+.ln-menu a:focus-visible {
   outline: 2px solid #00857f;
   outline-offset: 3px;
 }
@@ -154,53 +199,91 @@ function startFreeAccount() {
   }
 }
 
-/* Phones: the brand on its own row, the three actions spread under it. */
+.ln-menu-btn,
+.ln-menu {
+  display: none;
+}
+
+/* Phones: one row - brand, Join the million, menu. */
 @media (max-width: 640px) {
   .ln-inner {
     width: calc(100% - 32px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 10px 0;
+    min-height: 64px;
+    gap: 8px;
   }
   .ln-brand {
-    align-self: flex-start;
-    gap: 10px;
-    font-size: 20px;
+    gap: 8px;
+    font-size: 19px;
   }
   .ln-brand img {
     width: 34px;
     height: 34px;
   }
   .ln-actions {
-    justify-content: space-between;
     gap: 4px;
   }
-  .ln-link,
-  .ln-join {
-    font-size: 13.5px;
-  }
   .ln-link {
-    padding: 0 4px;
-  }
-  .ln-link:first-child {
-    padding-left: 0;
+    display: none;
   }
   .ln-join {
     gap: 6px;
+    min-height: 40px;
     margin-left: 0;
-    padding: 0 12px;
+    padding: 0 11px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+  .ln-join svg {
+    width: 14px;
+    height: 14px;
+  }
+  .ln-menu-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    /* Lines the icon, not its tap area, up with the page edge. */
+    margin-right: -8px;
+    padding: 0;
+    color: #231d45;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .ln-menu-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ln-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 6px 16px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e0e8e4;
+    box-shadow: 0 12px 24px rgba(35, 29, 69, 0.08);
+  }
+  .ln-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #231d45;
+    text-decoration: none;
+  }
+  .ln-menu a + a {
+    border-top: 1px solid #e0e8e4;
   }
 }
 
-/* Narrowest phones (320px): all three still fit on one row. */
+/* Narrowest phones: the mark alone stands for the brand. */
 @media (max-width: 350px) {
-  .ln-link,
-  .ln-join {
-    font-size: 12px;
-  }
-  .ln-join {
-    padding: 0 10px;
+  .ln-brand span {
+    display: none;
   }
 }
 </style>
