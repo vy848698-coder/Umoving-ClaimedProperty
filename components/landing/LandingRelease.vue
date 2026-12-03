@@ -20,7 +20,7 @@
             services may cost extra. Once the first million eligible claims are reached, the
             founding offer closes.
           </p>
-          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
+          <NuxtLink :to="JOIN_PATH" class="lr-btn">
             Become a Founding Homeowner <span aria-hidden="true">→</span>
           </NuxtLink>
         </article>
@@ -46,9 +46,9 @@
             Proposed offer: £60 of qualifying future benefits, not cash or an investment return.
             Delivery partner, eligibility, funding and expiry still to be agreed before launch.
           </p>
-          <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
+          <ClaimLink class="lr-btn">
             Claim my Property Passport <span aria-hidden="true">→</span>
-          </NuxtLink>
+          </ClaimLink>
         </div>
         <div class="lr-figures">
           <p class="lr-label">One-off founding price</p>
@@ -59,7 +59,6 @@
         </div>
       </article>
 
-      <!-- "Join the million today" button goes under the text once that part is built. -->
       <article class="lr-panel lr-wallet">
         <div>
           <p class="lr-eyebrow">Your future wallet · Sample</p>
@@ -69,6 +68,9 @@
             your home’s record. Your actual rewards and redemption history will be private to your
             signed-in account.
           </p>
+          <NuxtLink :to="JOIN_PATH" class="lr-btn">
+            Join the million today <span aria-hidden="true">→</span>
+          </NuxtLink>
         </div>
         <div class="lr-navy lr-sample">
           <p class="lr-label">Founding Rewards · Illustration</p>
@@ -122,16 +124,17 @@
             applicable.
           </p>
         </div>
-        <NuxtLink :to="SIGNIN_PATH" class="lr-btn" @click="stashClaimIntent">
+        <ClaimLink class="lr-btn">
           Claim my Property Passport <span aria-hidden="true">→</span>
-        </NuxtLink>
+        </ClaimLink>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { SIGNIN_PATH, stashClaimIntent } from '~/utils/appFlow'
+import ClaimLink from '~/components/landing/ClaimLink.vue'
+import { JOIN_PATH } from '~/utils/appFlow'
 
 const benefits = [
   {

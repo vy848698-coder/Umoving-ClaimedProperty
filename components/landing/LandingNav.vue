@@ -24,11 +24,7 @@
         <NuxtLink to="/onboarding/signup" class="ln-link" @click="startFreeAccount">
           Create account
         </NuxtLink>
-        <NuxtLink
-          to="/onboarding/signup"
-          class="ln-join"
-          @click="stashOnboardingAction('claim-property')"
-        >
+        <NuxtLink :to="JOIN_PATH" class="ln-join">
           Join the million
           <svg
             viewBox="0 0 24 24"
@@ -86,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { stashOnboardingAction } from '~/utils/appFlow'
+import { JOIN_PATH, stashOnboardingAction } from '~/utils/appFlow'
 import { LANDING_SECTIONS, scrollToSection } from '~/utils/landingSections'
 
 // Navbar for the signed-out Founding Homeowners landing page.

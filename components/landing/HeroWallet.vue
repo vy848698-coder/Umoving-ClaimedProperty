@@ -79,14 +79,18 @@
             <div class="hw-actions">
               <span v-if="!card.actions" class="hw-soon">Coming soon</span>
               <template v-for="action in card.actions" :key="action.label">
-                <NuxtLink
-                  v-if="action.claim"
-                  to="/onboarding/signup"
+                <ClaimLink v-if="action.claim" class="hw-btn">
+                  {{ action.label }}<span aria-hidden="true">→</span>
+                </ClaimLink>
+                <button
+                  v-else-if="action.article"
+                  type="button"
                   class="hw-btn"
-                  @click="stashOnboardingAction('claim-property')"
+                  aria-haspopup="dialog"
+                  @click="read(action.article)"
                 >
                   {{ action.label }}<span aria-hidden="true">→</span>
-                </NuxtLink>
+                </button>
                 <a
                   v-else
                   :href="action.href"
@@ -140,11 +144,14 @@
         </button>
       </div>
     </div>
+
+    <WalletArticle v-if="article" :id="article" @close="article = null" />
   </div>
 </template>
 
 <script setup lang="ts">
-import { stashOnboardingAction } from '~/utils/appFlow'
+import ClaimLink from '~/components/landing/ClaimLink.vue'
+import WalletArticle from '~/components/landing/WalletArticle.vue'
 import { scrollToSection } from '~/utils/landingSections'
 
 // Card wallet in the landing hero: one open card on top of a stack of folded
@@ -152,6 +159,9 @@ import { scrollToSection } from '~/utils/landingSections'
 interface CardAction {
   label: string
   claim?: boolean
+  // Opens a popup (WalletArticle.vue).
+  article?: 'story' | 'market'
+  // A section further down the page.
   href?: string
   quiet?: boolean
 }
@@ -172,7 +182,6 @@ interface WalletCard {
   actions?: CardAction[]
 }
 
-// The #links point at sections further down the page that are still to be built.
 const CARDS: WalletCard[] = [
   {
     id: 'founder',
@@ -255,7 +264,7 @@ const CARDS: WalletCard[] = [
     art: '/landing/story.webp',
     artAlt: 'Keys on a house keyring',
     artSize: [510, 406],
-    actions: [{ label: 'Read her story', href: '#story' }],
+    actions: [{ label: 'Read her story', article: 'story' }],
   },
   {
     id: 'market',
@@ -268,7 +277,7 @@ const CARDS: WalletCard[] = [
     art: '/landing/market.webp',
     artAlt: 'Property market chart',
     artSize: [551, 440],
-    actions: [{ label: 'Read the case', href: '#why' }],
+    actions: [{ label: 'Read the case', article: 'market' }],
   },
 ]
 
@@ -291,6 +300,13 @@ function show(id?: string) {
   if (at < 1) return
   leaving.value = order.value[0] ?? null
   order.value = [...order.value.slice(at), ...order.value.slice(0, at)]
+}
+
+// The popup that is open. Opening one stops the deck, like choosing a card.
+const article = ref<'story' | 'market' | null>(null)
+function read(id: 'story' | 'market') {
+  playing.value = false
+  article.value = id
 }
 
 // Choosing a card stops the deck; the play button starts it again.
@@ -689,9 +705,12 @@ function select(id?: string, moveFocus = false) {
   border-radius: 12px;
 }
 .hw-btn {
+  font-family: inherit;
   color: #fff;
   text-decoration: none;
   background: #00857f;
+  border: 0;
+  cursor: pointer;
   transition: background 0.18s;
 }
 .hw-btn:hover {

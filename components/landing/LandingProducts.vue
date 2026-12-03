@@ -37,15 +37,13 @@
             <div class="lp-copy">
               <h3>{{ product.title }}</h3>
               <p>{{ product.text }}</p>
-              <NuxtLink
+              <ClaimLink
                 v-if="product.id === 'passport'"
-                :to="SIGNIN_PATH"
                 class="lp-link"
                 :tabindex="i === current ? 0 : -1"
-                @click="stashClaimIntent"
               >
                 Discover the Property Passport <span aria-hidden="true">→</span>
-              </NuxtLink>
+              </ClaimLink>
             </div>
             <div class="lp-art">
               <img
@@ -101,7 +99,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { SIGNIN_PATH, stashClaimIntent } from '~/utils/appFlow'
+import ClaimLink from '~/components/landing/ClaimLink.vue'
 
 // id also names the picture in /landing and the card's colours.
 const products = [

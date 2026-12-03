@@ -1,6 +1,6 @@
 import { useAuth } from '~/composables/useAuth'
 import { clearSessionFlag } from '~/composables/useSessionFlag'
-import { SIGNIN_PATH } from '~/utils/appFlow'
+import { SIGNIN_PATH, rememberAccount } from '~/utils/appFlow'
 
 // Same sign-out as the (now hidden) profile page: tell the backend (via
 // useAuth().logout(), which revokes the httpOnly refresh-token cookie),
@@ -21,6 +21,7 @@ export function useSignOut() {
       // load still guesses signed-in (sign-in page bouncing to /claim, the
       // signed-in-only footer flashing) until the refresh fails.
       clearSessionFlag()
+      rememberAccount()
       signingOut.value = false
       await navigateTo(`${SIGNIN_PATH}?reason=logout`, { replace: true })
     }

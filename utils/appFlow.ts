@@ -111,6 +111,28 @@ export function stashClaimIntent(): void {
   }
 }
 
+// Remembers that someone has signed in on this browser, so the landing page can
+// offer sign-in instead of sign-up. Survives signing out; only a hint, since
+// both pages link to each other.
+const ACCOUNT_KEY = 'umu-has-account'
+
+export function rememberAccount(): void {
+  try {
+    localStorage.setItem(ACCOUNT_KEY, '1')
+  } catch {
+    // Storage blocked: they are offered sign-up, which links to sign-in.
+  }
+}
+
+export function hasKnownAccount(): boolean {
+  try {
+    // The journey is stored at sign-up, so it covers accounts from before this.
+    return !!(localStorage.getItem(ACCOUNT_KEY) || localStorage.getItem(JOURNEY_KEY))
+  } catch {
+    return false
+  }
+}
+
 // Reads and clears in one go — the action should only ever steer the one
 // post-verification redirect, not linger and affect some later signup.
 export function consumeOnboardingAction(): OnboardingAction {

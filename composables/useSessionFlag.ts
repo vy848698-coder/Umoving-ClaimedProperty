@@ -1,3 +1,5 @@
+import { rememberAccount } from '~/utils/appFlow'
+
 // A small, NON-secret flag cookie — not the JWT itself, and never read or
 // trusted by the backend API. Its only job is letting the Nuxt SERVER know
 // "this browser probably has a session" before it renders anything, so
@@ -39,6 +41,7 @@ function secureSuffix(): string {
 
 export function setSessionFlag() {
   if (typeof document === 'undefined') return
+  rememberAccount()
   document.cookie = `${SESSION_FLAG_COOKIE}=1; path=/; max-age=${SESSION_FLAG_MAX_AGE}; samesite=lax${secureSuffix()}`
 }
 

@@ -18,12 +18,7 @@
           <p class="af-tagline">
             You own the home. Own its story.<br />One home. One record. Your information, your rules.
           </p>
-          <NuxtLink
-            v-if="onLanding"
-            to="/onboarding/signup"
-            class="af-join"
-            @click="stashOnboardingAction('claim-property')"
-          >
+          <NuxtLink v-if="onLanding" :to="JOIN_PATH" class="af-join">
             Join the million <span aria-hidden="true">↗</span>
           </NuxtLink>
         </div>
@@ -68,6 +63,7 @@
 <script setup lang="ts">
 import {
   FLOW_HOME,
+  JOIN_PATH,
   LANDING_PATH,
   MEMBER_HOME,
   SIGNIN_PATH,

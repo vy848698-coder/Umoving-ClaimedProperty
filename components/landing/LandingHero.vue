@@ -30,13 +30,9 @@
         </div>
 
         <div class="lh-cta">
-          <NuxtLink
-            to="/onboarding/signup"
-            class="lh-btn"
-            @click="stashOnboardingAction('claim-property')"
-          >
+          <ClaimLink class="lh-btn">
             Claim my Property Passport <span aria-hidden="true">→</span>
-          </NuxtLink>
+          </ClaimLink>
           <a href="#journey" class="lh-link" @click.exact="scrollToSection">See how it works <span aria-hidden="true">↓</span></a>
         </div>
 
@@ -53,8 +49,8 @@
 </template>
 
 <script setup lang="ts">
+import ClaimLink from '~/components/landing/ClaimLink.vue'
 import HeroWallet from '~/components/landing/HeroWallet.vue'
-import { stashOnboardingAction } from '~/utils/appFlow'
 import { scrollToSection } from '~/utils/landingSections'
 </script>
 

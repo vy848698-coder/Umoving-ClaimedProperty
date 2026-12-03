@@ -4,15 +4,15 @@
       <p class="lc-eyebrow">Founding Homeowners</p>
       <h2 id="lc-title">Be part of the change</h2>
       <p class="lc-lede">Join the first million. Start with the home you already own.</p>
-      <NuxtLink :to="SIGNIN_PATH" class="lc-btn" @click="stashClaimIntent">
+      <ClaimLink class="lc-btn">
         Claim my Property Passport <span aria-hidden="true">→</span>
-      </NuxtLink>
+      </ClaimLink>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { SIGNIN_PATH, stashClaimIntent } from '~/utils/appFlow'
+import ClaimLink from '~/components/landing/ClaimLink.vue'
 </script>
 
 <style scoped>
