@@ -14,6 +14,9 @@
 
 export const FLOW_HOME = '/claim'
 export const SIGNIN_PATH = '/onboarding/signin'
+export const SIGNUP_PATH = '/onboarding/signup'
+// Sign-up with the Founding Homeowner offer beside the form.
+export const JOIN_PATH = '/onboarding/join-the-million'
 // Public entry point for a signed-out visitor landing on any route outside
 // the flow (including "/" itself - see flow.global.ts) — client request,
 // 2026-09-28. Kept distinct from SIGNIN_PATH: a protected app route still
@@ -61,7 +64,7 @@ const APP_ROUTES: RegExp[] = [
 ]
 
 const PUBLIC_ROUTES: RegExp[] = [
-  /^\/onboarding\/(signin|signup|verification|preferences|welcome)$/,
+  /^\/onboarding\/(signin|signup|join-the-million|verification|preferences|welcome)$/,
   // Pre-signup Founding Homeowners landing page (client request, 2026-09-28) -
   // same claim-page layout, minus the tracker/search, offering Create
   // account / Sign in instead.

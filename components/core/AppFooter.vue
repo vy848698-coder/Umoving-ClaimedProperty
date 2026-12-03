@@ -103,7 +103,7 @@ const HIDDEN: RegExp[] = [
   /^\/auth\//,
   /^\/passport$/,
   /^\/offline$/,
-  /^\/onboarding\/(signin|signup|verification)$/,
+  /^\/onboarding\/(signin|signup|join-the-million|verification)$/,
 ]
 const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 

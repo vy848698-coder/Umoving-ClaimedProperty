@@ -4,7 +4,7 @@ import { LANDING_PATH } from '~/utils/appFlow'
 // only when a signed-out visitor can open it. After a sign-out or an expired
 // session the previous page is a protected one, which would bounce straight
 // back here, so those (and direct visits) go to the landing page instead.
-const OPEN_PAGES = /^\/(founding-homeowners|onboarding\/(signin|signup)|legal\/|shared)/
+const OPEN_PAGES = /^\/(founding-homeowners|onboarding\/(signin|signup|join-the-million)|legal\/|shared)/
 
 export function useAuthBack() {
   const router = useRouter()

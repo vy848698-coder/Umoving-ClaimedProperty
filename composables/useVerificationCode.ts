@@ -2,7 +2,7 @@
 import { useAuth, storeTokens } from '~/composables/useAuth'
 import { useSession } from '~/composables/useSession'
 import { setSessionFlag } from '~/composables/useSessionFlag'
-import { consumeOnboardingAction, markJourney } from '~/utils/appFlow'
+import { JOIN_PATH, SIGNUP_PATH, consumeOnboardingAction, markJourney } from '~/utils/appFlow'
 
 // The sign-up form's saved fields (never the password), so "Edit email" can
 // send the customer back without making them retype everything.
@@ -160,7 +160,14 @@ export const useVerificationCode = () => {
   // field selected. `replace` so the browser's Back doesn't return to a code
   // page for the wrong address.
   const editEmail = async (): Promise<void> => {
-    await navigateTo('/onboarding/signup?edit=email', { replace: true })
+    let page = SIGNUP_PATH
+    try {
+      const draft = JSON.parse(sessionStorage.getItem(SIGNUP_DRAFT_KEY) || 'null')
+      if (draft?.page === JOIN_PATH) page = JOIN_PATH
+    } catch {
+      // No saved details: the plain sign-up page.
+    }
+    await navigateTo(`${page}?edit=email`, { replace: true })
   }
 
   return {
