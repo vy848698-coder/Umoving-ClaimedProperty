@@ -72,8 +72,8 @@
       <div class="signup-main-inner">
         <div class="signup-form-head">
           <ol class="signup-steps">
-            <li class="is-current" aria-current="step"><span>01</span> Create account</li>
-            <li><span>02</span> Verify email</li>
+            <li class="is-current"><span>01</span> Create free account</li>
+            <li><span>02</span> No payment needed</li>
           </ol>
           <h2 class="signup-form-title">Create your account</h2>
           <p class="signup-form-sub">A few details and you're in.</p>
@@ -782,7 +782,6 @@ const handleSubmit = async () => {
 .signup-form-head {
   margin-bottom: 24px;
 }
-/* Create account, then the email code page. */
 .signup-steps {
   display: flex;
   align-items: center;
@@ -1393,6 +1392,9 @@ const handleSubmit = async () => {
   .signup-form-head {
     margin-bottom: 18px;
   }
+  .signup-steps .is-current::after {
+    width: 22px;
+  }
   .signup-form-title {
     font-size: 28px;
   }
@@ -1419,6 +1421,17 @@ const handleSubmit = async () => {
 
 /* Smallest phones (320px class). */
 @media (max-width: 380px) {
+  .signup-steps {
+    gap: 7px;
+    font-size: 11.5px;
+  }
+  .signup-steps li {
+    gap: 4px;
+  }
+  .signup-steps .is-current::after {
+    width: 10px;
+    margin-left: 3px;
+  }
   .signup-aside {
     padding: 16px 16px 18px;
   }
