@@ -40,5 +40,21 @@ export function useFounderCelebration() {
     }
   }
 
-  return { setPending, takePending }
+  // Non-destructive version of takePending - lets a caller know a
+  // celebration is about to show (so it can hold something else back,
+  // e.g. the onboarding tour - client report, 2026-12-03: the tour was
+  // starting over the Founding Homeowner popup instead of waiting for it
+  // to close) without consuming the entry itself.
+  function peekPending(passportId: string): boolean {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY)
+      if (!raw) return false
+      const parsed = JSON.parse(raw) as FounderCelebration
+      return parsed?.passportId === passportId
+    } catch {
+      return false
+    }
+  }
+
+  return { setPending, takePending, peekPending }
 }
