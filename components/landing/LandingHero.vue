@@ -37,8 +37,7 @@
           >
             Claim my Property Passport <span aria-hidden="true">→</span>
           </NuxtLink>
-          <!-- Section still to be built. -->
-          <a href="#journey" class="lh-link">See how it works <span aria-hidden="true">↓</span></a>
+          <a href="#journey" class="lh-link" @click.exact="scrollToSection">See how it works <span aria-hidden="true">↓</span></a>
         </div>
 
         <p class="lh-small">
@@ -56,6 +55,7 @@
 <script setup lang="ts">
 import HeroWallet from '~/components/landing/HeroWallet.vue'
 import { stashOnboardingAction } from '~/utils/appFlow'
+import { scrollToSection } from '~/utils/landingSections'
 </script>
 
 <style scoped>

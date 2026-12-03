@@ -2,30 +2,51 @@
   <footer v-if="visible && (signedIn || onLanding)" class="af" :class="zoomClass">
     <div class="af-shell">
       <div class="af-top">
-        <!-- Brand: the website logo's house mark (cropped from its footer
-             image) beside the navbar's wordmark - same lowercase "umovingu",
-             font and weight as FlowHeader.vue, in white for the dark band
-             (2026-12-01). -->
+        <!-- The website logo's house mark beside the navbar's wordmark, in
+             white for the dark band. -->
         <div class="af-brandcol">
-          <NuxtLink :to="onLanding ? LANDING_PATH : FLOW_HOME" class="af-brand" aria-label="umovingu home">
+          <component
+            :is="onLanding ? 'a' : NuxtLink"
+            v-bind="onLanding ? { href: '#top' } : { to: FLOW_HOME }"
+            class="af-brand"
+            :aria-label="onLanding ? 'umovingu, top of page' : 'umovingu home'"
+            @click.exact="onLanding && scrollToSection($event)"
+          >
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
-            <span class="af-brand-lock">
-              <strong class="af-brand-name">umovingu</strong>
-              <span class="af-tagline">You own the home. Own its story.</span>
-            </span>
+            <strong class="af-brand-name">umovingu</strong>
+          </component>
+          <p class="af-tagline">
+            You own the home. Own its story.<br />One home. One record. Your information, your rules.
+          </p>
+          <NuxtLink
+            v-if="onLanding"
+            to="/onboarding/signup"
+            class="af-join"
+            @click="stashOnboardingAction('claim-property')"
+          >
+            Join the million <span aria-hidden="true">↗</span>
           </NuxtLink>
         </div>
 
-        <!-- Styled after the website footer (client sample, 2026-12-01).
-             Every link stays inside this app and inside the flow allowlist
-             (utils/appFlow.ts), so nothing here can bounce; the email link
-             is the only one that leaves. -->
+        <!-- Laid out like the client's sample (2026-12-03) in the app's own
+             font and colours. Links either scroll the landing page or stay
+             inside the flow allowlist (utils/appFlow.ts), so none can bounce. -->
         <nav v-for="group in groups" :key="group.title" class="af-col" :aria-label="group.title">
           <h2>{{ group.title }}</h2>
           <template v-for="link in group.links" :key="link.label">
+            <a
+              v-if="link.section"
+              :href="`#${link.section}`"
+              class="af-link"
+              @click.exact="scrollToSection"
+            >
+              {{ link.label }}
+            </a>
+            <!-- ↗ links open beside the landing page, not over it. -->
             <NuxtLink
-              v-if="link.to"
+              v-else-if="link.to"
               :to="link.to"
+              :target="link.arrow && onLanding ? '_blank' : undefined"
               class="af-link"
               @click="stashOnboardingAction(link.action)"
             >
@@ -49,9 +70,12 @@ import {
   FLOW_HOME,
   LANDING_PATH,
   MEMBER_HOME,
+  SIGNIN_PATH,
   stashOnboardingAction,
   type OnboardingAction,
 } from '~/utils/appFlow'
+import { LANDING_SECTIONS, scrollToSection } from '~/utils/landingSections'
+import { NuxtLink } from '#components'
 import { useSignedIn } from '~/composables/useSignedIn'
 
 // Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
@@ -88,6 +112,8 @@ const onLanding = computed(() => path.value === LANDING_PATH)
 
 type FooterLink = {
   label: string
+  // A section of the landing page to scroll to.
+  section?: string
   to?: string
   href?: string
   arrow?: boolean
@@ -96,15 +122,12 @@ type FooterLink = {
 }
 type FooterGroup = { title: string; links: FooterLink[] }
 
-const USEFUL_LINKS: FooterGroup = {
-  title: 'Useful links',
-  links: [
-    { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
-    { label: 'Terms of service', to: '/legal/terms', arrow: true },
-    { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
-    { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' },
-  ],
-}
+const EMAIL: FooterLink = { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' }
+const LEGAL_LINKS: FooterLink[] = [
+  { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
+  { label: 'Terms of service', to: '/legal/terms', arrow: true },
+  { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
+]
 
 // The website footer's columns and names. Settings is deliberately absent -
 // unlinked everywhere on client feedback, 2026-09-30 (see ProfileMenu.vue).
@@ -130,30 +153,32 @@ const MEMBER_GROUPS: FooterGroup[] = [
       { label: 'Founding certificate', to: '/certificate' },
     ],
   },
-  USEFUL_LINKS,
+  { title: 'Useful links', links: [...LEGAL_LINKS, EMAIL] },
 ]
 
-// Landing page: the same columns, with account links a signed-out visitor
-// can open.
-const LANDING_GROUPS: FooterGroup[] = [
+// Landing page: the navbar's tabs and account links.
+const landingGroups = computed<FooterGroup[]>(() => [
   {
     title: 'Explore',
-    links: [
-      { label: 'Founding Homeowners', to: LANDING_PATH },
-      { label: 'Claim your property', to: '/onboarding/signup', action: 'claim-property' },
-    ],
+    links: LANDING_SECTIONS.map(({ id, label }) => ({ label, section: id })),
   },
   {
-    title: 'Your account',
+    title: 'Get involved',
     links: [
-      { label: 'Sign in', to: '/onboarding/signin' },
-      { label: 'Create account', to: '/onboarding/signup', action: 'join-umu' },
+      { label: 'Sign in', to: SIGNIN_PATH },
+      {
+        label: 'Create account',
+        to: '/onboarding/signup',
+        // Same rule as the navbar's link (LandingNav.vue).
+        action: route.query.action === 'claim-property' ? 'claim-property' : 'join-umu',
+      },
+      EMAIL,
     ],
   },
-  USEFUL_LINKS,
-]
+  { title: 'Useful links', links: LEGAL_LINKS },
+])
 
-const groups = computed(() => (onLanding.value ? LANDING_GROUPS : MEMBER_GROUPS))
+const groups = computed(() => (onLanding.value ? landingGroups.value : MEMBER_GROUPS))
 
 const year = new Date().getFullYear()
 
@@ -182,16 +207,13 @@ const zoomClass = computed(() => {
 </script>
 
 <style scoped>
-/* Copied from the website footer's CSS (umovingu.io, 2026-12-01): Inter,
-   flat navy, teal headings, 13px links in #f3f3f7 turning teal on hover.
-   One change on client request: headings in sentence case, not capitals. */
 .af {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
   background: #231d45;
   color: #fff;
-  font-family: Inter, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   /* .app pads itself by the safe-area insets; reach back out so the band
      runs to the screen edges and under the home indicator. */
@@ -218,20 +240,17 @@ const zoomClass = computed(() => {
 
 .af-top {
   display: grid;
-  grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr));
-  gap: 40px;
-  padding: 48px 0 36px;
+  grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+  gap: 72px;
+  padding: 64px 0 52px;
 }
 
 /* ── Brand ────────────────────────────────────────────────────────── */
-/* Logo lockup open on the navy: the website logo's line tucked under the
-   wordmark, beside the mark (option A, 2026-12-01). No panel, no button -
-   "Claim your property" is already under Explore. */
 .af-brandcol {
   display: grid;
   align-content: start;
   justify-items: start;
-  gap: 14px;
+  gap: 20px;
 }
 
 .af-brand {
@@ -244,32 +263,43 @@ const zoomClass = computed(() => {
 
 .af-brand-mark {
   display: block;
-  width: 46px;
+  width: 52px;
   height: auto;
   flex-shrink: 0;
 }
 
-/* The navbar's wordmark (FlowHeader.vue): the app font at 800, scaled up
-   to sit with the mark. */
 .af-brand-name {
-  font-family: 'Plus Jakarta Sans', Inter, Arial, sans-serif;
-  font-size: 23px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.6px;
   color: #fff;
 }
 
-.af-brand-lock {
-  display: grid;
-  gap: 5px;
+.af-tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #d0cce0;
 }
 
-.af-tagline {
-  font-size: 13px;
-  line-height: 1.3;
-  color: #bdb8d3;
-  white-space: nowrap;
+/* The navbar's button. */
+.af-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #00857f;
+  border-radius: 12px;
+  transition: background 0.18s;
+}
+.af-join:hover {
+  background: #006f6a;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
@@ -279,24 +309,23 @@ const zoomClass = computed(() => {
   justify-items: start;
 }
 
-/* Bold white headings, sentence case. */
 .af-col h2 {
-  margin: 2px 0 8px;
+  margin: 8px 0 12px;
   font-size: 16px;
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.1px;
-  color: #fff;
+  color: #6adccc;
   white-space: nowrap;
 }
 
-/* Links a step smaller and softer than the headings; teal on hover. */
 .af-link {
   display: block;
   margin: 7px 0;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.4;
-  color: #bdb8d3;
+  color: #e3e1ec;
   text-decoration: none;
   white-space: nowrap;
   border-radius: 4px;
@@ -312,6 +341,7 @@ const zoomClass = computed(() => {
 }
 
 .af-brand:focus-visible,
+.af-join:focus-visible,
 .af-link:focus-visible {
   outline: 2px solid #6adccc;
   outline-offset: 3px;
@@ -353,7 +383,7 @@ const zoomClass = computed(() => {
   .af-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 20px;
-    padding: 48px 0 28px;
+    padding: 48px 0 32px;
   }
   /* Bigger touch targets. */
   .af-link {

@@ -61,6 +61,8 @@ const questions = [
 <style scoped>
 .lq {
   background: #f8faf9;
+  /* Keeps the first line clear of the navbar. */
+  scroll-margin-top: 40px;
 }
 .lq-inner {
   display: grid;

@@ -177,6 +177,8 @@ const steps = [
 <style scoped>
 .lr {
   background: #edf5f1;
+  /* Keeps the first line clear of the navbar. */
+  scroll-margin-top: 40px;
 }
 .lr-inner {
   width: min(1180px, calc(100% - 48px));

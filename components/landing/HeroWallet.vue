@@ -87,7 +87,13 @@
                 >
                   {{ action.label }}<span aria-hidden="true">→</span>
                 </NuxtLink>
-                <a v-else :href="action.href" class="hw-btn" :class="{ 'hw-btn--quiet': action.quiet }">
+                <a
+                  v-else
+                  :href="action.href"
+                  class="hw-btn"
+                  :class="{ 'hw-btn--quiet': action.quiet }"
+                  @click.exact="scrollToSection"
+                >
                   {{ action.label }}<span v-if="!action.quiet" aria-hidden="true">→</span>
                 </a>
               </template>
@@ -139,6 +145,7 @@
 
 <script setup lang="ts">
 import { stashOnboardingAction } from '~/utils/appFlow'
+import { scrollToSection } from '~/utils/landingSections'
 
 // Card wallet in the landing hero: one open card on top of a stack of folded
 // ones, changing every few seconds. Copy is the client's sample (2026-12-03).

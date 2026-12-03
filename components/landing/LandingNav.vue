@@ -2,13 +2,22 @@
   <header ref="nav" class="ln-nav" @keydown.esc="closeMenu">
     <div class="ln-inner">
       <!-- Same lockup as sign-in and sign-up. -->
-      <NuxtLink :to="LANDING_PATH" class="ln-brand" aria-label="umovingu home">
+      <a href="#top" class="ln-brand" aria-label="umovingu, top of page" @click.exact="scrollToSection">
         <img src="/op-icons/logo.png" alt="" width="42" height="42" />
         <span>umovingu</span>
-      </NuxtLink>
+      </a>
 
-      <!-- Page tabs (Home, Why Now, Product...) go here, between the brand and
-           the actions, once the sections they point to exist. -->
+      <nav class="ln-tabs" aria-label="On this page">
+        <a
+          v-for="section in LANDING_SECTIONS"
+          :key="section.id"
+          :href="`#${section.id}`"
+          :aria-current="section.id === current ? 'location' : undefined"
+          @click.exact="scrollToSection"
+        >
+          {{ section.label }}
+        </a>
+      </nav>
 
       <div class="ln-actions">
         <NuxtLink to="/onboarding/signin" class="ln-link">Sign in</NuxtLink>
@@ -35,7 +44,7 @@
           </svg>
         </NuxtLink>
 
-        <!-- Phones only: the two text links move in here. -->
+        <!-- Tablets and phones: the tabs move in here, then the two text links. -->
         <button
           ref="menuButton"
           type="button"
@@ -59,15 +68,26 @@
       </div>
     </div>
 
-    <nav v-show="menuOpen" id="ln-menu" class="ln-menu" aria-label="Account">
-      <NuxtLink to="/onboarding/signin">Sign in</NuxtLink>
-      <NuxtLink to="/onboarding/signup" @click="startFreeAccount">Create account</NuxtLink>
+    <nav v-show="menuOpen" id="ln-menu" class="ln-menu" aria-label="Menu">
+      <a
+        v-for="section in LANDING_SECTIONS"
+        :key="section.id"
+        :href="`#${section.id}`"
+        @click.exact="openFromMenu"
+      >
+        {{ section.label }}
+      </a>
+      <NuxtLink to="/onboarding/signin" class="ln-menu-account">Sign in</NuxtLink>
+      <NuxtLink to="/onboarding/signup" class="ln-menu-account" @click="startFreeAccount">
+        Create account
+      </NuxtLink>
     </nav>
   </header>
 </template>
 
 <script setup lang="ts">
-import { LANDING_PATH, stashOnboardingAction } from '~/utils/appFlow'
+import { stashOnboardingAction } from '~/utils/appFlow'
+import { LANDING_SECTIONS, scrollToSection } from '~/utils/landingSections'
 
 // Navbar for the signed-out Founding Homeowners landing page.
 const route = useRoute()
@@ -87,6 +107,31 @@ function closeOnOutsideTap(e: PointerEvent) {
 }
 onMounted(() => document.addEventListener('pointerdown', closeOnOutsideTap))
 onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutsideTap))
+
+function openFromMenu(event: MouseEvent) {
+  menuOpen.value = false
+  scrollToSection(event)
+}
+
+// The tab of the section crossing the middle of the window.
+const current = ref('')
+let observer: IntersectionObserver | undefined
+onMounted(() => {
+  observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) current.value = target.id
+        else if (current.value === target.id) current.value = ''
+      }
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  )
+  for (const { id } of LANDING_SECTIONS) {
+    const section = document.getElementById(id)
+    if (section) observer.observe(section)
+  }
+})
+onBeforeUnmount(() => observer?.disconnect())
 
 // "Join the million" starts a claim; "Create account" is the free account,
 // unless the marketing site sent the visitor here to claim (?action=...).
@@ -132,6 +177,28 @@ function startFreeAccount() {
   width: 42px;
   height: 42px;
   object-fit: contain;
+}
+
+.ln-tabs {
+  display: flex;
+  gap: 4px;
+}
+.ln-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #55506e;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: color 0.18s;
+}
+.ln-tabs a:hover,
+.ln-tabs a[aria-current] {
+  color: #00857f;
 }
 
 .ln-actions {
@@ -184,6 +251,7 @@ function startFreeAccount() {
 }
 
 .ln-brand:focus-visible,
+.ln-tabs a:focus-visible,
 .ln-link:focus-visible,
 .ln-join:focus-visible,
 .ln-menu-btn:focus-visible,
@@ -202,6 +270,57 @@ function startFreeAccount() {
 .ln-menu-btn,
 .ln-menu {
   display: none;
+}
+
+/* Tablets: the tabs fold into the menu. */
+@media (max-width: 1080px) {
+  .ln-tabs {
+    display: none;
+  }
+  .ln-menu-btn {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 44px;
+    /* Lines the icon, not its tap area, up with the page edge. */
+    margin-right: -8px;
+    padding: 0;
+    color: #231d45;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .ln-menu-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .ln-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: grid;
+    padding: 6px 24px 12px;
+    background: #fff;
+    border-bottom: 1px solid #e0e8e4;
+    box-shadow: 0 12px 24px rgba(35, 29, 69, 0.08);
+  }
+  .ln-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #231d45;
+    text-decoration: none;
+  }
+  .ln-menu a + a {
+    border-top: 1px solid #e0e8e4;
+  }
+  .ln-menu .ln-menu-account {
+    display: none;
+  }
 }
 
 /* Phones: one row - brand, Join the million, menu. */
@@ -237,46 +356,11 @@ function startFreeAccount() {
     width: 14px;
     height: 14px;
   }
-  .ln-menu-btn {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 44px;
-    /* Lines the icon, not its tap area, up with the page edge. */
-    margin-right: -8px;
-    padding: 0;
-    color: #231d45;
-    background: transparent;
-    border: 0;
-    border-radius: 10px;
-    cursor: pointer;
-  }
-  .ln-menu-btn svg {
-    width: 24px;
-    height: 24px;
-  }
   .ln-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: grid;
     padding: 6px 16px 12px;
-    background: #fff;
-    border-bottom: 1px solid #e0e8e4;
-    box-shadow: 0 12px 24px rgba(35, 29, 69, 0.08);
   }
-  .ln-menu a {
+  .ln-menu .ln-menu-account {
     display: flex;
-    align-items: center;
-    min-height: 48px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #231d45;
-    text-decoration: none;
-  }
-  .ln-menu a + a {
-    border-top: 1px solid #e0e8e4;
   }
 }
 
