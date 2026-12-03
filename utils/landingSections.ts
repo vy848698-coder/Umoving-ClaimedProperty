@@ -4,6 +4,7 @@ export const LANDING_SECTIONS = [
   { id: 'founding-release', label: 'Founding offer' },
   { id: 'journey', label: 'How it works' },
   { id: 'product', label: 'Products' },
+  { id: 'apps', label: 'Apps' },
   { id: 'faq', label: 'FAQs' },
 ]
 

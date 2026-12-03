@@ -273,7 +273,7 @@ function startFreeAccount() {
 }
 
 /* Tablets: the tabs fold into the menu. */
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .ln-tabs {
     display: none;
   }

@@ -92,6 +92,8 @@ onBeforeUnmount(() => observer?.disconnect())
 .la {
   overflow-x: clip;
   background: #edf5f1;
+  /* Keeps the first line clear of the navbar. */
+  scroll-margin-top: 40px;
 }
 .la-inner {
   display: grid;
