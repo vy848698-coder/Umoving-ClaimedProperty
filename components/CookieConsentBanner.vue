@@ -92,14 +92,40 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
   opacity: 0;
 }
 
-@media (max-width: 420px) {
+/* Phones: text on top, two equal buttons under it. The text's 240px basis is
+   a width in the row layout; stacked, it became a 240px height and left a big
+   empty gap, so it is reset here. */
+@media (max-width: 600px) {
   .ccb-banner {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .ccb-actions {
-    justify-content: flex-end;
+  .ccb-text {
+    flex: none;
+  }
+
+  .ccb-btn {
+    flex: 1;
+    min-height: 44px;
+  }
+}
+</style>
+
+<!-- Not scoped: the banner floats over the bottom of the page, so while it is
+     showing the page gets that much extra room to scroll. Otherwise the last
+     links ("Create an account" on sign-in) can't be reached until a choice is
+     made. -->
+<style>
+body:has(.ccb-banner)::after {
+  content: '';
+  display: block;
+  height: 104px;
+  background: #f3f2ef;
+}
+@media (max-width: 600px) {
+  body:has(.ccb-banner)::after {
+    height: 162px;
   }
 }
 </style>
