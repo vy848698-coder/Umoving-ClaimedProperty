@@ -770,7 +770,7 @@ function settle(id: string) {
   transform: none;
 }
 .hw-dot.is-on .is-timing::after {
-  animation: hw-fill 6s linear both;
+  animation: hw-fill 3s linear both;
 }
 @keyframes hw-fill {
   from {

@@ -19,7 +19,7 @@
         aria-label="Industry engagement and ownership checks"
         @mouseenter="hovered = true"
         @mouseleave="hovered = false"
-        @focusin="focused = true"
+        @focusin="onFocus"
         @focusout="focused = false"
         @keydown.left.prevent="show(current - 1)"
         @keydown.right.prevent="show(current + 1)"
@@ -93,7 +93,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 // height: display height of each logo, so they look the same size side by side.
 const orgs = [
@@ -179,22 +179,29 @@ let onScreen = false
 let timer: ReturnType<typeof setInterval> | undefined
 let observer: IntersectionObserver | undefined
 
+// Keyboard focus only: a clicked arrow keeps focus and would stop the rotation.
+function onFocus(event: FocusEvent) {
+  focused.value = (event.target as HTMLElement).matches(':focus-visible')
+}
+
 function schedule() {
   clearInterval(timer)
   if (!observer) return
   timer = setInterval(() => {
     if (onScreen && !hovered.value && !focused.value) show(current.value + 1)
-  }, 4400)
+  }, 3000)
 }
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   observer = new IntersectionObserver(([entry]) => {
     onScreen = !!entry?.isIntersecting
+    schedule()
   })
   observer.observe(carousel.value!)
-  schedule()
 })
+// A full 3 seconds again once the pointer or focus has left.
+watch([hovered, focused], schedule)
 onBeforeUnmount(() => {
   clearInterval(timer)
   observer?.disconnect()
@@ -271,10 +278,10 @@ onBeforeUnmount(() => {
   cursor: pointer;
   transform: translateX(calc(var(--d) * var(--step))) scale(0.92);
   transition:
-    transform 0.8s cubic-bezier(0.22, 0.75, 0.24, 1),
-    opacity 0.6s,
-    border-color 0.6s,
-    box-shadow 0.6s;
+    transform 1s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.8s ease,
+    border-color 0.8s ease,
+    box-shadow 0.8s ease;
 }
 .tr-card.is-front {
   z-index: 2;
