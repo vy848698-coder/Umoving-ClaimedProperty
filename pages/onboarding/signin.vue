@@ -879,6 +879,10 @@ const onPrimary = () => {
     calc((100vh / var(--signin-zoom) - 607px) * 0.24 + 18px),
     110px
   );
+  /* Width of the brand column side by side: half the window, less half a
+     scrollbar and the panel padding. Not cqi: Safari scales cqi by the zoom a
+     second time, which blew the heading up past its panel on big screens. */
+  --signin-col: calc((50vw - 8px) / var(--signin-zoom) - 96px);
 }
 
 /* Top right of the page, level with the logo, in every layout. */
@@ -1116,7 +1120,7 @@ const onPrimary = () => {
 /* Side by side: the brand copy fills its panel from the logo's edge to the
    tagline's edge. Every section keeps a clear gap from the next, so on a short
    window the page scrolls instead of squeezing them together. Sizes follow the
-   column's own width (cqi). */
+   column's own width (--signin-col). */
 @media (min-width: 881px) and (orientation: landscape) {
   .signin-aside {
     padding: calc(var(--signin-pad) * var(--signin-zoom))
@@ -1132,7 +1136,7 @@ const onPrimary = () => {
   }
   .signin-welcome {
     margin-top: 0;
-    font-size: 9.5cqi;
+    font-size: calc(var(--signin-col) * 0.095);
     white-space: nowrap;
   }
   .signin-welcome-accent {
@@ -1141,7 +1145,7 @@ const onPrimary = () => {
   .signin-welcome-sub {
     margin-top: 14px;
     max-width: none;
-    font-size: clamp(14.5px, 2.6cqi, 17px);
+    font-size: clamp(14.5px, calc(var(--signin-col) * 0.026), 17px);
   }
   /* Takes any spare height on a tall window, split above and below. */
   .signin-passports {

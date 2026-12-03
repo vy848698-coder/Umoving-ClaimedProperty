@@ -436,6 +436,10 @@ const handleSubmit = async () => {
     calc((100vh / var(--signup-zoom) - 607px) * 0.24 + 18px),
     110px
   );
+  /* Width of the brand column side by side: half the window, less half a
+     scrollbar and the panel padding. Not cqi: Safari scales cqi by the zoom a
+     second time, which blew the heading up past its panel on big screens. */
+  --signup-col: calc((50vw - 8px) / var(--signup-zoom) - 96px);
 }
 
 /* Top right of the page, level with the logo, in every layout. */
@@ -682,7 +686,7 @@ const handleSubmit = async () => {
 /* Side by side. The form is about 950px tall, so the brand column is sized to
    run the same length: a three-line heading and full-width passports, with any
    spare height split above and below the passports. Sizes follow the column's
-   own width (cqi). */
+   own width (--signup-col). */
 @media (min-width: 881px) and (orientation: landscape) {
   .signup-aside {
     padding: calc(var(--signup-pad) * var(--signup-zoom))
@@ -698,12 +702,12 @@ const handleSubmit = async () => {
   }
   .signup-welcome {
     margin-top: 0;
-    font-size: 15cqi;
+    font-size: calc(var(--signup-col) * 0.15);
   }
   .signup-welcome-sub {
     margin-top: 20px;
     max-width: none;
-    font-size: clamp(15px, 3cqi, 18px);
+    font-size: clamp(15px, calc(var(--signup-col) * 0.03), 18px);
   }
   .signup-passports {
     max-width: none;
