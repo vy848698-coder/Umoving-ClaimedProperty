@@ -281,16 +281,13 @@ function refit() {
   //     third line
   //   - the block height is summed from the two lines rather than read off the
   //     clipped plate
-  //   - bounding rects are in screen pixels, so on a page scaled with CSS zoom
-  //     (big screens) they are divided back into the plate's own
-  //     pixels to compare with availH, which comes from clientHeight
-  const zoom = pl.currentCSSZoom || 1
+  //   - heights come from computed style, which is in the plate's own pixels
+  //     like availH. Bounding rects also include CSS zoom (big screens) and the
+  //     hero book's tilt, and Safari has no currentCSSZoom to undo the zoom
+  const heightOf = (el) => parseFloat(getComputedStyle(el).height) || 0
   const blockHeight = () => {
     const gap = parseFloat(getComputedStyle(pl).rowGap) || 0
-    const summed =
-      (l1.getBoundingClientRect().height + l2.getBoundingClientRect().height) / zoom +
-      gap
-    return Math.max(pl.getBoundingClientRect().height / zoom, summed)
+    return Math.max(heightOf(pl), heightOf(l1) + heightOf(l2) + gap)
   }
 
   const fits = (k, maxLines) => {
@@ -304,7 +301,9 @@ function refit() {
     // has visually capped it, so this is also what rejects a wrap when
     // maxLines is 1.
     const lh = parseFloat(getComputedStyle(l1).lineHeight) || base1 * k * 1.12
-    if (l1.scrollHeight > lh * maxLines + 0.5) return false
+    // Half a line of slack: scrollHeight is a whole number, and Chrome rounding
+    // it up made a single line count as two and shrank the address.
+    if (l1.scrollHeight > lh * (maxLines + 0.5)) return false
     if (blockHeight() > availH) return false
     return true
   }
@@ -507,20 +506,24 @@ watch(
 }
 
 .passport-frame {
-  /* The standard "letterboxed content" recipe: absolutely positioned, inset
-     0, auto margins, its own aspect-ratio capped by max-width/max-height. */
+  /* As wide as the container and centred in it, with the height coming from
+     percentage padding. Not aspect-ratio: Safari applies the page's big-screen
+     CSS zoom twice to an absolutely positioned aspect-ratio box, which pushed
+     the book up out of its card and the address off the cover. */
   position: absolute;
   inset: 0;
   margin: auto;
-  aspect-ratio: v-bind(aspectRatio);
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 0;
+  padding-bottom: calc(100% / v-bind(aspectRatio));
   /* The size container is the BOOK, not the wrapper, so cqi units below
      scale the address with the artwork's real rendered width. */
   container-type: inline-size;
 }
 
 .passport-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
