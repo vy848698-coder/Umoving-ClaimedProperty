@@ -10,7 +10,7 @@
             v-bind="onLanding ? { href: '#top' } : { to: FLOW_HOME }"
             class="af-brand"
             :aria-label="onLanding ? 'umovingu, top of page' : 'umovingu home'"
-            @click.exact="onLanding && scrollToSection($event)"
+            @click.exact="onLanding ? scrollToSection($event) : topIfHere(FLOW_HOME)"
           >
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
             <strong class="af-brand-name">umovingu</strong>
@@ -18,8 +18,8 @@
           <p class="af-tagline">
             You own the home. Own its story.<br />One home. One record. Your information, your rules.
           </p>
-          <NuxtLink v-if="onLanding" :to="JOIN_PATH" class="af-join">
-            Join the million <span aria-hidden="true">↗</span>
+          <NuxtLink :to="cta.to" class="af-join" @click.exact="topIfHere(cta.to)">
+            {{ cta.label }} <span aria-hidden="true">↗</span>
           </NuxtLink>
         </div>
 
@@ -37,13 +37,13 @@
             >
               {{ link.label }}
             </a>
-            <!-- ↗ links open beside the landing page, not over it. -->
+            <!-- ↗ links open beside the page, so a claim in progress isn't lost. -->
             <NuxtLink
               v-else-if="link.to"
               :to="link.to"
-              :target="link.arrow && onLanding ? '_blank' : undefined"
+              :target="link.arrow ? '_blank' : undefined"
               class="af-link"
-              @click="stashOnboardingAction(link.action)"
+              @click="followLink(link)"
             >
               {{ link.label }}<span v-if="link.arrow" class="af-arrow" aria-hidden="true">↗</span>
             </NuxtLink>
@@ -66,6 +66,7 @@ import {
   JOIN_PATH,
   LANDING_PATH,
   MEMBER_HOME,
+  PASSPORT_LIST_PATH,
   SIGNIN_PATH,
   stashOnboardingAction,
   type OnboardingAction,
@@ -125,31 +126,29 @@ const LEGAL_LINKS: FooterLink[] = [
   { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
 ]
 
-// The website footer's columns and names. Settings is deliberately absent -
-// unlinked everywhere on client feedback, 2026-09-30 (see ProfileMenu.vue).
+// Signed in: the landing footer's three columns, filled with this app's own
+// pages. Settings is deliberately absent - unlinked everywhere on client
+// feedback, 2026-09-30 (see ProfileMenu.vue).
 const MEMBER_GROUPS: FooterGroup[] = [
   {
-    // Both stay inside this app (client request, 2026-12-01). Founding
-    // Homeowners goes straight to the member hub: /founding-homeowners
-    // itself bounces signed-in users there (middleware/founding-guest.ts),
-    // and this footer is only ever shown signed in.
     title: 'Explore',
     links: [
+      // The member hub: /founding-homeowners itself bounces signed-in users
+      // there (middleware/founding-guest.ts).
       { label: 'Founding Homeowners', to: MEMBER_HOME },
-      { label: 'Claim your property', to: FLOW_HOME },
+      { label: 'My Passports', to: PASSPORT_LIST_PATH },
+      { label: 'How Passports work', to: '/onboarding/passport-story' },
     ],
   },
   {
-    // This app's own pages - not on the website, kept from the earlier
-    // Profile / Claim & Passport columns.
     title: 'Your account',
     links: [
-      { label: 'My Passports', to: '/passport/collections' },
       { label: 'Personal information', to: '/profile/personal-information' },
       { label: 'Founding certificate', to: '/certificate' },
+      EMAIL,
     ],
   },
-  { title: 'Useful links', links: [...LEGAL_LINKS, EMAIL] },
+  { title: 'Useful links', links: LEGAL_LINKS },
 ]
 
 // Landing page: the navbar's tabs and account links.
@@ -175,6 +174,25 @@ const landingGroups = computed<FooterGroup[]>(() => [
 ])
 
 const groups = computed(() => (onLanding.value ? landingGroups.value : MEMBER_GROUPS))
+
+// The button under the logo.
+const cta = computed(() =>
+  onLanding.value
+    ? { label: 'Join the million', to: JOIN_PATH }
+    : { label: 'Claim your property', to: FLOW_HOME },
+)
+
+// A link to the page you're already on would do nothing, so it goes to the top.
+function topIfHere(to: string): void {
+  if (path.value !== to) return
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })
+}
+
+function followLink(link: FooterLink): void {
+  stashOnboardingAction(link.action)
+  if (link.to && !link.arrow) topIfHere(link.to)
+}
 
 const year = new Date().getFullYear()
 
