@@ -1,8 +1,10 @@
 import type { Image, SKRSContext2D } from '@napi-rs/canvas'
 
 // Founding Homeowner certificate: the blank artwork (server/assets/certificate/
-// template.png, 2430x2590) with the owner's details drawn into the four spaces
-// left for them. Positions and sizes were matched against the original design.
+// template.png, 1373x959) with the owner's details drawn into the five spaces
+// left for them - signature name, the "This certifies that..." sentence, founder
+// number, property and date. Positions and sizes were measured from the client's
+// completed sample.
 
 export interface CertificateData {
   name: string
@@ -16,23 +18,28 @@ export interface CertificateData {
 
 const NAVY = '#0A0F33'
 
-// All coordinates are template pixels; every field is centred on `cx`.
+const TEAL = '#0D9A99'
+
+// The artwork is drawn at twice its own size so the text stays sharp when the
+// certificate is zoomed or printed.
+const SCALE = 2
+
+// All coordinates are template pixels; `x` is the left edge of the visible ink.
 const LAYOUT = {
-  cx: 1210,
-  // Sacramento is lighter than the original signature face, so a hairline
-  // stroke in the same colour brings it up to the same weight. maxWidth keeps
-  // long names clear of the confetti on the left and the seal on the right.
-  name: { baseline: 1012, size: 206, min: 64, maxWidth: 1000, stroke: 2.4 },
-  number: { baseline: 1454, size: 134, gradientTop: 1360, from: '#D4A840', to: '#8A5F0A' },
-  address: { baselines: [1600, 1652] as const, size: 44, min: 32, maxWidth: 1060 },
-  date: { baseline: 1786, size: 37, tracking: 0.24 },
+  // Allura is lighter than the original signature face, so a hairline stroke in
+  // the same colour brings it up to the same weight.
+  name: { x: 106, baseline: 598, size: 140, min: 60, maxWidth: 960, stroke: 0.5 },
+  sentence: { x: 105, baseline: 678, size: 21, min: 12, maxWidth: 1080 },
+  number: { x: 104, baseline: 792, size: 61, min: 30, maxWidth: 280 },
+  address: { x: 455, baseline: 769, size: 26, min: 14, maxWidth: 264, maxHeight: 104, leading: 1.25 },
+  date: { x: 778, baseline: 770, size: 29, min: 20, maxWidth: 300 },
 }
 
 const FONTS: Array<[file: string, family: string]> = [
-  ['Sacramento-400.ttf', 'Sacramento'],
-  ['DMSerifDisplay-400.ttf', 'DM Serif Display'],
-  ['Lora-400.ttf', 'Lora'],
-  ['Lora-500.ttf', 'Lora Medium'],
+  ['Allura-400.ttf', 'Allura'],
+  ['Montserrat-500.ttf', 'Montserrat Medium'],
+  ['Montserrat-600.ttf', 'Montserrat SemiBold'],
+  ['Montserrat-700.ttf', 'Montserrat Bold'],
 ]
 
 // The canvas library is a native add-on. Load it on first use rather than at
@@ -69,7 +76,7 @@ export function formatFounderNumber(n: number): string {
   return `#${String(Math.max(0, Math.trunc(n))).padStart(6, '0')}`
 }
 
-// "10 SEPTEMBER 2026", in UK time so a late-evening claim keeps its UK date.
+// "24 September 2026", in UK time so a late-evening claim keeps its UK date.
 export function formatCertificateDate(value: Date | string): string {
   const date = value instanceof Date ? value : new Date(value)
   const safe = Number.isNaN(date.getTime()) ? new Date() : date
@@ -78,43 +85,65 @@ export function formatCertificateDate(value: Date | string): string {
     month: 'long',
     year: 'numeric',
     timeZone: 'Europe/London',
-  })
-    .format(safe)
-    .toUpperCase()
+  }).format(safe)
 }
 
 const clean = (s: string | undefined) => (s ?? '').replace(/\s+/g, ' ').trim()
 
-// Largest size (down to `min`) at which every line fits `maxWidth`.
-function fitSize(
-  ctx: SKRSContext2D,
-  lines: string[],
-  font: (size: number) => string,
-  size: number,
-  min: number,
-  maxWidth: number,
-  width: (m: TextMetrics) => number = (m) => m.width,
-): number {
-  let s = size
-  const fits = () => {
-    ctx.font = font(s)
-    return lines.every((t) => width(ctx.measureText(t) as TextMetrics) <= maxWidth)
-  }
-  while (s > min && !fits()) s -= 2
-  ctx.font = font(s)
-  return s
+interface Field {
+  x: number
+  baseline: number
+  size: number
+  min: number
+  maxWidth: number
 }
 
-// Letter-spaced text drawn glyph by glyph, centred on cx.
-function fillTracked(ctx: SKRSContext2D, text: string, cx: number, y: number, spacing: number) {
-  const chars = [...text]
-  const widths = chars.map((ch) => ctx.measureText(ch).width)
-  const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1)
-  let x = cx - total / 2
-  chars.forEach((ch, i) => {
-    ctx.fillText(ch, x, y)
-    x += widths[i]! + spacing
-  })
+const inkWidth = (m: TextMetrics) => m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+
+// Sets the largest font size (down to `min`) at which the text fits the field,
+// and returns the x that puts the first letter's ink exactly on the field's left
+// edge - script capitals in particular reach well outside their advance width.
+function fitText(ctx: SKRSContext2D, text: string, family: string, field: Field): number {
+  let size = field.size
+  let m: TextMetrics
+  do {
+    ctx.font = `${size}px ${family}`
+    m = ctx.measureText(text) as TextMetrics
+  } while (inkWidth(m) > field.maxWidth && --size >= field.min)
+  return field.x + m.actualBoundingBoxLeft
+}
+
+function wrapWords(ctx: SKRSContext2D, text: string, maxWidth: number): string[] {
+  const lines: string[] = []
+  for (const word of text.split(' ')) {
+    const last = lines[lines.length - 1]
+    if (last !== undefined && ctx.measureText(`${last} ${word}`).width <= maxWidth) {
+      lines[lines.length - 1] = `${last} ${word}`
+    } else {
+      lines.push(word)
+    }
+  }
+  return lines
+}
+
+// The property column is narrow, so a long address wraps, and shrinks only when
+// wrapping alone would run it too far down the page.
+function drawAddress(ctx: SKRSContext2D, line1: string, line2: string) {
+  const A = LAYOUT.address
+  // A postcode never breaks across lines.
+  const place = line2.replace(/ (\d[A-Z]{2})$/i, '\u00A0$1')
+  const parts = [line1 && place ? `${line1},` : line1, place].filter(Boolean)
+  let size = A.size
+  let lines: string[]
+  do {
+    ctx.font = `${size}px "Montserrat SemiBold"`
+    lines = parts.flatMap((part) => wrapWords(ctx, part, A.maxWidth))
+  } while (
+    (lines.length * size * A.leading > A.maxHeight ||
+      lines.some((t) => ctx.measureText(t).width > A.maxWidth)) &&
+    --size >= A.min
+  )
+  lines.forEach((t, i) => ctx.fillText(t, A.x, A.baseline + i * size * A.leading))
 }
 
 // Surname particles that stay lowercase unless they start the name.
@@ -157,59 +186,61 @@ export async function renderCertificate(
 ): Promise<Buffer> {
   const template = await loadTemplate()
   const { createCanvas } = await loadCanvasLib()
-  const canvas = createCanvas(template.width, template.height)
+  const width = template.width * SCALE
+  const height = template.height * SCALE
+  const canvas = createCanvas(width, height)
   const ctx = canvas.getContext('2d')
-  ctx.drawImage(template, 0, 0)
+  ctx.imageSmoothingQuality = 'high'
+  ctx.drawImage(template, 0, 0, width, height)
+  ctx.scale(SCALE, SCALE)
   ctx.textBaseline = 'alphabetic'
   ctx.textAlign = 'left'
+  ctx.fillStyle = NAVY
   const L = LAYOUT
 
-  // Name. Sacramento's capital swashes reach past the advance width, so the
-  // name is fitted and centred on its real ink bounds.
+  // Signature name. Montserrat stands in for any letter Allura doesn't have.
   const name = formatCertificateName(data.name)
-  const ink = (m: TextMetrics) => m.actualBoundingBoxLeft + m.actualBoundingBoxRight
-  fitSize(ctx, [name], (s) => `${s}px Sacramento`, L.name.size, L.name.min, L.name.maxWidth, ink)
-  const nm = ctx.measureText(name) as TextMetrics
-  const nameX = L.cx - ink(nm) / 2 + nm.actualBoundingBoxLeft
-  ctx.fillStyle = NAVY
+  const nameX = fitText(ctx, name, 'Allura, "Montserrat Medium"', L.name)
+  const nameWidth = inkWidth(ctx.measureText(name) as TextMetrics)
+
+  // The teal flourish under it, as long as the name. It is drawn on its own
+  // layer so it can break where a letter's tail (g, y, j) passes through it.
+  const layer = createCanvas(width, height)
+  const under = layer.getContext('2d')
+  under.scale(SCALE, SCALE)
+  const x0 = L.name.x + nameWidth * 0.23
+  const x1 = L.name.x + nameWidth * 0.985
+  const at = (t: number) => x0 + (x1 - x0) * t
+  under.fillStyle = TEAL
+  under.beginPath()
+  under.moveTo(x0, 647)
+  under.bezierCurveTo(at(0.3), 616, at(0.7), 606, x1, 626)
+  under.bezierCurveTo(at(0.7), 610.5, at(0.3), 620.5, x0, 647)
+  under.fill()
+  under.globalCompositeOperation = 'destination-out'
+  under.font = ctx.font
+  under.lineWidth = 16
+  under.lineJoin = 'round'
+  under.strokeText(name, nameX, L.name.baseline)
+  ctx.drawImage(layer, 0, 0, template.width, template.height)
+
   ctx.strokeStyle = NAVY
   ctx.lineWidth = L.name.stroke
   ctx.lineJoin = 'round'
   ctx.fillText(name, nameX, L.name.baseline)
   ctx.strokeText(name, nameX, L.name.baseline)
 
-  ctx.textAlign = 'center'
+  const draw = (text: string, family: string, field: Field) =>
+    ctx.fillText(text, fitText(ctx, text, family, field), field.baseline)
 
-  // Founder number, in a vertical gold gradient.
-  ctx.font = `${L.number.size}px "DM Serif Display"`
-  const gold = ctx.createLinearGradient(0, L.number.gradientTop, 0, L.number.baseline)
-  gold.addColorStop(0, L.number.from)
-  gold.addColorStop(1, L.number.to)
-  ctx.fillStyle = gold
-  ctx.fillText(formatFounderNumber(data.founderNumber), L.cx, L.number.baseline)
-
-  // Address: both lines share one size so they read as a block; a single line
-  // sits midway between the two baselines.
-  const lines = [clean(data.addressLine1), clean(data.addressLine2)].filter(Boolean)
-  if (lines.length) {
-    fitSize(ctx, lines, (s) => `${s}px Lora`, L.address.size, L.address.min, L.address.maxWidth)
-    ctx.fillStyle = NAVY
-    const [b1, b2] = L.address.baselines
-    const baselines = lines.length === 1 ? [Math.round((b1 + b2) / 2)] : [b1, b2]
-    lines.forEach((t, i) => ctx.fillText(t, L.cx, baselines[i]!))
-  }
-
-  // The claim date, tracked capitals.
-  ctx.textAlign = 'left'
-  ctx.font = `${L.date.size}px "Lora Medium"`
-  ctx.fillStyle = NAVY
-  fillTracked(
-    ctx,
-    formatCertificateDate(data.claimedAt),
-    L.cx,
-    L.date.baseline,
-    Math.round(L.date.size * L.date.tracking),
+  draw(
+    `This certifies that ${name} is recognised as a Founding Homeowner in the UMU community.`,
+    '"Montserrat Medium"',
+    L.sentence,
   )
+  draw(formatFounderNumber(data.founderNumber), '"Montserrat Bold"', L.number)
+  drawAddress(ctx, clean(data.addressLine1), clean(data.addressLine2))
+  draw(formatCertificateDate(data.claimedAt), '"Montserrat SemiBold"', L.date)
 
-  return format === 'png' ? canvas.encode('png') : canvas.encode('jpeg', 86)
+  return format === 'png' ? canvas.encode('png') : canvas.encode('jpeg', 90)
 }
