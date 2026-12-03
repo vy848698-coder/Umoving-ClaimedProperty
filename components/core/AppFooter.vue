@@ -1,5 +1,5 @@
 <template>
-  <footer v-if="visible && signedIn" class="af" :class="zoomClass">
+  <footer v-if="visible && (signedIn || onLanding)" class="af" :class="zoomClass">
     <div class="af-shell">
       <div class="af-top">
         <!-- Brand: the website logo's house mark (cropped from its footer
@@ -7,7 +7,7 @@
              font and weight as FlowHeader.vue, in white for the dark band
              (2026-12-01). -->
         <div class="af-brandcol">
-          <NuxtLink :to="FLOW_HOME" class="af-brand" aria-label="umovingu home">
+          <NuxtLink :to="onLanding ? LANDING_PATH : FLOW_HOME" class="af-brand" aria-label="umovingu home">
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
             <span class="af-brand-lock">
               <strong class="af-brand-name">umovingu</strong>
@@ -23,7 +23,12 @@
         <nav v-for="group in groups" :key="group.title" class="af-col" :aria-label="group.title">
           <h2>{{ group.title }}</h2>
           <template v-for="link in group.links" :key="link.label">
-            <NuxtLink v-if="link.to" :to="link.to" class="af-link">
+            <NuxtLink
+              v-if="link.to"
+              :to="link.to"
+              class="af-link"
+              @click="stashOnboardingAction(link.action)"
+            >
               {{ link.label }}<span v-if="link.arrow" class="af-arrow" aria-hidden="true">↗</span>
             </NuxtLink>
             <a v-else :href="link.href" class="af-link">{{ link.label }}</a>
@@ -40,12 +45,19 @@
 </template>
 
 <script setup lang="ts">
-import { FLOW_HOME, MEMBER_HOME } from '~/utils/appFlow'
+import {
+  FLOW_HOME,
+  LANDING_PATH,
+  MEMBER_HOME,
+  stashOnboardingAction,
+  type OnboardingAction,
+} from '~/utils/appFlow'
 import { useSignedIn } from '~/composables/useSignedIn'
 
 // Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
 // signed-in users only (client request, 2026-11-30) - signed-out visitors
-// (landing, sign-in, sign-up, legal pages, share links) get no footer.
+// (sign-in, sign-up, legal pages, share links) get no footer. The one
+// exception is the Founding Homeowners landing page (redesign, 2026-12-03).
 
 const route = useRoute()
 
@@ -72,12 +84,31 @@ const HIDDEN: RegExp[] = [
 const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
+const onLanding = computed(() => path.value === LANDING_PATH)
 
-type FooterLink = { label: string; to?: string; href?: string; arrow?: boolean }
+type FooterLink = {
+  label: string
+  to?: string
+  href?: string
+  arrow?: boolean
+  // Which sign-up journey the link starts (signed-out links only).
+  action?: OnboardingAction
+}
+type FooterGroup = { title: string; links: FooterLink[] }
+
+const USEFUL_LINKS: FooterGroup = {
+  title: 'Useful links',
+  links: [
+    { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
+    { label: 'Terms of service', to: '/legal/terms', arrow: true },
+    { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
+    { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' },
+  ],
+}
 
 // The website footer's columns and names. Settings is deliberately absent -
 // unlinked everywhere on client feedback, 2026-09-30 (see ProfileMenu.vue).
-const groups: { title: string; links: FooterLink[] }[] = [
+const MEMBER_GROUPS: FooterGroup[] = [
   {
     // Both stay inside this app (client request, 2026-12-01). Founding
     // Homeowners goes straight to the member hub: /founding-homeowners
@@ -99,16 +130,30 @@ const groups: { title: string; links: FooterLink[] }[] = [
       { label: 'Founding certificate', to: '/certificate' },
     ],
   },
+  USEFUL_LINKS,
+]
+
+// Landing page: the same columns, with account links a signed-out visitor
+// can open.
+const LANDING_GROUPS: FooterGroup[] = [
   {
-    title: 'Useful links',
+    title: 'Explore',
     links: [
-      { label: 'Privacy policy', to: '/legal/privacy', arrow: true },
-      { label: 'Terms of service', to: '/legal/terms', arrow: true },
-      { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
-      { label: 'hello@umovingu.io', href: 'mailto:hello@umovingu.io' },
+      { label: 'Founding Homeowners', to: LANDING_PATH },
+      { label: 'Claim your property', to: '/onboarding/signup', action: 'claim-property' },
     ],
   },
+  {
+    title: 'Your account',
+    links: [
+      { label: 'Sign in', to: '/onboarding/signin' },
+      { label: 'Create account', to: '/onboarding/signup', action: 'join-umu' },
+    ],
+  },
+  USEFUL_LINKS,
 ]
+
+const groups = computed(() => (onLanding.value ? LANDING_GROUPS : MEMBER_GROUPS))
 
 const year = new Date().getFullYear()
 
