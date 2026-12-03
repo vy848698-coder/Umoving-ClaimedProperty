@@ -374,14 +374,6 @@
                   <div class="prop-card-foot">
                     <span class="prop-pct">{{ passportPct(passport) }}%</span>
                     <span class="prop-status">{{ passportStatusLabel(passport) }}</span>
-                    <div class="prop-icons">
-                      <span class="prop-ic prop-ic--docs" title="Documents">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></svg>
-                      </span>
-                      <span class="prop-ic prop-ic--compliance" title="Compliance">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 7.8 8 9 4.6-1.2 8-4 8-9V6l-8-3Z" /></svg>
-                      </span>
-                    </div>
                   </div>
                 </div>
 
@@ -1803,35 +1795,6 @@ const executeDelete = async () => {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-faint);
-}
-
-.prop-icons {
-  display: inline-flex;
-  gap: 6px;
-  margin-left: auto;
-}
-
-.prop-ic {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-}
-
-.prop-ic svg {
-  width: 15px;
-  height: 15px;
-}
-
-.prop-ic--docs {
-  background: rgba(120, 99, 240, 0.12);
-  color: #6d5ce0;
-}
-
-.prop-ic--compliance {
-  background: rgba(0, 161, 154, 0.12);
-  color: var(--teal);
 }
 
 .prop-trash {
