@@ -70,13 +70,11 @@
     <!-- ── Right form panel (light) ── -->
     <main class="signup-main">
       <div class="signup-main-inner">
-        <ol class="signup-steps">
-          <li class="is-current"><b>01</b><span>Create free<br />account</span></li>
-          <li><b>02</b><span>No payment<br />needed</span></li>
-          <li><b>03</b><span>Find your<br />property</span></li>
-        </ol>
-
         <div class="signup-form-head">
+          <ol class="signup-steps">
+            <li class="is-current"><span>01</span> Create free account</li>
+            <li><span>02</span> No payment needed</li>
+          </ol>
           <h2 class="signup-form-title">Create your account</h2>
           <p class="signup-form-sub">A few details and you're in.</p>
         </div>
@@ -779,18 +777,16 @@ const handleSubmit = async () => {
 .signup-form-head {
   margin-bottom: 24px;
 }
-/* Centred above the form, on its own row. */
 .signup-steps {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  margin: 0 0 28px;
+  margin: 0;
   padding: 0;
   list-style: none;
   font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.45;
   color: #6b6783;
 }
 .signup-steps li {
@@ -799,21 +795,21 @@ const handleSubmit = async () => {
   gap: 7px;
   white-space: nowrap;
 }
-.signup-steps b {
+.signup-steps li span {
   font-weight: 800;
-}
-.signup-steps li + li::before {
-  content: "";
-  width: 24px;
-  height: 2px;
-  margin-right: 5px;
-  background: #00a19a;
 }
 .signup-steps .is-current {
   color: #00857f;
 }
+.signup-steps .is-current::after {
+  content: "";
+  width: 44px;
+  height: 2px;
+  margin-left: 5px;
+  background: #00a19a;
+}
 .signup-form-title {
-  margin: 0;
+  margin: 8px 0 0;
   font-size: 36px;
   font-weight: 800;
   line-height: 1.1;
@@ -1141,35 +1137,6 @@ const handleSubmit = async () => {
   }
 }
 
-/* Side by side with room to spare: the steps move up level with the Back
-   button, centred in the panel. Narrower panels keep them under it. */
-@media (min-width: 1260px) and (orientation: landscape) {
-  .signup-main {
-    position: relative;
-  }
-  .signup-steps {
-    position: absolute;
-    top: var(--signup-pad);
-    left: 0;
-    right: 0;
-    height: 42px;
-    margin: 0;
-  }
-  /* Keeps the form title level with the heading on the left. */
-  .signup-form-head {
-    padding-top: 26px;
-  }
-}
-@media (min-width: 1260px) and (max-width: 1339px) and (orientation: landscape) {
-  .signup-steps {
-    gap: 8px;
-  }
-  .signup-steps li + li::before {
-    width: 14px;
-    margin-right: 1px;
-  }
-}
-
 /* ── Big screens ──
    The laptop page scaled by window width, like the claim pages, so the empty
    space beside the content keeps its laptop share on every monitor. */
@@ -1449,17 +1416,8 @@ const handleSubmit = async () => {
   .signup-form-head {
     margin-bottom: 18px;
   }
-  .signup-steps {
-    gap: 8px;
-    margin-bottom: 22px;
-    font-size: 12px;
-  }
-  .signup-steps li {
-    gap: 5px;
-  }
-  .signup-steps li + li::before {
-    width: 12px;
-    margin-right: 3px;
+  .signup-steps .is-current::after {
+    width: 22px;
   }
   .signup-form-title {
     font-size: 28px;
@@ -1488,15 +1446,15 @@ const handleSubmit = async () => {
 /* Smallest phones (320px class). */
 @media (max-width: 380px) {
   .signup-steps {
-    gap: 6px;
-    font-size: 11px;
+    gap: 7px;
+    font-size: 11.5px;
   }
   .signup-steps li {
     gap: 4px;
   }
-  .signup-steps li + li::before {
-    width: 6px;
-    margin-right: 2px;
+  .signup-steps .is-current::after {
+    width: 10px;
+    margin-left: 3px;
   }
   .signup-aside {
     padding: 16px 16px 18px;
