@@ -11,15 +11,13 @@
           {
             'is-active': slotOf(card.id) === 0,
             'is-leaving': leaving === card.id,
-            'is-dropping': dropping === card.id,
           },
         ]"
         :style="{ '--slot': slotOf(card.id) }"
         :aria-label="card.label"
         tabindex="-1"
-        @animationend.self="settle(card.id)"
       >
-        <!-- Folded: one line in the stack. -->
+        <!-- Folded: one line in the stack. Its title stays on as the open card's heading. -->
         <button
           type="button"
           class="hw-tab"
@@ -37,11 +35,6 @@
 
         <!-- Open: the full card. -->
         <div class="hw-face" :inert="slotOf(card.id) !== 0">
-          <div class="hw-head">
-            <span class="hw-label">{{ card.label }}</span>
-            <span class="hw-badge" :class="{ 'hw-badge--gold': card.goldBadge }">{{ card.badge }}</span>
-          </div>
-
           <div class="hw-body" :class="{ 'hw-body--wide': card.wideArt }">
             <div class="hw-copy">
               <h3>{{ card.title }}</h3>
@@ -275,9 +268,8 @@ const CARDS: WalletCard[] = [
 // Card ids from the top of the stack down; the first one is open.
 const order = ref(CARDS.map((c) => c.id))
 const playing = ref(true)
-// The card being covered on its way to the bottom / dropping back in on top.
+// The card that was open last: it folds up while the others glide.
 const leaving = ref<string | null>(null)
-const dropping = ref<string | null>(null)
 
 const slotOf = (id: string) => order.value.indexOf(id)
 
@@ -290,7 +282,6 @@ function setCardEl(id: string, el: unknown) {
 function show(id: string, moveFocus = false) {
   const [open, ...rest] = order.value
   if (!open || id === open) return
-  dropping.value = null
   leaving.value = open
   order.value = [id, ...rest.filter((c) => c !== id), open]
   // The tab that was pressed is now hidden, so keep focus on its card.
@@ -305,14 +296,8 @@ function next() {
 function previous() {
   const id = order.value.at(-1)
   if (!id) return
-  leaving.value = null
-  dropping.value = id
+  leaving.value = order.value[0] ?? null
   order.value = [id, ...order.value.slice(0, -1)]
-}
-
-function settle(id: string) {
-  if (leaving.value === id) leaving.value = null
-  if (dropping.value === id) dropping.value = null
 }
 </script>
 
@@ -321,9 +306,9 @@ function settle(id: string) {
   --face: 344px;
   --tab: 48px;
   /* How far each folded card tucks under the one above it. */
-  --lap: 24px;
-  --speed: 0.9s;
-  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --lap: 6px;
+  --speed: 1.45s;
+  --glide: cubic-bezier(0.32, 0.02, 0.18, 1);
   min-width: 0;
 }
 
@@ -341,95 +326,79 @@ function settle(id: string) {
   overflow: hidden;
   color: var(--text);
   background: var(--bg);
-  border-radius: 20px;
+  border-radius: 17px;
+  /* White rim, solid edge like a thick card, soft shadow. */
   box-shadow:
-    inset 0 0 0 1px var(--edge),
-    0 6px 16px -8px rgba(35, 29, 69, 0.35);
+    inset 0 0 0 1.5px var(--rim),
+    0 4px 0 var(--edge),
+    0 12px 19px rgba(27, 51, 67, 0.2);
   transform: translateY(calc(var(--face) - var(--lap) + (var(--slot) - 1) * var(--tab)))
-    scale(calc(1 - var(--slot) * 0.007));
+    scale(calc(1 - var(--slot) * 0.01));
   transform-origin: top center;
   transition:
     transform var(--speed) var(--glide),
-    height var(--speed) var(--glide);
+    height var(--speed) var(--glide),
+    border-radius var(--speed) var(--glide),
+    box-shadow var(--speed) var(--glide);
+  will-change: transform;
 }
 .hw-card:focus {
   outline: none;
 }
+/* Rises out of the stack and unfolds. */
 .hw-card.is-active {
   height: var(--face);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 1.5px var(--rim),
+    0 6px 0 var(--edge),
+    0 22px 32px rgba(20, 58, 60, 0.25);
   transform: translateY(0) scale(1);
 }
-
-/* Stays put until the new card has covered it, then slides out from under the
-   bottom of the stack - so the deck never shows a hole. */
-.hw-card.is-leaving {
-  transition: none;
-  animation: hw-leave 1.15s both;
-}
-@keyframes hw-leave {
-  0%,
-  58% {
-    height: var(--face);
-    transform: translateY(0) scale(1);
-  }
-  58.01% {
-    height: calc(var(--tab) + var(--lap));
-    transform: translateY(calc(var(--face) - var(--lap) + var(--tab) * 4)) scale(0.958);
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-}
-
-/* Going back: unrolls from the top as the open card folds down below it. */
-.hw-card.is-dropping {
-  transition: none;
-  animation: hw-drop var(--speed) var(--glide);
-}
-.is-dropping .hw-face,
-.is-dropping .hw-tab {
-  transition: none !important;
-}
-@keyframes hw-drop {
-  from {
-    clip-path: inset(0 0 100% 0 round 20px);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 20px);
-  }
+/* Sinks behind the others as it folds. Slow to start, so no gap opens up before
+   the rising card covers it. */
+.hw-card.is-leaving:not(.is-active) {
+  transition-duration: var(--speed), 0.95s, 0.95s, 0.95s;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.3, 1), cubic-bezier(0.6, 0, 0.6, 1);
 }
 
 /* ── Colours ── */
 .hw-card--mint {
+  --rim: rgba(255, 255, 255, 0.9);
   --text: #231d45;
   --soft: #55506e;
   --accent: #00766f;
-  --edge: rgba(0, 133, 127, 0.16);
+  --edge: #8fcec2;
   --line: rgba(0, 133, 127, 0.2);
   --chip: rgba(0, 133, 127, 0.1);
   --bg: linear-gradient(135deg, #f2faf8 0%, #d9f1ed 55%, #b9e6e0 100%);
 }
 .hw-card--navy {
+  --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #cfcbe0;
   --accent: #fff;
-  --edge: rgba(255, 255, 255, 0.12);
+  --edge: #110d28;
   --line: rgba(255, 255, 255, 0.14);
   --chip: rgba(255, 255, 255, 0.12);
   --bg: linear-gradient(135deg, #2f2859 0%, #231d45 60%, #1b1637 100%);
 }
 .hw-card--teal {
+  --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #e2f5f3;
   --accent: #fff;
-  --edge: rgba(255, 255, 255, 0.16);
+  --edge: #004f4c;
   --line: rgba(255, 255, 255, 0.24);
   --chip: rgba(255, 255, 255, 0.16);
   --bg: linear-gradient(135deg, #00857f 0%, #00766f 55%, #006560 100%);
 }
 .hw-card--gold {
+  --rim: rgba(255, 255, 255, 0.6);
   --text: #231d45;
   --soft: #40375c;
   --accent: #231d45;
-  --edge: rgba(255, 255, 255, 0.35);
+  --edge: #b07f2c;
   --line: rgba(35, 29, 69, 0.18);
   --chip: rgba(255, 255, 255, 0.35);
   --bg: linear-gradient(135deg, #f8d99a 0%, #f0c169 50%, #e0a43a 100%);
@@ -467,8 +436,9 @@ function settle(id: string) {
 /* ── Folded card ── */
 .hw-tab {
   position: absolute;
-  inset: var(--lap) 0 auto;
-  height: var(--tab);
+  inset: 0 0 auto;
+  z-index: 1;
+  height: calc(var(--tab) + var(--lap));
   width: 100%;
   display: grid;
   grid-template-columns: 1fr auto 18px;
@@ -476,13 +446,17 @@ function settle(id: string) {
   align-items: center;
   column-gap: 12px;
   row-gap: 1px;
-  padding: 0 20px 0 24px;
+  padding: 10px 20px 0 24px;
   text-align: left;
   color: inherit;
   background: none;
   border: 0;
   cursor: pointer;
-  transition: opacity 0.25s 0.15s;
+}
+.hw-tab > * {
+  transition:
+    transform var(--speed) var(--glide),
+    opacity 0.5s 0.4s;
 }
 .hw-tab .hw-badge,
 .hw-chevron {
@@ -508,14 +482,23 @@ function settle(id: string) {
   grid-column: 3;
   width: 18px;
   height: 18px;
-  transition: transform 0.2s;
 }
 .hw-tab:hover .hw-chevron {
   transform: translateX(3px);
+  transition-duration: 0.2s, 0.5s;
 }
-.is-active .hw-tab {
+/* Open: the title drops level with the badge, which moves over the arrow. */
+.is-active .hw-tab .hw-label {
+  transform: translateY(9px);
+}
+.is-active .hw-tab .hw-badge {
+  transform: translateX(26px);
+}
+.is-active .hw-tab-desc,
+.is-active .hw-chevron {
   opacity: 0;
-  transition: opacity 0.12s;
+  transition-duration: var(--speed), 0.24s;
+  transition-delay: 0s;
 }
 
 /* ── Open card ── */
@@ -525,26 +508,21 @@ function settle(id: string) {
   height: var(--face);
   display: flex;
   flex-direction: column;
-  padding: 20px 24px;
+  padding: 45px 24px 20px;
   opacity: 0;
-  transition: opacity 0.12s;
+  transform: translateY(9px);
+  transition:
+    opacity 0.24s ease-out,
+    transform 0.24s ease-out;
 }
 .is-active .hw-face {
   opacity: 1;
-  transition: opacity 0.4s 0.14s;
-}
-/* Swap open for folded only once it is out of sight. */
-.is-leaving .hw-face,
-.is-leaving .hw-tab {
-  transition: opacity 0s 0.66s;
+  transform: none;
+  transition:
+    opacity 0.75s 0.35s ease-out,
+    transform 0.84s 0.35s ease-out;
 }
 
-.hw-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
 .hw-body {
   flex: 1;
   min-height: 0;
@@ -581,6 +559,13 @@ function settle(id: string) {
   height: auto;
   max-height: 190px;
   object-fit: contain;
+  transform: scale(0.8);
+  transition: transform 0.24s ease-out;
+}
+/* The picture grows in as the card opens. */
+.is-active .hw-art {
+  transform: none;
+  transition: transform 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* This picture's shadow runs off its edge - fade it out. */
 .hw-card--gold .hw-art {
@@ -860,14 +845,16 @@ function settle(id: string) {
   .hw {
     --face: 464px;
     --tab: 52px;
-    --lap: 20px;
   }
   .hw-face {
-    padding: 18px;
+    padding: 45px 18px 18px;
   }
   .hw-tab {
     grid-template-columns: 1fr auto;
-    padding: 0 18px;
+    padding: 10px 18px 0;
+  }
+  .is-active .hw-tab :is(.hw-label, .hw-badge) {
+    transform: translateY(5px);
   }
   /* Badge beside the title; the line below gets the full width. */
   .hw-tab .hw-badge {
@@ -933,11 +920,11 @@ function settle(id: string) {
 
 @media (prefers-reduced-motion: reduce) {
   .hw-card,
-  .hw-card.is-leaving,
-  .hw-card.is-dropping,
+  .hw-card * {
+    transition: none !important;
+  }
   .hw-dot.is-on .is-timing::after {
     animation: none;
-    transition: none;
   }
   .hw-pause {
     display: none !important;
