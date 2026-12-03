@@ -1,5 +1,13 @@
 <template>
   <div class="signup-split">
+    <NuxtLink :to="LANDING_PATH" class="signup-home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12" />
+        <polyline points="12 19 5 12 12 5" />
+      </svg>
+      Back to home
+    </NuxtLink>
+
     <!-- ── Left brand panel (light) ── -->
     <aside class="signup-aside">
       <div class="signup-aside-top">
@@ -7,50 +15,48 @@
           <span class="signup-logo-mark"><img src="/op-icons/logo.png" alt="umu" /></span>
           <strong>umovingu</strong>
         </div>
-        <p class="signup-tagline">You own the home. Own its story.</p>
+        <div class="signup-aside-intro">
+          <p class="signup-eyebrow">Welcome to umovingu</p>
+          <p class="signup-tagline">You own the home. Own its story.</p>
+        </div>
       </div>
 
       <div class="signup-aside-body">
-        <!-- The house leads, centred above the copy. -->
-        <img
-          src="/dashboard-art/searchHouse.png"
-          alt=""
-          class="signup-house-illus"
-        />
-
-        <p class="signup-eyebrow">Create your account</p>
-        <!-- The space before the break is trimmed at end of line on desktop and
-             survives when the phone rules hide the <br>, so the line reflows to
-             "Start with your home." rather than running the words together. -->
-        <h1 class="signup-welcome">Start with <br />your home<span class="signup-q">.</span></h1>
+        <h1 class="signup-welcome">
+          A new way <span class="signup-welcome-accent">to experience homes</span>
+        </h1>
         <p class="signup-welcome-sub">
-          A few details and you're in, then claim the property that's already yours.
+          Buying, selling, renting or owning? One account brings you closer to a
+          growing family of property products.
         </p>
 
-        <!-- What the account actually gets them. The old numbered steps only
-             described the form they are already looking at. -->
-        <ul class="signup-points">
-          <li>
-            <span class="signup-point-k" aria-hidden="true"></span>
-            <p><b>Ownership verified</b> against HM Land Registry, not self-declared.</p>
-          </li>
-          <li>
-            <span class="signup-point-k" aria-hidden="true"></span>
-            <p><b>Free to create.</b> You only pay when you claim a property.</p>
-          </li>
-          <li>
-            <span class="signup-point-k" aria-hidden="true"></span>
-            <p><b>Yours to control.</b> Nothing is shared without your say-so.</p>
-          </li>
-        </ul>
+        <figure class="signup-passports">
+          <img
+            src="/signin/passport-all.webp"
+            alt="Property, Landlord, Buyer and Tenant Passports"
+            width="1381"
+            height="689"
+          />
+          <figcaption>
+            One home. Many passports. More possibilities coming soon.
+          </figcaption>
+        </figure>
 
-        <FounderPromo
-          title="Become a Founding Homeowner."
-          body="Claim your property and secure your place among the first million homeowners building a better property network."
-          :show-link="false"
-          large
-          class="signup-founder-promo"
-        />
+        <div class="signup-extras">
+          <div class="signup-free">
+            <strong class="signup-free-word">Free</strong>
+            <div>
+              <p class="signup-free-title">One umovingu account</p>
+              <p class="signup-free-text">No payment needed to create your account.</p>
+            </div>
+          </div>
+
+          <FounderPromo
+            title="Join the million and help change home moving."
+            :show-link="false"
+            class="signup-founder-promo"
+          />
+        </div>
       </div>
 
       <p class="signup-aside-foot">
@@ -65,8 +71,12 @@
     <main class="signup-main">
       <div class="signup-main-inner">
         <div class="signup-form-head">
+          <ol class="signup-steps">
+            <li class="is-current" aria-current="step"><span>01</span> Create account</li>
+            <li><span>02</span> Verify email</li>
+          </ol>
           <h2 class="signup-form-title">Create your account</h2>
-          <p class="signup-form-sub">Start with your home. It takes about a minute.</p>
+          <p class="signup-form-sub">A few details and you're in.</p>
         </div>
 
         <form class="auth-form signup-panel" @submit.prevent="handleSubmit">
@@ -177,6 +187,10 @@
           <button type="submit" class="btn-primary btn-primary--futuristic" :disabled="isLoading">
             <span v-if="isLoading" class="spinner" />
             {{ isLoading ? 'Creating account…' : 'Create account' }}
+            <svg v-if="!isLoading" class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </button>
 
           <div class="terms-text">
@@ -187,9 +201,7 @@
           </div>
         </form>
 
-        <div class="signup-divider"><span>already with us?</span></div>
-
-        <div class="auth-footer signup-footer">
+        <div class="signup-footer">
           Already have an account? <NuxtLink to="/onboarding/signin">Sign in</NuxtLink>
         </div>
       </div>
@@ -209,6 +221,7 @@ import { ref, reactive, onMounted, nextTick } from 'vue'
 import { useAuth } from '~/composables/useAuth'
 import { useSession } from '~/composables/useSession'
 import { toTitleCase } from '~/utils/form-helpres'
+import { LANDING_PATH } from '~/utils/appFlow'
 import FounderPromo from '~/components/core/FounderPromo.vue'
 import PhoneInput from '~/components/form/PhoneInput.vue'
 import PropertySearchInput from '~/components/property/PropertySearchInput.vue'
@@ -394,14 +407,82 @@ const handleSubmit = async () => {
 <style scoped>
 /* ── Split-screen layout ── */
 .signup-split {
-  /* One page, one scrollbar (client feedback, 2026-10-05: independent
-     per-column scrollbars were confusing - reverted to a plain page where
-     both columns just scroll together with the rest of the document). */
+  position: relative;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  font-family: 'Plus Jakarta Sans', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Plus Jakarta Sans",
+    "SF Pro Display",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   color: #231d45;
+  /* Scale of the side-by-side layout: 1 on a laptop, window width / 1366 above
+     it (set below), so a big monitor shows the laptop page, only larger. */
+  --signup-zoom: 1;
+  /* Panel padding and the gap under the logo row. The form panel adds up the
+     same amounts, so the two titles sit on one line. Taller windows get more of
+     both. vh is divided by the zoom because it is used inside zoomed blocks. */
+  --signup-pad: clamp(
+    18px,
+    calc((100vh / var(--signup-zoom) - 607px) * 0.15 + 18px),
+    40px
+  );
+  --signup-lead: clamp(
+    18px,
+    calc((100vh / var(--signup-zoom) - 607px) * 0.24 + 18px),
+    110px
+  );
+}
+
+/* Back to the Founding Homeowners page. Top right of the page, level with the
+   logo; stacked layouts give it its own row above the logo (see below). */
+.signup-home {
+  position: absolute;
+  z-index: 1;
+  top: var(--signup-pad);
+  right: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 0 18px 0 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #231d45;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e3e1ea;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(35, 29, 69, 0.07);
+  transition:
+    color 0.18s,
+    background 0.18s,
+    border-color 0.18s;
+}
+.signup-home svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: #00a19a;
+  transition:
+    color 0.18s,
+    transform 0.18s;
+}
+.signup-home:hover {
+  color: #fff;
+  background: #00857f;
+  border-color: #00857f;
+}
+.signup-home:hover svg {
+  color: #fff;
+  transform: translateX(-3px);
+}
+.signup-home:focus-visible {
+  outline: 2px solid #00a19a;
+  outline-offset: 2px;
 }
 
 /* ── Left brand panel (light) ── */
@@ -412,25 +493,38 @@ const handleSubmit = async () => {
   padding: 40px 48px;
   color: #231d45;
   background:
-    /* A soft light where the artwork sits, so the house has something to
-       stand on instead of flat cream, and the teal wash at the far corner. */
-    radial-gradient(620px 460px at 22% 34%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 66%),
-    radial-gradient(circle at 90% 95%, rgba(0, 161, 154, 0.08) 0%, rgba(0, 161, 154, 0) 42%),
+    /* A soft light behind the copy, over a faint vertical wash and the teal
+       corner glow - matches the sign-in panel. */
+    radial-gradient(
+      620px 460px at 22% 44%,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0) 66%
+    ),
+    radial-gradient(
+      circle at 90% 95%,
+      rgba(0, 161, 154, 0.08) 0%,
+      rgba(0, 161, 154, 0) 42%
+    ),
     linear-gradient(170deg, #f7f7f4 0%, #fbfbf9 42%, #f8faf9 100%);
-  /* Clips the background wash horizontally only - the panel itself scrolls
-     with the rest of the page (single shared scrollbar), not on its own. */
-  overflow-x: hidden;
+  overflow: hidden;
   min-width: 0;
 }
 /* Hairline between the two panels - without it the cream and the form grey
    meet with nothing to separate them. */
 .signup-aside::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0 0 0 auto;
   width: 1px;
-  background: linear-gradient(180deg, rgba(35, 29, 69, 0) 0%, rgba(35, 29, 69, 0.08) 22%, rgba(35, 29, 69, 0.08) 78%, rgba(35, 29, 69, 0) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(35, 29, 69, 0) 0%,
+    rgba(35, 29, 69, 0.08) 22%,
+    rgba(35, 29, 69, 0.08) 78%,
+    rgba(35, 29, 69, 0) 100%
+  );
 }
+
 .signup-aside-top {
   display: flex;
   align-items: center;
@@ -438,166 +532,312 @@ const handleSubmit = async () => {
   margin-bottom: 24px;
   gap: 16px;
 }
-.signup-logo { display: inline-flex; align-items: center; gap: 13px; }
-/* The mark carries its own shape, so the ring around it only added weight
-   and a second circle next to the wordmark. */
+
+/* Same lockup as sign-in and verification: the mark plus the wordmark. */
+.signup-logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 13px;
+}
 .signup-logo-mark {
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
-.signup-logo-mark img { width: 42px; height: 42px; display: block; }
+.signup-logo-mark img {
+  width: 42px;
+  height: 42px;
+  display: block;
+}
 .signup-logo strong {
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.5px;
   color: #231d45;
 }
+/* Top right, across from the logo: two lines hung on a slim teal rule. */
+.signup-aside-intro {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding-left: 15px;
+}
+.signup-aside-intro::before {
+  content: "";
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #00a19a;
+}
 .signup-tagline {
   margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: #8d89a0;
-  text-align: right;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #231d45;
   white-space: nowrap;
 }
 
+/* Left-aligned column, same as the sign-in panel. */
 .signup-aside-body {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  max-width: 500px;
-  /* Left-aligned in the panel (client feedback, 2026-10-01) - inherits the
-     aside's own padding as its left inset, matching the form column's own
-     padding on the other side, rather than floating as a centred block. */
   width: 100%;
+  max-width: 500px;
   text-align: left;
-  /* Centres inside a slightly shorter box, so the whole column sits above the
-     true middle - level with the form's own weight rather than below it. */
-  /* Divided by the desktop zoom: inside the zoomed body a vh is multiplied
-     by it, which lifted the column far off-centre on big monitors. */
-  padding-bottom: calc(4.5vh / var(--desk-zoom, 1));
 }
 
+/* Small heading beside the logo - same style as sign-in. */
 .signup-eyebrow {
   margin: 0;
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.5;
   letter-spacing: 1.8px;
   text-transform: uppercase;
   color: #00a19a;
 }
+
 .signup-welcome {
   margin: 8px 0 0;
-  font-size: clamp(46px, 4.7vw, 62px);
+  font-size: clamp(46px, 4.4vw, 60px);
   font-weight: 800;
   line-height: 1.02;
-  letter-spacing:-.03em;
+  letter-spacing: -0.03em;
   color: #231d45;
 }
-.signup-q { color: #00a19a; }
-.signup-welcome-sub {
-  margin: 15px 0 0;
-  font-size: 18px;
-  line-height: 1.52;
-  color: #635f7b;
-  max-width: 32ch;
-}
-
-/* Leads the panel, left-aligned with the rest of the copy (client feedback,
-   2026-10-01 - was centred above it). */
-.signup-house-illus {
-  width: 288px;
-  height: auto;
+.signup-welcome-accent {
   display: block;
-  margin: -18px 0 16px;
-  object-fit: contain;
-  filter: drop-shadow(0 22px 30px rgba(35, 29, 69, 0.16));
+  color: #00a19a;
+}
+.signup-welcome-sub {
+  margin: 14px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #635f7b;
+  max-width: 40ch;
+  text-wrap: balance;
 }
 
-/* What the account gets them, on hairlines so the list reads as one block
-   with no gaps between the rows to fall through. */
-.signup-points {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
-  display: grid;
-  max-width: 320px;
-  text-align: left;
+.signup-passports {
+  width: 100%;
+  max-width: 460px;
+  margin: 18px 0 0;
 }
-.signup-points li {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
-  padding: 14px 0;
-  border-top: 1px solid rgba(35, 29, 69, 0.09);
+.signup-passports img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-.signup-points li:last-child { border-bottom: 1px solid rgba(35, 29, 69, 0.09); }
-/* A small rotated square - a marker, not a bullet. */
-.signup-point-k {
-  width: 5px;
-  height: 5px;
+.signup-passports figcaption {
   margin-top: 8px;
-  flex-shrink: 0;
-  background: #00a19a;
-  transform: rotate(45deg);
-}
-.signup-points p {
-  margin: 0;
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 600;
-  line-height: 1.45;
-  color: #4a4560;
+  text-align: center;
+  text-wrap: balance;
+  color: #6b6783;
 }
-.signup-points b { color: #231d45; font-weight: 800; }
 
-.signup-founder-promo {
-  align-self: stretch;
-  margin: 20px 0 0;
+/* Client's "Free" note: the word itself carries the weight. */
+.signup-free {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.signup-free-word {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #231d45;
+}
+.signup-free-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #00857f;
+}
+.signup-free-text {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: #635f7b;
+}
+
+.signup-extras {
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 161, 154, 0.32);
+}
+.signup-aside .signup-founder-promo {
+  margin: 18px 0 0;
   text-align: left;
+}
+.signup-founder-promo :deep(.fp-compact-title) {
+  text-wrap: balance;
+}
+/* The two notes share a row wherever there is width for it. */
+@media (min-width: 701px) {
+  .signup-extras {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+  .signup-aside .signup-extras .signup-founder-promo {
+    margin: 0;
+  }
+}
+
+/* Side by side. The form is about 950px tall, so the brand column is sized to
+   run the same length: a three-line heading and full-width passports, with any
+   spare height split above and below the passports. Sizes follow the column's
+   own width (cqi). */
+@media (min-width: 881px) and (orientation: landscape) {
+  .signup-aside {
+    padding: calc(var(--signup-pad) * var(--signup-zoom))
+      calc(48px * var(--signup-zoom));
+  }
+  .signup-aside-top {
+    height: 42px;
+    margin-bottom: calc(var(--signup-lead) + 14px);
+  }
+  .signup-aside-body {
+    max-width: none;
+    container-type: inline-size;
+  }
+  .signup-welcome {
+    margin-top: 0;
+    font-size: 15cqi;
+  }
+  .signup-welcome-sub {
+    margin-top: 20px;
+    max-width: none;
+    font-size: clamp(15px, 3cqi, 18px);
+  }
+  .signup-passports {
+    max-width: none;
+    margin: auto;
+    padding: 28px 0;
+  }
+  .signup-passports figcaption {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  .signup-split .signup-extras {
+    margin-top: 0;
+    padding-top: 24px;
+  }
+  .signup-split .signup-aside-foot {
+    margin: 26px 0 8px;
+  }
+  .signup-split .signup-main {
+    padding: calc(
+        (var(--signup-pad) + 42px + var(--signup-lead)) * var(--signup-zoom)
+      )
+      calc(40px * var(--signup-zoom)) calc(40px * var(--signup-zoom));
+  }
+}
+/* Narrow panels (small laptops, tablet landscape): no room for two notes in a row. */
+@container (max-width: 559px) {
+  .signup-extras {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .signup-split .signup-extras {
+    padding-top: 32px;
+  }
 }
 
 .signup-aside-foot {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   margin: 28px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #9490a3;
 }
-.signup-aside-foot svg { width: 15px; height: 15px; flex-shrink: 0; }
+.signup-aside-foot svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
 
 /* ── Right form panel ── */
 .signup-main {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  /* Side padding matched to the aside's own 48px (client feedback,
-     2026-10-05: the two panels' outer margins didn't match, 40px here vs
-     48px there). */
-  padding: 48px 48px;
+  padding: 48px 40px;
   background: #f3f2ef;
-  /* Grid items default to min-width:auto, so a wide child would stretch this
-     track past the viewport; the app shell clips overflow-x, so that shows up
-     as cut-off content rather than a scrollbar. */
+  /* Grid items default to min-width:auto, so a wide child
+     stretched this track past the viewport. The app shell clips overflow-x, so
+     that showed up as cut-off content rather than a scrollbar. */
   min-width: 0;
 }
-.signup-main-inner { width: 100%; max-width: 420px; min-width: 0; }
+.signup-main-inner {
+  width: 100%;
+  max-width: 420px;
+  /* As a flex item this defaults to min-width:auto, so a wide child would push
+     the column past the screen instead of shrinking. */
+  min-width: 0;
+}
 
-.signup-form-head { margin-bottom: 24px; }
-.signup-form-title {
+.signup-form-head {
+  margin-bottom: 24px;
+}
+/* Create account, then the email code page. */
+.signup-steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
-  font-size: 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #6b6783;
+}
+.signup-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.signup-steps li span {
   font-weight: 800;
-  letter-spacing: -0.8px;
+}
+.signup-steps .is-current {
+  color: #00857f;
+}
+.signup-steps .is-current::after {
+  content: "";
+  width: 44px;
+  height: 2px;
+  margin-left: 5px;
+  background: #00a19a;
+}
+.signup-form-title {
+  margin: 8px 0 0;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: #231d45;
 }
 .signup-form-sub {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: #6b6783;
 }
@@ -707,6 +947,22 @@ const handleSubmit = async () => {
 }
 :deep(.number-input) { font-size: 14.5px; color: #231d45; font-weight: 600; }
 :deep(.number-input::placeholder) { color: #a39fb2; }
+/* Postcode search, matched to the other fields. */
+.signup-panel :deep(.psi-wrap .psi-input) {
+  height: 52px;
+  padding-left: 42px;
+  background: #fcfcfb;
+  border-color: #e3e1ea;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #231d45;
+}
+.signup-panel :deep(.psi-wrap .psi-input:focus) {
+  background: #fff;
+  border-color: #00a19a;
+  box-shadow: 0 0 0 4px rgba(0, 161, 154, 0.12);
+}
+.signup-panel :deep(.psi-wrap .psi-input::placeholder) { color: #a39fb2; font-weight: 500; }
 :deep(.country-dial) { color: #231d45; }
 
 /* Postcode prompt callout — teal box */
@@ -823,6 +1079,7 @@ const handleSubmit = async () => {
 }
 .btn-primary:hover,
 .btn-primary--futuristic:hover { background: #00857f; }
+.btn-arrow { width: 17px; height: 17px; flex-shrink: 0; }
 .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
 .terms-text {
@@ -836,40 +1093,22 @@ const handleSubmit = async () => {
 .terms-text a { color: #6b6783; font-weight: 800; cursor: pointer; }
 .terms-text a:hover { color: #231d45; }
 
-/* Divider */
-.signup-divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  margin: 24px 0 6px;
-  color: #a39fb2;
-  font-size: 12px;
-}
-.signup-divider::before,
-.signup-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #dddbe4;
-}
-.signup-divider span { padding: 0 14px; }
-
-.signup-footer,
-.auth-footer {
+/* Account link under the form, as on sign-in. */
+.signup-footer {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid #dddbe4;
   text-align: center;
   font-size: 14px;
   font-weight: 600;
   color: #6b6783;
-  padding: 8px 0 0;
 }
-.signup-footer a,
-.auth-footer a {
+.signup-footer a {
   color: #00a19a;
   font-weight: 800;
   text-decoration: none;
 }
-.signup-footer a:hover,
-.auth-footer a:hover { color: #00857f; }
+.signup-footer a:hover { color: #00857f; }
 
 .error-banner {
   margin-bottom: 16px;
@@ -904,44 +1143,72 @@ const handleSubmit = async () => {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* Split layout on a narrow window (tablet landscape): no room for the
-   tagline beside the logo. */
-@media (min-width: 881px) and (max-width: 1099px) {
-  .signup-tagline { display: none; }
+/* Split layout on a narrow window (tablet landscape): each panel is ~450-550px
+   wide and the tagline had no room beside the logo, so it ran into it. */
+@media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
+  .signup-tagline {
+    display: none;
+  }
 }
 
-/* ── Big screens ── same as sign-in: scale each content block by the shared
-   desktop factor (not the full-height columns) and let the brand column's side
-   padding grow with the screen. */
-@media (min-width: 1536px) {
+/* ── Big screens ──
+   The laptop page scaled by window width, like the claim pages, so the empty
+   space beside the content keeps its laptop share on every monitor. */
+@media (min-width: 1367px) and (orientation: landscape) {
+  .signup-split {
+    --signup-zoom: var(--wide-zoom, 1);
+  }
+  /* Offsets are scaled by the zoom itself here. */
+  .signup-home {
+    zoom: var(--signup-zoom);
+  }
   .signup-aside-top,
   .signup-aside-body,
   .signup-aside-foot,
-  .signup-main-inner { zoom: var(--desk-zoom); }
-  .signup-aside { padding: 40px clamp(48px, 5.5vw, 150px); }
-  .signup-main { padding-inline: clamp(40px, 5vw, 140px); }
+  .signup-main-inner {
+    zoom: var(--signup-zoom);
+  }
 }
 
 /* ── Responsive: stack to single column ──
-   Stacked, the brand panel is a header band above the form rather than a
-   second full screen — at 320px the full-size panel ran ~1180px, putting the
-   first field almost two screens down. Its content is trimmed in steps, and
-   the hero and form share one centred column so they line up. */
-@media (max-width: 880px) {
+   Stacked, the brand panel is a header band above the form, not a second
+   half-screen. Its content is trimmed step by step so the form's heading and
+   first field stay on the fold — on a 640px-tall phone the full-size panel
+   pushed them clean off the screen. */
+@media (max-width: 880px), (orientation: portrait) {
   /* Touch screens: 16px is the floor that stops iOS Safari zooming the page
-     in when a field is tapped - including the phone and postcode fields,
-     which live in child components. */
+     in when a field is tapped (tablets included, not just phones). */
   .form-input,
   :deep(.number-input),
-  :deep(.psi-input) { font-size: 16px; }
-  /* Thumb-sized hit area for the sign-in link, same look. */
-  .signup-footer a { display: inline-block; padding: 12px 4px; margin: -12px -4px; }
+  .signup-panel :deep(.psi-wrap .psi-input) {
+    font-size: 16px;
+  }
+  /* The account link is the page's only way to sign-in - give it a
+     thumb-sized hit area without changing how it looks. */
+  .signup-footer a {
+    display: inline-block;
+    padding: 12px 4px;
+    margin: -12px -4px;
+  }
   .signup-split {
     grid-template-columns: 1fr;
-    /* Band sized to content, form panel fills the rest of the viewport. */
-    grid-template-rows: auto 1fr;
+    /* Brand band sized to its content, form panel takes the rest of the
+       viewport so short states still paint to the bottom edge. */
+    grid-template-rows: auto auto 1fr;
+    /* Shows behind the Back to home row - the brand panel's top colour. */
+    background: #f7f7f4;
   }
-  .signup-aside { padding: 28px 28px 32px; }
+  .signup-home {
+    position: static;
+    justify-self: end;
+    min-height: 44px;
+    margin: 14px 20px 0;
+  }
+  .signup-aside {
+    padding: 28px 28px 32px;
+  }
+  /* Stacked, the hero and the form share one centred column so they line up on
+     the same left edge instead of drifting apart on tablet widths. */
   .signup-aside-top,
   .signup-aside-body,
   .signup-aside-foot {
@@ -949,67 +1216,240 @@ const handleSubmit = async () => {
     max-width: 460px;
     margin-inline: auto;
   }
-  .signup-aside-top { margin-bottom: 20px; }
-  /* Top-aligned in the stacked band, so the upward bias the desktop column
-     needs would only add dead space above the footnote here. */
-  .signup-aside-body { justify-content: flex-start; padding-bottom: 0; }
-  .signup-aside-foot { display: flex; margin-top: 20px; }
-  .signup-welcome { font-size: clamp(34px, 8vw, 46px); }
-  .signup-house-illus {
-    width: 190px;
-    margin: 0 0 14px -12px;
+  .signup-aside-top {
+    margin-bottom: 20px;
   }
-  .signup-welcome-sub { max-width: none; font-size: 16.5px; }
-  .signup-points { margin-top: 18px; }
-  .signup-points li { padding: 11px 0; }
-  .signup-main { padding: 32px 24px 48px; }
-  .signup-main-inner { max-width: 460px; }
+  .signup-aside-foot {
+    display: flex;
+    margin-top: 20px;
+  }
+  .signup-welcome {
+    font-size: clamp(34px, 8vw, 46px);
+    letter-spacing: -0.03em;
+  }
+  .signup-welcome-sub {
+    margin-top: 14px;
+    max-width: none;
+    font-size: 16.5px;
+  }
+  .signup-passports {
+    max-width: none;
+  }
+  .signup-main {
+    padding: 32px 24px 48px;
+  }
+  .signup-main-inner {
+    max-width: 460px;
+  }
+}
+
+/* ── Tablets ──
+   Upright tablets of any size, plus narrow windows. Two half-width columns
+   left a tall empty strip in both, so the brand band goes on top - heading
+   beside the passports - and the form under it, both the full width of the
+   screen. Bigger tablets get the same page scaled up. */
+@media (min-width: 601px) and (max-width: 880px),
+  (min-width: 601px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1;
+  }
+  .signup-home {
+    margin: 20px 48px 0;
+    zoom: var(--signup-tab);
+  }
+  .signup-aside {
+    padding: calc(28px * var(--signup-tab)) calc(48px * var(--signup-tab))
+      calc(22px * var(--signup-tab));
+  }
+  .signup-aside-top,
+  .signup-aside-body,
+  .signup-aside-foot,
+  .signup-main-inner {
+    max-width: none;
+    zoom: var(--signup-tab);
+  }
+  .signup-aside-top {
+    margin-bottom: 28px;
+  }
+  .signup-aside-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 28px;
+  }
+  .signup-welcome {
+    font-size: min(46px, calc((100vw - 124px) / 13.6));
+  }
+  .signup-welcome-sub {
+    margin-top: 10px;
+    font-size: 15.5px;
+  }
+  .signup-passports {
+    grid-area: 1 / 2 / 4 / 3;
+    align-self: center;
+    margin: 0;
+  }
+  .signup-passports figcaption {
+    font-size: 12px;
+  }
+  .signup-extras {
+    grid-column: 1 / -1;
+    margin-top: 20px;
+    padding-top: 18px;
+  }
+  .signup-aside-foot {
+    margin-top: 14px;
+  }
+  .signup-main {
+    align-items: center;
+    padding: calc(24px * var(--signup-tab)) calc(48px * var(--signup-tab));
+  }
+  .signup-form-head {
+    margin-bottom: 20px;
+  }
+}
+@media (min-width: 820px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.07;
+  }
+}
+@media (min-width: 900px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.17;
+  }
+}
+@media (min-width: 960px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.25;
+  }
+}
+@media (min-width: 1020px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.33;
+  }
+}
+@media (min-width: 1200px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.56;
+  }
+}
+@media (min-width: 1440px) and (orientation: portrait) {
+  .signup-split {
+    --signup-tab: 1.87;
+  }
 }
 
 /* Phones — the brand panel collapses to a compact header. */
 @media (max-width: 600px) {
-  .signup-aside { padding: 20px 20px 22px; }
-  .signup-aside-top { margin-bottom: 18px; }
-  .signup-logo { gap: 10px; }
-  .signup-logo-mark img { width: 34px; height: 34px; }
-  .signup-logo strong { font-size: 20px; }
-  .signup-tagline { display: none; }
-  /* The band is a compact header at this size, so it keeps only what the
-     form itself doesn't already say: the artwork stays (small - it is the
-     panel's only visual), the three points go, since the first field is
-     right underneath and shouldn't be pushed down a screen. */
-  .signup-house-illus { width: 116px; margin: 0 0 10px -6px; }
-  .signup-points { display: none; }
+  .signup-aside {
+    padding: 20px 20px 22px;
+  }
+  .signup-aside-top {
+    margin-bottom: 18px;
+  }
+  .signup-logo {
+    gap: 10px;
+  }
+  .signup-logo-mark img {
+    width: 34px;
+    height: 34px;
+  }
+  .signup-logo strong {
+    font-size: 20px;
+  }
+  .signup-tagline {
+    display: none;
+  }
 
-  .signup-eyebrow { font-size: 11px; letter-spacing: 1.5px; }
+  .signup-eyebrow {
+    font-size: 11px;
+  }
   .signup-welcome {
-    font-size: clamp(25px, 7.4vw, 31px);
+    margin-top: 6px;
+    font-size: clamp(25px, 7.6vw, 33px);
     line-height: 1.08;
   }
-  /* "Start with / your home." is hard-wrapped for the desktop column; at this
-     size it should wrap on its own. */
-  .signup-welcome br { display: none; }
-  .signup-welcome-sub { margin-top: 8px; font-size: 13.5px; line-height: 1.5; max-width: none; }
+  .signup-welcome-sub {
+    margin-top: 8px;
+    font-size: 14px;
+  }
 
-  .signup-aside-foot { margin-top: 14px; font-size: 12px; gap: 7px; }
+  .signup-passports {
+    max-width: 290px;
+    margin: 14px auto 0;
+  }
+  .signup-passports figcaption {
+    margin-inline: -30px;
+    font-size: 11.5px;
+  }
+  .signup-free-word {
+    font-size: 34px;
+  }
+  /* Art beside the copy rather than above it - half the height. */
+  .signup-aside .signup-founder-promo {
+    flex-direction: row;
+    align-items: center;
+  }
+  .signup-aside-foot {
+    margin-top: 16px;
+    font-size: 12px;
+    gap: 7px;
+  }
 
-  .signup-main { padding: 26px 20px 40px; }
-  .signup-form-head { margin-bottom: 18px; }
-  .signup-form-title { font-size: 23px; letter-spacing: -0.6px; }
-  .signup-form-sub { font-size: 13.5px; }
-  .form-field { margin-bottom: 15px; }
+  .signup-main {
+    padding: 26px 20px 40px;
+  }
+  .signup-form-head {
+    margin-bottom: 18px;
+  }
+  .signup-form-title {
+    font-size: 28px;
+  }
+  .signup-form-sub {
+    font-size: 14px;
+  }
+  .form-field {
+    margin-bottom: 15px;
+  }
   /* 16px is the floor that stops iOS Safari zooming the page in on focus. */
-  .form-input { padding: 14px 13px; font-size: 16px; }
-  .form-input.with-icon { padding-left: 40px; }
+  .form-input {
+    padding: 14px 13px;
+    font-size: 16px;
+  }
+  .form-input.with-icon,
+  .signup-panel :deep(.psi-wrap .psi-input) {
+    padding-left: 40px;
+  }
+  .btn-primary {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
 }
 
 /* Smallest phones (320px class). */
 @media (max-width: 380px) {
-  .signup-aside { padding: 16px 16px 18px; }
-  .signup-main { padding: 22px 16px 36px; }
-  .signup-welcome { font-size: 24px; }
-  .signup-welcome-sub { font-size: 13px; }
-  .signup-house-illus { width: 100px; }
-  .signup-form-title { font-size: 21px; }
+  .signup-aside {
+    padding: 16px 16px 18px;
+  }
+  .signup-main {
+    padding: 22px 16px 36px;
+  }
+  .signup-aside-intro .signup-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-wrap: balance;
+  }
+  .signup-welcome {
+    font-size: 24px;
+  }
+  .signup-welcome-sub {
+    font-size: 13px;
+  }
+  .signup-passports {
+    max-width: 240px;
+  }
+  .signup-form-title {
+    font-size: 25px;
+  }
 }
 </style>
