@@ -17,8 +17,6 @@
         role="group"
         aria-roledescription="carousel"
         aria-label="Industry engagement and ownership checks"
-        @mouseenter="hovered = true"
-        @mouseleave="hovered = false"
         @focusin="onFocus"
         @focusout="focused = false"
         @keydown.left.prevent="show(current - 1)"
@@ -171,9 +169,8 @@ function onTouchEnd(event: TouchEvent) {
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current.value + (dx < 0 ? 1 : -1))
 }
 
-// Rotates by itself while on screen and not being used.
+// Rotates by itself while on screen, even under the mouse.
 const carousel = ref<HTMLElement | null>(null)
-const hovered = ref(false)
 const focused = ref(false)
 let onScreen = false
 let timer: ReturnType<typeof setInterval> | undefined
@@ -188,20 +185,21 @@ function schedule() {
   clearInterval(timer)
   if (!observer) return
   timer = setInterval(() => {
-    if (onScreen && !hovered.value && !focused.value) show(current.value + 1)
+    if (onScreen && !focused.value) show(current.value + 1)
   }, 3000)
 }
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  observer = new IntersectionObserver(([entry]) => {
-    onScreen = !!entry?.isIntersecting
+  observer = new IntersectionObserver((entries) => {
+    // The last entry is the newest; fast scrolling can deliver several.
+    onScreen = !!entries.at(-1)?.isIntersecting
     schedule()
   })
   observer.observe(carousel.value!)
 })
-// A full 3 seconds again once the pointer or focus has left.
-watch([hovered, focused], schedule)
+// A full 3 seconds again once keyboard focus has left.
+watch(focused, schedule)
 onBeforeUnmount(() => {
   clearInterval(timer)
   observer?.disconnect()
