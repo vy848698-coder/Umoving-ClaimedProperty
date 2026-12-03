@@ -283,7 +283,15 @@
         />
       </div>
       <div class="space-y-3">
-        <label class="avatar-pick-row">
+        <!-- A plain <input capture> only ever gave the OS's own chooser
+             (Camera / Photo Library / Files) a camera-first HINT - modern
+             mobile Safari/Chrome show that same chooser either way, which
+             read as "it just opens upload" (client report, 2026-12-03).
+             This opens a real live camera view in-page via getUserMedia,
+             falling back to that same file-input chooser only if the
+             camera genuinely can't be used (no camera, permission denied,
+             unsupported browser) - see openCamera(). -->
+        <button type="button" class="avatar-pick-row" @click="openCamera">
           <div class="apr-content">
             <Icon name="i-heroicons-camera" class="w-5 h-5 text-[#0e2840]" />
             <span>Take picture</span>
@@ -292,17 +300,15 @@
             name="i-heroicons-chevron-right"
             class="w-4 h-4 text-[#8a95a0]"
           />
-          <!-- "user" is the real front-facing-camera capture hint (client
-               feedback, 2026-09-30) - "camera" isn't a valid value, so it was
-               silently falling back to a plain file picker on most browsers. -->
-          <input
-            type="file"
-            accept="image/*"
-            capture="user"
-            class="sr-only"
-            @change="onFileSelected"
-          />
-        </label>
+        </button>
+        <input
+          ref="cameraFallbackInput"
+          type="file"
+          accept="image/*"
+          capture="user"
+          class="sr-only"
+          @change="onFileSelected"
+        />
         <label class="avatar-pick-row">
           <div class="apr-content">
             <Icon name="i-heroicons-photo" class="w-5 h-5 text-[#0e2840]" />
@@ -336,6 +342,20 @@
         </button>
       </template>
     </BaseDrawer>
+
+    <Teleport to="body">
+      <div v-if="showCameraView" class="camera-overlay">
+        <video ref="cameraVideoEl" class="camera-video" autoplay playsinline muted />
+        <div class="camera-controls">
+          <button type="button" class="camera-cancel" aria-label="Cancel" @click="closeCamera">
+            <Icon name="i-heroicons-x-mark" class="w-6 h-6" />
+          </button>
+          <button type="button" class="camera-shutter" aria-label="Take photo" @click="capturePhoto" />
+          <span class="camera-cancel-spacer" />
+        </div>
+        <p v-if="cameraError" class="camera-error">{{ cameraError }}</p>
+      </div>
+    </Teleport>
 
   </div>
 </template>
@@ -425,10 +445,9 @@ const avatarDisplayUrl = computed(() => avatarPreview.value || profile.value?.av
 // instead: no preview, no stage file, nothing to "Save".
 const AVATAR_MAX_BYTES = 5 * 1024 * 1024
 
-const onFileSelected = (e) => {
-  const file = e.target.files?.[0]
-  e.target.value = ''
-  if (!file) return
+// Shared by the gallery file-input AND the in-page camera capture below -
+// both end up with a plain File/Blob and need the same size check + preview.
+function stageFile(file) {
   if (file.size > AVATAR_MAX_BYTES) {
     avatarFile.value = null
     avatarPreview.value = ''
@@ -443,6 +462,77 @@ const onFileSelected = (e) => {
   }
   reader.readAsDataURL(file)
 }
+
+const onFileSelected = (e) => {
+  const file = e.target.files?.[0]
+  e.target.value = ''
+  if (!file) return
+  stageFile(file)
+}
+
+// ── In-page camera capture ────────────────────────────────────
+// "Take picture" used to be a plain <input capture="user">, but mobile
+// Safari/Chrome show their own chooser (Camera / Photo Library / Files)
+// for that regardless of the hint, which read as "it just opens upload"
+// (client report, 2026-12-03). This opens a real live camera view via
+// getUserMedia and only falls back to that same file-input chooser when
+// the camera genuinely can't be used (no camera, permission denied,
+// unsupported browser).
+const cameraFallbackInput = ref(null)
+const showCameraView = ref(false)
+const cameraVideoEl = ref(null)
+const cameraError = ref('')
+let cameraStream = null
+
+async function openCamera() {
+  cameraError.value = ''
+  if (!navigator.mediaDevices?.getUserMedia) {
+    cameraFallbackInput.value?.click()
+    return
+  }
+  try {
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user' },
+      audio: false,
+    })
+    showCameraView.value = true
+    await nextTick()
+    if (cameraVideoEl.value) {
+      cameraVideoEl.value.srcObject = cameraStream
+      await cameraVideoEl.value.play().catch(() => {})
+    }
+  } catch {
+    cameraFallbackInput.value?.click()
+  }
+}
+
+function closeCamera() {
+  cameraStream?.getTracks().forEach((track) => track.stop())
+  cameraStream = null
+  showCameraView.value = false
+}
+
+function capturePhoto() {
+  const video = cameraVideoEl.value
+  if (!video || !video.videoWidth) return
+  const canvas = document.createElement('canvas')
+  canvas.width = video.videoWidth
+  canvas.height = video.videoHeight
+  canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height)
+  canvas.toBlob(
+    (blob) => {
+      if (!blob) return
+      stageFile(new File([blob], `avatar-${Date.now()}.jpg`, { type: 'image/jpeg' }))
+      closeCamera()
+    },
+    'image/jpeg',
+    0.92,
+  )
+}
+
+onUnmounted(() => {
+  cameraStream?.getTracks().forEach((track) => track.stop())
+})
 
 const saveAvatar = async () => {
   if (!avatarFile.value) return
@@ -852,6 +942,9 @@ const ringStyle = computed(() => ({
   align-items: center;
   justify-content: space-between;
   cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   box-shadow: 0 8px 16px rgba(19, 51, 82, 0.06);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -914,5 +1007,58 @@ const ringStyle = computed(() => ({
     transition: none;
     animation: none;
   }
+}
+
+.camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+}
+.camera-video {
+  flex: 1;
+  width: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+.camera-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.camera-shutter {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+}
+.camera-cancel,
+.camera-cancel-spacer {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+}
+.camera-cancel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.camera-error {
+  position: absolute;
+  top: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
 }
 </style>
