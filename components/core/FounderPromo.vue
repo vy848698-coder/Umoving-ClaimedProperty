@@ -1,10 +1,8 @@
 <template>
   <!-- "Own a home?" Founding Homeowner promo (client prototype,
        signin/signup/claim, 2026-09-26). Compact variant (signin/signup,
-       untouched since 2026-09-27 per client sign-off) uses
-       founder-certificate.png (client-cropped from server/assets/
-       certificate/certimage.png) + founder-seal.png as separate layered
-       images. Hero variant (claim page, founding-homeowners landing) uses
+       certificate updated 2026-12-03) uses the landing page's
+       certificate.webp, medal included. Hero variant (claim page, founding-homeowners landing) uses
        founder-certificate-sample.png instead - the client's sample render,
        which already bakes in the seal, background wash and paper tilt as
        one image. Text stays real HTML (not baked into the art) for
@@ -13,11 +11,12 @@
   <div v-if="variant === 'compact'" class="fp-compact" :class="{ 'fp-compact--lg': large }">
     <div class="fp-compact-art">
       <img
-        src="/founder/founder-certificate.png"
+        src="/landing/certificate.webp"
         alt="Founding Homeowner Certificate"
+        width="1000"
+        height="698"
         class="fp-compact-cert"
       />
-      <img src="/founder/founder-seal.png" alt="" class="fp-compact-seal" />
     </div>
     <div class="fp-compact-body">
       <p class="fp-compact-kicker">Own a home?</p>
@@ -105,29 +104,15 @@ withDefaults(
 }
 
 .fp-compact-art {
-  position: relative;
-  width: 148px;
-  height: 116px;
+  width: 156px;
   flex-shrink: 0;
 }
 .fp-compact-cert {
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 150px;
+  display: block;
+  width: 100%;
   height: auto;
   border-radius: 6px;
-  transform: rotate(-8deg);
   box-shadow: 0 6px 16px rgba(20, 30, 60, 0.2);
-}
-.fp-compact-seal {
-  position: absolute;
-  right: 2px;
-  bottom: -2px;
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(138, 95, 10, 0.4));
 }
 
 .fp-compact-body {
@@ -181,15 +166,7 @@ withDefaults(
   gap: 22px;
 }
 .fp-compact--lg .fp-compact-art {
-  width: 196px;
-  height: 154px;
-}
-.fp-compact--lg .fp-compact-cert {
   width: 198px;
-}
-.fp-compact--lg .fp-compact-seal {
-  width: 86px;
-  height: 86px;
 }
 .fp-compact--lg .fp-compact-kicker {
   font-size: 12.5px;
