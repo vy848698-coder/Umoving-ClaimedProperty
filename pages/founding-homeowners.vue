@@ -3,7 +3,7 @@
     <LandingNav />
 
     <!-- Redesign in progress (client sample, 2026-12-03): navbar, footer,
-         hero and trust section are in; the rest comes next. The footer is
+         hero, trust and founding release are in; the rest comes next. The footer is
          AppFooter, mounted in app.vue. -->
     <main class="fhp-main">
       <LandingHero />
@@ -15,6 +15,7 @@
         :seconds="38"
         slim
       />
+      <LandingRelease />
     </main>
   </div>
 </template>
@@ -22,6 +23,7 @@
 <script setup lang="ts">
 import LandingHero from "~/components/landing/LandingHero.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
+import LandingRelease from "~/components/landing/LandingRelease.vue";
 import LandingTicker from "~/components/landing/LandingTicker.vue";
 import LandingTrust from "~/components/landing/LandingTrust.vue";
 import { stashOnboardingAction } from "~/utils/appFlow";
