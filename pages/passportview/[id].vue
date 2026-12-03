@@ -1883,18 +1883,19 @@ const groupedHistory = computed(() => {
   background: transparent;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #0d1835;
+  gap: 13px;
+  color: #231d45;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
+  letter-spacing: -0.5px;
   flex-shrink: 0;
   font-family: inherit;
 }
 
 .hsw-brand-logo {
-  width: 28px;
-  height: 28px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
 }
 
@@ -4448,8 +4449,8 @@ const groupedHistory = computed(() => {
    was sliced off the screen rather than producing a scrollbar. */
 @media (max-width: 700px) {
   .hsw-nav-inner { gap: 12px; }
-  .hsw-brand { font-size: 17px; gap: 8px; min-width: 0; }
-  .hsw-brand-logo { width: 26px; height: 26px; }
+  .hsw-brand { font-size: 20px; gap: 10px; min-width: 0; }
+  .hsw-brand-logo { width: 34px; height: 34px; }
   .hsw-actions { gap: 8px; min-width: 0; }
 }
 

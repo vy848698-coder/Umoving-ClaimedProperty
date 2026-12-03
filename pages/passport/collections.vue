@@ -1017,23 +1017,23 @@ const executeDelete = async () => {
   background: transparent;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: var(--navy);
+  gap: 13px;
+  color: #231d45;
   cursor: pointer;
   flex-shrink: 0;
   font-family: inherit;
 }
 
 .ppn-brand-logo {
-  height: 32px;
-  width: auto;
+  height: 42px;
+  width: 42px;
   object-fit: contain;
 }
 
 .ppn-brand-name {
-  font-size: 18px;
+  font-size: 24px;
   font-weight: 800;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
 }
 
 .ppn-brand-beta {
@@ -2596,8 +2596,9 @@ const executeDelete = async () => {
    Profile. The "Claim Passport" CTA is already hidden below 900px above. */
 @media (max-width: 700px) {
   .ppn-nav-inner { gap: 12px; }
-  .ppn-brand { gap: 8px; min-width: 0; }
-  .ppn-brand-logo { height: 26px; }
+  .ppn-brand { gap: 10px; min-width: 0; }
+  .ppn-brand-name { font-size: 20px; }
+  .ppn-brand-logo { width: 34px; height: 34px; }
   .ppn-actions { gap: 8px; min-width: 0; }
 }
 

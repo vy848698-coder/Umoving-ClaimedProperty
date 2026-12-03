@@ -205,17 +205,28 @@ const interestLabels = computed(() => {
   background: transparent;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: #0d1835;
+  gap: 13px;
+  color: #231d45;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
+  letter-spacing: -0.5px;
   font-family: inherit;
 }
 .jn-brand-logo {
-  width: 28px;
-  height: 28px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
+}
+@media (max-width: 600px) {
+  .jn-brand {
+    gap: 10px;
+    font-size: 20px;
+  }
+  .jn-brand-logo {
+    width: 34px;
+    height: 34px;
+  }
 }
 
 .jn-main {
