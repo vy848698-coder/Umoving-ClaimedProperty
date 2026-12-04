@@ -611,9 +611,8 @@ function select(id?: string, moveFocus = false) {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 60px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  min-height: 48px;
+  padding-top: 8px;
 }
 .hw-detail {
   display: flex;
@@ -736,7 +735,7 @@ function select(id?: string, moveFocus = false) {
   background: #352d63;
 }
 .hw-soon {
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--chip);
 }
 
 /* ── Controls ── */
@@ -923,6 +922,7 @@ function select(id?: string, moveFocus = false) {
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
+    padding-top: 0;
   }
   .hw-stats div {
     padding: 0 12px;
