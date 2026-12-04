@@ -498,13 +498,36 @@ const steps = [
 }
 .lr-steps li {
   --edge: #c3dad3;
-  padding: 26px 28px 30px;
+  display: grid;
+  grid-template: auto auto 1fr / minmax(0, 1fr) 146px;
+  column-gap: 10px;
+  padding: 24px 24px 28px 26px;
   background: #fff;
 }
+/* Title beside the picture, text across the full width below. */
+.lr-steps div {
+  display: contents;
+}
 .lr-steps img {
-  display: block;
-  height: 112px;
-  margin-bottom: 18px;
+  grid-area: 1 / 2 / span 2;
+  width: 146px;
+  height: 132px;
+  object-fit: contain;
+}
+.lr-steps .lr-eyebrow {
+  align-self: end;
+  font-size: 12.5px;
+}
+.lr-steps h3 {
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lr-steps .lr-text {
+  grid-column: 1 / -1;
+  margin-top: 16px !important;
+  font-size: 15.5px;
 }
 /* The house's and the keys' shadows are cut off at the file's right edge. */
 .lr-steps li + li img {
@@ -589,8 +612,6 @@ const steps = [
     border-top: 1px solid #5a5477;
     border-left: 0;
   }
-}
-@media (max-width: 900px) {
   .lr-reform {
     grid-template-columns: minmax(0, 1fr) 260px;
     gap: 28px;
@@ -606,12 +627,16 @@ const steps = [
     gap: 24px;
     padding: 20px 24px;
   }
+  .lr-steps div {
+    display: block;
+  }
   .lr-steps img {
     flex-shrink: 0;
-    width: 104px;
-    height: 96px;
-    margin: 0;
-    object-fit: contain;
+    width: 132px;
+    height: 120px;
+  }
+  .lr-steps .lr-text {
+    margin-top: 8px !important;
   }
 }
 @media (max-width: 640px) {
@@ -672,8 +697,14 @@ const steps = [
     padding: 20px 18px 20px 16px;
   }
   .lr-steps img {
-    width: 72px;
-    height: 72px;
+    width: 88px;
+    height: 80px;
+  }
+  .lr-steps h3 {
+    font-size: 19px;
+  }
+  .lr-steps .lr-text {
+    font-size: 14.5px;
   }
   .lr-price .lr-amount {
     font-size: 56px;
