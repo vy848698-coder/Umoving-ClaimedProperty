@@ -89,37 +89,41 @@
         </div>
       </article>
 
-      <article class="lr-panel lr-navy lr-reform">
-        <div>
-          <p class="lr-eyebrow">The future is taking shape</p>
-          <h3>Don’t wait until you’re moving</h3>
-          <p class="lr-text">
-            The Government has announced its intention to legislate for digital property logbooks and
-            sales packs to become standard in property transactions, when parliamentary time allows.
-            Start building your home’s record now, rather than gathering everything under pressure
-            later.
-          </p>
-          <a
-            href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
-            target="_blank"
-            rel="noopener"
-          >
-            Read the Government’s reform roadmap <span aria-hidden="true">↗</span>
-          </a>
-          <p class="lr-small">
-            Proposed legislation, not a current requirement to buy an umovingu Passport.
-          </p>
-        </div>
+      <div class="lr-future">
+        <article class="lr-navy lr-reform">
+          <div>
+            <p class="lr-eyebrow">The future is taking shape</p>
+            <h3>Don’t wait until you’re moving</h3>
+            <p class="lr-text">
+              The Government has announced its intention to legislate for digital property logbooks and
+              sales packs to become standard in property transactions, when parliamentary time allows.
+              Start building your home’s record now, rather than gathering everything under pressure
+              later.
+            </p>
+            <a
+              href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
+              target="_blank"
+              rel="noopener"
+            >
+              Read the Government’s reform roadmap <span aria-hidden="true">↗</span>
+            </a>
+            <p class="lr-small">
+              Proposed legislation, not a current requirement to buy an umovingu Passport.
+            </p>
+          </div>
+          <img src="/welcome-house.png" alt="" width="480" height="471" loading="lazy" />
+        </article>
         <ol class="lr-steps">
           <li v-for="item in steps" :key="item.when">
-            <p class="lr-when">{{ item.when }}</p>
+            <img :src="`/landing/${item.art}.webp`" alt="" loading="lazy" decoding="async" />
             <div>
-              <h4>{{ item.title }}</h4>
-              <p>{{ item.text }}</p>
+              <p class="lr-eyebrow">{{ item.when }}</p>
+              <h3>{{ item.title }}</h3>
+              <p class="lr-text">{{ item.text }}</p>
             </div>
           </li>
         </ol>
-      </article>
+      </div>
 
       <div class="lr-end">
         <div>
@@ -167,16 +171,19 @@ const benefits = [
 const steps = [
   {
     when: 'Today',
+    art: 'passport',
     title: 'Know what you own',
     text: 'Keep guarantees, certificates, improvements and important documents together. Choose what you share.',
   },
   {
     when: 'Tomorrow',
+    art: 'homescore',
     title: 'Get more from your home',
     text: 'Coming soon: HomeScore to explore running costs and potential savings. More homeowner benefits will be revealed as the platform grows.',
   },
   {
     when: 'When you move',
+    art: 'story',
     title: 'Be ready before you need to be',
     text: 'Build a record over time, ready to share with your future buyer and property professionals. Checks and updates may still be needed.',
   },
@@ -196,8 +203,7 @@ const steps = [
 }
 .lr p,
 .lr h2,
-.lr h3,
-.lr h4 {
+.lr h3 {
   margin: 0;
 }
 
@@ -277,7 +283,9 @@ const steps = [
 /* Solid edge like a thick card, soft shadow - as in the hero. */
 .lr-price,
 .lr-benefits,
-.lr-sample {
+.lr-sample,
+.lr-reform,
+.lr-steps li {
   border-radius: 22px;
   box-shadow:
     0 6px 0 var(--edge),
@@ -431,13 +439,41 @@ const steps = [
   color: #fff;
 }
 
-.lr-reform {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 560px;
-  align-items: center;
-  gap: 64px;
+/* The reform card, then what the record gives you over time */
+.lr-future {
   margin-top: 62px;
-  padding: 44px;
+}
+.lr-reform {
+  --edge: #0f0b26;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: center;
+  gap: 48px;
+  padding: 0 44px;
+  overflow: hidden;
+}
+.lr-reform > div {
+  padding: 44px 0;
+}
+/* Stands on the card's bottom edge, which hides where its lawn is cut off. */
+.lr-reform img {
+  align-self: end;
+  width: 100%;
+  height: auto;
+  margin: 20px 0 -24px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.lr-reform h3 {
+  margin-top: 10px;
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.lr-reform .lr-text {
+  margin-top: 14px !important;
+  font-size: 15px;
 }
 .lr-reform a {
   display: inline-block;
@@ -452,38 +488,29 @@ const steps = [
   color: #fff;
 }
 
-/* What the record gives you over time */
 .lr-steps {
   display: grid;
-  gap: 28px;
-  margin: 0;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 30px 0 0;
   padding: 0;
   list-style: none;
 }
 .lr-steps li {
-  display: grid;
-  grid-template-columns: 126px minmax(0, 1fr);
-  gap: 20px;
+  --edge: #c3dad3;
+  padding: 26px 28px 30px;
+  background: #fff;
 }
-.lr-when,
-.lr-steps h4 {
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.02em;
+.lr-steps img {
+  display: block;
+  height: 112px;
+  margin-bottom: 18px;
 }
-.lr-when {
-  white-space: nowrap;
-  color: #7be0d5;
+/* The house's and the keys' shadows are cut off at the file's right edge. */
+.lr-steps li + li img {
+  -webkit-mask-image: linear-gradient(90deg, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, #000 93%, transparent);
 }
-.lr-steps div p {
-  margin-top: 5px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #d6d2e6;
-}
-
 .lr-end {
   display: flex;
   align-items: center;
@@ -553,8 +580,7 @@ const steps = [
     max-width: 590px;
   }
   .lr-promise,
-  .lr-wallet,
-  .lr-reform {
+  .lr-wallet {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
@@ -562,6 +588,30 @@ const steps = [
     padding: 28px 0 0;
     border-top: 1px solid #5a5477;
     border-left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .lr-reform {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 28px;
+    padding: 0 32px;
+  }
+  .lr-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .lr-steps li {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+  }
+  .lr-steps img {
+    flex-shrink: 0;
+    width: 104px;
+    height: 96px;
+    margin: 0;
+    object-fit: contain;
   }
 }
 @media (max-width: 640px) {
@@ -576,7 +626,8 @@ const steps = [
   .lr h2 {
     font-size: clamp(26px, 8.4vw, 40px);
   }
-  .lr-panel h3 {
+  .lr-panel h3,
+  .lr-reform h3 {
     font-size: 27px;
   }
   .lr-offer {
@@ -594,23 +645,35 @@ const steps = [
     width: 80px;
   }
   .lr-price,
-  .lr-promise,
-  .lr-reform {
+  .lr-promise {
     padding: 26px 22px;
   }
-  .lr-wallet,
   .lr-reform {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 22px;
+  }
+  .lr-reform > div {
+    padding: 26px 0 0;
+  }
+  .lr-reform img {
+    justify-self: center;
+    width: 250px;
+  }
+  .lr-wallet,
+  .lr-future {
     margin-top: 44px;
   }
   .lr-sample {
     padding: 24px 20px;
   }
-  .lr-steps {
-    gap: 22px;
-  }
   .lr-steps li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    gap: 16px;
+    padding: 20px 18px 20px 16px;
+  }
+  .lr-steps img {
+    width: 72px;
+    height: 72px;
   }
   .lr-price .lr-amount {
     font-size: 56px;
