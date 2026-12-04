@@ -39,22 +39,30 @@
             </p>
           </div>
         </div>
-        <ul class="join-benefits">
-          <li v-for="benefit in benefits" :key="benefit">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            {{ benefit }}
-          </li>
-        </ul>
+        <div class="join-more">
+          <ul class="join-benefits">
+            <li v-for="benefit in benefits" :key="benefit">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              {{ benefit }}
+            </li>
+          </ul>
+          <div class="join-pitch">
+            <p class="join-pitch-kicker">Own a home?</p>
+            <p class="join-pitch-title">
+              Join the million and help change home moving.
+            </p>
+          </div>
+        </div>
       </div>
     </template>
   </SignupScreen>
@@ -137,11 +145,39 @@ onMounted(() => stashOnboardingAction('claim-property'))
   text-wrap: balance;
   color: #635f7b;
 }
+/* The benefits, with the pitch in the space to their right. */
+.join-more {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 18px;
+}
+.join-pitch {
+  flex: 1;
+  min-width: 0;
+}
+.join-pitch-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e07a1f;
+}
+.join-pitch-title {
+  max-width: 10em;
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: #231d45;
+}
 .join-benefits {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 18px 0 0;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
   font-size: 13.5px;
@@ -174,10 +210,15 @@ onMounted(() => stashOnboardingAction('claim-property'))
     font-size: 14.5px;
   }
   .join-benefits {
-    flex-direction: column;
     gap: 14px;
-    margin-top: 24px;
     font-size: 16px;
+  }
+  .join-more {
+    gap: 52px;
+    margin-top: 24px;
+  }
+  .join-pitch-title {
+    font-size: 19px;
   }
 }
 @media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
@@ -188,6 +229,15 @@ onMounted(() => stashOnboardingAction('claim-property'))
     font-size: 34px;
   }
   .join-price-title {
+    font-size: 15px;
+  }
+  .join-benefits {
+    font-size: 14px;
+  }
+  .join-more {
+    gap: 24px;
+  }
+  .join-pitch-title {
     font-size: 15px;
   }
 }
@@ -207,12 +257,26 @@ onMounted(() => stashOnboardingAction('claim-property'))
   .join-benefits {
     font-size: 13px;
   }
-  .join-benefits {
-    flex-direction: column;
+  .join-more {
+    gap: 18px;
     margin-top: 14px;
+  }
+  .join-pitch-title {
+    font-size: 14px;
   }
 }
 @media (max-width: 380px) {
+  /* The pitch drops under the benefits when it has no room beside them. */
+  .join-more {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .join-pitch {
+    flex-basis: 112px;
+  }
+  .join-pitch-title {
+    max-width: none;
+  }
   .join-price {
     gap: 12px;
   }
