@@ -433,6 +433,8 @@ const handleSubmit = async () => {
     "Segoe UI",
     sans-serif;
   color: #231d45;
+  /* One colour behind both panels, the same as every other page. */
+  background: #f3f2ef;
   /* Scale of the side-by-side layout: 1 on a laptop, window width / 1366 above
      it (set below), so a big monitor shows the laptop page, only larger. */
   --signup-zoom: 1;
@@ -504,37 +506,8 @@ const handleSubmit = async () => {
   flex-direction: column;
   padding: 40px 48px;
   color: #231d45;
-  background:
-    /* A soft light behind the copy, over a faint vertical wash and the teal
-       corner glow - matches the sign-in panel. */
-    radial-gradient(
-      620px 460px at 22% 44%,
-      rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0) 66%
-    ),
-    radial-gradient(
-      circle at 90% 95%,
-      rgba(0, 161, 154, 0.08) 0%,
-      rgba(0, 161, 154, 0) 42%
-    ),
-    linear-gradient(170deg, #f7f7f4 0%, #fbfbf9 42%, #f8faf9 100%);
   overflow: hidden;
   min-width: 0;
-}
-/* Hairline between the two panels - without it the cream and the form grey
-   meet with nothing to separate them. */
-.signup-aside::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    rgba(35, 29, 69, 0) 0%,
-    rgba(35, 29, 69, 0.08) 22%,
-    rgba(35, 29, 69, 0.08) 78%,
-    rgba(35, 29, 69, 0) 100%
-  );
 }
 
 .signup-aside-top {
@@ -777,7 +750,6 @@ const handleSubmit = async () => {
   align-items: flex-start;
   justify-content: center;
   padding: 48px 40px;
-  background: #f3f2ef;
   /* Grid items default to min-width:auto, so a wide child
      stretched this track past the viewport. The app shell clips overflow-x, so
      that showed up as cut-off content rather than a scrollbar. */

@@ -55,6 +55,8 @@ definePageMeta({
   grid-template-columns: 1fr 1fr;
   font-family: 'Plus Jakarta Sans', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: #231d45;
+  /* One colour behind both panels, the same as every other page. */
+  background: #f3f2ef;
 }
 
 /* ── Left brand panel ── */
@@ -63,20 +65,8 @@ definePageMeta({
   display: flex;
   flex-direction: column;
   padding: 40px 48px;
-  background:
-    radial-gradient(620px 460px at 50% 40%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 66%),
-    radial-gradient(circle at 90% 95%, rgba(0, 161, 154, 0.08) 0%, rgba(0, 161, 154, 0) 42%),
-    linear-gradient(170deg, #f7f7f4 0%, #fbfbf9 42%, #f8faf9 100%);
   overflow: hidden;
   min-width: 0;
-}
-/* Hairline between the two panels, as on sign-up. */
-.otp-aside::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 1px;
-  background: linear-gradient(180deg, rgba(35, 29, 69, 0) 0%, rgba(35, 29, 69, 0.08) 22%, rgba(35, 29, 69, 0.08) 78%, rgba(35, 29, 69, 0) 100%);
 }
 .otp-aside-top {
   display: flex;
@@ -223,7 +213,6 @@ definePageMeta({
   align-items: center;
   justify-content: center;
   padding: 48px 40px;
-  background: #f3f2ef;
   min-width: 0;
 }
 .otp-main-inner { width: 100%; max-width: 420px; min-width: 0; }
@@ -266,12 +255,6 @@ definePageMeta({
     grid-template-rows: auto 1fr;
   }
   .otp-aside { padding: 28px 28px 30px; }
-  .otp-aside::after {
-    inset: auto 0 0 0;
-    width: auto;
-    height: 1px;
-    background: linear-gradient(90deg, rgba(0, 161, 154, 0) 0%, rgba(0, 161, 154, 0.2) 20%, rgba(0, 161, 154, 0.2) 80%, rgba(0, 161, 154, 0) 100%);
-  }
   .otp-aside-top,
   .otp-aside-body {
     width: 100%;
