@@ -83,10 +83,6 @@
     <main class="signup-main">
       <div class="signup-main-inner">
         <div class="signup-form-head">
-          <ol class="signup-steps">
-            <li class="is-current"><span>01</span> Create free account</li>
-            <li><span>02</span> No payment needed</li>
-          </ol>
           <h2 class="signup-form-title">Create your account</h2>
           <p class="signup-form-sub">A few details and you're in.</p>
         </div>
@@ -729,7 +725,7 @@ const handleSubmit = async () => {
   }
   .signup-split .signup-main {
     padding: calc(
-        (var(--signup-pad) + 42px + var(--signup-lead)) * var(--signup-zoom)
+        (var(--signup-pad) + 68px + var(--signup-lead)) * var(--signup-zoom)
       )
       calc(40px * var(--signup-zoom)) calc(40px * var(--signup-zoom));
   }
@@ -772,39 +768,8 @@ const handleSubmit = async () => {
 .signup-form-head {
   margin-bottom: 24px;
 }
-.signup-steps {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: #6b6783;
-}
-.signup-steps li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  white-space: nowrap;
-}
-.signup-steps li span {
-  font-weight: 800;
-}
-.signup-steps .is-current {
-  color: #00857f;
-}
-.signup-steps .is-current::after {
-  content: "";
-  width: 44px;
-  height: 2px;
-  margin-left: 5px;
-  background: #00a19a;
-}
 .signup-form-title {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
@@ -1420,9 +1385,6 @@ const handleSubmit = async () => {
   .signup-form-head {
     margin-bottom: 18px;
   }
-  .signup-steps .is-current::after {
-    width: 22px;
-  }
   .signup-form-title {
     font-size: 28px;
   }
@@ -1449,17 +1411,6 @@ const handleSubmit = async () => {
 
 /* Smallest phones (320px class). */
 @media (max-width: 380px) {
-  .signup-steps {
-    gap: 7px;
-    font-size: 11.5px;
-  }
-  .signup-steps li {
-    gap: 4px;
-  }
-  .signup-steps .is-current::after {
-    width: 10px;
-    margin-left: 3px;
-  }
   .signup-aside {
     padding: 16px 16px 18px;
   }
