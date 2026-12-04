@@ -56,7 +56,7 @@
               <span>Proposed future rewards target<small>Twice your £29.99 founding price</small></span>
             </div>
             <div v-else-if="card.id === 'homescore'" class="hw-detail">
-              <strong class="hw-score">74<small>/100</small></strong>
+              <strong class="hw-figure hw-score">74<small>/100</small></strong>
               <span>
                 Example: bills 22% above similar homes<br />
                 Potential savings up to £330/year<br />
@@ -640,22 +640,14 @@ function select(id?: string, moveFocus = false) {
   color: #f4c76b;
 }
 .hw-score {
-  flex-shrink: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  width: 48px;
-  height: 48px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1;
-  border: 2px solid currentColor;
-  border-radius: 12px;
+  font-size: 36px;
 }
 .hw-score small {
-  margin-top: 2px;
-  font-size: 10px;
+  margin-left: 2px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0;
+  color: var(--soft);
 }
 .hw-stats {
   display: flex;
@@ -924,6 +916,14 @@ function select(id?: string, moveFocus = false) {
     gap: 12px;
     padding-top: 0;
   }
+  /* Small enough that the three lines beside it don't wrap. */
+  .hw-score {
+    font-size: 26px;
+  }
+  .hw-score small {
+    margin-left: 1px;
+    font-size: 11px;
+  }
   .hw-stats div {
     padding: 0 12px;
   }
@@ -941,6 +941,12 @@ function select(id?: string, moveFocus = false) {
   }
   .hw-controls p {
     display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .hw-detail {
+    gap: 7px;
   }
 }
 
