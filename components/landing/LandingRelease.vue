@@ -1,7 +1,7 @@
 <template>
   <section id="founding-release" class="lr" aria-labelledby="lr-title">
     <div class="lr-inner">
-      <p class="lr-eyebrow lr-eyebrow--mark">The founding release</p>
+      <p class="lr-eyebrow lr-eyebrow--section">The founding release</p>
       <h2 id="lr-title">Own a home? Start its story today</h2>
       <p class="lr-lede">
         Your car has a logbook. Why should your most valuable asset be any different? Build your
@@ -11,6 +11,7 @@
       <!-- Price and what comes with it -->
       <div class="lr-offer">
         <article class="lr-price">
+          <img src="/founder/founder-seal.png" alt="" width="340" height="334" loading="lazy" />
           <p class="lr-eyebrow">The founding million</p>
           <p class="lr-amount">£29.99</p>
           <h3>First million. One founding price</h3>
@@ -24,11 +25,13 @@
             Become a Founding Homeowner <span aria-hidden="true">→</span>
           </NuxtLink>
         </article>
-        <article v-for="item in benefits" :key="item.label" class="lr-card">
-          <p class="lr-eyebrow">{{ item.label }}</p>
-          <h3>{{ item.title }}</h3>
-          <p class="lr-text">{{ item.text }}</p>
-        </article>
+        <div class="lr-benefits">
+          <article v-for="item in benefits" :key="item.label">
+            <p class="lr-eyebrow">{{ item.label }}</p>
+            <h3>{{ item.title }}</h3>
+            <p class="lr-text">{{ item.text }}</p>
+          </article>
+        </div>
       </div>
 
       <!-- The hero's "Discover founding rewards" links here. -->
@@ -87,33 +90,36 @@
       </article>
 
       <article class="lr-panel lr-navy lr-reform">
-        <p class="lr-eyebrow">The future is taking shape</p>
-        <h3>Don’t wait until you’re moving</h3>
-        <p class="lr-text">
-          The Government has announced its intention to legislate for digital property logbooks and
-          sales packs to become standard in property transactions, when parliamentary time allows.
-          Start building your home’s record now, rather than gathering everything under pressure
-          later.
-        </p>
-        <a
-          href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
-          target="_blank"
-          rel="noopener"
-        >
-          Read the Government’s reform roadmap <span aria-hidden="true">↗</span>
-        </a>
-        <p class="lr-small">
-          Proposed legislation, not a current requirement to buy an umovingu Passport.
-        </p>
+        <div>
+          <p class="lr-eyebrow">The future is taking shape</p>
+          <h3>Don’t wait until you’re moving</h3>
+          <p class="lr-text">
+            The Government has announced its intention to legislate for digital property logbooks and
+            sales packs to become standard in property transactions, when parliamentary time allows.
+            Start building your home’s record now, rather than gathering everything under pressure
+            later.
+          </p>
+          <a
+            href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
+            target="_blank"
+            rel="noopener"
+          >
+            Read the Government’s reform roadmap <span aria-hidden="true">↗</span>
+          </a>
+          <p class="lr-small">
+            Proposed legislation, not a current requirement to buy an umovingu Passport.
+          </p>
+        </div>
+        <ol class="lr-steps">
+          <li v-for="item in steps" :key="item.when">
+            <p class="lr-when">{{ item.when }}</p>
+            <div>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.text }}</p>
+            </div>
+          </li>
+        </ol>
       </article>
-
-      <div class="lr-steps">
-        <article v-for="item in steps" :key="item.label" class="lr-card">
-          <p class="lr-eyebrow">{{ item.label }}</p>
-          <h3>{{ item.title }}</h3>
-          <p class="lr-text">{{ item.text }}</p>
-        </article>
-      </div>
 
       <div class="lr-end">
         <div>
@@ -160,17 +166,17 @@ const benefits = [
 ]
 const steps = [
   {
-    label: '01 / Today',
+    when: 'Today',
     title: 'Know what you own',
     text: 'Keep guarantees, certificates, improvements and important documents together. Choose what you share.',
   },
   {
-    label: '02 / Tomorrow',
+    when: 'Tomorrow',
     title: 'Get more from your home',
     text: 'Coming soon: HomeScore to explore running costs and potential savings. More homeowner benefits will be revealed as the platform grows.',
   },
   {
-    label: '03 / When you move',
+    when: 'When you move',
     title: 'Be ready before you need to be',
     text: 'Build a record over time, ready to share with your future buyer and property professionals. Checks and updates may still be needed.',
   },
@@ -190,7 +196,8 @@ const steps = [
 }
 .lr p,
 .lr h2,
-.lr h3 {
+.lr h3,
+.lr h4 {
   margin: 0;
 }
 
@@ -202,20 +209,9 @@ const steps = [
   text-transform: uppercase;
   color: #007a74;
 }
-.lr-eyebrow--mark {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.lr-eyebrow--section {
   font-size: 12.5px;
   letter-spacing: 0.1em;
-}
-.lr-eyebrow--mark::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: #d69a2d;
-  border-radius: 1px;
-  transform: rotate(45deg);
 }
 .lr h2 {
   margin-top: 12px;
@@ -277,25 +273,24 @@ const steps = [
   letter-spacing: -0.04em;
 }
 
-/* ── Boxes ── */
-.lr-card,
+/* ── Cards ── */
+/* Solid edge like a thick card, soft shadow - as in the hero. */
 .lr-price,
-.lr-panel {
-  border: 1px solid #d5e3df;
-  border-radius: 18px;
+.lr-benefits,
+.lr-sample {
+  border-radius: 22px;
+  box-shadow:
+    0 6px 0 var(--edge),
+    0 22px 34px rgba(20, 58, 60, 0.13);
 }
-.lr-card {
-  padding: 24px;
-  background: #fff;
-}
 .lr-panel {
-  margin-top: 24px;
+  margin-top: 40px;
+  border-radius: 22px;
   scroll-margin-top: 100px;
 }
 .lr-navy {
   color: #fff;
   background: #231d45;
-  border-color: #231d45;
 }
 .lr-navy .lr-eyebrow,
 .lr-navy .lr-amount {
@@ -311,18 +306,26 @@ const steps = [
 
 .lr-offer {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 24px;
   margin-top: 32px;
 }
 .lr-price {
-  grid-row: span 2;
-  padding: 30px;
-  background: #fff8e9;
-  border-color: #e7d3a3;
+  --edge: #d9a843;
+  position: relative;
+  padding: 34px 32px 36px;
+  background: linear-gradient(160deg, #fff4d9, #fbdd9b);
+}
+/* The file is cut off at the top, so it hangs from the card's edge. */
+.lr-price img {
+  position: absolute;
+  top: 0;
+  right: 28px;
+  width: 112px;
+  height: auto;
 }
 .lr-price .lr-eyebrow {
-  color: #85560b;
+  color: #6f4706;
 }
 .lr-price .lr-amount {
   margin-top: 8px;
@@ -331,7 +334,17 @@ const steps = [
   font-size: 20px;
 }
 .lr-price .lr-text {
-  max-width: 400px;
+  max-width: 420px;
+  color: #4a4462;
+}
+.lr-benefits {
+  --edge: #c3dad3;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-evenly;
+  gap: 32px 36px;
+  padding: 34px 36px;
+  background: #fff;
 }
 
 .lr-promise {
@@ -362,14 +375,14 @@ const steps = [
 
 .lr-wallet {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 525px;
+  grid-template-columns: minmax(0, 1fr) 580px;
   align-items: center;
-  gap: 48px;
-  padding: 28px;
+  gap: 56px;
+  margin-top: 56px;
 }
 .lr-sample {
-  padding: 26px;
-  border-radius: 14px;
+  --edge: #0f0b26;
+  padding: 30px 32px;
 }
 .lr-balances {
   display: grid;
@@ -419,11 +432,12 @@ const steps = [
 }
 
 .lr-reform {
-  padding: 32px 28px;
-}
-.lr-reform .lr-text,
-.lr-reform .lr-small {
-  max-width: 700px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  align-items: center;
+  gap: 64px;
+  margin-top: 62px;
+  padding: 44px;
 }
 .lr-reform a {
   display: inline-block;
@@ -431,19 +445,43 @@ const steps = [
   font-size: 14.5px;
   font-weight: 700;
   color: #f4c76b;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  text-decoration: none;
   border-radius: 4px;
 }
 .lr-reform a:hover {
   color: #fff;
 }
 
+/* What the record gives you over time */
 .lr-steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lr-steps li {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
   gap: 20px;
-  margin-top: 20px;
+}
+.lr-when,
+.lr-steps h4 {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.lr-when {
+  white-space: nowrap;
+  color: #7be0d5;
+}
+.lr-steps div p {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: #d6d2e6;
 }
 
 .lr-end {
@@ -451,7 +489,7 @@ const steps = [
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  padding: 36px 20px 0;
+  padding: 40px 0 0;
 }
 .lr-end h3 {
   margin-top: 0;
@@ -509,19 +547,16 @@ const steps = [
 
 @media (max-width: 1100px) {
   .lr-offer {
-    grid-template-columns: 1fr 1fr;
-  }
-  .lr-price {
-    grid-row: auto;
-    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lr-price .lr-text {
     max-width: 590px;
   }
   .lr-promise,
-  .lr-wallet {
+  .lr-wallet,
+  .lr-reform {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 32px;
   }
   .lr-figures {
     padding: 28px 0 0;
@@ -529,18 +564,12 @@ const steps = [
     border-left: 0;
   }
 }
-@media (max-width: 800px) {
-  .lr-steps {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
 @media (max-width: 640px) {
   .lr-inner {
     width: calc(100% - 32px);
     padding: 48px 0 40px;
   }
-  .lr-eyebrow--mark {
+  .lr-eyebrow--section {
     font-size: 11px;
     letter-spacing: 0.06em;
   }
@@ -552,25 +581,36 @@ const steps = [
   }
   .lr-offer {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 22px;
     margin-top: 24px;
+  }
+  .lr-benefits {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 26px 22px;
+  }
+  .lr-price img {
+    right: 18px;
+    width: 80px;
   }
   .lr-price,
   .lr-promise,
   .lr-reform {
     padding: 26px 22px;
   }
-  .lr-card {
-    padding: 22px;
-  }
-  .lr-wallet {
-    padding: 26px 14px 14px;
-  }
-  .lr-wallet > div:first-child {
-    padding: 0 8px;
+  .lr-wallet,
+  .lr-reform {
+    margin-top: 44px;
   }
   .lr-sample {
-    padding: 22px 18px;
+    padding: 24px 20px;
+  }
+  .lr-steps {
+    gap: 22px;
+  }
+  .lr-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .lr-price .lr-amount {
     font-size: 56px;

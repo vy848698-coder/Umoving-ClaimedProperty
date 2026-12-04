@@ -29,13 +29,6 @@
                 <strong>{{ step.name }}</strong>
                 <small>{{ step.summary }}</small>
               </span>
-              <!-- Fills up, then the next step opens by itself. -->
-              <span
-                v-if="i === current"
-                class="lj-timer"
-                aria-hidden="true"
-                @animationend="current = (i + 1) % steps.length"
-              />
             </button>
           </li>
         </ol>
@@ -49,7 +42,14 @@
             </div>
           </div>
           <div class="lj-progress" aria-hidden="true">
-            <span v-for="(step, i) in steps" :key="step.name" :class="{ 'is-done': i <= current }" />
+            <span v-for="(step, i) in steps" :key="step.name" :class="{ 'is-done': i < current }">
+              <!-- Fills up, then the next step opens by itself. -->
+              <i
+                v-if="i === current"
+                class="lj-timer"
+                @animationend="current = (i + 1) % steps.length"
+              />
+            </span>
           </div>
           <p class="lj-meta">Step {{ current + 1 }} of {{ steps.length }} · {{ steps[current]!.stage }}</p>
           <div class="lj-stack lj-milestone">
@@ -62,9 +62,12 @@
 
       <div class="lj-campaigns">
         <article v-for="item in campaigns" :key="item.title">
-          <p class="lj-label">{{ item.label }}</p>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.text }}</p>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="item.icon" /></svg>
+          <div>
+            <p class="lj-label">{{ item.label }}</p>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+          </div>
         </article>
       </div>
       <p class="lj-note">
@@ -117,16 +120,22 @@ const campaigns = [
     label: 'Future milestone campaign',
     title: 'Passport Pioneers',
     text: 'Recognising homeowners who prepare their property record.',
+    // Passport
+    icon: 'M6 3h12v18H6zM9 12l3-2.6 3 2.6v3.6H9zM9.5 6h5',
   },
   {
     label: 'Future milestone campaign',
     title: 'First moves',
     text: 'Celebrating early moves using a Property Passport.',
+    // Key
+    icon: 'M2.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M11.5 12h10v4M17.5 12v3',
   },
   {
     label: 'Future referral campaign',
     title: 'Grow the movement',
     text: 'Invite others to begin their own property journey.',
+    // Two homes
+    icon: 'M2.5 19v-7.5L8 7l5.5 4.5V19zM13 7.5 16 5l5.5 4.5V19H17',
   },
 ]
 
@@ -174,22 +183,11 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 .lj-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #7be0d5;
-}
-.lj-eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: #d69a2d;
-  border-radius: 1px;
-  transform: rotate(45deg);
 }
 .lj h2 {
   margin-top: 12px;
@@ -208,8 +206,10 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #d6d2e6;
 }
 
-/* ── Steps, with the open step's details beside them at the same height ── */
+/* ── Steps as tabs; the open one runs into the panel with its details ── */
 .lj-journey {
+  position: relative;
+  z-index: 0;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 20px;
@@ -232,24 +232,39 @@ onBeforeUnmount(() => observer?.disconnect())
   height: 100%;
   min-height: 88px;
   padding: 16px 20px;
-  overflow: hidden;
   font: inherit;
   text-align: left;
   color: #fff;
-  background: #2e2850;
-  border: 1px solid #4b4662;
-  border-radius: 14px;
+  background: none;
+  border: 0;
+  border-radius: 18px;
   cursor: pointer;
   transition:
-    background 0.3s,
-    border-color 0.3s;
+    color 0.3s,
+    background 0.3s;
 }
 .lj-step:hover {
-  border-color: #7d779b;
+  background: #2e2850;
 }
+/* No background of its own, even under the mouse: the white tab is behind it. */
 .lj-step[aria-current] {
-  background: #3b3560;
-  border-color: #7be0d5;
+  color: #231d45;
+  background: none;
+  transition: color 0.3s;
+}
+/* Reaches under the panel, past its round corners. */
+.lj-step::before {
+  content: '';
+  position: absolute;
+  inset: 0 -44px 0 0;
+  z-index: -1;
+  background: #fff;
+  border-radius: 18px 0 0 18px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lj-step[aria-current]::before {
+  opacity: 1;
 }
 .lj-number {
   display: grid;
@@ -267,8 +282,8 @@ onBeforeUnmount(() => observer?.disconnect())
     background 0.3s;
 }
 .lj-step[aria-current] .lj-number {
-  color: #231d45;
-  background: #7be0d5;
+  color: #fff;
+  background: #00857f;
 }
 .lj-step strong,
 .lj-step small {
@@ -286,12 +301,15 @@ onBeforeUnmount(() => observer?.disconnect())
   font-weight: 500;
   line-height: 1.45;
   color: #d6d2e6;
+  transition: color 0.3s;
+}
+.lj-step[aria-current] small {
+  color: #55506e;
 }
 .lj-timer {
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: #7be0d5;
+  display: block;
+  height: 100%;
+  background: #00857f;
   transform: scaleX(0);
   transform-origin: left;
   animation: lj-fill 5s linear paused forwards;
@@ -310,8 +328,8 @@ onBeforeUnmount(() => observer?.disconnect())
   flex-direction: column;
   padding: 30px 32px 32px;
   color: #231d45;
-  background: #f8faf9;
-  border-radius: 18px;
+  background: #fff;
+  border-radius: 22px;
 }
 .lj-top {
   display: flex;
@@ -370,6 +388,7 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 .lj-progress span {
   height: 6px;
+  overflow: hidden;
   background: #d5e3df;
   border-radius: 2px;
   transition: background 0.45s;
@@ -385,12 +404,11 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 .lj-milestone {
   margin-top: 18px;
-  padding: 15px 18px;
+  padding: 16px 18px;
   font-size: 14.5px;
   font-weight: 700;
   line-height: 1.45;
-  background: #fff;
-  border: 1px solid #d5e3df;
+  background: #d9efe9;
   border-radius: 12px;
 }
 
@@ -398,18 +416,30 @@ onBeforeUnmount(() => observer?.disconnect())
 .lj-campaigns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-top: 20px;
+  gap: 32px;
+  margin-top: 48px;
 }
 .lj-campaigns article {
-  padding: 22px 24px;
+  display: flex;
+  gap: 18px;
   font-size: 14px;
   font-weight: 500;
   line-height: 1.55;
   color: #d6d2e6;
-  background: #2e2850;
-  border: 1px solid #4b4662;
+}
+.lj-campaigns svg {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  padding: 11px;
+  fill: none;
+  stroke: #231d45;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: #f4c76b;
   border-radius: 14px;
+  box-shadow: 0 4px 0 #b98525;
 }
 .lj-label {
   font-size: 11.5px;
@@ -427,7 +457,7 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #fff;
 }
 .lj-note {
-  margin-top: 22px !important;
+  margin-top: 36px !important;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.6;
@@ -454,12 +484,16 @@ onBeforeUnmount(() => observer?.disconnect())
   .lj-steps {
     grid-template-columns: 1fr 1fr;
   }
+  .lj-step::before {
+    right: 0;
+    border-radius: 18px;
+  }
   .lj-campaigns {
-    gap: 14px;
-    margin-top: 14px;
+    gap: 24px;
+    margin-top: 36px;
   }
   .lj-campaigns article {
-    padding: 20px 18px;
+    flex-direction: column;
   }
 }
 @media (max-width: 640px) {
@@ -521,13 +555,16 @@ onBeforeUnmount(() => observer?.disconnect())
   }
   .lj-campaigns {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+  }
+  .lj-campaigns article {
+    flex-direction: row;
   }
 }
 /* No timer, so the steps stay put until chosen. */
 @media (prefers-reduced-motion: reduce) {
   .lj-timer {
-    display: none;
+    animation: none;
+    transform: none;
   }
 }
 </style>

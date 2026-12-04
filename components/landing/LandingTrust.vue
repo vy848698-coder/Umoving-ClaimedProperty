@@ -271,20 +271,23 @@ onBeforeUnmount(() => {
   min-height: 248px;
   padding: 26px 28px;
   background: #fff;
-  border: 1px solid #d5e3df;
-  border-radius: 18px;
+  border-radius: 22px;
+  /* Solid edge like a thick card, soft shadow - as in the hero. */
+  box-shadow:
+    0 5px 0 #cbdcd7,
+    0 14px 26px rgba(20, 58, 60, 0.1);
   cursor: pointer;
   transform: translateX(calc(var(--d) * var(--step))) scale(0.92);
   transition:
     transform 1s cubic-bezier(0.45, 0, 0.15, 1),
     opacity 0.8s ease,
-    border-color 0.8s ease,
     box-shadow 0.8s ease;
 }
 .tr-card.is-front {
   z-index: 2;
-  border-color: #00857f;
-  box-shadow: 0 18px 40px rgba(35, 29, 69, 0.1);
+  box-shadow:
+    0 6px 0 #00857f,
+    0 24px 38px rgba(20, 58, 60, 0.18);
   cursor: default;
   transform: none;
 }
@@ -337,7 +340,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 38px;
 }
 .tr-controls button {
   padding: 0;
@@ -459,7 +462,7 @@ onBeforeUnmount(() => {
     padding: 22px;
   }
   .tr-controls {
-    margin-top: 20px;
+    margin-top: 30px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

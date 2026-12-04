@@ -31,23 +31,11 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
 }
 
 .lc-eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #007a74;
-}
-.lc-eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  background: #d69a2d;
-  border-radius: 1px;
-  transform: rotate(45deg);
 }
 .lc h2 {
   margin-top: 12px;
