@@ -111,16 +111,20 @@ import { scrollToSection } from '~/utils/landingSections'
 
 /* ── Numbers ── */
 .lh-facts {
-  margin-top: 20px;
-  border-top: 1px solid #d5e3df;
+  display: grid;
+  gap: 22px;
+  margin-top: 28px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: #635f7b;
 }
+/* Every row shares the same two columns. */
 .lh-facts > div {
-  padding: 13px 0;
-  border-bottom: 1px solid #d5e3df;
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  align-items: center;
+  gap: 16px;
 }
 .lh-facts strong {
   display: block;
@@ -137,22 +141,8 @@ import { scrollToSection } from '~/utils/landingSections'
   display: block;
   font-weight: 700;
 }
-.lh-scale {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
 .lh-scale strong {
   font-size: 28px;
-}
-.lh-scale p + p {
-  padding-left: 24px;
-  border-left: 1px solid #d5e3df;
-}
-.lh-price {
-  display: grid;
-  grid-template-columns: 148px 1fr;
-  align-items: center;
-  gap: 16px;
 }
 .lh-price strong {
   font-size: 40px;
@@ -166,7 +156,7 @@ import { scrollToSection } from '~/utils/landingSections'
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-top: 20px;
+  margin-top: 28px;
 }
 .lh-btn,
 .lh-link {
@@ -265,12 +255,13 @@ import { scrollToSection } from '~/utils/landingSections'
   .lh-scale strong {
     font-size: 23px;
   }
-  .lh-scale p + p {
-    padding-left: 16px;
-  }
-  .lh-price {
+  .lh-facts > div {
     grid-template-columns: 108px 1fr;
     gap: 12px;
+  }
+  .lh-facts > .lh-scale {
+    grid-template-columns: 1fr auto;
+    align-items: start;
   }
   .lh-price strong {
     font-size: 30px;
