@@ -1233,7 +1233,7 @@ const onPrimary = () => {
 }
 .signin-form-title {
   margin: 8px 0 0;
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;

@@ -117,7 +117,7 @@ onMounted(() => stashOnboardingAction('claim-property'))
 }
 .join-price strong {
   flex-shrink: 0;
-  font-size: 46px;
+  font-size: 36px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;

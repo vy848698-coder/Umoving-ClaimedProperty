@@ -670,9 +670,9 @@ const handleSubmit = async () => {
 }
 
 /* Side by side. The form is about 950px tall, so the brand column is sized to
-   run the same length: a three-line heading and full-width passports, with any
-   spare height split above and below the passports. Sizes follow the column's
-   own width (--signup-col). */
+   run the same length: full-width passports, with the spare height shared around
+   them and under the notes. Sizes follow the column's own width (--signup-col);
+   the heading is the same size as on sign-in. */
 @media (min-width: 881px) and (orientation: landscape) {
   .signup-aside {
     padding: calc(var(--signup-pad) * var(--signup-zoom))
@@ -688,7 +688,7 @@ const handleSubmit = async () => {
   }
   .signup-welcome {
     margin-top: 0;
-    font-size: calc(var(--signup-col) * 0.15);
+    font-size: calc(var(--signup-col) * 0.095);
   }
   .signup-welcome-sub {
     margin-top: 20px;
@@ -698,14 +698,14 @@ const handleSubmit = async () => {
   .signup-passports {
     max-width: none;
     margin: auto;
-    padding: 28px 0;
+    padding: 20px 0;
   }
   .signup-passports figcaption {
     margin-top: 14px;
     font-size: 13px;
   }
   .signup-split .signup-extras {
-    margin-top: 0;
+    margin: 0 0 auto;
     padding-top: 24px;
   }
   .signup-split .signup-aside-foot {
@@ -799,7 +799,7 @@ const handleSubmit = async () => {
 }
 .signup-form-title {
   margin: 8px 0 0;
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
