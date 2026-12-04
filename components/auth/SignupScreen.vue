@@ -670,9 +670,10 @@ const handleSubmit = async () => {
 }
 
 /* Side by side. The form is about 950px tall, so the brand column is sized to
-   run the same length: full-width passports, with the spare height shared around
-   them and under the notes. Sizes follow the column's own width (--signup-col);
-   the heading is the same size as on sign-in. */
+   run the same length: full-width passports right under the text, then larger
+   notes, one per row, with the spare height split above and below them. Sizes
+   follow the column's own width (--signup-col); the heading is the same size as
+   on sign-in. */
 @media (min-width: 881px) and (orientation: landscape) {
   .signup-aside {
     padding: calc(var(--signup-pad) * var(--signup-zoom))
@@ -684,7 +685,6 @@ const handleSubmit = async () => {
   }
   .signup-aside-body {
     max-width: none;
-    container-type: inline-size;
   }
   .signup-welcome {
     margin-top: 0;
@@ -697,16 +697,32 @@ const handleSubmit = async () => {
   }
   .signup-passports {
     max-width: none;
-    margin: auto;
-    padding: 20px 0;
+    margin: 34px 0 0;
   }
   .signup-passports figcaption {
     margin-top: 14px;
     font-size: 13px;
   }
   .signup-split .signup-extras {
-    margin: 0 0 auto;
-    padding-top: 24px;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin: auto 0;
+    padding-top: 30px;
+  }
+  .signup-note-title {
+    font-size: 18px;
+  }
+  .signup-note-text {
+    font-size: 15px;
+  }
+  .signup-aside .signup-founder-promo {
+    gap: 24px;
+  }
+  .signup-founder-promo :deep(.fp-compact-art) {
+    width: 200px;
+  }
+  .signup-founder-promo :deep(.fp-compact-title) {
+    font-size: 19px;
   }
   .signup-split .signup-aside-foot {
     margin: 26px 0 8px;
@@ -716,16 +732,6 @@ const handleSubmit = async () => {
         (var(--signup-pad) + 42px + var(--signup-lead)) * var(--signup-zoom)
       )
       calc(40px * var(--signup-zoom)) calc(40px * var(--signup-zoom));
-  }
-}
-/* Narrow panels (small laptops, tablet landscape): no room for two notes in a row. */
-@container (max-width: 559px) {
-  .signup-extras {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .signup-split .signup-extras {
-    padding-top: 32px;
   }
 }
 
@@ -1118,6 +1124,15 @@ const handleSubmit = async () => {
 @media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
   .signup-tagline {
     font-size: 12.5px;
+  }
+  .signup-aside .signup-founder-promo {
+    gap: 18px;
+  }
+  .signup-founder-promo :deep(.fp-compact-art) {
+    width: 160px;
+  }
+  .signup-founder-promo :deep(.fp-compact-title) {
+    font-size: 16px;
   }
 }
 @media (min-width: 881px) and (max-width: 989px) and (orientation: landscape) {

@@ -161,6 +161,37 @@ onMounted(() => stashOnboardingAction('claim-property'))
   color: #00857f;
 }
 
+/* Beside the form: larger, with one benefit per row, so the offer fills the
+   column down to the end of the form. */
+@media (min-width: 881px) and (orientation: landscape) {
+  .join-price strong {
+    font-size: 44px;
+  }
+  .join-price-title {
+    font-size: 17px;
+  }
+  .join-price-text {
+    font-size: 14.5px;
+  }
+  .join-benefits {
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 24px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
+  .join-price {
+    gap: 16px;
+  }
+  .join-price strong {
+    font-size: 34px;
+  }
+  .join-price-title {
+    font-size: 15px;
+  }
+}
+
 @media (max-width: 600px) {
   /* Full width, so the pictures start on the same left edge as the text. */
   .join :deep(.signup-passports) {
