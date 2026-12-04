@@ -206,10 +206,8 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #d6d2e6;
 }
 
-/* ── Steps as tabs; the open one runs into the panel with its details ── */
+/* ── Steps, with the open step's details beside them at the same height ── */
 .lj-journey {
-  position: relative;
-  z-index: 0;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 20px;
@@ -224,7 +222,6 @@ onBeforeUnmount(() => observer?.disconnect())
   list-style: none;
 }
 .lj-step {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -239,32 +236,17 @@ onBeforeUnmount(() => observer?.disconnect())
   border: 0;
   border-radius: 18px;
   cursor: pointer;
-  transition:
-    color 0.3s,
-    background 0.3s;
 }
 .lj-step:hover {
   background: #2e2850;
 }
-/* No background of its own, even under the mouse: the white tab is behind it. */
+/* Only the step that opens fades in; the one before it closes at once. */
 .lj-step[aria-current] {
-  color: #231d45;
-  background: none;
-  transition: color 0.3s;
-}
-/* Reaches under the panel, past its round corners. */
-.lj-step::before {
-  content: '';
-  position: absolute;
-  inset: 0 -44px 0 0;
-  z-index: -1;
-  background: #fff;
-  border-radius: 18px 0 0 18px;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.lj-step[aria-current]::before {
-  opacity: 1;
+  background: #007a74;
+  box-shadow: 0 5px 0 #00504c;
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
 }
 .lj-number {
   display: grid;
@@ -277,13 +259,10 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #7be0d5;
   background: #403a63;
   border-radius: 10px;
-  transition:
-    color 0.3s,
-    background 0.3s;
 }
 .lj-step[aria-current] .lj-number {
-  color: #fff;
-  background: #00857f;
+  color: #007a74;
+  background: #fff;
 }
 .lj-step strong,
 .lj-step small {
@@ -301,10 +280,9 @@ onBeforeUnmount(() => observer?.disconnect())
   font-weight: 500;
   line-height: 1.45;
   color: #d6d2e6;
-  transition: color 0.3s;
 }
 .lj-step[aria-current] small {
-  color: #55506e;
+  color: #fff;
 }
 .lj-timer {
   display: block;
@@ -360,7 +338,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .lj-stack > .is-on {
   visibility: visible;
   opacity: 1;
-  transition: opacity 0.45s ease;
+  transition: opacity 0.25s ease;
 }
 .lj-panel > .lj-stack:not(.lj-milestone) {
   flex: 1;
@@ -391,7 +369,6 @@ onBeforeUnmount(() => observer?.disconnect())
   overflow: hidden;
   background: #d5e3df;
   border-radius: 2px;
-  transition: background 0.45s;
 }
 .lj-progress .is-done {
   background: #00857f;
@@ -479,14 +456,10 @@ onBeforeUnmount(() => observer?.disconnect())
 @media (max-width: 900px) {
   .lj-journey {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    gap: 24px;
   }
   .lj-steps {
     grid-template-columns: 1fr 1fr;
-  }
-  .lj-step::before {
-    right: 0;
-    border-radius: 18px;
   }
   .lj-campaigns {
     gap: 24px;
@@ -509,7 +482,7 @@ onBeforeUnmount(() => observer?.disconnect())
     font-size: clamp(26px, 8.4vw, 40px);
   }
   .lj-journey {
-    gap: 12px;
+    gap: 22px;
     margin-top: 24px;
   }
   /* Compact, so the steps and their details fit on one phone screen. */
