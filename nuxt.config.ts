@@ -372,7 +372,7 @@ export default defineNuxtConfig({
           rel: 'stylesheet',
           // Inter: the marketing website's font, used by the site footer so
           // it matches umovingu.io's footer (client request, 2026-11-30).
-          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Inter:wght@400;500;600;700&display=swap',
         },
         { rel: 'apple-touch-icon', href: '/logo.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },

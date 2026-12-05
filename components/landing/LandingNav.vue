@@ -184,17 +184,18 @@ function startFreeAccount() {
   align-items: center;
   min-height: 44px;
   padding: 0 11px;
-  font-size: 14.5px;
-  font-weight: 600;
+  /* Matches the client's website nav: navy, weight 650, teal on hover. */
+  font-size: 14px;
+  font-weight: 650;
   white-space: nowrap;
-  color: #55506e;
+  color: #201b3e;
   text-decoration: none;
   border-radius: 12px;
   transition: color 0.18s;
 }
 .ln-tabs a:hover,
 .ln-tabs a[aria-current] {
-  color: #00857f;
+  color: #007c79;
 }
 
 .ln-actions {
@@ -220,10 +221,11 @@ function startFreeAccount() {
 }
 .ln-link {
   padding: 0 12px;
-  color: #231d45;
+  font-size: 14px;
+  color: #201b3e;
 }
 .ln-link:hover {
-  color: #00857f;
+  color: #007c79;
 }
 
 .ln-join {
