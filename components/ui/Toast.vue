@@ -74,7 +74,7 @@ watch(
   pointer-events: none;
 }
 
-/* Big screens - scale with the page (--wide-zoom = width / 1366). */
+/* Big screens - scale with the page (--wide-zoom = width / 1800). */
 @media (min-width: 1367px) {
   .toast { zoom: var(--wide-zoom, 1); }
 }

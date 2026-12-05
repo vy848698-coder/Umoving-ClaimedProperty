@@ -238,7 +238,7 @@ const blocks = computed((): Block[] => {
   .help-drawer-body { padding-bottom: 24px; }
 }
 
-/* Big screens - scale with the page behind it (--wide-zoom = width / 1366,
+/* Big screens - scale with the page behind it (--wide-zoom = width / 1800,
    nuxt.config.ts), so it keeps its laptop size relative to the window.
    Zoom multiplies dvh too, so the height cap divides it back out. */
 @media (min-width: 1367px) {

@@ -119,7 +119,7 @@ function viewCertificate() {
 }
 .fmm-handle { display: none; }
 
-/* Big screens - scale with the page behind it (--wide-zoom = width / 1366,
+/* Big screens - scale with the page behind it (--wide-zoom = width / 1800,
    nuxt.config.ts), so it keeps its laptop size relative to the window. */
 @media (min-width: 1367px) {
   .fmm-modal { zoom: var(--wide-zoom, 1); }

@@ -183,7 +183,7 @@ onUnmounted(() => {
   animation: drawer-pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Big screens - scale with the page behind it (--wide-zoom = width / 1366,
+/* Big screens - scale with the page behind it (--wide-zoom = width / 1800,
    nuxt.config.ts). Zoom multiplies dvh too, so the height cap divides it
    back out and the drawer still fits the window. */
 @media (min-width: 1367px) {

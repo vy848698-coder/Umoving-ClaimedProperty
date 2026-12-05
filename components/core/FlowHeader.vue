@@ -33,7 +33,7 @@ const props = defineProps<{
   // Where Back goes when there's no in-app page to return to (default
   // FLOW_HOME).
   backFallback?: string
-  // Scale with --wide-zoom (width / 1366, from 1367px) like the claim and
+  // Scale with --wide-zoom (width / 1800, never below 1) like the claim and
   // legal pages, instead of the height-limited --desk-zoom.
   wide?: boolean
 }>()

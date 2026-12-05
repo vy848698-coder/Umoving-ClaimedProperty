@@ -434,7 +434,7 @@ const handleSubmit = async () => {
   color: #231d45;
   /* One colour behind both panels, the same as every other page. */
   background: #f3f2ef;
-  /* Scale of the side-by-side layout: 1 on a laptop, window width / 1366 above
+  /* Scale of the side-by-side layout: 1 on a laptop, window width / 1800 above
      it (set below), so a big monitor shows the laptop page, only larger. */
   --signup-zoom: 1;
   /* Panel padding and the gap under the logo row. The form panel adds up the

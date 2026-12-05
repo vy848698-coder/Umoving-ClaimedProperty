@@ -644,8 +644,8 @@ function continueToClaim() {
 
 /* ── Big screens ──────────────────────────────────────────────────── */
 /* Big screens - the nav row and main column scale with the window width
-   (--wide-zoom = width / 1366, nuxt.config.ts), so a desktop monitor shows
-   this page exactly as a 1366px laptop does, only bigger: same side
+   (--wide-zoom = width / 1800, nuxt.config.ts), so a desktop monitor shows
+   this page as a laptop does, only a little bigger: same side
    margins, same layout. */
 @media (min-width: 1367px) {
   .hsw-shell {

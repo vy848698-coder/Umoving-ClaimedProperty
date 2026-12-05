@@ -381,21 +381,27 @@ export default defineNuxtConfig({
         {
           // Desktop scale (--desk-zoom, see assets/css/main.css). The pages are
           // designed against a ~1440x730 browser window - a 1366x768 laptop
-          // once the tabs and taskbar are gone. On anything bigger the content
-          // is scaled so the window holds the same layout: by width, but never
-          // more than the height allows, so a short or ultra-wide window
-          // doesn't push the page off the bottom. Works for any monitor and for
-          // browser zoom, since both show up as a resize.
-          //   1920x1080 -> ~1.31   2560x1440 -> ~1.78   4K at 100% -> 2.2 (cap)
+          // once the tabs and taskbar are gone. On a big monitor the content
+          // is scaled up: by width, but never more than the height allows, so
+          // a short or ultra-wide window doesn't push the page off the bottom.
+          // Works for any monitor and for browser zoom, since both show up as
+          // a resize.
+          // The growth is deliberately gentle (client, 2026-12-05: growing by
+          // the full window width / 1366 made the whole site look "very big",
+          // like a browser zoomed to 150%). Both scales are ~0.76 of that
+          // full-width growth - window width / 1800 rather than / 1366 - and
+          // never below 1, so windows up to ~1800px show the laptop page as is:
+          //   1920x1080 -> 1.01   2048x1100 (24" iMac) -> 1.08   2560x1440 -> 1.35
+          // (--wide-zoom: 1920 -> 1.07, 2048 -> 1.14, 2560 -> 1.42)
           // The cap keeps the raster artwork from being blown up past its
           // resolution. That is about screen pixels, not CSS pixels: with the
           // browser zoomed out (devicePixelRatio below 1) each CSS pixel
           // covers less than one screen pixel, so the cap rises by the same
           // factor. A fixed 2.2 stopped the page growing once zoomed out past
           // ~45% and left it as a small island in the window.
-          // --wide-zoom is the width-only variant, used by the claim pages:
-          // window width / 1366, so any monitor shows the page exactly as a
-          // 1366px laptop does, only bigger - same margins, same layout - and
+          // --wide-zoom is the width-only variant, used by the landing, sign-in
+          // and claim pages: window width / 1800 (never below 1), so a big
+          // monitor shows the same layout as a laptop, a little larger, and
           // scrolls the same way when the page is taller than the window.
           // Its cap (3, also per screen pixel) is higher because the claim
           // artwork is drawn at 2.5-10x its display size.
@@ -404,7 +410,7 @@ export default defineNuxtConfig({
           key: 'desk-zoom',
           tagPosition: 'head',
           innerHTML:
-            "(function(){var r=document.documentElement;function s(){var w=innerWidth,h=innerHeight,z=w<1536?1:Math.min(w/1440,h/730);z=Math.max(1,Math.min(z,2.2/Math.min(devicePixelRatio||1,1)));r.style.setProperty('--desk-zoom',z.toFixed(3));var d=Math.min(devicePixelRatio||1,1);r.style.setProperty('--wide-zoom',(w<=1366?1:Math.min(w/1366,3/d)).toFixed(3))}s();addEventListener('resize',s)})()",
+            "(function(){var r=document.documentElement;function s(){var w=innerWidth,h=innerHeight,z=Math.min(w/1898,h/962);z=Math.max(1,Math.min(z,2.2/Math.min(devicePixelRatio||1,1)));r.style.setProperty('--desk-zoom',z.toFixed(3));var d=Math.min(devicePixelRatio||1,1);r.style.setProperty('--wide-zoom',Math.max(1,Math.min(w/1800,3/d)).toFixed(3))}s();addEventListener('resize',s)})()",
         },
       ],
     },
