@@ -184,9 +184,9 @@ function startFreeAccount() {
   align-items: center;
   min-height: 44px;
   padding: 0 11px;
-  /* Matches the client's website nav: navy, weight 650, teal on hover. */
-  font-size: 14px;
-  font-weight: 650;
+  /* The client's website nav colours (navy, teal on hover), a touch larger. */
+  font-size: 15px;
+  font-weight: 700;
   white-space: nowrap;
   color: #201b3e;
   text-decoration: none;
@@ -221,7 +221,9 @@ function startFreeAccount() {
 }
 .ln-link {
   padding: 0 12px;
-  font-size: 14px;
+  /* Same size and weight as the tabs. */
+  font-size: 15px;
+  font-weight: 700;
   color: #201b3e;
 }
 .ln-link:hover {
