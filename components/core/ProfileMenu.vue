@@ -72,7 +72,9 @@ const items = [
     label: 'Founding Homeowner certificate',
     description: 'View and download your certificate.',
     path: '/certificate',
-    image: '/build/umu-passport-sm.png',
+    // Square thumbnail of the current certificate (landing/certificate.webp
+    // on a white tile), so it sits at the same size as the icon above.
+    image: '/profile%20new%20icon/foundingCertificate.png',
   },
 ]
 const signOutIcon =
