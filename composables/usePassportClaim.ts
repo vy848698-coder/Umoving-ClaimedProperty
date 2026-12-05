@@ -68,12 +68,21 @@ export const usePassportClaim = () => {
     })
   }
 
-  // Owner-claim payment - KYC+HMLR or HMLR-only, depending on whether the
-  // user already had approved KYC before this claim. Amount is decided
-  // server-side; returned here purely for display.
+  // Owner-claim payment - flat Founding Homeowner Property Passport price
+  // (client pricing update, 2026-12-05), covering identity + ownership
+  // verification regardless of whether either was already done. Amount is
+  // decided server-side; returned here purely for display.
+  // kycAlreadyVerified/hmlrAlreadyVerified no longer affect the price but
+  // still tell the frontend which checks are already done.
   const createClaimPaymentIntent = async (
     passportId: string,
-  ): Promise<{ clientSecret: string; paymentId: string; amount: number }> => {
+  ): Promise<{
+    clientSecret: string
+    paymentId: string
+    amount: number
+    kycAlreadyVerified: boolean
+    hmlrAlreadyVerified: boolean
+  }> => {
     return $fetch(`${base}/payment/create-claim-intent`, {
       method: 'POST',
       headers: headers(),
