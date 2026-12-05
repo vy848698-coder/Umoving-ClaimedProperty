@@ -65,9 +65,11 @@
                 <img src="/dashboard-art/searchHouse.png" alt="" />
               </div>
               <h1 class="cl-h1">Which property are you claiming?</h1>
-              <p class="cl-body">
-                Enter your postcode and select your address. We'll verify
-                ownership via HM Land Registry.
+              <p class="cl-body" style="margin-bottom: 4px">
+                Select your property to claim your lifetime Property Passport and become a Founding Homeowner.
+              </p>
+              <p class="cl-body" style="font-weight: 600">
+                £29.99 - One payment. Lifetime access.
               </p>
             </div>
 
@@ -160,8 +162,9 @@
                 <img src="/build/idCard.png" alt="" />
               </div>
               <div class="cl-info-body">
-                Next we'll verify <strong>your identity</strong> to confirm
-                you're the registered owner. Takes about 2 minutes.
+                To protect your property information, we'll securely verify
+                <strong>your identity</strong> and check your ownership
+                against HM Land Registry.
               </div>
             </div>
 
@@ -182,8 +185,8 @@
             <div class="cl-owned">
               <img src="/build/lrTitleBank.png" alt="" class="cl-owned-illus" />
               <div>
-                <div class="cl-owned-t">Before we verify your ownership</div>
-                <div class="cl-owned-s">{{ claimPriceReason }}</div>
+                <div class="cl-owned-t">Claim your Property Passport</div>
+                <div class="cl-owned-s">You're one step closer to owning your home's story.</div>
               </div>
             </div>
 
@@ -207,12 +210,9 @@
                   <div class="cl-section-heading" style="margin-bottom: 4px">
                     What the {{ claimPriceDisplay }} covers
                   </div>
-                  <!-- eslint-disable-next-line vue/no-v-html -->
-                  <p
-                    class="cl-body"
-                    style="margin: 0"
-                    v-html="claimPriceExplainer"
-                  />
+                  <p class="cl-body" style="margin: 0">
+                    {{ claimPriceReason }}
+                  </p>
                 </div>
               </div>
             </div>
@@ -220,58 +220,15 @@
             <div class="cl-card cl-mb-sm">
               <div class="cl-lrf-rows">
                 <div class="cl-lrf-row cl-lrf-row-last">
-                  <span class="cl-lrf-l cl-lrf-l--bold">One-off verification fee</span>
+                  <span class="cl-lrf-l cl-lrf-l--bold">Your lifetime Property Passport</span>
                   <span class="cl-lrf-v">{{ claimPriceDisplay }}</span>
                 </div>
               </div>
+              <!-- eslint-disable-next-line vue/no-v-html -->
+              <p class="cl-fee-reassurance" v-html="claimPriceExplainer" />
               <p class="cl-fee-reassurance">
-                No ongoing UMU fees for your Property Passport. We only pass
-                on third-party costs where they apply.
+                You can claim your Property Passport as a registered owner and invite your co-owner to join you later.
               </p>
-            </div>
-
-            <div class="cl-card-pale cl-mb-sm">
-              <div class="cl-fee-info-row">
-                <div class="cl-fee-info-ic" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="16" x2="12" y2="12" />
-                    <line x1="12" y1="8" x2="12.01" y2="8" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="cl-section-heading" style="margin-bottom: 4px">
-                    Before you pay
-                  </div>
-                  <p class="cl-body" style="margin: 0 0 10px">
-                    We'll check your name against HM Land Registry. The name
-                    on your ID must match the name on your property's title.
-                    If you've changed your name since buying, or the home is
-                    in joint names, please contact us before continuing.
-                  </p>
-                  <label
-                    for="claim-name-match-confirm"
-                    style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer"
-                  >
-                    <input
-                      id="claim-name-match-confirm"
-                      v-model="nameMatchConfirmed"
-                      type="checkbox"
-                      style="margin-top: 2px; flex-shrink: 0"
-                    />
-                    <span class="cl-body" style="margin: 0; font-weight: 600">
-                      I confirm my name matches the Land Registry record
-                    </span>
-                  </label>
-                </div>
-              </div>
             </div>
 
             <div class="cl-card cl-mb-sm">
@@ -285,7 +242,7 @@
 
             <button
               class="cl-btn-brand cl-w-full"
-              :disabled="paymentLoading || !cardReady || !nameMatchConfirmed"
+              :disabled="paymentLoading || !cardReady"
               @click="payClaimFee"
             >
               <span v-if="paymentLoading" class="cl-btn-spinner" />
@@ -1299,12 +1256,6 @@ const claimAmountPence = ref<number | null>(null);
 const paymentError = ref("");
 const paymentLoading = ref(false);
 const cardReady = ref(false);
-// Required before paying (deployment-team fix, 2026-11-30): the HMLR check
-// only passes if the name on the customer's ID matches the name Land
-// Registry has on file. Surfacing that BEFORE the charge, with an explicit
-// tick, means a name-change/joint-ownership case gets caught before money
-// changes hands rather than discovered at the lr-failed screen.
-const nameMatchConfirmed = ref(false);
 let stripeInstance: Stripe | null = null;
 let cardElement: StripeCardElement | null = null;
 
@@ -1313,68 +1264,37 @@ const claimPriceDisplay = computed(() =>
     ? `£${(claimAmountPence.value / 100).toFixed(2)}`
     : "",
 );
-// The backend picks the tier — infer which one just from the amount (the
-// three tiers are all distinct: £7.00 HMLR-only, £12.99 KYC-only, £19.99
-// both) so the copy explains what's being charged without duplicating the
-// pricing logic.
-const claimPriceTier = computed<"kyc" | "hmlr" | "both" | "">(() => {
-  const amount = claimAmountPence.value;
-  if (amount == null) return "";
-  if (amount <= 700) return "hmlr";
-  if (amount <= 1299) return "kyc";
-  return "both";
-});
 
-// The explanatory sentence under "Before we verify your ownership" (client
-// reference design, 2026-10-06) - spelled out in full rather than the
-// previous short label ("Identity verification (KYC)"), matching the
-// reference copy's "We need to confirm your identity and check ownership
-// against HM Land Registry before we can issue your Property Passport."
-const claimPriceReason = computed(() => {
-  switch (claimPriceTier.value) {
-    case "kyc":
-      return "We need to confirm your identity before we can issue your Property Passport.";
-    case "hmlr":
-      return "We need to check ownership against HM Land Registry before we can issue your Property Passport.";
-    case "both":
-      return "We need to confirm your identity and check ownership against HM Land Registry before we can issue your Property Passport.";
-    default:
-      return "";
-  }
-});
+// Founding Homeowners pricing (client update, 2026-12-05): one flat
+// Property Passport price, identity + ownership verification included -
+// replaces the old three-tier KYC/HMLR split. kycAlreadyVerified no longer
+// changes the price, but the payment-confirmation flow below still needs
+// it (see payClaimFee) to skip the Persona explainer for a reused identity
+// without a separate live status call.
+const kycAlreadyVerified = ref(false);
+
+const claimPriceReason =
+  "We'll securely verify your identity and check your ownership against HM Land Registry before we can issue your Property Passport.";
 
 // Wraps the two fee-covering terms in a highlighted span - the copy below
 // is authored here (never user input), so v-html on it is safe.
 const KYC_TERM = '<span class="cl-fee-term">KYC</span>';
 const HMLR_TERM = '<span class="cl-fee-term">HM Land Registry</span>';
 
-// The polite, spelled-out explanation shown under "What this fee covers" -
-// different from claimPriceReason (the short subheading) because a
-// partial-fee claim needs to say *why* it's cheaper: which check the user
-// already has on file, not just which one is left. Rephrased to match the
-// client's reference copy pattern ("This one-off fee covers...") for all
-// three tiers, 2026-10-06.
-const claimPriceExplainer = computed(() => {
-  switch (claimPriceTier.value) {
-    case "kyc":
-      return `Your ${HMLR_TERM} ownership check for this property is already on file from an earlier attempt. This one-off fee covers your remaining check: identity verification (${KYC_TERM}). Once paid, we'll run it next.`;
-    case "hmlr":
-      return `Your identity has already been verified. This one-off fee covers your remaining check: an ${HMLR_TERM} ownership check for this property. Once paid, we'll run it next.`;
-    case "both":
-      return `This one-off fee covers two third-party checks: identity verification (${KYC_TERM}) and an ${HMLR_TERM} ownership check for this property. Once paid, we'll run both checks next.`;
-    default:
-      return "";
-  }
-});
+const claimPriceExplainer = computed(
+  () =>
+    `This one-off payment covers lifetime access to your Property Passport, including identity verification (${KYC_TERM}) and an ${HMLR_TERM} ownership check for this property - no ongoing subscription.`,
+);
 
 async function openPaymentStep(passportId: string) {
   paymentError.value = "";
   step.value = "payment";
   try {
     const { createClaimPaymentIntent } = usePassportClaim();
-    const { clientSecret, amount } = await createClaimPaymentIntent(passportId);
+    const { clientSecret, amount, kycAlreadyVerified: kycDone } = await createClaimPaymentIntent(passportId);
     claimClientSecret.value = clientSecret;
     claimAmountPence.value = amount;
+    kycAlreadyVerified.value = kycDone;
     await nextTick();
     await mountClaimStripe();
   } catch (e: any) {
@@ -1480,17 +1400,17 @@ async function payClaimFee() {
     // and goes straight to the HMLR check; everyone else gets the Persona
     // explainer.
     //
-    // claimPriceTier already told us this (it's priced off the same
+    // kycAlreadyVerified already told us this (it's the same
     // kycAlreadyVerifiedAtStart snapshot - see payment.service.ts) with no
     // network round-trip to fail. A live getKycStatus() call used to be
     // the only check here; if it threw (a 401 right after the Stripe
     // redirect, a dropped request, anything), the catch below silently
     // swallowed it and sent an already-verified owner back through the
     // Persona explainer for no reason (client bug report, 2026-10-05).
-    // Trust the tier first; only fall back to a live check for the 'both'
-    // tier, where KYC genuinely wasn't done as of pricing but could have
-    // completed in the few moments since (e.g. another tab).
-    if (claimPriceTier.value === "hmlr") {
+    // Trust the snapshot first; only fall back to a live check when it
+    // said KYC wasn't done as of pricing, since it could have completed
+    // in the few moments since (e.g. another tab).
+    if (kycAlreadyVerified.value) {
       skipToLandRegistry();
       return;
     }
