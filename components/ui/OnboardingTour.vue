@@ -70,6 +70,7 @@ const emit = defineEmits(['done', 'skipped'])
 const GAP = 18 // between the target and the tip
 const EDGE = 10 // between the tip and the screen edge
 const NAV = 72 // room kept clear for the sticky navbar
+const NAV_GAP = 12 // breathing room between the navbar's bottom line and the highlight
 const MOVE_MS = 420
 
 const visible = ref(false)
@@ -90,9 +91,13 @@ const position = computed(() => {
   return at >= 0 ? at + 1 : index.value + 1
 })
 
+function padOf(step) {
+  return step?.padding ?? 8
+}
+
 const spotlightStyle = computed(() => {
   const b = box.value
-  const pad = currentStep.value?.padding ?? 8
+  const pad = padOf(currentStep.value)
   return {
     top: `${b.y - pad}px`,
     left: `${b.x - pad}px`,
@@ -181,8 +186,11 @@ function isPinned(el, r) {
 }
 
 // The scroll position that shows the target and its tip together.
+// The highlight is drawn `pad` px outside the target, so the target has to
+// clear the navbar by that much too - otherwise its ring sits across the
+// navbar's bottom line.
 function scrollGoal(el, r, tipH, zoom) {
-  const nav = NAV * zoom
+  const nav = NAV * zoom + padOf(currentStep.value) + NAV_GAP * zoom
   const from = window.scrollY
   if (isPinned(el, r)) return from
   const needed = r.height + GAP + tipH
