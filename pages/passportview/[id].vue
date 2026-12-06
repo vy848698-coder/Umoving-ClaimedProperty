@@ -220,7 +220,7 @@
             <div class="step-card-top">
               <div class="step-icon-container">
                 <div class="step-icon-bg">
-                  <OPIcon :name="step.key" class="w-[38px] h-[38px]" />
+                  <OPIcon :name="step.key" class="step-icon-img" />
                 </div>
               </div>
               <button class="step-arrow">
@@ -2577,6 +2577,7 @@ const groupedHistory = computed(() => {
 
 .step-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -2587,6 +2588,7 @@ const groupedHistory = computed(() => {
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: #0f2440;
+  overflow-wrap: break-word;
 }
 
 .step-points {
@@ -4249,10 +4251,25 @@ const groupedHistory = computed(() => {
 }
 
 /* ── Section cards — refined ───────────────────────────────────────── */
+/* Client feedback 2026-12-06: show the illustration on its own (no mint
+   tile behind it) and make it bigger. The PNGs are already transparent. */
 .step-icon-bg {
-  width: 46px;
-  height: 46px;
-  border-radius: 13px;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  background: none;
+}
+.step-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 560px) {
+  .step-icon-bg {
+    width: 56px;
+    height: 56px;
+  }
 }
 .step-points {
   color: #8b93a7;
