@@ -220,7 +220,13 @@
             <div class="step-card-top">
               <div class="step-icon-container">
                 <div class="step-icon-bg">
-                  <OPIcon :name="step.key" class="step-icon-img" />
+                  <!-- Searches/Surveys: no illustration (client, 2026-12-06);
+                       the empty 64px box keeps them aligned with the rest. -->
+                  <OPIcon
+                    v-if="step.key !== 'searches' && step.key !== 'surveys'"
+                    :name="step.key"
+                    class="step-icon-img"
+                  />
                 </div>
               </div>
               <button class="step-arrow">
