@@ -230,7 +230,7 @@ watch(() => props.name, () => { failed.value = false })
 // Section illustrations were re-exported 2026-12-06 (their light surfaces
 // had been left semi-transparent, so they looked washed-out on the dark task
 // panel). Bump this to bust browser caches whenever those PNGs change again.
-const SECTION_ICON_VERSION = '3'
+const SECTION_ICON_VERSION = '4'
 
 const iconPath = computed(() => {
   if (failed.value) return FALLBACK_ICON
