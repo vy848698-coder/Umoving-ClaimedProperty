@@ -227,9 +227,16 @@ const FALLBACK_ICON = '/op-icons/default.svg'
 const failed = ref(false)
 watch(() => props.name, () => { failed.value = false })
 
+// Section illustrations were re-exported 2026-12-06 (their light surfaces
+// had been left semi-transparent, so they looked washed-out on the dark task
+// panel). Bump this to bust browser caches whenever those PNGs change again.
+const SECTION_ICON_VERSION = '3'
+
 const iconPath = computed(() => {
   if (failed.value) return FALLBACK_ICON
-  return iconMap[props.name] || FALLBACK_ICON
+  const path = iconMap[props.name] || FALLBACK_ICON
+  if (!path.startsWith('/passport-seller-and-buyer-icon/')) return path
+  return `${path.split('?')[0]}?v=${SECTION_ICON_VERSION}`
 })
 
 // A mapped file that 404s showed the browser's broken-image + alt text
