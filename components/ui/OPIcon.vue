@@ -4,6 +4,7 @@
     class="op-icon"
     :class="props.class"
     :alt="`${name} icon`"
+    @error="onError"
   />
 </template>
 
@@ -109,10 +110,9 @@ const iconMap: Record<string, string> = {
   leasehold: '/op-icons/passportview/leasehold.svg',
   titleDeedsAndPlan: '/passport-seller-and-buyer-icon/titleDeedsAndPlan.png',
   searches: '/passport-seller-and-buyer-icon/searches.png',
-  // Generated via umu-mobile-webapp's scripts/generate-icons.py (surveys
-  // entry), then copied here - falls back to /op-icons/default.svg until
-  // public/passport-seller-and-buyer-icon/surveys.png exists.
-  surveys: '/passport-seller-and-buyer-icon/surveys.png',
+  // No dedicated surveys.png was ever produced; the checklist-and-magnifier
+  // illustration is the same 3D set and reads as "inspection / survey".
+  surveys: '/passport-seller-and-buyer-icon/clipboard.png',
   info: '/op-icons/passportview/steps/info.svg',
   playIcon: '/op-icons/passportview/steps/play-icon.svg',
   rewardBox: '/op-icons/passportview/steps/rewardBox.svg',
@@ -223,7 +223,18 @@ const iconMap: Record<string, string> = {
   opLogo: '/op-icons/opLogo.png',
 }
 
+const FALLBACK_ICON = '/op-icons/default.svg'
+const failed = ref(false)
+watch(() => props.name, () => { failed.value = false })
+
 const iconPath = computed(() => {
-  return iconMap[props.name] || '/op-icons/default.svg'
+  if (failed.value) return FALLBACK_ICON
+  return iconMap[props.name] || FALLBACK_ICON
 })
+
+// A mapped file that 404s showed the browser's broken-image + alt text
+// ("surveys icon") inside the card. Swap to the default icon instead.
+const onError = () => {
+  if (!failed.value) failed.value = true
+}
 </script>

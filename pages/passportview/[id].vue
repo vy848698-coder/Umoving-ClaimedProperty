@@ -224,7 +224,7 @@
                 </div>
               </div>
               <button class="step-arrow">
-                <OPIcon name="caretRight" class="w-[13px] h-[13px]" />
+                <OPIcon name="caretRight" class="step-arrow-ic" />
               </button>
             </div>
             <div class="step-info">
@@ -251,15 +251,6 @@
                 <Icon name="i-lucide-triangle-alert" />
                 {{ getStepExpiringDoc(step).label }}
               </div>
-              <div class="step-progress">
-                <div class="progress-bar small">
-                  <div
-                    class="progress-fill"
-                    :style="{ width: step.progress + '%' }"
-                  ></div>
-                </div>
-                <span class="progress-percentage">{{ step.progress }}%</span>
-              </div>
               <!-- Searches/Surveys ordering (client prototype, 2026-12-05):
                    lets the owner order a real search/survey instead of only
                    uploading one they already hold. -->
@@ -270,7 +261,17 @@
                 @click.stop="navigateToServiceOrder(step.key)"
               >
                 {{ step.key === 'surveys' ? 'Ask us to arrange a survey' : 'Ask us to arrange a search' }}
+                <Icon name="i-lucide-arrow-right" />
               </button>
+              <div class="step-progress">
+                <div class="progress-bar small">
+                  <div
+                    class="progress-fill"
+                    :style="{ width: step.progress + '%' }"
+                  ></div>
+                </div>
+                <span class="progress-percentage">{{ step.progress }}%</span>
+              </div>
             </div>
           </div>
         </div>
@@ -2504,14 +2505,16 @@ const groupedHistory = computed(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
+  /* Equal-height cards per row; .step-progress (margin-top:auto) keeps
+     every progress bar on the same baseline. */
+  align-items: stretch;
 }
 
 .step-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 18px 18px 16px;
+  padding: 20px 20px 18px;
   background: #fff;
   border: 1px solid #eef2f7;
   border-radius: 18px;
@@ -2558,7 +2561,7 @@ const groupedHistory = computed(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .step-icon-container {
@@ -2583,7 +2586,7 @@ const groupedHistory = computed(() => {
 }
 
 .step-title {
-  font-size: 16px;
+  font-size: 17.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -2603,15 +2606,15 @@ const groupedHistory = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .step-count-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10.5px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -2632,12 +2635,12 @@ const groupedHistory = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   background: #fef3c7;
   color: #92400e;
   border: 1px solid #fef3c7;
-  padding: 3px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -2669,20 +2672,40 @@ const groupedHistory = computed(() => {
   font-size: 13px;
   cursor: pointer;
 }
+/* Compact text action so Searches/Surveys stay the same size as every
+   other section card (the old full-width outlined button made them tall). */
 .step-order-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-top: 10px;
-  padding: 8px 14px;
-  background: #fff;
-  border: 1.5px solid #00a19a;
+  padding: 0;
+  background: none;
+  border: none;
   color: #00726c;
   font-weight: 700;
-  font-size: 12px;
-  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
   cursor: pointer;
+}
+.step-order-btn :deep(svg),
+.step-order-btn :deep(.iconify) {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.step-order-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.step-order-btn:hover :deep(svg),
+.step-order-btn:hover :deep(.iconify) {
+  transform: translateX(2px);
 }
 
 .progress-bar.small {
-  height: 5px;
+  height: 6px;
   flex: 1;
   background: #eef2f7;
   border-radius: 999px;
@@ -2693,8 +2716,8 @@ const groupedHistory = computed(() => {
 }
 
 .step-arrow {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #f7f9fc;
   border: 1px solid #e6ebf2;
@@ -4260,15 +4283,43 @@ const groupedHistory = computed(() => {
   background: none;
 }
 .step-icon-img {
-  width: 100%;
-  height: 100%;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  object-position: left center;
+  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-@media (max-width: 560px) {
-  .step-icon-bg {
+.step-card:hover .step-icon-img {
+  transform: scale(1.06) rotate(-3deg);
+}
+.step-arrow-ic {
+  width: 14px;
+  height: 14px;
+}
+.step-count-pill :deep(svg),
+.step-count-pill :deep(.iconify),
+.step-expiry :deep(svg),
+.step-expiry :deep(.iconify) {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.step-progress .progress-percentage {
+  font-size: 13px;
+  min-width: 40px;
+}
+/* Small phones: same as umu-latest - trim the illustration and padding a
+   touch so the title still gets a comfortable line. */
+@media (max-width: 420px) {
+  .step-card {
+    padding: 16px 16px 15px;
+  }
+  .step-icon-bg,
+  .step-icon-img {
     width: 56px;
     height: 56px;
+  }
+  .step-title {
+    font-size: 16.5px;
   }
 }
 .step-points {
