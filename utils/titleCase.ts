@@ -59,7 +59,9 @@ export function toSentenceCase(input: string | null | undefined): string {
     .map((word, i) => {
       // Acronyms and codes (EPC, TA6, HMLR) stay exactly as written.
       if (/[A-Z]/.test(word) && word.length > 1 && word === word.toUpperCase()) return word
-      const lower = word.toLowerCase()
+      // Backend keys like "level1" arrive with the number stuck to the word;
+      // split them so the card reads "Home survey level 1".
+      const lower = word.toLowerCase().replace(/^([a-z]{2,})(\d+)$/, '$1 $2')
       return i === 0 ? lower.charAt(0).toUpperCase() + lower.slice(1) : lower
     })
     .join(' ')
