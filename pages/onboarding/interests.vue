@@ -271,7 +271,7 @@ async function save() {
   -webkit-font-smoothing: antialiased;
 }
 .jn-shell {
-  width: min(1100px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 .jn-nav {
@@ -314,7 +314,13 @@ async function save() {
   }
 }
 
-.jn-main { padding: 40px 0 80px; }
+.jn-main {
+  padding: 40px 0 80px;
+  /* --wide-zoom (not --desk-zoom), to match /claim and the rest of this
+     onboarding flow's scale and container width exactly - pages were
+     visibly jumping in size against each other (client feedback). */
+  zoom: var(--wide-zoom, 1);
+}
 
 .in-back {
   display: inline-flex;

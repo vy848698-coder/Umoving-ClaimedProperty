@@ -145,6 +145,12 @@ const profileItems = [
     route: "/profile/personal-information",
   },
   {
+    title: "Update Your Interests",
+    description: "Change what you told us you were interested in.",
+    icon: "i-heroicons-adjustments-horizontal",
+    route: "/onboarding/interests",
+  },
+  {
     title: "Collaborators",
     description:
       "Invite, manage, and control who you work with across your property journey.",

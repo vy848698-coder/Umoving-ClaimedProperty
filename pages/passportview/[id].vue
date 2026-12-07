@@ -252,13 +252,15 @@
                 {{ getStepExpiringDoc(step).label }}
               </div>
               <!-- Searches/Surveys ordering (client prototype, 2026-12-05):
-                   lets the owner order a real search/survey instead of only
-                   uploading one they already hold. -->
+                   opens the same no-payment "ask UMovingU to arrange this"
+                   modal used on the task page, instead of navigating to
+                   /service-orders/... which this app's flow.global.ts
+                   middleware bounces to onboarding/member. -->
               <button
                 v-if="step.key === 'searches' || step.key === 'surveys'"
                 type="button"
                 class="step-order-btn"
-                @click.stop="navigateToServiceOrder(step.key)"
+                @click.stop="openSectionArrangeModal(step.key)"
               >
                 {{ step.key === 'surveys' ? 'Ask us to arrange a survey' : 'Ask us to arrange a search' }}
                 <Icon name="i-lucide-arrow-right" />
@@ -712,6 +714,17 @@
       stay-on-page
     />
 
+    <ArrangeServiceModal
+      :show="showSectionArrangeModal"
+      :passport-id="route.params.id"
+      :section="sectionArrangeState.section"
+      :item-id="sectionArrangeState.itemId"
+      :item-label="sectionArrangeState.itemLabel"
+      :property-address="[passportAddress.line1, passportTown].filter(Boolean).join(', ')"
+      :postcode="passportAddress.line2"
+      @close="showSectionArrangeModal = false"
+    />
+
     <Toast
       v-if="toastState.isVisible"
       :message="toastState.message"
@@ -813,6 +826,7 @@ import BuyerDetailDrawer from '~/components/passport/BuyerDetailDrawer.vue'
 import BuyerActionDrawer from '~/components/passport/BuyerActionDrawer.vue'
 import Toast from '~/components/ui/Toast.vue'
 import FoundingMemberModal from '~/components/claim/FoundingMemberModal.vue'
+import ArrangeServiceModal from '~/components/passport-view/ArrangeServiceModal.vue'
 import { useAppToast } from '~/composables/useCustomToast'
 import { useFounderCelebration } from '~/composables/useFounderCelebration'
 import { usePathways } from '~/composables/usePathways'
@@ -1425,8 +1439,17 @@ const navigateToStep = (stepId) => {
   router.push(`/passportview/steps/${stepId}?propertyId=${route.params.id}`)
 }
 
-const navigateToServiceOrder = (sectionKey) => {
-  router.push(`/service-orders/${sectionKey}/${route.params.id}`)
+const SECTION_ARRANGE_DEFAULTS = {
+  searches: { itemId: 'pack', itemLabel: 'a search' },
+  surveys: { itemId: 'l2', itemLabel: 'a survey' },
+}
+const showSectionArrangeModal = ref(false)
+const sectionArrangeState = ref({ section: '', itemId: '', itemLabel: '' })
+const openSectionArrangeModal = (sectionKey) => {
+  const defaults = SECTION_ARRANGE_DEFAULTS[sectionKey]
+  if (!defaults) return
+  sectionArrangeState.value = { section: sectionKey, ...defaults }
+  showSectionArrangeModal.value = true
 }
 
 const switchPassport = (passportId) => {
@@ -2572,7 +2595,6 @@ const groupedHistory = computed(() => {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #f1f9f7 0%, #e9f6f4 100%);
   display: flex;
   align-items: center;
   justify-content: center;

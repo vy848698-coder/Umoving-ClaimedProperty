@@ -22,6 +22,21 @@
             share property information in stages.
           </p>
 
+          <ul class="mb-ticks">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              Free to explore
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              No commitment
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              HM Land Registry connected
+            </li>
+          </ul>
+
           <div class="mb-interests">
             <span class="mb-interests-label">Your interests</span>
             <span v-for="label in interestLabels" :key="label" class="mb-chip">
@@ -182,7 +197,7 @@ const interestLabels = computed(() => {
   -webkit-font-smoothing: antialiased;
 }
 .jn-shell {
-  width: min(1100px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 .jn-nav {
@@ -231,6 +246,10 @@ const interestLabels = computed(() => {
 
 .jn-main {
   padding: 48px 0 80px;
+  /* --wide-zoom (not --desk-zoom), to match /claim and the rest of this
+     onboarding flow's scale and container width exactly - pages were
+     visibly jumping in size against each other (client feedback). */
+  zoom: var(--wide-zoom, 1);
 }
 
 .mb-hero {
@@ -263,6 +282,32 @@ const interestLabels = computed(() => {
   color: #8b90b3;
   font-weight: 500;
   line-height: 1.6;
+}
+
+/* Borrowed from the landing hero's trust ticks (pages/index.vue
+   .lp-hero-ticks) so this welcome screen doesn't read as bare. */
+.mb-ticks {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+}
+.mb-ticks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #4b4967;
+}
+.mb-ticks svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: #00a19a;
 }
 
 .mb-interests {

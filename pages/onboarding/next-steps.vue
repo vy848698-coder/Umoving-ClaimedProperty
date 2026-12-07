@@ -18,6 +18,21 @@
         <p>Choose a starting point. You can explore more at any time.</p>
       </div>
 
+      <ul class="jn-ticks">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          HM Land Registry connected
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          Takes under 5 minutes
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+          You choose what to share
+        </li>
+      </ul>
+
       <div class="jn-cards">
         <section class="jn-card">
           <img src="/dashboard-art/searchHouse.png" alt="" class="jn-card-ic" />
@@ -54,11 +69,18 @@
         <span class="jn-founder-rule" aria-hidden="true"></span>
       </div>
     </main>
+
+    <!-- Borrowed as-is from the landing page (components/landing/LandingTrust.vue)
+         per client feedback - kept outside .jn-main (which already applies
+         --desk-zoom) since this component applies its own --wide-zoom and the
+         two would otherwise compound. -->
+    <LandingTrust />
   </div>
 </template>
 
 <script setup lang="ts">
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
+import LandingTrust from '~/components/landing/LandingTrust.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 
 definePageMeta({
@@ -77,7 +99,7 @@ definePageMeta({
 }
 
 .jn-shell {
-  width: min(1100px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -128,6 +150,11 @@ definePageMeta({
 .jn-main {
   padding: 56px 0 80px;
   text-align: center;
+  /* --wide-zoom (not --desk-zoom), to match /claim's scale and container
+     width exactly - this page is reached directly from /claim and vice
+     versa, and the two were visibly jumping in size against each other
+     (client feedback). */
+  zoom: var(--wide-zoom, 1);
 }
 
 .jn-head h1 {
@@ -143,6 +170,33 @@ definePageMeta({
   font-size: 16px;
   color: #8b90b3;
   font-weight: 500;
+}
+
+/* Borrowed from the landing hero's trust ticks (pages/index.vue
+   .lp-hero-ticks) so this choice screen doesn't read as bare. */
+.jn-ticks {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 28px;
+}
+.jn-ticks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #4b4967;
+}
+.jn-ticks svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #00a19a;
 }
 
 .jn-cards {
