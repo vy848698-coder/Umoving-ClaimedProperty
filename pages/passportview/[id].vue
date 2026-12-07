@@ -220,7 +220,7 @@
             <div class="step-card-top">
               <div class="step-icon-container">
                 <div class="step-icon-bg">
-                  <OPIcon :name="step.key" class="w-[38px] h-[38px]" />
+                  <OPIcon :name="step.key" class="w-[48px] h-[48px]" />
                 </div>
               </div>
               <button class="step-arrow">
@@ -260,17 +260,6 @@
                 </div>
                 <span class="progress-percentage">{{ step.progress }}%</span>
               </div>
-              <!-- Searches/Surveys ordering (client prototype, 2026-12-05):
-                   lets the owner order a real search/survey instead of only
-                   uploading one they already hold. -->
-              <button
-                v-if="step.key === 'searches' || step.key === 'surveys'"
-                type="button"
-                class="step-order-btn"
-                @click.stop="navigateToServiceOrder(step.key)"
-              >
-                {{ step.key === 'surveys' ? 'Ask us to arrange a survey' : 'Ask us to arrange a search' }}
-              </button>
             </div>
           </div>
         </div>
@@ -2569,7 +2558,6 @@ const groupedHistory = computed(() => {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #f1f9f7 0%, #e9f6f4 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4250,8 +4238,8 @@ const groupedHistory = computed(() => {
 
 /* ── Section cards — refined ───────────────────────────────────────── */
 .step-icon-bg {
-  width: 46px;
-  height: 46px;
+  width: 60px;
+  height: 60px;
   border-radius: 13px;
 }
 .step-points {

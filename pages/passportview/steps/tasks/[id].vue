@@ -257,7 +257,9 @@
                     :show-description-cursor="showDescriptionCursor"
                     :displayed-help="displayedHelp"
                     :show-help-cursor="showHelpCursor"
+                    :show-order-cta="!!serviceOrderItemId"
                     @update="updateAnswer"
+                    @order-cta="navigateToServiceOrderForTask"
                   />
                 </div>
                 <component
@@ -277,7 +279,9 @@
                   :show-description-cursor="showDescriptionCursor"
                   :displayed-help="displayedHelp"
                   :show-help-cursor="showHelpCursor"
+                  :show-order-cta="!!serviceOrderItemId"
                   @update="updateAnswer"
+                  @order-cta="navigateToServiceOrderForTask"
                 />
 
                 <div v-if="hasAdditionalInfo" class="question-card">
@@ -383,10 +387,22 @@
     @close="showHelp = false"
   />
 
+  <ArrangeServiceModal
+    :show="showArrangeServiceModal"
+    :passport-id="String(route.query.propertyId || '')"
+    :section="currentStep?.key || ''"
+    :item-id="serviceOrderItemId || ''"
+    :item-label="serviceOrderItemId ? SERVICE_ORDER_ITEM_LABELS[serviceOrderItemId] : ''"
+    :property-address="propertyFacts?.addressLine1 || ''"
+    :postcode="propertyFacts?.postcode || ''"
+    @close="showArrangeServiceModal = false"
+  />
+
 </template>
 
 <script setup>
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
+import ArrangeServiceModal from '~/components/passport-view/ArrangeServiceModal.vue'
 import {
   UPLOAD_ACCEPT_IMAGES_AND_PDF,
   UPLOAD_HINT_IMAGES_AND_PDF,
@@ -1115,6 +1131,18 @@ const SERVICE_ORDER_ITEM_BY_TASK_KEY = {
   local_authority_search: 'local',
   environmental_search: 'env',
 }
+const SERVICE_ORDER_ITEM_LABELS = {
+  l1: 'Home Survey - Level 1',
+  l2: 'Home Survey - Level 2',
+  l3: 'Home Survey - Level 3',
+  special: 'a specialist survey',
+  val: 'an independent valuation',
+  flood: 'a flood search',
+  water: 'a drainage & water search',
+  mining: 'a mining risk search',
+  local: 'a local authority search',
+  env: 'an environmental search',
+}
 const serviceOrderItemId = computed(() => {
   const s = currentStep.value
   const t = currentTask.value
@@ -1122,12 +1150,16 @@ const serviceOrderItemId = computed(() => {
   if (s.key !== 'searches' && s.key !== 'surveys') return null
   return SERVICE_ORDER_ITEM_BY_TASK_KEY[t.key] ?? null
 })
+
+// Was a router.push to a full-page service-order flow — that page sits
+// outside this app's restricted "flow" allowlist (see
+// middleware/flow.global.ts) and bounced the user to /onboarding/member
+// instead (client bug report, 2026-12-07). Opens the in-page
+// ArrangeServiceModal instead, which never navigates away.
+const showArrangeServiceModal = ref(false)
 function navigateToServiceOrderForTask() {
-  const s = currentStep.value
-  const itemId = serviceOrderItemId.value
-  const passportId = String(route.query.propertyId || '')
-  if (!s || !itemId || !passportId) return
-  router.push(`/service-orders/${s.key}/${passportId}?item=${itemId}`)
+  if (!serviceOrderItemId.value) return
+  showArrangeServiceModal.value = true
 }
 
 const remainingQuestions = computed(() => {
