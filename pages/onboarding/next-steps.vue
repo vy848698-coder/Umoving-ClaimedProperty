@@ -118,6 +118,17 @@ definePageMeta({
   justify-content: space-between;
   gap: 24px;
 }
+
+.jn-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+/* Big screens - the bar's row scales with the page below it, so the logo
+   and the account menu stay lined up with the content's edges. */
+@media (min-width: 1367px) {
+  .jn-nav-inner { zoom: var(--wide-zoom, 1); }
+}
 .jn-brand {
   border: 0;
   background: transparent;

@@ -7,26 +7,25 @@
           <span>umovingu</span>
         </button>
         <div class="jn-actions">
+          <NuxtLink to="/onboarding/member" class="ps-back">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Back
+          </NuxtLink>
           <ProfileMenu />
         </div>
       </div>
     </header>
 
     <main class="jn-shell jn-main">
-      <NuxtLink to="/onboarding/member" class="ps-back">
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.6"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-        Back
-      </NuxtLink>
-
       <div class="ps-hero">
         <div class="ps-hero-copy">
           <h1>A home's story, all in one place.</h1>
@@ -152,6 +151,17 @@ definePageMeta({
   justify-content: space-between;
   gap: 24px;
 }
+
+.jn-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+/* Big screens - the bar's row scales with the page below it, so the logo
+   and the account menu stay lined up with the content's edges. */
+@media (min-width: 1367px) {
+  .jn-nav-inner { zoom: var(--wide-zoom, 1); }
+}
 .jn-brand {
   border: 0;
   background: transparent;
@@ -197,7 +207,6 @@ definePageMeta({
   font-weight: 700;
   color: #00a19a;
   text-decoration: none;
-  margin-bottom: 28px;
 }
 .ps-back svg {
   width: 17px;
