@@ -1717,6 +1717,21 @@ const onPrimary = () => {
 @media (min-width: 1367px) and (orientation: landscape) {
   .signin-split {
     --signin-zoom: var(--wide-zoom, 1);
+    /* Both panels sit in a centred frame, so the logo lines up with the
+       landing page's logo instead of jumping to the window edge: the landing
+       nav's 1180px row plus this panel's 48px padding each side, scaled like
+       it. Never narrower than the laptop window, so 1367-1800px still shows
+       the laptop page. */
+    --signin-frame: max(calc(1276px * var(--signin-zoom)), 1366px);
+    --signin-col: calc(
+      min(50vw - 8px, var(--signin-frame) / 2) / var(--signin-zoom) - 96px
+    );
+    width: 100%;
+    max-width: var(--signin-frame);
+    margin-inline: auto;
+    /* The page background still runs to the window edges. */
+    box-shadow: 0 0 0 100vmax #f3f2ef;
+    clip-path: inset(0 -100vmax);
   }
   /* Offsets are scaled by the zoom itself here. */
   .signin-back {
