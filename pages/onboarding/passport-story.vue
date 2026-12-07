@@ -134,7 +134,7 @@ definePageMeta({
   -webkit-font-smoothing: antialiased;
 }
 .jn-shell {
-  width: min(1100px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
 }
 .jn-nav {
@@ -183,6 +183,10 @@ definePageMeta({
 
 .jn-main {
   padding: 40px 0 80px;
+  /* --wide-zoom, to match /claim and the rest of this onboarding flow's
+     scale and container width exactly - this page had no zoom applied at
+     all, so it stood out even more (client feedback). */
+  zoom: var(--wide-zoom, 1);
 }
 
 .ps-back {
