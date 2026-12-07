@@ -220,11 +220,11 @@
             <div class="step-card-top">
               <div class="step-icon-container">
                 <div class="step-icon-bg">
-                  <OPIcon :name="step.key" class="w-[48px] h-[48px]" />
+                  <OPIcon :name="step.key" class="step-icon-img" />
                 </div>
               </div>
               <button class="step-arrow">
-                <OPIcon name="caretRight" class="w-[13px] h-[13px]" />
+                <OPIcon name="caretRight" class="step-arrow-ic" />
               </button>
             </div>
             <div class="step-info">
@@ -251,6 +251,20 @@
                 <Icon name="i-lucide-triangle-alert" />
                 {{ getStepExpiringDoc(step).label }}
               </div>
+              <!-- Searches/Surveys ordering (client prototype, 2026-12-05):
+                   opens the same no-payment "ask UMovingU to arrange this"
+                   modal used on the task page, instead of navigating to
+                   /service-orders/... which this app's flow.global.ts
+                   middleware bounces to onboarding/member. -->
+              <button
+                v-if="step.key === 'searches' || step.key === 'surveys'"
+                type="button"
+                class="step-order-btn"
+                @click.stop="openSectionArrangeModal(step.key)"
+              >
+                {{ step.key === 'surveys' ? 'Ask us to arrange a survey' : 'Ask us to arrange a search' }}
+                <Icon name="i-lucide-arrow-right" />
+              </button>
               <div class="step-progress">
                 <div class="progress-bar small">
                   <div
@@ -700,6 +714,17 @@
       stay-on-page
     />
 
+    <ArrangeServiceModal
+      :show="showSectionArrangeModal"
+      :passport-id="route.params.id"
+      :section="sectionArrangeState.section"
+      :item-id="sectionArrangeState.itemId"
+      :item-label="sectionArrangeState.itemLabel"
+      :property-address="[passportAddress.line1, passportTown].filter(Boolean).join(', ')"
+      :postcode="passportAddress.line2"
+      @close="showSectionArrangeModal = false"
+    />
+
     <Toast
       v-if="toastState.isVisible"
       :message="toastState.message"
@@ -801,6 +826,7 @@ import BuyerDetailDrawer from '~/components/passport/BuyerDetailDrawer.vue'
 import BuyerActionDrawer from '~/components/passport/BuyerActionDrawer.vue'
 import Toast from '~/components/ui/Toast.vue'
 import FoundingMemberModal from '~/components/claim/FoundingMemberModal.vue'
+import ArrangeServiceModal from '~/components/passport-view/ArrangeServiceModal.vue'
 import { useAppToast } from '~/composables/useCustomToast'
 import { useFounderCelebration } from '~/composables/useFounderCelebration'
 import { usePathways } from '~/composables/usePathways'
@@ -1413,8 +1439,17 @@ const navigateToStep = (stepId) => {
   router.push(`/passportview/steps/${stepId}?propertyId=${route.params.id}`)
 }
 
-const navigateToServiceOrder = (sectionKey) => {
-  router.push(`/service-orders/${sectionKey}/${route.params.id}`)
+const SECTION_ARRANGE_DEFAULTS = {
+  searches: { itemId: 'pack', itemLabel: 'a search' },
+  surveys: { itemId: 'l2', itemLabel: 'a survey' },
+}
+const showSectionArrangeModal = ref(false)
+const sectionArrangeState = ref({ section: '', itemId: '', itemLabel: '' })
+const openSectionArrangeModal = (sectionKey) => {
+  const defaults = SECTION_ARRANGE_DEFAULTS[sectionKey]
+  if (!defaults) return
+  sectionArrangeState.value = { section: sectionKey, ...defaults }
+  showSectionArrangeModal.value = true
 }
 
 const switchPassport = (passportId) => {
@@ -2493,14 +2528,16 @@ const groupedHistory = computed(() => {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  align-items: start;
+  /* Equal-height cards per row; .step-progress (margin-top:auto) keeps
+     every progress bar on the same baseline. */
+  align-items: stretch;
 }
 
 .step-card {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 18px 18px 16px;
+  padding: 20px 20px 18px;
   background: #fff;
   border: 1px solid #eef2f7;
   border-radius: 18px;
@@ -2547,7 +2584,7 @@ const groupedHistory = computed(() => {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .step-icon-container {
@@ -2565,16 +2602,18 @@ const groupedHistory = computed(() => {
 
 .step-info {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
 
 .step-title {
-  font-size: 16px;
+  font-size: 17.5px;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
   color: #0f2440;
+  overflow-wrap: break-word;
 }
 
 .step-points {
@@ -2589,15 +2628,15 @@ const groupedHistory = computed(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .step-count-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10.5px;
+  gap: 5px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   letter-spacing: 0.01em;
   white-space: nowrap;
@@ -2618,12 +2657,12 @@ const groupedHistory = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   background: #fef3c7;
   color: #92400e;
   border: 1px solid #fef3c7;
-  padding: 3px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   cursor: pointer;
 }
@@ -2655,20 +2694,40 @@ const groupedHistory = computed(() => {
   font-size: 13px;
   cursor: pointer;
 }
+/* Compact text action so Searches/Surveys stay the same size as every
+   other section card (the old full-width outlined button made them tall). */
 .step-order-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-top: 10px;
-  padding: 8px 14px;
-  background: #fff;
-  border: 1.5px solid #00a19a;
+  padding: 0;
+  background: none;
+  border: none;
   color: #00726c;
   font-weight: 700;
-  font-size: 12px;
-  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
   cursor: pointer;
+}
+.step-order-btn :deep(svg),
+.step-order-btn :deep(.iconify) {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s ease;
+}
+.step-order-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.step-order-btn:hover :deep(svg),
+.step-order-btn:hover :deep(.iconify) {
+  transform: translateX(2px);
 }
 
 .progress-bar.small {
-  height: 5px;
+  height: 6px;
   flex: 1;
   background: #eef2f7;
   border-radius: 999px;
@@ -2679,8 +2738,8 @@ const groupedHistory = computed(() => {
 }
 
 .step-arrow {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: #f7f9fc;
   border: 1px solid #e6ebf2;
@@ -4237,10 +4296,53 @@ const groupedHistory = computed(() => {
 }
 
 /* ── Section cards — refined ───────────────────────────────────────── */
+/* Client feedback 2026-12-06: show the illustration on its own (no mint
+   tile behind it) and make it bigger. The PNGs are already transparent. */
 .step-icon-bg {
-  width: 60px;
-  height: 60px;
-  border-radius: 13px;
+  width: 64px;
+  height: 64px;
+  border-radius: 0;
+  background: none;
+}
+.step-icon-img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.step-card:hover .step-icon-img {
+  transform: scale(1.06) rotate(-3deg);
+}
+.step-arrow-ic {
+  width: 14px;
+  height: 14px;
+}
+.step-count-pill :deep(svg),
+.step-count-pill :deep(.iconify),
+.step-expiry :deep(svg),
+.step-expiry :deep(.iconify) {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+.step-progress .progress-percentage {
+  font-size: 13px;
+  min-width: 40px;
+}
+/* Small phones: same as umu-latest - trim the illustration and padding a
+   touch so the title still gets a comfortable line. */
+@media (max-width: 420px) {
+  .step-card {
+    padding: 16px 16px 15px;
+  }
+  .step-icon-bg,
+  .step-icon-img {
+    width: 56px;
+    height: 56px;
+  }
+  .step-title {
+    font-size: 16.5px;
+  }
 }
 .step-points {
   color: #8b93a7;
