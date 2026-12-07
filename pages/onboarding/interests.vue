@@ -7,19 +7,18 @@
           <span>umovingu</span>
         </button>
         <div class="jn-actions">
+          <button type="button" class="in-back" @click="goBack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Back
+          </button>
           <ProfileMenu />
         </div>
       </div>
     </header>
 
     <main class="jn-shell jn-main">
-      <button type="button" class="in-back" @click="goBack">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-        Back
-      </button>
-
       <div class="jn-head">
         <h1>What brings you to Umovingu?</h1>
         <p>Choose as many as you like. You can change these later.</p>
@@ -303,6 +302,16 @@ async function save() {
   font-family: inherit;
 }
 .jn-brand-logo { width: 42px; height: 42px; object-fit: contain; }
+.jn-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+}
+/* Big screens - the bar's row scales with the page below it, so the logo
+   and Back/Profile stay lined up with the cards' edges. */
+@media (min-width: 1367px) {
+  .jn-nav-inner { zoom: var(--wide-zoom, 1); }
+}
 @media (max-width: 600px) {
   .jn-brand {
     gap: 10px;
@@ -334,7 +343,6 @@ async function save() {
   font-weight: 700;
   color: #00a19a;
   padding: 0;
-  margin-bottom: 24px;
 }
 .in-back svg { width: 17px; height: 17px; }
 
