@@ -110,9 +110,9 @@ const iconMap: Record<string, string> = {
   leasehold: '/op-icons/passportview/leasehold.svg',
   titleDeedsAndPlan: '/passport-seller-and-buyer-icon/titleDeedsAndPlan.png',
   searches: '/passport-seller-and-buyer-icon/searches.png',
-  // No dedicated surveys.png was ever produced; the checklist-and-magnifier
-  // illustration is the same 3D set and reads as "inspection / survey".
-  surveys: '/passport-seller-and-buyer-icon/clipboard.png',
+  // Same file as demo-umu-frontend's public/op-icons/passportview/surveys.png
+  // (clipboard + magnifier over a house).
+  surveys: '/passport-seller-and-buyer-icon/surveys.png',
   info: '/op-icons/passportview/steps/info.svg',
   playIcon: '/op-icons/passportview/steps/play-icon.svg',
   rewardBox: '/op-icons/passportview/steps/rewardBox.svg',
