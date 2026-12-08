@@ -1,9 +1,9 @@
 <template>
-  <!-- Imagine the future: one navy panel, the promise beside what "a single
-       click" would mean. The reform roadmap follows on the page background
-       (WhyReform.vue), so two identical panels never stack. -->
+  <!-- Imagine the future: one navy panel, the promise beside a small Passport
+       screen showing what "a single click" would mean. The reform roadmap
+       follows on the page background (WhyReform.vue). -->
   <section class="wf" aria-labelledby="wf-title">
-    <div class="wn-inner wf-inner">
+    <div ref="el" class="wn-inner wf-inner" :class="state">
       <div class="wf-panel">
         <div class="wf-copy">
           <p class="wn-eyebrow">Imagine the future</p>
@@ -13,16 +13,36 @@
           </p>
         </div>
 
-        <!-- The three things already done before the click. -->
-        <div class="wf-ready" aria-label="Already prepared">
-          <ul>
-            <li v-for="step in steps" :key="step">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-              {{ step }}
+        <!-- Each check completes in turn, then the click is ready. -->
+        <div class="wf-screen">
+          <div class="wf-screen-head">
+            <img src="/landing/clarity-passport.webp" alt="" width="44" height="48" />
+            <div>
+              <strong>Your Property Passport</strong>
+              <small>Prepared before you need it</small>
+            </div>
+          </div>
+
+          <ul class="wf-checks">
+            <li v-for="(step, i) in steps" :key="step.text" :style="{ '--i': i }">
+              <span class="wf-check-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path :d="step.icon" /></svg>
+              </span>
+              <span class="wf-check-text">{{ step.text }}</span>
+              <span class="wf-done">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                Done
+              </span>
             </li>
           </ul>
+
+          <div class="wf-progress" aria-hidden="true">
+            <span><i /></span>
+            <small>3 of 3 ready</small>
+          </div>
+
           <p class="wf-click" aria-hidden="true">
-            <span>Ready to sell</span>
+            Ready to sell
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </p>
         </div>
@@ -32,10 +52,26 @@
 </template>
 
 <script setup lang="ts">
+import { useReveal } from '~/composables/useReveal'
+
+const { el, state } = useReveal(0.3)
+
 const steps = [
-  'Your identity verified.',
-  'Your ownership confirmed.',
-  'Your home’s information already prepared.',
+  {
+    // A person.
+    icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20c1.5-3.5 4.4-5 8-5s6.5 1.5 8 5',
+    text: 'Your identity verified.',
+  },
+  {
+    // A house.
+    icon: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5',
+    text: 'Your ownership confirmed.',
+  },
+  {
+    // A document.
+    icon: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+    text: 'Your home’s information already prepared.',
+  },
 ]
 </script>
 
@@ -46,10 +82,10 @@ const steps = [
 
 .wf-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
-  padding: 52px 56px;
+  gap: 64px;
+  padding: 56px;
   color: #fff;
   background: #231d45;
   border-radius: 22px;
@@ -61,7 +97,7 @@ const steps = [
   color: #fff;
 }
 .wf-text {
-  max-width: 520px;
+  max-width: 500px;
   margin-top: 16px !important;
   font-size: 16px;
   font-weight: 500;
@@ -69,50 +105,142 @@ const steps = [
   color: #d6d3e6;
 }
 
-/* A small light card on the navy: three ticks, then the one click. */
-.wf-ready {
-  padding: 26px 28px;
+/* ── The Passport screen ── */
+.wf-screen {
   color: #231d45;
   background: #fff;
-  border-radius: 18px;
-  box-shadow: 0 6px 0 #0f0b26;
+  border-radius: 20px;
+  box-shadow:
+    0 6px 0 #0f0b26,
+    0 26px 44px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
 }
-.wf-ready ul {
-  display: grid;
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.wf-ready li {
+.wf-screen-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding: 18px 22px;
+  background: #f4f9f7;
+  border-bottom: 1px solid #e3eeea;
+}
+.wf-screen-head img {
+  width: 40px;
+  height: auto;
+}
+.wf-screen-head strong {
+  display: block;
   font-size: 15.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.wf-screen-head small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #6c6884;
+}
+
+.wf-checks {
+  margin: 0;
+  padding: 6px 22px;
+  list-style: none;
+}
+.wf-checks li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+.wf-checks li + li {
+  border-top: 1px solid #eef2f0;
+}
+.wf-check-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: #f1f0f5;
+  border-radius: 11px;
+  transition: background 0.3s;
+}
+.wf-check-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #231d45;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+.wf-check-text {
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.35;
 }
-.wf-ready li svg {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  padding: 4px;
+.wf-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #00857f;
+}
+.wf-done svg {
+  width: 16px;
+  height: 16px;
   fill: none;
-  stroke: #00857f;
-  stroke-width: 2.6;
+  stroke: currentColor;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  background: #e3f3ef;
-  border-radius: 7px;
 }
+/* Completed rows: icon tile turns teal. */
+.wf-checks li .wf-check-icon {
+  background: #e5f4ef;
+}
+.wf-checks li .wf-check-icon svg {
+  stroke: #00857f;
+}
+
+.wf-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 22px 0;
+}
+.wf-progress span {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  background: #ecf1ef;
+  border-radius: 3px;
+}
+.wf-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #00a19a;
+  border-radius: inherit;
+  transform-origin: left;
+}
+.wf-progress small {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #00857f;
+  white-space: nowrap;
+}
+
 .wf-click {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-  margin-top: 22px !important;
-  padding: 0 18px;
-  font-size: 15px;
+  min-height: 52px;
+  margin: 18px 22px 22px !important;
+  padding: 0 20px;
+  font-size: 15.5px;
   font-weight: 700;
   color: #fff;
   background: #00857f;
@@ -128,13 +256,93 @@ const steps = [
   stroke-linejoin: round;
 }
 
+/* ── Scroll-in: the rows complete one by one, the bar fills, the click lands. ── */
+.is-armed .wf-screen {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.is-armed .wf-done,
+.is-armed .wf-click {
+  opacity: 0;
+}
+.is-armed .wf-check-icon {
+  background: #f1f0f5;
+}
+.is-armed .wf-check-icon svg {
+  stroke: #231d45;
+}
+.is-armed .wf-progress i {
+  transform: scaleX(0);
+}
+.is-armed .wf-progress small {
+  opacity: 0;
+}
+
+.is-in .wf-screen {
+  animation: wf-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.is-in .wf-done {
+  animation: wf-pop 0.35s ease backwards;
+  animation-delay: calc(0.7s + var(--i) * 0.55s);
+}
+.is-in .wf-check-icon {
+  animation: wf-tile 0.35s ease backwards;
+  animation-delay: calc(0.7s + var(--i) * 0.55s);
+}
+.is-in .wf-check-icon svg {
+  animation: wf-stroke 0.35s ease backwards;
+  animation-delay: calc(0.7s + var(--i) * 0.55s);
+}
+.is-in .wf-progress i {
+  animation: wf-fill 1.65s cubic-bezier(0.4, 0, 0.2, 1) 0.6s backwards;
+}
+.is-in .wf-progress small {
+  animation: wf-fade 0.3s ease 2.2s backwards;
+}
+.is-in .wf-click {
+  animation: wf-pop 0.4s ease 2.4s backwards;
+}
+
+@keyframes wf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes wf-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes wf-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wf-tile {
+  from {
+    background: #f1f0f5;
+  }
+}
+@keyframes wf-stroke {
+  from {
+    stroke: #231d45;
+  }
+}
+@keyframes wf-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @media (max-width: 1000px) {
   .wf-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 34px;
     padding: 44px 40px;
   }
-  .wf-ready {
+  .wf-screen {
     max-width: 520px;
   }
 }
@@ -144,17 +352,40 @@ const steps = [
   }
   .wf-panel {
     gap: 26px;
-    padding: 32px 22px;
+    padding: 32px 18px 20px;
     border-radius: 20px;
+  }
+  .wf-copy {
+    padding: 0 4px;
   }
   .wf-text {
     font-size: 15px;
   }
-  .wf-ready {
-    padding: 20px;
+  .wf-screen-head,
+  .wf-checks,
+  .wf-progress {
+    padding-left: 16px;
+    padding-right: 16px;
   }
-  .wf-ready li {
-    font-size: 14.5px;
+  .wf-checks li {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .wf-check-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .wf-check-text {
+    font-size: 14px;
+  }
+  .wf-click {
+    margin: 16px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-panel *,
+  .is-in * {
+    animation: none !important;
   }
 }
 </style>
