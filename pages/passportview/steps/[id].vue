@@ -142,6 +142,24 @@
                 </h3>
                 <p v-if="task.description" class="task-description">{{ task.description }}</p>
 
+                <!-- Size of the group up front, as on the mobile app: shown
+                     before the seller starts, not only once they're under way. -->
+                <div class="task-meta">
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    ~{{ getTaskMinutes(task) }} min
+                  </span>
+                  <span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    {{ getTaskQuestionCount(task) }}
+                    {{ getTaskQuestionCount(task) === 1 ? 'question' : 'questions' }}
+                  </span>
+                </div>
+
                 <div class="task-progress-row">
                   <span class="task-badge" :class="getTaskStatus(task)">
                     <svg v-if="task.completed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
@@ -364,6 +382,24 @@ const getTaskBadge = (task) => {
   if ((task.answeredQuestions ?? 0) > 0)
     return `${task.answeredQuestions} of ${task.totalQuestions} answered`
   return 'No answers yet'
+}
+
+// Same rule as the passport map's task rows (PassportMapView), so a group
+// shows the same size and time on both pages.
+const getTaskQuestionCount = (task) => {
+  if (Number.isFinite(Number(task?.totalQuestions))) return Number(task.totalQuestions)
+  if (Array.isArray(task?.questions)) return task.questions.length
+  return 0
+}
+
+// Server estimate when there is one; otherwise ~1 min per question.
+const getTaskMinutes = (task) => {
+  const estimated =
+    Number(task?.estimatedMinutes) ||
+    Number(task?.minimumMinutes) ||
+    Number(task?.minutes)
+  if (estimated > 0) return estimated
+  return Math.max(1, getTaskQuestionCount(task))
 }
 
 const getTaskProgress = (task) => {
@@ -1014,6 +1050,26 @@ const goToNextSection = () => {
   color: #8b8799;
   margin: 0;
 }
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #6b6780;
+}
+.task-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.task-meta svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
 .task-progress-row {
   display: flex;
   align-items: center;
@@ -1407,6 +1463,10 @@ const goToNextSection = () => {
   }
   .task-description {
     font-size: 13px;
+  }
+  .task-meta {
+    gap: 12px;
+    font-size: 12px;
   }
   .task-progress-row {
     margin-top: 10px;
