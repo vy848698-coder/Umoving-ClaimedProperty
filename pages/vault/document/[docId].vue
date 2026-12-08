@@ -437,4 +437,18 @@ onMounted(async () => {
 .vlt-category-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
 .vlt-category-icon--manuals { background: #00a19a; color: #fff; }
 .vlt-category-name { font-size: 0.875rem; font-weight: 700; color: #231d45; }
+/* Big screens: like the rest of the flow, the vault keeps its laptop layout
+   (1366px wide) and scales up with the window width (--wide-zoom = width /
+   1800, nuxt.config.ts), centred, instead of stretching small text edge to
+   edge. min-height is divided by the zoom because zoom also multiplies vh. */
+@media (min-width: 1367px) {
+  .vlt-page {
+    zoom: var(--wide-zoom, 1);
+    max-width: 1366px;
+    min-height: calc(100vh / var(--wide-zoom, 1));
+    /* keep the page colour filling the window beside the centred column */
+    box-shadow: 0 0 0 100vmax #f3f2ef;
+    clip-path: inset(0 -100vmax);
+  }
+}
 </style>

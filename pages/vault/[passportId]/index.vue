@@ -371,4 +371,18 @@ onMounted(async () => {
   cursor: pointer;
 }
 .vlt-upload-btn svg { width: 20px; height: 20px; }
+/* Big screens: like the rest of the flow, the vault keeps its laptop layout
+   (1366px wide) and scales up with the window width (--wide-zoom = width /
+   1800, nuxt.config.ts), centred, instead of stretching small text edge to
+   edge. min-height is divided by the zoom because zoom also multiplies vh. */
+@media (min-width: 1367px) {
+  .vlt-page {
+    zoom: var(--wide-zoom, 1);
+    max-width: 1366px;
+    min-height: calc(100vh / var(--wide-zoom, 1));
+    /* keep the page colour filling the window beside the centred column */
+    box-shadow: 0 0 0 100vmax #f3f2ef;
+    clip-path: inset(0 -100vmax);
+  }
+}
 </style>
