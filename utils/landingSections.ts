@@ -1,12 +1,37 @@
-// The Founding Homeowners page's tabs, in page order. Shared by its navbar and
-// footer. Each id is a <section> in components/landing.
-export const LANDING_SECTIONS = [
-  { id: 'founding-release', label: 'Founding offer' },
-  { id: 'journey', label: 'How it works' },
-  { id: 'product', label: 'Products' },
-  { id: 'apps', label: 'Apps' },
-  { id: 'faq', label: 'FAQs' },
+// The public site's navigation, in the client's order (sample of 2026-12-08):
+// Home · Why Now · Product · Our Story · Founding Homeowners · Contact ·
+// Who it's for (Homeowners, Sellers, Buyers, Landlords). Shared by the
+// navbar (LandingNav.vue) and the landing footer (AppFooter.vue).
+//
+// `to` is either "#id", a section of the Founding Homeowners page (the site's
+// home), or a route. Each tab will get its own page; until it has one it
+// points at the closest section of the home page. To switch a tab over, give
+// it its route here and add that route to PUBLIC_ROUTES in utils/appFlow.ts.
+export interface SiteLink {
+  label: string
+  to: string
+}
+
+export const SITE_TABS: SiteLink[] = [
+  { label: 'Home', to: '#top' },
+  { label: 'Why Now', to: '#trust' },
+  { label: 'Product', to: '#core-products' },
+  { label: 'Our Story', to: '#trust' },
+  { label: 'Founding Homeowners', to: '#founders' },
+  { label: 'Contact', to: '#contact' },
 ]
+
+export const AUDIENCE_TABS: SiteLink[] = [
+  { label: 'Homeowners', to: '#founders' },
+  { label: 'Sellers', to: '#audiences' },
+  { label: 'Buyers', to: '#audiences' },
+  { label: 'Landlords', to: '#audiences' },
+]
+
+/** One of the links above, by label. */
+export function siteLink(label: string): string {
+  return [...SITE_TABS, ...AUDIENCE_TABS].find((l) => l.label === label)?.to ?? '#top'
+}
 
 // Click handler for an <a href="#id"> on that page: glides there and leaves the
 // URL alone, so ?action=... survives and Back still leaves the page. "#top" is

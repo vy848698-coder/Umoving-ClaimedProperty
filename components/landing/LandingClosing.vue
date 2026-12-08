@@ -2,8 +2,12 @@
   <section class="lc" aria-labelledby="lc-title">
     <div class="lc-inner">
       <p class="lc-eyebrow">Founding Homeowners</p>
-      <h2 id="lc-title">Be part of the change</h2>
-      <p class="lc-lede">Join the first million. Start with the home you already own.</p>
+      <h2 id="lc-title">There will only ever be one first million.</h2>
+      <p class="lc-lede">
+        <strong>Anyone can follow. Not everyone can be first.</strong>
+        Give your home something it’s never had before. A permanent Property Passport that stays
+        with it for generations. Exclusive founding offer: £19.99, one payment.
+      </p>
       <ClaimLink class="lc-btn">
         Claim my Property Passport <span aria-hidden="true">→</span>
       </ClaimLink>
@@ -38,19 +42,29 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   color: #007a74;
 }
 .lc h2 {
-  margin-top: 12px;
-  font-size: 64px;
+  max-width: 900px;
+  margin: 12px auto 0;
+  font-size: 56px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .lc-lede {
-  margin-top: 14px !important;
+  max-width: 640px;
+  margin: 16px auto 0 !important;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.6;
   color: #55506e;
+}
+
+.lc-lede strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #231d45;
 }
 
 .lc-btn {

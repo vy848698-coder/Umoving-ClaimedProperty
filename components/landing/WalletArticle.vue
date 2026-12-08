@@ -14,16 +14,16 @@
       </button>
     </header>
 
-    <!-- Copy is the client's sample (2026-12-03). -->
+    <!-- Copy is the client's sample (updated 2026-12-08). -->
     <div v-if="id === 'story'" class="wa-body" tabindex="0">
-      <p class="wa-eyebrow">An example story · Coventry, March 2026</p>
-      <h2 id="wa-title">Aisha sold her <span>two-bed</span> in <span class="wa-accent">fourteen days.</span></h2>
-      <p>Aisha Patel · Seller · 5 min read</p>
+      <p class="wa-eyebrow">Illustrative story · Coventry</p>
+      <h2 id="wa-title">Imagine Aisha’s <span>two-bed</span> selling in <span class="wa-accent">fourteen days.</span></h2>
+      <p>Fictional homeowner scenario · 5 min read</p>
 
       <div class="wa-stats">
         <p class="wa-teal"><strong>14 days</strong>Offer to completion</p>
-        <p class="wa-gold"><strong>£0</strong>Lost in survey fees</p>
-        <p class="wa-navy"><strong>£2.7k</strong>Saved vs UK avg (example)</p>
+        <p class="wa-gold"><strong>£0</strong>Illustrative lost fees</p>
+        <p class="wa-navy"><strong>£2.7k</strong>Illustrative cost comparison</p>
       </div>
 
       <section>
@@ -48,10 +48,10 @@
         <p class="wa-eyebrow">02 · During</p>
         <h3>A passport, ready before the first viewing.</h3>
         <p>
-          In the supplied scenario, Aisha set up her Property Passport in late February. Title
-          information, planning results and the 2019 FENSA certificate were gathered ahead of the
-          sale. By the time the agent put a board up, the Passport was complete: fourteen sections,
-          ready to share. She listed on March 3rd.
+          In the supplied scenario, Aisha set up her Property Passport before putting her home on
+          the market. Title information, planning results and the FENSA certificate were gathered
+          ahead of the sale. By the time the agent put a board up, the Passport was complete:
+          fourteen sections, ready to share. She then listed her home.
         </p>
       </section>
 
@@ -83,23 +83,28 @@
       <p class="wa-eyebrow">Why we built it</p>
       <h2 id="wa-title">UK home sales<br />are broken.</h2>
       <p>
-        A third of all sales collapse before they reach completion. Of the ones that do, the average
-        takes nearly six months – almost all of it spent waiting for paperwork that could have been
-        ready on day one. Here’s what’s actually going wrong, what’s being done about it, and why we
-        built UMU.
+        A third of all sales collapse before they reach completion. The Government’s reform roadmap
+        puts the average time from an accepted offer to completion at around 120 days, with missing
+        paperwork among the factors that can cause delays. Here’s what’s actually going wrong,
+        what’s being done about it, and why we built UMU.
       </p>
 
       <section>
         <p class="wa-eyebrow">The numbers</p>
         <div class="wa-card wa-navy">
-          <p class="wa-figure">179 <small>days → 14 days</small></p>
-          <p class="wa-eyebrow">12× slower</p>
-          <h3>UK avg vs. with Passport</h3>
+          <p class="wa-figure">120 <small>days on average</small></p>
+          <p class="wa-eyebrow">Illustrative comparison</p>
+          <h3>Unprepared vs. prepared-home scenario</h3>
           <p>
-            The average UK home sale takes <b>179 days</b> from offer accepted to completion. Almost
-            all of that time is the buyer’s solicitor asking for documents the seller didn’t have
-            ready – title deeds, planning permissions, FENSA certificates, surveys, fittings forms.
-            With a Property Passport in place from day one, that drops to around <b>14 days.</b>
+            The Government’s reform roadmap estimates <b>120 days</b> on average from an accepted
+            offer to completion. Missing documents can contribute to delays. A Property Passport is
+            designed to help prepare information earlier; the 14-day example is illustrative, not a
+            proven outcome.
+            <a
+              href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
+              target="_blank"
+              rel="noopener"
+            >Read the source.</a>
           </p>
         </div>
         <div class="wa-card wa-teal">
@@ -107,21 +112,20 @@
           <p class="wa-eyebrow">Sales collapse</p>
           <h3>No safety net before completion</h3>
           <p>
-            <b>Roughly 33% of agreed UK property sales fall through</b> before completion. The most
-            common cause is a problem revealed in the buyer’s solicitor’s enquiries weeks into the
-            transaction – something the seller didn’t know about, or didn’t think mattered. By that
-            point both sides have spent thousands.
+            <b>Roughly 33% of agreed UK property sales fall through</b> before completion. One
+            possible cause is a problem revealed in the buyer’s solicitor’s enquiries weeks into the
+            transaction that the seller didn’t know about or didn’t think mattered. By that point
+            both sides have spent thousands.
           </p>
         </div>
         <div class="wa-card wa-navy">
           <p class="wa-figure">£2,700</p>
-          <p class="wa-eyebrow">Lost per consumer</p>
-          <h3>Per failed sale, on average</h3>
+          <p class="wa-eyebrow">Illustrative cost</p>
+          <h3>What a failed sale could cost</h3>
           <p>
-            The average buyer or seller burns about <b>£2,700 per fall-through</b> – survey fees,
-            legal fees, mortgage application fees, removal deposits, and the personal cost of stress
-            and time off work. Multiply across the country and the figure is roughly
-            <b>£900 million a year</b> in waste.
+            In an illustrative scenario, a buyer or seller could lose <b>£2,700</b> through survey
+            fees, legal fees, mortgage application fees, removal deposits and time off work. Actual
+            costs vary considerably. The stress and lost time are harder to quantify.
           </p>
         </div>
       </section>
@@ -131,25 +135,25 @@
         <p>
           The English property system has a quiet design flaw at its heart:
           <b>everything important is revealed at the wrong time.</b> A buyer falls in love with a
-          house, makes an offer, gets it accepted – and only then do the questions begin. Where are
+          house, makes an offer, gets it accepted, and only then do the questions begin. Where are
           the title deeds? Has the loft conversion got building regs? Is there a covenant on the
           boundary? When was the boiler last serviced?
         </p>
         <p>
-          The seller scrambles. Most of these answers exist somewhere – in a drawer, an old email, a
-          council archive – but finding them takes weeks. While the seller hunts, the buyer waits.
+          The seller scrambles. Most of these answers exist somewhere, whether in a drawer, an old
+          email or a council archive. Finding them takes weeks. While the seller hunts, the buyer waits.
           Their mortgage offer expires. Their patience runs out. Or worse, a survey reveals damp, or
           a search flags a planning issue, or a leasehold condition turns out to be more onerous
           than it looked. The buyer pulls out. The seller starts again.
         </p>
         <p>
           The system assumes <b>discovery should happen during the transaction.</b> That’s the
-          design flaw. By the time problems surface, they’re expensive, emotional, and binary – fix
-          it now or lose the sale. Most sellers had no idea anything was wrong. They just wanted to
+          design flaw. By the time problems surface, they’re expensive, emotional and binary: fix it
+          now or lose the sale. Most sellers had no idea anything was wrong. They just wanted to
           move.
         </p>
         <blockquote>
-          “You don’t know what you don’t know – until you’re three weeks in and the buyer’s solicitor
+          “You don’t know what you don’t know until you’re three weeks in and the buyer’s solicitor
           asks for something you can’t find.”
           <small>Industry observation · Illustrative</small>
         </blockquote>
@@ -159,16 +163,16 @@
         <p class="wa-eyebrow">What’s changing</p>
         <div class="wa-card wa-navy">
           <p class="wa-eyebrow">Policy update</p>
-          <h3>The government is acting.</h3>
+          <h3>The future of property is changing.</h3>
           <p>
             The case for upfront information has been understood at a policy level for some time.
-            <b>The government intends to legislate</b> to make digital logbooks and sales packs a
-            standard part of property transactions, when parliamentary time allows. This is not
-            currently a requirement for every homeowner to purchase a Passport. The aim is to surface
-            what buyers’ solicitors will inevitably ask for, before the offer stage rather than after
-            it. Estate agents, conveyancers, and consumer bodies have been broadly supportive. UMU
-            has been engaged in the conversations leading up to this change, and is one of the
-            providers preparing for the new regime.
+            <b>The government intends to legislate</b> to embed digital property records in the home
+            moving process, when parliamentary time allows. This is not currently a requirement for
+            every homeowner to purchase a Passport. The aim is to surface what buyers’ solicitors
+            will inevitably ask for, before the offer stage rather than after it. Estate agents,
+            conveyancers, and consumer bodies have been broadly supportive. We’re collaborating with
+            industry and government on trusted property information. Our ambition is a permanent
+            Property Passport for every home.
           </p>
         </div>
       </section>
@@ -178,38 +182,38 @@
         <div class="wa-card wa-plain">
           <p class="wa-eyebrow">From the founder</p>
           <h3>
-            I’ve spent over 34 years in this industry. I’ve watched the same thing happen, again and
+            I’ve spent over 32 years in this industry. I’ve watched the same thing happen, again and
             again.
           </h3>
           <p>
             I’ve seen heartbreak. I’ve seen tears. I’ve watched people lose homes they’d already
             mentally moved into, lose deposits they couldn’t afford to lose, lose months of their
             lives to a process that promised to deliver and didn’t. I’ve watched buyers and sellers
-            alike feel <b>completely out of control</b> – because every answer they need only arrives
+            alike feel <b>completely out of control</b> because every answer they need only arrives
             after they’ve already committed.
           </p>
           <p>
             Every pitfall you can imagine, I’ve seen play out. The survey that revealed something the
             seller genuinely didn’t know about. The leasehold condition that wasn’t flagged until
             exchange. The chain that broke because the third party in it had paperwork they couldn’t
-            find. None of these are dramatic stories on their own – they’re the quiet, ordinary
+            find. None of these are dramatic stories on their own. They’re the quiet, ordinary
             failures that happen tens of thousands of times a year in this country.
           </p>
           <p>
-            UMU exists because <b>none of it has to be like this.</b> The information the buyer’s
-            solicitor will ask for is, almost without exception, already discoverable. It’s just
-            discovered too late. If we surface it on day one – verified, transferable, owned by the
-            seller – the whole rhythm of the transaction changes. The seller stays in control of
-            their own home’s record. The buyer makes informed decisions. The system finally serves
+            UMU exists because <b>none of it has to be like this.</b> Much of the information the
+            buyer’s solicitor will ask for may already exist. It is often discovered too late.
+            Bringing available records together earlier, while identifying gaps that still need
+            professional investigation, could change the starting point of a transaction. The
+            seller stays in control of their own home’s record. The buyer makes informed decisions. The system finally serves
             the people inside it instead of testing them.
           </p>
           <p>That’s why I built this.</p>
-          <p class="wa-sign">UMU’s founder</p>
+          <p class="wa-sign">UMU’s founder<small>Maxine Wilson · Founder &amp; CEO</small></p>
         </div>
       </section>
 
       <section>
-        <p class="wa-eyebrow">With vs without a Passport</p>
+        <p class="wa-eyebrow">Illustrative scenarios: with and without a Passport</p>
         <div class="wa-versus">
           <div v-for="side in TIMELINES" :key="side.title" class="wa-card" :class="side.tone">
             <h3>{{ side.title }}</h3>
@@ -487,6 +491,25 @@ onMounted(() => dialog.value?.showModal())
   margin-top: 18px;
   font-weight: 800;
   color: #231d45;
+}
+.wa .wa-sign small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #635f7b;
+}
+.wa .wa-navy a {
+  font-weight: 700;
+  color: #f4c76b;
+  border-radius: 4px;
+}
+.wa .wa-navy a:hover {
+  color: #fff;
+}
+.wa .wa-navy a:focus-visible {
+  outline: 2px solid #7be0d5;
+  outline-offset: 2px;
 }
 .wa-versus {
   display: grid;

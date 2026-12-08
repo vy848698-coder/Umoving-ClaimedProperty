@@ -2,8 +2,10 @@
   <div class="fhp-root">
     <LandingNav />
 
-    <!-- Built from the client's sample (2026-12-03). The footer is AppFooter,
-         mounted in app.vue. -->
+    <!-- Content from the client's sample (updated 2026-12-08), in the app's
+         own fonts and colours. The footer is AppFooter, mounted in app.vue.
+         LandingRelease and LandingJourney left this page in that update; the
+         journey belongs on the coming Product page. -->
     <main class="fhp-main">
       <LandingHero />
       <LandingTicker label="Founding Homeowners campaign" :items="campaign" :seconds="26" />
@@ -14,8 +16,7 @@
         :seconds="38"
         slim
       />
-      <LandingRelease />
-      <LandingJourney />
+      <LandingFounders />
       <LandingProducts />
       <LandingApps />
       <LandingFaq />
@@ -28,11 +29,10 @@
 import LandingApps from "~/components/landing/LandingApps.vue";
 import LandingClosing from "~/components/landing/LandingClosing.vue";
 import LandingFaq from "~/components/landing/LandingFaq.vue";
+import LandingFounders from "~/components/landing/LandingFounders.vue";
 import LandingHero from "~/components/landing/LandingHero.vue";
-import LandingJourney from "~/components/landing/LandingJourney.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
 import LandingProducts from "~/components/landing/LandingProducts.vue";
-import LandingRelease from "~/components/landing/LandingRelease.vue";
 import LandingTicker from "~/components/landing/LandingTicker.vue";
 import LandingTrust from "~/components/landing/LandingTrust.vue";
 import { stashOnboardingAction } from "~/utils/appFlow";
@@ -54,7 +54,7 @@ const campaign = [
 ];
 const credibility = [
   { text: "Industry collaboration for a more connected property market." },
-  { text: "Helping shape the future of home buying and selling." },
+  { text: "Connecting property information throughout its lifetime." },
   { text: "Registered ownership checked against official records." },
   { text: "Identity and ownership checked separately." },
 ];

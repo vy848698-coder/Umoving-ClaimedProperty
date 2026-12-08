@@ -52,8 +52,8 @@
 
           <div class="hw-foot">
             <div v-if="card.id === 'rewards'" class="hw-detail">
-              <strong class="hw-figure">£60</strong>
-              <span>Proposed future rewards target<small>Twice your £29.99 founding price</small></span>
+              <strong class="hw-figure">£40</strong>
+              <span>Future homeowner benefits for founders<small>As we roll out · subject to terms</small></span>
             </div>
             <div v-else-if="card.id === 'homescore'" class="hw-detail">
               <strong class="hw-figure hw-score">74<small>/100</small></strong>
@@ -66,14 +66,14 @@
             <div v-else-if="card.id === 'story'" class="hw-detail">
               <strong class="hw-figure">14 days</strong>
               <span>
-                vs UK average 179 days · £0 in lost survey fees
-                <small>Illustrative case · pending evidence review</small>
+                Illustrative offer-to-completion scenario · not a measured result
+                <small>Illustrative scenario · not an actual customer outcome</small>
               </span>
             </div>
             <dl v-else-if="card.id === 'market'" class="hw-stats">
-              <div><dt>Avg sale</dt><dd>179 days</dd></div>
+              <div><dt>Avg sale</dt><dd>120 days</dd></div>
               <div><dt>Collapse</dt><dd>1 in 3</dd></div>
-              <div><dt>Lost</dt><dd>£2.7k</dd></div>
+              <div><dt>Example cost</dt><dd>£2.7k</dd></div>
             </dl>
 
             <div class="hw-actions">
@@ -152,7 +152,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import WalletArticle from '~/components/landing/WalletArticle.vue'
-import { scrollToSection } from '~/utils/landingSections'
+import { scrollToSection, siteLink } from '~/utils/landingSections'
 
 // Card wallet in the landing hero: one open card on top of a stack of folded
 // ones, changing every few seconds. Copy is the client's sample (2026-12-03).
@@ -182,36 +182,22 @@ interface WalletCard {
   actions?: CardAction[]
 }
 
-// Passport first, "Join the million" last: the hero beside it already says "million" a lot.
+// The client's order (2026-12-08): Founding Homeowners first.
 const CARDS: WalletCard[] = [
   {
-    id: 'passport',
-    tone: 'navy',
-    label: 'Property Passport',
-    summary: 'Build your home’s verified digital record.',
-    badge: 'Available',
-    title: 'Everything your buyer will ask for. Before they ask.',
-    text: 'Store, verify and securely share everything from deeds and planning to guarantees and surveys.',
-    art: '/landing/passport.webp',
-    artAlt: 'Property Passport with documents',
-    artSize: [412, 368],
-    actions: [
-      { label: 'See a sample', href: '#product', quiet: true },
-      { label: 'Claim my Property Passport', claim: true },
-    ],
-  },
-  {
-    id: 'story',
-    tone: 'gold',
-    label: 'An example story',
-    summary: 'See how UMU is helping homeowners.',
-    badge: '5 min read',
-    title: 'Aisha sold in 14 days.',
-    text: 'A two-bed semi in Coventry. No surveys lost. No fall-throughs. Sold March 2026.',
-    art: '/landing/story.webp',
-    artAlt: 'Keys on a house keyring',
-    artSize: [510, 406],
-    actions: [{ label: 'Read her story', article: 'story' }],
+    id: 'founder',
+    tone: 'mint',
+    label: 'Founding Homeowners',
+    summary: 'Be among the first to redefine homeownership.',
+    badge: 'Limited edition',
+    goldBadge: true,
+    title: 'You only get to be first once.',
+    text: 'Claim your Property Passport and receive your Founding Homeowner certificate.',
+    art: '/landing/certificate.webp',
+    artAlt: 'Sample Founding Homeowner certificate',
+    artSize: [1000, 698],
+    wideArt: true,
+    actions: [{ label: 'Claim your Property Passport', claim: true }],
   },
   {
     id: 'rewards',
@@ -222,20 +208,19 @@ const CARDS: WalletCard[] = [
     goldBadge: true,
     title: 'Your Founding Rewards wallet',
     text: 'A preview of the rewards and savings you could track as a founder.',
-    art: '/landing/certificate.webp',
-    artAlt: 'Sample Founding Homeowner certificate',
-    artSize: [1000, 698],
-    wideArt: true,
+    art: '/landing/founding-rewards.webp',
+    artAlt: 'Illustrative Founding Rewards wallet on a phone',
+    artSize: [760, 950],
     actions: [{ label: 'Discover founding rewards', href: '#founding-promise' }],
   },
   {
     id: 'explore',
     tone: 'mint',
     label: 'Explore',
-    summary: 'See what we already know about any UK home.',
+    summary: 'Discover more about homes across England and Wales.',
     badge: 'Coming soon',
-    title: 'Explore any UK property',
-    text: 'See what we already know – value, history, energy, planning, local area and more.',
+    title: 'Explore homes across England and Wales',
+    text: 'See what we already know: value, history, energy, planning, local area and more.',
     art: '/landing/explore.webp',
     artAlt: 'House with a map and magnifying glass',
     artSize: [471, 530],
@@ -253,32 +238,46 @@ const CARDS: WalletCard[] = [
     artSize: [549, 500],
   },
   {
+    id: 'passport',
+    tone: 'navy',
+    label: 'Property Passport',
+    summary: 'Build your home’s verified digital record.',
+    badge: 'Available',
+    title: 'Everything about your home. Finally, where it belongs.',
+    text: 'Every document. Every improvement. Every investment. Store, verify and securely share everything from deeds and planning permissions to guarantees and surveys. One permanent Property Passport that grows with your home.',
+    art: '/landing/passport.webp',
+    artAlt: 'Property Passport with documents',
+    artSize: [412, 368],
+    actions: [
+      { label: 'See a sample', href: siteLink('Product'), quiet: true },
+      { label: 'Claim my Property Passport', claim: true },
+    ],
+  },
+  {
+    id: 'story',
+    tone: 'gold',
+    label: 'Illustrative story',
+    summary: 'Imagine what preparation could make possible.',
+    badge: '5 min read',
+    title: 'Imagine being ready before your first viewing.',
+    text: 'In this illustrative scenario, Aisha built her Property Passport before selling. Documents ready. Information organised. Her home was prepared before her buyer arrived.',
+    art: '/landing/story.webp',
+    artAlt: 'Keys on a house keyring',
+    artSize: [510, 406],
+    actions: [{ label: 'Read the illustrative story', article: 'story' }],
+  },
+  {
     id: 'market',
     tone: 'navy',
-    label: 'Why moves fail',
-    summary: 'Live property market insights.',
+    label: 'Why it matters',
+    summary: 'Understand the challenges behind a move.',
     badge: 'Why it matters',
-    title: 'UK home sales are broken.',
-    text: 'A third collapse before completion. The average that does complete takes nearly six months.',
+    title: 'The cost of not knowing.',
+    text: 'Missing documents. Hidden issues. Unexpected costs. Discover why knowing more about your home matters.',
     art: '/landing/market.webp',
     artAlt: 'Property market chart',
     artSize: [551, 440],
     actions: [{ label: 'Read the case', article: 'market' }],
-  },
-  {
-    id: 'founder',
-    tone: 'mint',
-    label: 'Founding Homeowners',
-    summary: 'Be part of the first 1 million shaping umovingu.',
-    badge: 'First 1M',
-    goldBadge: true,
-    title: 'Join the million and change the face of home buying and selling.',
-    text: 'Own your home’s story with a Property Passport and join homeowners helping shape a better way to buy and sell.',
-    art: '/landing/certificate.webp',
-    artAlt: 'Sample Founding Homeowner certificate',
-    artSize: [1000, 698],
-    wideArt: true,
-    actions: [{ label: 'Claim your Property Passport', claim: true }],
   },
 ]
 
