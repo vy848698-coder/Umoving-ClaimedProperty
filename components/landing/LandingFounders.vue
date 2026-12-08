@@ -74,8 +74,8 @@
           <img
             src="/landing/founding-rewards.webp"
             alt="Illustrative Founding Homeowner Rewards Wallet on a smartphone"
-            width="760"
-            height="950"
+            width="1122"
+            height="1402"
             loading="lazy"
             decoding="async"
           />
@@ -330,7 +330,9 @@ const benefits = [
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 380px;
+  /* The client's size; the file is the full 1122x1402 artwork, so it stays
+     sharp at this size on 2x screens. */
+  max-height: 460px;
   margin: 0 auto;
   border-radius: 18px;
 }
