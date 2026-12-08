@@ -14,13 +14,17 @@
           you understand your home, gather the evidence and identify questions that may need
           professional advice, long before a buyer is waiting for answers.
         </p>
+        <ClaimLink class="wd-cta">
+          Claim my Property Passport <span aria-hidden="true">→</span>
+        </ClaimLink>
       </div>
 
       <!-- One open at a time (the shared name), the first open to start. -->
       <div class="wd-list">
         <details v-for="(item, i) in items" :key="item.title" name="wd-risks" :open="i === 0">
           <summary>
-            <span>{{ item.title }}</span>
+            <span class="wd-num">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="wd-q">{{ item.title }}</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </summary>
           <p class="wn-text">{{ item.text }}</p>
@@ -31,6 +35,8 @@
 </template>
 
 <script setup lang="ts">
+import ClaimLink from '~/components/landing/ClaimLink.vue'
+
 const items = [
   {
     title: 'Leasehold and managed estates',
@@ -64,36 +70,63 @@ const items = [
 </script>
 
 <style scoped>
+/* Copy beside a card of questions; the copy sits level with the card's middle,
+   so neither column leaves a hole under it. */
 .wd-inner {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 72px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 64px;
+  align-items: center;
 }
 
 .wd-copy .wn-text {
   max-width: 520px;
-  margin-top: 18px;
+  margin-top: 16px !important;
 }
 .wd-copy .wn-title + .wn-text {
-  margin-top: 22px;
+  margin-top: 20px !important;
+}
+.wd-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00857f;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.wd-cta:hover {
+  color: #006f6a;
+}
+.wd-cta span {
+  transition: transform 0.18s;
+}
+.wd-cta:hover span {
+  transform: translateX(3px);
 }
 
-/* Starts level with the eyebrow, closed by a rule like each row. */
+/* The home page's card: white, solid edge, soft shadow. */
 .wd-list {
-  border-top: 1px solid #dfe5e2;
+  padding: 8px 28px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 6px 0 #d3e4de,
+    0 22px 34px rgba(20, 58, 60, 0.09);
 }
-.wd-list details {
-  border-bottom: 1px solid #dfe5e2;
+.wd-list details + details {
+  border-top: 1px solid #e8eeec;
 }
 .wd-list summary {
-  display: flex;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 20px;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 58px;
-  padding: 14px 2px;
-  font-size: 16px;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 0;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.35;
   color: #231d45;
@@ -105,14 +138,24 @@ const items = [
 .wd-list summary::-webkit-details-marker {
   display: none;
 }
+.wd-num {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9a97ad;
+  transition: color 0.18s;
+}
 .wd-list summary:hover,
 .wd-list details[open] summary {
   color: #007a74;
 }
+.wd-list summary:hover .wd-num,
+.wd-list details[open] .wd-num {
+  color: #00857f;
+}
 .wd-list summary svg {
   width: 20px;
   height: 20px;
-  flex-shrink: 0;
   fill: none;
   stroke: currentColor;
   stroke-width: 2.2;
@@ -123,29 +166,35 @@ const items = [
 .wd-list details[open] summary svg {
   transform: rotate(180deg);
 }
+/* The answer lines up with the question, not the number. */
 .wd-list .wn-text {
-  max-width: 640px;
-  padding: 0 34px 20px 2px;
+  padding: 0 32px 20px 42px;
   font-size: 15px;
 }
 
-/* Tablets and phones: the text, then the list under it. */
+/* Tablets and phones: the text, then the card under it. */
 @media (max-width: 1000px) {
   .wd-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 36px;
   }
   .wd-copy .wn-text {
-    max-width: 640px;
+    max-width: 680px;
   }
 }
 @media (max-width: 640px) {
+  .wd-list {
+    padding: 4px 18px;
+    border-radius: 18px;
+  }
   .wd-list summary {
-    min-height: 54px;
-    font-size: 15.5px;
+    grid-template-columns: 24px minmax(0, 1fr) 18px;
+    gap: 10px;
+    min-height: 56px;
+    font-size: 15px;
   }
   .wd-list .wn-text {
-    padding-right: 0;
+    padding: 0 0 18px 34px;
     font-size: 14.5px;
   }
 }

@@ -1,83 +1,67 @@
 <template>
-  <!-- The client's two navy panels, one after the other with the same gap
-       between them as around them (on the client's page the first one sat
-       against the animation controls and the second floated much lower). -->
-  <section class="wf" aria-label="The future of property">
+  <!-- Imagine the future: one navy panel, the promise beside what "a single
+       click" would mean. The reform roadmap follows on the page background
+       (WhyReform.vue), so two identical panels never stack. -->
+  <section class="wf" aria-labelledby="wf-title">
     <div class="wn-inner wf-inner">
-      <article class="wf-card" aria-labelledby="wf-imagine">
-        <p class="wn-eyebrow">Imagine the future</p>
-        <h2 id="wf-imagine" class="wn-title">What if selling your home started with a single click?</h2>
-        <p class="wf-text">
-          Your identity verified. Your ownership confirmed. Your home’s information already
-          prepared. When you’re ready to move, your home is too. That’s the future we’re building
-          towards.
-        </p>
-      </article>
+      <div class="wf-panel">
+        <div class="wf-copy">
+          <p class="wn-eyebrow">Imagine the future</p>
+          <h2 id="wf-title" class="wn-title">What if selling your home started with a single click?</h2>
+          <p class="wf-text">
+            When you’re ready to move, your home is too. That’s the future we’re building towards.
+          </p>
+        </div>
 
-      <article class="wf-card" aria-labelledby="wf-reform">
-        <p class="wn-eyebrow">The direction of travel · Government reform</p>
-        <h2 id="wf-reform" class="wn-title">
-          The future of property is changing. We’re already building it.
-        </h2>
-        <p class="wf-text">
-          We’re collaborating with industry and government on a more connected, transparent property
-          market. The government’s reform roadmap sets out plans for earlier access to trusted
-          digital property records, including proposed legislation for their use when homes change
-          hands. Our ambition goes further: a permanent Property Passport for every home.
-        </p>
-
-        <ol class="wf-phases">
-          <li v-for="phase in phases" :key="phase.title">
-            <span>{{ phase.step }}</span>
-            <h3>{{ phase.title }}</h3>
-            <p>{{ phase.text }}</p>
-          </li>
-        </ol>
-
-        <a
-          class="wn-link wf-link"
-          href="https://www.gov.uk/government/consultations/home-buying-and-selling-reform/outcome/home-buying-and-selling-reform-roadmap"
-          target="_blank"
-          rel="noopener"
-        >
-          Read the government roadmap <span aria-hidden="true">↗</span>
-        </a>
-      </article>
+        <!-- The three things already done before the click. -->
+        <div class="wf-ready" aria-label="Already prepared">
+          <ul>
+            <li v-for="step in steps" :key="step">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              {{ step }}
+            </li>
+          </ul>
+          <p class="wf-click" aria-hidden="true">
+            <span>Ready to sell</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-const phases = [
-  { step: 'Phase 1', title: 'Prepare', text: 'Voluntary upfront information and improved data access.' },
-  { step: 'Phase 2', title: 'Adopt', text: 'Support wider use of trusted digital property records.' },
-  { step: 'Future', title: 'Standardise', text: 'Proposed legislation, subject to parliamentary time.' },
+const steps = [
+  'Your identity verified.',
+  'Your ownership confirmed.',
+  'Your home’s information already prepared.',
 ]
 </script>
 
 <style scoped>
-/* Follows the animation with no rule: the panels mark the change themselves. */
 .wf-inner {
-  display: grid;
-  gap: 24px;
   padding-top: 0;
 }
 
-.wf-card {
-  padding: 48px 52px;
+.wf-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 52px 56px;
   color: #fff;
   background: #231d45;
-  border-radius: 24px;
+  border-radius: 22px;
 }
-.wf-card .wn-eyebrow {
+.wf-panel .wn-eyebrow {
   color: #9ddbd8;
 }
-.wf-card .wn-title {
-  max-width: 980px;
+.wf-panel .wn-title {
   color: #fff;
 }
 .wf-text {
-  max-width: 820px;
+  max-width: 520px;
   margin-top: 16px !important;
   font-size: 16px;
   font-weight: 500;
@@ -85,79 +69,92 @@ const phases = [
   color: #d6d3e6;
 }
 
-.wf-phases {
+/* A small light card on the navy: three ticks, then the one click. */
+.wf-ready {
+  padding: 26px 28px;
+  color: #231d45;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 #0f0b26;
+}
+.wf-ready ul {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin: 32px 0 0;
+  gap: 14px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.wf-phases li {
-  padding: 24px 26px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 18px;
+.wf-ready li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
 }
-.wf-phases span {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #edcd83;
+.wf-ready li svg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  fill: none;
+  stroke: #00857f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  background: #e3f3ef;
+  border-radius: 7px;
 }
-.wf-phases h3 {
-  margin: 12px 0 8px;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.wf-phases p {
+.wf-click {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  margin-top: 22px !important;
+  padding: 0 18px;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #d6d3e6;
-}
-
-.wf-link {
-  margin-top: 28px;
-  color: #9ddbd8;
-}
-.wf-link:hover {
+  font-weight: 700;
   color: #fff;
+  background: #00857f;
+  border-radius: 12px;
 }
-.wf-card a:focus-visible {
-  outline-color: #9ddbd8;
+.wf-click svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-@media (max-width: 900px) {
-  .wf-card {
-    padding: 40px 36px;
-  }
-  .wf-phases {
+@media (max-width: 1000px) {
+  .wf-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    margin-top: 26px;
+    gap: 32px;
+    padding: 44px 40px;
+  }
+  .wf-ready {
+    max-width: 520px;
   }
 }
 @media (max-width: 640px) {
   .wf-inner {
-    gap: 16px;
     padding-top: 0;
   }
-  .wf-card {
-    padding: 30px 22px;
+  .wf-panel {
+    gap: 26px;
+    padding: 32px 22px;
     border-radius: 20px;
   }
   .wf-text {
     font-size: 15px;
   }
-  .wf-phases li {
+  .wf-ready {
     padding: 20px;
   }
-  .wf-phases h3 {
-    font-size: 20px;
+  .wf-ready li {
+    font-size: 14.5px;
   }
 }
 </style>

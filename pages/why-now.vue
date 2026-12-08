@@ -11,6 +11,7 @@
       <WhyDetails />
       <WhyClarity />
       <WhyFuture />
+      <WhyReform />
       <WhyClosing />
     </main>
   </div>
@@ -24,6 +25,7 @@ import WhyDetails from '~/components/landing/why/WhyDetails.vue'
 import WhyFuture from '~/components/landing/why/WhyFuture.vue'
 import WhyHero from '~/components/landing/why/WhyHero.vue'
 import WhyProblem from '~/components/landing/why/WhyProblem.vue'
+import WhyReform from '~/components/landing/why/WhyReform.vue'
 
 definePageMeta({
   title: 'Why now',

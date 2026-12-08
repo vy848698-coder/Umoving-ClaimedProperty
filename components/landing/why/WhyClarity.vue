@@ -259,14 +259,16 @@ onBeforeUnmount(stopWatching)
 .wc-stage {
   position: relative;
   isolation: isolate;
-  height: 540px;
-  margin-top: 28px;
+  height: 560px;
+  margin-top: 32px;
   overflow: hidden;
   color: #231d45;
-  background: #f4f6f7;
-  border: 1px solid #d9e1e3;
+  background: #fff;
+  /* The home page's card: white, solid edge, soft shadow. */
   border-radius: 22px;
-  box-shadow: inset 0 1px 0 #fff;
+  box-shadow:
+    0 6px 0 #d3e4de,
+    0 22px 34px rgba(20, 58, 60, 0.09);
 }
 
 .wc-scene {
@@ -274,17 +276,16 @@ onBeforeUnmount(stopWatching)
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 26px 28px 24px;
+  gap: 16px;
+  padding: 28px 32px 0;
+  background: #fff;
 }
 .wc-chaos {
   z-index: 2;
-  background: radial-gradient(ellipse at 50% 48%, #f8e7e1 0%, #f5f0ed 53%, #f1f3f5 100%);
 }
 .wc-order {
   z-index: 1;
   opacity: 0;
-  background: radial-gradient(ellipse at 50% 50%, #e0f3ed 0%, #f0f8f5 62%, #f7faf9 100%);
 }
 .is-order .wc-chaos {
   opacity: 0;
@@ -299,6 +300,8 @@ onBeforeUnmount(stopWatching)
   justify-content: space-between;
   gap: 12px;
   min-height: 43px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #edf1ef;
 }
 .wc-head strong {
   display: block;
@@ -363,9 +366,10 @@ onBeforeUnmount(stopWatching)
   opacity: 0.17;
 }
 .wc-order .wc-wires path {
-  stroke: #19aaa4;
-  stroke-width: 1.7;
-  opacity: 0.56;
+  stroke: #00a19a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.42;
 }
 
 /* ── Cards ── */
@@ -383,9 +387,11 @@ onBeforeUnmount(stopWatching)
   line-height: 1.15;
   text-align: left;
   background: #fff;
-  border: 1px solid #d9c8c5;
+  border: 1px solid #ecdcd8;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(35, 29, 69, 0.06);
+  box-shadow:
+    0 3px 0 #ecdcd8,
+    0 10px 18px rgba(35, 29, 69, 0.06);
 }
 .wc-node b {
   font-size: 15px;
@@ -520,7 +526,23 @@ onBeforeUnmount(stopWatching)
   row-gap: 15px;
 }
 .wc-order .wc-node {
-  border-color: #b2e2e0;
+  width: min(100%, 210px);
+  padding: 12px 14px 12px 16px;
+  border-color: #dbe9e5;
+  box-shadow:
+    0 3px 0 #d3e4de,
+    0 10px 18px rgba(20, 58, 60, 0.06);
+}
+/* A teal bar on each card, like the rest of the record. */
+.wc-order .wc-node::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 3px;
+  background: #00a19a;
+  border-radius: 0 3px 3px 0;
 }
 .wc-order .wc-node small {
   color: #45746d;
@@ -571,12 +593,12 @@ onBeforeUnmount(stopWatching)
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 9px 12px;
+  min-height: 72px;
+  margin: 0 -32px;
+  padding: 12px 24px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid #e4ccc6;
-  border-radius: 12px;
+  background: #fbf6f4;
+  border-top: 1px solid #f0e2de;
 }
 .wc-bottom b {
   display: block;
@@ -594,7 +616,8 @@ onBeforeUnmount(stopWatching)
   color: #6b6267;
 }
 .wc-order .wc-bottom {
-  border-color: #b6e4e2;
+  background: #f4f9f7;
+  border-color: #dfece8;
 }
 .wc-order .wc-bottom b {
   color: #006f6a;
@@ -807,7 +830,10 @@ onBeforeUnmount(stopWatching)
     height: 480px;
   }
   .wc-scene {
-    padding: 16px 14px;
+    padding: 18px 16px 0;
+  }
+  .wc-bottom {
+    margin: 0 -16px;
   }
   .wc-grid {
     column-gap: 12px;
@@ -838,12 +864,12 @@ onBeforeUnmount(stopWatching)
   }
   .wc-scene {
     gap: 12px;
-    padding: 12px 8px;
+    padding: 14px 10px 0;
   }
   .wc-head {
     min-height: 58px;
     gap: 5px;
-    padding: 0 3px;
+    padding: 0 3px 12px;
   }
   .wc-head strong {
     font-size: 17px;
@@ -859,9 +885,10 @@ onBeforeUnmount(stopWatching)
     column-gap: 7px;
     row-gap: 10px;
   }
-  .wc-node {
+  .wc-node,
+  .wc-order .wc-node {
     min-height: 70px;
-    padding: 8px 6px;
+    padding: 8px 6px 8px 9px;
     border-radius: 9px;
     overflow-wrap: break-word;
   }
@@ -911,8 +938,9 @@ onBeforeUnmount(stopWatching)
     font-size: 9px;
   }
   .wc-bottom {
-    min-height: 61px;
-    padding: 8px 6px;
+    min-height: 64px;
+    margin: 0 -10px;
+    padding: 8px 10px;
   }
   .wc-bottom b {
     font-size: 12.5px;
