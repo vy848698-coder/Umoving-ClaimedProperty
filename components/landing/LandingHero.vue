@@ -19,7 +19,8 @@
           changes hands.
         </p>
 
-        <!-- One card for the offer: price, then future benefits. -->
+        <!-- One card for the offer: price, future benefits, then the urgency
+             line as its footer. -->
         <div class="lh-facts">
           <div class="lh-price">
             <strong>£19.99</strong>
@@ -35,6 +36,7 @@
               As we roll out · subject to terms
             </p>
           </div>
+          <p class="lh-urgency">You only get to be first once</p>
         </div>
 
         <div class="lh-cta">
@@ -249,6 +251,13 @@ onBeforeUnmount(() => {
 .lh-reward strong {
   font-size: 30px;
 }
+.lh-urgency {
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00857f;
+  background: #e8f5f4;
+}
 
 /* ── Actions ── */
 .lh-cta {
@@ -355,6 +364,9 @@ onBeforeUnmount(() => {
     grid-template-columns: 104px 1fr;
     gap: 12px;
     padding: 16px;
+  }
+  .lh-urgency {
+    padding: 10px 16px;
   }
   .lh-price strong {
     font-size: 30px;
