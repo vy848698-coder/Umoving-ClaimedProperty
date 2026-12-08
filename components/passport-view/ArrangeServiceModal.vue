@@ -18,14 +18,14 @@
             </div>
             <h2 class="asm-title asm-title--center">Your request has been sent</h2>
             <p class="asm-body asm-body--center">
-              Someone from the UMovingU team will contact you soon to help arrange this.
+              Someone from the UmovingU team will contact you soon to help arrange this.
             </p>
             <button class="asm-btn asm-btn--primary" type="button" @click="handleClose">Done</button>
           </div>
         </template>
 
         <template v-else>
-          <h2 class="asm-title">Ask UMovingU to arrange this</h2>
+          <h2 class="asm-title">Ask UmovingU to arrange this</h2>
           <p class="asm-body">
             We'll email our team with your property details{{ itemLabel ? ` for ${itemLabel}` : '' }} and
             they'll be in touch to arrange it with you. No payment is taken now.

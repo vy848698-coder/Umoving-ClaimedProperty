@@ -177,7 +177,7 @@ const whatsappUrl = computed(() => {
   if (!ownerPhone.value) return ''
   const phone = ownerPhone.value.replace(/[^0-9+]/g, '').replace(/^\+/, '')
   const text = encodeURIComponent(
-    `Hi, I sent you a message through UMovingU about your property at ${propertyAddress.value}. Looking forward to hearing from you!`,
+    `Hi, I sent you a message through UmovingU about your property at ${propertyAddress.value}. Looking forward to hearing from you!`,
   )
   return `https://wa.me/${phone}?text=${text}`
 })

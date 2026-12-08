@@ -254,7 +254,7 @@
             <template v-else-if="checkResult.status === 'not-found'">
               <div class="ac-invite-prompt">
                 <p>
-                  No UMovingU account exists for <strong>{{ checkResult.email }}</strong>.
+                  No UmovingU account exists for <strong>{{ checkResult.email }}</strong>.
                   You can invite them to join - they'll be added as a
                   collaborator automatically as soon as they sign up.
                 </p>

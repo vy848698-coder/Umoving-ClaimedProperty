@@ -223,7 +223,7 @@
                 class="qtip-order-btn"
                 @click="navigateToServiceOrderForTask"
               >
-                Ask UMovingU to arrange this instead
+                Ask UmovingU to arrange this instead
               </button>
             </div>
           </div>

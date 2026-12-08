@@ -1758,9 +1758,9 @@ function formatSectionLabel(sectionId) {
 }
 
 function actorLabelFor(e) {
-  if (e.actorType === 'SYSTEM') return 'Umovingu · System'
-  if (e.actorType === 'ADMIN') return 'Umovingu · Admin'
-  if (e.actorType === 'SOURCE') return 'Umovingu · Source record'
+  if (e.actorType === 'SYSTEM') return 'UmovingU · System'
+  if (e.actorType === 'ADMIN') return 'UmovingU · Admin'
+  if (e.actorType === 'SOURCE') return 'UmovingU · Source record'
   if (e.actorType === 'COLLABORATOR') return 'Collaborator'
   return 'You · Owner'
 }

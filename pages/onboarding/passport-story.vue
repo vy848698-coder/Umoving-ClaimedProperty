@@ -20,6 +20,7 @@
             </svg>
             Back
           </NuxtLink>
+          <PassportNavButton />
           <ProfileMenu />
         </div>
       </div>
@@ -109,6 +110,7 @@
 
 <script setup lang="ts">
 import ProfileMenu from "~/components/core/ProfileMenu.vue";
+import PassportNavButton from "~/components/core/PassportNavButton.vue";
 import { FLOW_HOME } from "~/utils/appFlow";
 
 definePageMeta({
@@ -188,6 +190,23 @@ definePageMeta({
   .jn-brand-logo {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* Phones: the Passport button joined this row, so below 440px the logo
+   stands for the brand alone, as on /claim. Hidden visually rather than
+   display:none: the wordmark is the brand button's only accessible name. */
+@media (max-width: 440px) {
+  .jn-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .jn-actions {
+    gap: 8px;
   }
 }
 
@@ -379,13 +398,13 @@ definePageMeta({
 }
 .jn-btn--solid {
   border: 0;
-  background: linear-gradient(135deg, #00a19a 0%, #00b8ae 100%);
+  background: #00a19a;
   color: #fff;
-  box-shadow: 0 12px 26px rgba(0, 161, 154, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
 }
 .jn-btn--solid:hover {
   transform: translateY(-1px);
-  box-shadow: 0 16px 30px rgba(0, 161, 154, 0.34);
+  background: #00857f;
 }
 .jn-btn--outline {
   border: 1.5px solid #d8e3ee;
