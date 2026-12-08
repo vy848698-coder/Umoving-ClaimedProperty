@@ -11,6 +11,9 @@
           <p class="wf-text">
             When you’re ready to move, your home is too. That’s the future we’re building towards.
           </p>
+          <ClaimLink class="wf-cta">
+            Claim my Property Passport <span aria-hidden="true">→</span>
+          </ClaimLink>
         </div>
 
         <!-- Each check completes in turn, then the click is ready. -->
@@ -52,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import ClaimLink from '~/components/landing/ClaimLink.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.3)
@@ -81,11 +85,13 @@ const steps = [
 }
 
 .wf-panel {
+  /* Copy and screen side by side, the screen only as wide as it needs. */
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 560px) minmax(0, 470px);
+  justify-content: center;
   align-items: center;
   gap: 64px;
-  padding: 56px;
+  padding: 44px 48px;
   color: #fff;
   background: #231d45;
   border-radius: 22px;
@@ -94,15 +100,47 @@ const steps = [
   color: #9ddbd8;
 }
 .wf-panel .wn-title {
+  max-width: 560px;
+  font-size: 44px;
   color: #fff;
 }
 .wf-text {
-  max-width: 500px;
+  max-width: 520px;
   margin-top: 16px !important;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.65;
   color: #d6d3e6;
+}
+
+/* Brand button on the navy, as in the home page's navy card. */
+.wf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  margin-top: 26px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  background: #00857f;
+  border-radius: 12px;
+  transition: background 0.18s;
+}
+.wf-cta:hover {
+  background: #00a19a;
+}
+.wf-cta span {
+  transition: transform 0.18s;
+}
+.wf-cta:hover span {
+  transform: translateX(3px);
+}
+.wf-cta:focus-visible {
+  outline: 2px solid #9ddbd8;
+  outline-offset: 3px;
 }
 
 /* ── The Passport screen ── */
@@ -119,7 +157,7 @@ const steps = [
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 18px 22px;
+  padding: 14px 20px;
   background: #f4f9f7;
   border-bottom: 1px solid #e3eeea;
 }
@@ -143,15 +181,15 @@ const steps = [
 
 .wf-checks {
   margin: 0;
-  padding: 6px 22px;
+  padding: 2px 20px;
   list-style: none;
 }
 .wf-checks li {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 14px;
-  min-height: 64px;
+  gap: 12px;
+  min-height: 56px;
 }
 .wf-checks li + li {
   border-top: 1px solid #eef2f0;
@@ -159,8 +197,8 @@ const steps = [
 .wf-check-icon {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   background: #f1f0f5;
   border-radius: 11px;
   transition: background 0.3s;
@@ -176,7 +214,7 @@ const steps = [
   transition: stroke 0.3s;
 }
 .wf-check-text {
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -209,7 +247,7 @@ const steps = [
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 4px 22px 0;
+  padding: 2px 20px 0;
 }
 .wf-progress span {
   flex: 1;
@@ -237,8 +275,8 @@ const steps = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
-  margin: 18px 22px 22px !important;
+  min-height: 48px;
+  margin: 14px 20px 20px !important;
   padding: 0 20px;
   font-size: 15.5px;
   font-weight: 700;
@@ -339,8 +377,9 @@ const steps = [
 @media (max-width: 1000px) {
   .wf-panel {
     grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
-    padding: 44px 40px;
+    justify-content: stretch;
+    gap: 32px;
+    padding: 40px;
   }
   .wf-screen {
     max-width: 520px;
@@ -360,6 +399,14 @@ const steps = [
   }
   .wf-text {
     font-size: 15px;
+  }
+  .wf-panel .wn-title {
+    font-size: clamp(28px, 8.4vw, 40px);
+  }
+  .wf-cta {
+    justify-content: center;
+    width: 100%;
+    margin-top: 22px;
   }
   .wf-screen-head,
   .wf-checks,
