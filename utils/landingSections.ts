@@ -14,7 +14,7 @@ export interface SiteLink {
 
 export const SITE_TABS: SiteLink[] = [
   { label: 'Home', to: '#top' },
-  { label: 'Why Now', to: '#trust' },
+  { label: 'Why Now', to: '/why-now' },
   { label: 'Product', to: '#core-products' },
   { label: 'Our Story', to: '#trust' },
   { label: 'Founding Homeowners', to: '#founders' },
@@ -27,6 +27,10 @@ export const AUDIENCE_TABS: SiteLink[] = [
   { label: 'Buyers', to: '#audiences' },
   { label: 'Landlords', to: '#audiences' },
 ]
+
+// Pages of the public site besides the home page: each shows the site navbar
+// and the landing footer, and is listed in PUBLIC_ROUTES (utils/appFlow.ts).
+export const SITE_PAGES: string[] = ['/why-now']
 
 /** One of the links above, by label. */
 export function siteLink(label: string): string {

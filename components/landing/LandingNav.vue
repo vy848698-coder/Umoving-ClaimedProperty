@@ -13,7 +13,7 @@
           v-for="tab in SITE_TABS"
           :key="tab.label"
           :to="tab.to"
-          :aria-current="tab.label === 'Home' ? 'page' : undefined"
+          :aria-current="isCurrent(tab.to) ? 'page' : undefined"
         >
           {{ tab.label }}
         </SiteNavLink>
@@ -73,7 +73,13 @@
     </div>
 
     <nav v-show="menuOpen" id="ln-menu" class="ln-menu" aria-label="Mobile navigation">
-      <SiteNavLink v-for="tab in SITE_TABS" :key="tab.label" :to="tab.to" @click="menuOpen = false">
+      <SiteNavLink
+        v-for="tab in SITE_TABS"
+        :key="tab.label"
+        :to="tab.to"
+        :aria-current="isCurrent(tab.to) ? 'page' : undefined"
+        @click="menuOpen = false"
+      >
         {{ tab.label }}
       </SiteNavLink>
       <p class="ln-menu-label">Who it’s for</p>
@@ -97,12 +103,19 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
-import { SIGNIN_PATH, SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
+import { LANDING_PATH, SIGNIN_PATH, SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 import { AUDIENCE_TABS, SITE_TABS } from '~/utils/landingSections'
 
 // Navbar of the public site (the client's tabs, 2026-12-08), in the app's own
 // font and colours.
 const route = useRoute()
+
+// The tab of the page you're on: Home on the home page, otherwise the tab
+// whose own page this is (Why Now, ...).
+function isCurrent(to: string): boolean {
+  const path = route.path.replace(/\/+$/, '') || '/'
+  return to === '#top' ? path === LANDING_PATH : to === path
+}
 
 const nav = ref<HTMLElement | null>(null)
 const audience = ref<HTMLElement | null>(null)
@@ -400,7 +413,8 @@ function startFreeAccount() {
   .ln-menu a:first-child {
     border-top: 0;
   }
-  .ln-menu a:hover {
+  .ln-menu a:hover,
+  .ln-menu a[aria-current] {
     color: #007c79;
   }
   .ln-menu-label {

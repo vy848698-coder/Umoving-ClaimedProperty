@@ -1,7 +1,7 @@
 <template>
   <!-- On the landing page it is also where the navbar's Contact tab lands. -->
   <footer
-    v-if="visible && (signedIn || onLanding)"
+    v-if="visible && (signedIn || onSite)"
     :id="onLanding ? 'contact' : undefined"
     class="af"
     :class="zoomClass"
@@ -11,8 +11,19 @@
         <!-- The website logo's house mark beside the navbar's wordmark, in
              white for the dark band. -->
         <div class="af-brandcol">
+          <!-- On the site's other pages it goes to the home page, like the navbar's. -->
+          <SiteNavLink
+            v-if="onSite && !onLanding"
+            to="#top"
+            class="af-brand"
+            aria-label="umovingu home"
+          >
+            <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
+            <strong class="af-brand-name">umovingu</strong>
+          </SiteNavLink>
           <component
             :is="onLanding ? 'a' : NuxtLink"
+            v-else
             v-bind="onLanding ? { href: '#top' } : { to: FLOW_HOME }"
             class="af-brand"
             :aria-label="onLanding ? 'umovingu, top of page' : 'umovingu home'"
@@ -22,16 +33,16 @@
             <strong class="af-brand-name">umovingu</strong>
           </component>
           <p class="af-tagline">
-            <template v-if="!onLanding">You own the home. Own its story.<br /></template>
+            <template v-if="!onSite">You own the home. Own its story.<br /></template>
             One home. One record. Your information, your rules.
           </p>
-          <p v-if="onLanding" class="af-powered">
+          <p v-if="onSite" class="af-powered">
             Powered by
             <a href="https://www.openproperty.io/" target="_blank" rel="noopener">
               OpenProperty<span aria-hidden="true">↗</span>
             </a>
           </p>
-          <ClaimLink v-if="onLanding" class="af-join">
+          <ClaimLink v-if="onSite" class="af-join">
             Claim my Property Passport <span aria-hidden="true">↗</span>
           </ClaimLink>
           <NuxtLink v-else :to="FLOW_HOME" class="af-join" @click.exact="topIfHere(FLOW_HOME)">
@@ -83,14 +94,15 @@ import {
   stashOnboardingAction,
   type OnboardingAction,
 } from '~/utils/appFlow'
-import { scrollToSection, siteLink } from '~/utils/landingSections'
+import { SITE_PAGES, scrollToSection, siteLink } from '~/utils/landingSections'
 import { NuxtLink } from '#components'
 import { useSignedIn } from '~/composables/useSignedIn'
 
 // Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
 // signed-in users only (client request, 2026-11-30) - signed-out visitors
 // (sign-in, sign-up, legal pages, share links) get no footer. The one
-// exception is the Founding Homeowners landing page (redesign, 2026-12-03).
+// exception is the public site: the Founding Homeowners landing page
+// (redesign, 2026-12-03) and its other pages (SITE_PAGES).
 
 const route = useRoute()
 
@@ -118,6 +130,9 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
 const onLanding = computed(() => path.value === LANDING_PATH)
+// The public site: the home page and its other pages (Why Now, ...), which all
+// get the landing footer, signed in or not.
+const onSite = computed(() => onLanding.value || SITE_PAGES.includes(path.value))
 
 type FooterLink = {
   label: string
@@ -191,7 +206,7 @@ const LANDING_GROUPS: FooterGroup[] = [
   { title: 'Useful links', links: [...LEGAL_LINKS, EMAIL] },
 ]
 
-const groups = computed(() => (onLanding.value ? LANDING_GROUPS : MEMBER_GROUPS))
+const groups = computed(() => (onSite.value ? LANDING_GROUPS : MEMBER_GROUPS))
 
 // A link to the page you're already on would do nothing, so it goes to the top.
 function topIfHere(to: string): void {
@@ -215,6 +230,7 @@ const year = new Date().getFullYear()
 const WIDE_ZOOM: RegExp[] = [
   /^\/claim(\/[^/]+)?$/,
   /^\/founding-homeowners$/,
+  /^\/why-now$/,
   /^\/passportview\//,
   /^\/legal\//,
   // The document vault: overview, category, add and single-document pages.
