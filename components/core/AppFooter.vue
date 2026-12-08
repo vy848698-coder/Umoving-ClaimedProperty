@@ -206,6 +206,8 @@ const WIDE_ZOOM: RegExp[] = [
   /^\/founding-homeowners$/,
   /^\/passportview\//,
   /^\/legal\//,
+  // The document vault: overview, category, add and single-document pages.
+  /^\/vault\//,
   // The join-umu pages scale their body with --wide-zoom too.
   /^\/onboarding\/(member|next-steps|interests|passport-story)$/,
 ]
