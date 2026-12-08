@@ -251,20 +251,6 @@
                 <Icon name="i-lucide-triangle-alert" />
                 {{ getStepExpiringDoc(step).label }}
               </div>
-              <!-- Searches/Surveys ordering (client prototype, 2026-12-05):
-                   opens the same no-payment "ask UMovingU to arrange this"
-                   modal used on the task page, instead of navigating to
-                   /service-orders/... which this app's flow.global.ts
-                   middleware bounces to onboarding/member. -->
-              <button
-                v-if="step.key === 'searches' || step.key === 'surveys'"
-                type="button"
-                class="step-order-btn"
-                @click.stop="openSectionArrangeModal(step.key)"
-              >
-                {{ step.key === 'surveys' ? 'Ask us to arrange a survey' : 'Ask us to arrange a search' }}
-                <Icon name="i-lucide-arrow-right" />
-              </button>
               <div class="step-progress">
                 <div class="progress-bar small">
                   <div
@@ -2694,38 +2680,6 @@ const groupedHistory = computed(() => {
   font-size: 13px;
   cursor: pointer;
 }
-/* Compact text action so Searches/Surveys stay the same size as every
-   other section card (the old full-width outlined button made them tall). */
-.step-order-btn {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 10px;
-  padding: 0;
-  background: none;
-  border: none;
-  color: #00726c;
-  font-weight: 700;
-  font-size: 13px;
-  line-height: 18px;
-  cursor: pointer;
-}
-.step-order-btn :deep(svg),
-.step-order-btn :deep(.iconify) {
-  width: 14px;
-  height: 14px;
-  transition: transform 0.2s ease;
-}
-.step-order-btn:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.step-order-btn:hover :deep(svg),
-.step-order-btn:hover :deep(.iconify) {
-  transform: translateX(2px);
-}
-
 .progress-bar.small {
   height: 6px;
   flex: 1;
