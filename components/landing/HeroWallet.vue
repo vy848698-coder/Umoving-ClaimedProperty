@@ -253,7 +253,6 @@ const CARDS: WalletCard[] = [
     artAlt: 'Property Passport with documents',
     artSize: [412, 368],
     actions: [
-      { label: 'See a sample', href: siteLink('Product'), quiet: true },
       { label: 'Claim my Property Passport', claim: true },
     ],
   },
