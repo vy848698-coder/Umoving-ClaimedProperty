@@ -9,6 +9,7 @@
         :class="[
           `hw-card--${card.tone}`,
           {
+            'hw-card--tall': card.tallArt,
             'is-active': slotOf(card.id) === 0,
             'is-leaving': leaving === card.id,
           },
@@ -178,6 +179,8 @@ interface WalletCard {
   artAlt: string
   artSize: [number, number]
   wideArt?: boolean
+  // A tall picture (a phone) down the whole right side of the card.
+  tallArt?: boolean
   // None = "Coming soon".
   actions?: CardAction[]
 }
@@ -211,6 +214,7 @@ const CARDS: WalletCard[] = [
     art: '/landing/founding-rewards.webp',
     artAlt: 'Illustrative Founding Rewards wallet on a phone',
     artSize: [760, 950],
+    tallArt: true,
     actions: [{ label: 'Discover founding rewards', href: '#founding-promise' }],
   },
   {
@@ -730,6 +734,35 @@ function select(id?: string, moveFocus = false) {
   background: var(--chip);
 }
 
+/* ── Tall picture: the rewards phone ── */
+/* The picture runs down the whole right side; copy, figure and button
+   stack on the left. */
+.hw-card--tall .hw-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 18px;
+}
+.hw-card--tall .hw-body {
+  display: contents;
+}
+.hw-card--tall .hw-copy {
+  align-self: center;
+}
+.hw-card--tall .hw-art {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 100%;
+  max-height: 286px;
+  margin-top: -14px;
+}
+.hw-card--tall .hw-foot {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
 /* ── Controls ── */
 .hw-controls {
   display: grid;
@@ -898,6 +931,22 @@ function select(id?: string, moveFocus = false) {
   .hw-tab .hw-label {
     font-size: 11.5px;
     letter-spacing: 0.07em;
+  }
+  .hw-card--tall .hw-face {
+    display: flex;
+  }
+  .hw-card--tall .hw-body {
+    display: grid;
+  }
+  .hw-card--tall .hw-art {
+    grid-column: auto;
+    grid-row: auto;
+    max-height: 196px;
+    margin-top: 0;
+  }
+  .hw-card--tall .hw-foot {
+    align-items: stretch;
+    gap: 12px;
   }
   .hw-body,
   .hw-body--wide {

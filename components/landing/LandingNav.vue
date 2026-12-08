@@ -181,10 +181,11 @@ function startFreeAccount() {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 9px;
   /* The client's website nav colours (navy, teal on hover). */
   font-family: inherit;
-  font-size: 14px;
+  /* Same size and weight as before the client's tabs (15px bold). */
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   color: #201b3e;
@@ -262,7 +263,7 @@ function startFreeAccount() {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
@@ -272,7 +273,7 @@ function startFreeAccount() {
     background 0.18s;
 }
 .ln-link {
-  padding: 0 9px;
+  padding: 0 10px;
   color: #201b3e;
 }
 .ln-link:hover {
@@ -281,8 +282,9 @@ function startFreeAccount() {
 
 .ln-join {
   gap: 8px;
-  margin-left: 6px;
-  padding: 0 16px;
+  margin-left: 8px;
+  padding: 0 18px;
+  font-size: 14.5px;
   color: #fff;
   background: #00857f;
 }
@@ -308,6 +310,26 @@ function startFreeAccount() {
 .ln-nav button:focus-visible {
   outline: 2px solid #00857f;
   outline-offset: 3px;
+}
+
+/* Narrower laptops (1280px): a touch more compact so all seven tabs fit. */
+@media (min-width: 1260px) and (max-width: 1349px) {
+  .ln-inner {
+    width: calc(100% - 32px);
+    gap: 10px;
+  }
+  .ln-tabs > a,
+  .ln-audience-btn {
+    padding: 0 7px;
+    font-size: 14px;
+  }
+  .ln-link {
+    padding: 0 7px;
+    font-size: 14px;
+  }
+  .ln-join {
+    padding: 0 14px;
+  }
 }
 
 /* Big screens - scales with the page below it. */

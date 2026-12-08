@@ -42,16 +42,16 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   color: #007a74;
 }
 .lc h2 {
-  max-width: 900px;
   margin: 12px auto 0;
-  font-size: 56px;
+  /* One line on laptops and up, as in the client's sample. */
+  font-size: 54px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
   text-wrap: balance;
 }
 .lc-lede {
-  max-width: 640px;
+  max-width: 860px;
   margin: 16px auto 0 !important;
   font-size: 15.5px;
   font-weight: 500;
@@ -60,9 +60,6 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
 }
 
 .lc-lede strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 18px;
   font-weight: 800;
   color: #231d45;
 }

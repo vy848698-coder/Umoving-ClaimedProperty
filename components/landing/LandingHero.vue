@@ -158,11 +158,15 @@ onBeforeUnmount(() => {
 .lh-inner {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 40px 0 56px;
+  padding: 30px 0 56px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 580px;
-  align-items: center;
+  /* The wallet sits level with the headline, not halfway down the copy. */
+  align-items: start;
   gap: 56px;
+}
+.lh-inner > .hw {
+  margin-top: 34px;
 }
 .lh p,
 .lh h1,
@@ -371,6 +375,9 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-width: 1100px) {
+  .lh-inner > .hw {
+    margin-top: 0;
+  }
   .lh-inner {
     grid-template-columns: minmax(0, 620px);
     justify-content: center;
