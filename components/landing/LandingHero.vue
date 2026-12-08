@@ -137,8 +137,9 @@ onBeforeUnmount(() => {
   padding: 30px 0 56px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 580px;
-  /* Copy and wallet share one centre line, so neither leaves a gap under it. */
-  align-items: center;
+  /* Copy and wallet both start at the top, level with the wallet's front
+     card; the side-by-side spacing below makes them end level too. */
+  align-items: start;
   gap: 56px;
 }
 .lh p,
@@ -295,6 +296,31 @@ onBeforeUnmount(() => {
   font-weight: 500;
   line-height: 1.5;
   color: #635f7b;
+}
+
+/* Side by side: the copy is spaced to the wallet's card stack, so its first
+   line sits level with the stack's top and its fine print with its bottom. */
+@media (min-width: 1101px) {
+  .lh h2 {
+    margin-top: 22px;
+  }
+  .lh-facts {
+    gap: 30px;
+    margin-top: 54px;
+  }
+  .lh-cta {
+    margin-top: 53px;
+  }
+}
+
+/* Small laptops: the headline is smaller (56px), so the gaps make up for it. */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .lh-facts {
+    margin-top: 64px;
+  }
+  .lh-cta {
+    margin-top: 64px;
+  }
 }
 
 /* Big screens - the laptop layout, scaled with the page. */
