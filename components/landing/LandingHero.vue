@@ -19,15 +19,8 @@
           changes hands.
         </p>
 
-        <p class="lh-headline">
-          <strong>22 million homes available to claim.</strong>
-          <strong class="lh-type lh-teal">
-            <span class="sr-only">{{ PLACES }}</span>
-            <span class="lh-type-full" aria-hidden="true">{{ PLACES }}</span>
-            <span class="lh-type-now" aria-hidden="true">{{ typedPlaces }}</span>
-          </strong>
-        </p>
-
+        <!-- One card for the offer: price, future benefits, then the urgency
+             line as its footer. -->
         <div class="lh-facts">
           <div class="lh-price">
             <strong>£19.99</strong>
@@ -36,7 +29,6 @@
               The one-off cost of verifying your identity and property ownership.
             </p>
           </div>
-          <p class="lh-urgency">You only get to be first once</p>
           <div class="lh-price lh-reward">
             <strong class="lh-teal">£40</strong>
             <p>
@@ -44,6 +36,7 @@
               As we roll out · subject to terms
             </p>
           </div>
+          <p class="lh-urgency">You only get to be first once</p>
         </div>
 
         <div class="lh-cta">
@@ -70,16 +63,13 @@ import HeroWallet from '~/components/landing/HeroWallet.vue'
 import { scrollToSection } from '~/utils/landingSections'
 
 const TITLE = ['Join the', 'million today']
-const PLACES = 'Just 1 million founding places.'
 
 // What's typed so far. The server and a visitor who prefers less motion get
 // the full text.
 const typedTitle = ref([...TITLE])
-const typedPlaces = ref(PLACES)
 
 // The client's timing: the title letter by letter (145ms, 350ms between the
-// lines), "Just 1 million founding places." faster (65ms) once the title is
-// done, then both again 18s later. Only while the hero is on screen.
+// lines), then again 18s later. Only while the hero is on screen.
 const copy = ref<HTMLElement | null>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 let observer: IntersectionObserver | undefined
@@ -87,18 +77,15 @@ let observer: IntersectionObserver | undefined
 function showAll() {
   clearTimeout(timer)
   typedTitle.value = [...TITLE]
-  typedPlaces.value = PLACES
 }
 
 function play() {
   typedTitle.value = TITLE.map(() => '')
-  typedPlaces.value = ''
   let line = 0
   let n = 0
   const title = () => {
     if (line >= TITLE.length) {
-      n = 0
-      timer = setTimeout(places, 300)
+      timer = setTimeout(play, 18000)
       return
     }
     n++
@@ -109,10 +96,6 @@ function play() {
       n = 0
       timer = setTimeout(title, 350)
     }
-  }
-  const places = () => {
-    typedPlaces.value = PLACES.slice(0, ++n)
-    timer = setTimeout(n < PLACES.length ? places : play, n < PLACES.length ? 65 : 18000)
   }
   timer = setTimeout(title, 400)
 }
@@ -223,46 +206,34 @@ onBeforeUnmount(() => {
   color: #55506e;
 }
 
-/* "22 million homes… Just 1 million founding places." */
-.lh-headline {
-  margin-top: 22px !important;
-}
-.lh-headline strong {
-  display: block;
-  font-size: 25px;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-}
-.lh-headline .lh-type {
-  margin-top: 4px;
-  font-size: 30px;
-}
-.lh-headline .lh-type-now {
-  white-space: normal;
-}
-
-/* ── Numbers ── */
+/* ── Numbers: one white card ── */
 .lh-facts {
-  display: grid;
-  gap: 22px;
+  max-width: 640px;
   margin-top: 28px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: #635f7b;
+  background: #fff;
+  border: 1px solid #e4e1da;
+  border-radius: 14px;
+  overflow: hidden;
 }
-/* Every row shares the same two columns. */
+/* Both rows share the same two columns. */
 .lh-facts > div {
   display: grid;
-  grid-template-columns: 148px 1fr;
+  grid-template-columns: 140px 1fr;
   align-items: center;
   gap: 16px;
+  padding: 18px 22px;
+}
+.lh-facts > div + div {
+  border-top: 1px solid #ece9e3;
 }
 .lh-facts strong {
   display: block;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -275,19 +246,17 @@ onBeforeUnmount(() => {
   font-weight: 700;
 }
 .lh-price strong {
-  font-size: 40px;
+  font-size: 38px;
 }
 .lh-reward strong {
-  font-size: 28px;
+  font-size: 30px;
 }
-/* Between the price and the rewards, with a rule under it. */
 .lh-urgency {
-  margin-top: -12px !important;
-  padding-bottom: 16px;
+  padding: 10px 22px;
   font-size: 13px;
   font-weight: 700;
   color: #00857f;
-  border-bottom: 1px solid #dcd9d2;
+  background: #e8f5f4;
 }
 
 /* ── Actions ── */
@@ -391,18 +360,19 @@ onBeforeUnmount(() => {
   .lh h2 {
     font-size: 20px;
   }
-  .lh-headline strong {
-    font-size: 21px;
-  }
-  .lh-headline .lh-type {
-    font-size: 25px;
-  }
   .lh-facts > div {
-    grid-template-columns: 108px 1fr;
+    grid-template-columns: 104px 1fr;
     gap: 12px;
+    padding: 16px;
+  }
+  .lh-urgency {
+    padding: 10px 16px;
   }
   .lh-price strong {
     font-size: 30px;
+  }
+  .lh-reward strong {
+    font-size: 26px;
   }
   .lh-cta {
     flex-direction: column;
