@@ -219,6 +219,10 @@ const WIRES = [
   filter: drop-shadow(0 16px 20px rgba(0, 100, 95, 0.22));
 }
 .hv-passport b {
+  /* Sits over the wires, so it gets the card's white behind it. */
+  padding: 2px 8px;
+  background: #fff;
+  border-radius: 6px;
   font-size: 14px;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -428,7 +432,7 @@ const WIRES = [
 }
 
 /* ── Smaller screens ── */
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .hv {
     max-width: 600px;
     width: 100%;

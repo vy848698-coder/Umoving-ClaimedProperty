@@ -37,42 +37,64 @@ const TEXT =
 </script>
 
 <style scoped>
+/* The text column is exactly as wide as the headline, whose two sentences
+   each stay on one line; the lede and paragraph share one measure under it,
+   and the visual takes the rest of the row. */
+.wh-inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 56px;
+  padding: 56px 0 72px;
+}
+
 .wh-title {
-  margin-top: 16px !important;
-  font-size: 46px;
+  margin-top: 14px !important;
+  font-size: clamp(36px, 2.95vw, 40px);
   font-weight: 800;
-  line-height: 1.14;
-  letter-spacing: -0.04em;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
   color: #231d45;
 }
 .wh-title span,
 .wh-title em {
   display: block;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 .wh-title em {
   font-style: normal;
   color: #007a74;
 }
+
+.wh-lede,
+.wh-text {
+  max-width: 560px;
+  text-wrap: pretty;
+}
 .wh-lede {
+  /* Wider by its accent's indent, so both texts end at the same line. */
   max-width: 600px;
-  margin-top: 22px !important;
-  font-size: 19px;
+  margin-top: 24px !important;
+  padding-left: 16px;
+  font-size: 17.5px;
   font-weight: 600;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  line-height: 1.6;
   color: #231d45;
+  /* Marks the lede as the point the headline makes. */
+  border-left: 3px solid #00a19a;
+  text-wrap: balance;
 }
 .wh-text {
-  max-width: 580px;
-  margin-top: 12px !important;
+  margin-top: 16px !important;
+  font-size: 15.5px;
 }
+
 .wh-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 26px;
-  margin-top: 30px;
+  margin-top: 32px;
 }
 .wh-btn {
   display: inline-flex;
@@ -117,37 +139,54 @@ const TEXT =
   transform: translateY(2px);
 }
 
-/* ── Layout ── */
-.wh-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: 48px;
-  padding: 56px 0 72px;
-}
-/* ── Smaller screens ── */
-@media (max-width: 1000px) {
+/* Narrow laptops and tablets: text above, visual below; the headline grows
+   back and still keeps one line per sentence. */
+@media (max-width: 1180px) {
   .wh-inner {
     grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .wh-title {
+    font-size: clamp(34px, 4.6vw, 46px);
+  }
+  .wh-lede,
+  .wh-text {
+    max-width: 640px;
+  }
+}
+
+/* Phones: the sentences wrap, balanced. */
+@media (max-width: 820px) {
+  .wh-title span,
+  .wh-title em {
+    white-space: normal;
+    text-wrap: balance;
   }
 }
 @media (max-width: 640px) {
   .wh-inner {
+    gap: 36px;
     padding: 36px 0 52px;
   }
   .wh-title {
     margin-top: 12px !important;
     font-size: clamp(30px, 8.6vw, 38px);
-    line-height: 1.12;
+    line-height: 1.14;
   }
   .wh-title em {
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .wh-lede {
-    font-size: 17px;
+    margin-top: 20px !important;
+    padding-left: 14px;
+    font-size: 16.5px;
+  }
+  .wh-text {
+    font-size: 15px;
   }
   .wh-actions {
     width: 100%;
+    margin-top: 28px;
   }
   .wh-btn {
     justify-content: center;
