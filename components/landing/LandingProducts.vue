@@ -580,7 +580,7 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  margin-top: 80px;
+  margin-top: 120px;
   padding: 32px 36px;
   background: #fff;
   border-radius: 22px;
@@ -666,7 +666,7 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 640px) {
   .lp-register {
-    margin-top: 56px;
+    margin-top: 80px;
     padding: 26px 22px;
   }
   .lp-register h3 {
