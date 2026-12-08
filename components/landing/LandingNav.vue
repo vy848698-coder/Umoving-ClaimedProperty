@@ -347,7 +347,7 @@ function startFreeAccount() {
 /* Laptops narrower than 1366px: the tabs fold into the menu. */
 @media (max-width: 1259px) {
   .ln-inner {
-    width: min(1180px, calc(100% - 48px));
+    width: min(1320px, calc(100% - 48px));
   }
   .ln-tabs {
     display: none;

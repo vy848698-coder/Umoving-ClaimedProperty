@@ -68,7 +68,7 @@ const questions = [
   grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
   align-items: start;
   gap: 80px;
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 80px 0;
 }

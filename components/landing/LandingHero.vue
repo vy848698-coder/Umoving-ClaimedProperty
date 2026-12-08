@@ -18,11 +18,6 @@
           The same property. The same history. The same documents. The same questions. Every time it
           changes hands.
         </p>
-        <p class="lh-lede">
-          It doesn’t have to be this way. Introducing the Property Passport. One digital record that
-          follows a property throughout its lifetime.
-        </p>
-        <p class="lh-lede lh-lede--close">A property can have many owners. But it has only one story.</p>
 
         <p class="lh-headline">
           <strong>22 million homes available to claim.</strong>
@@ -156,17 +151,14 @@ onBeforeUnmount(() => {
   background: #f3f2ef;
 }
 .lh-inner {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 30px 0 56px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 580px;
-  /* The wallet sits level with the headline, not halfway down the copy. */
-  align-items: start;
+  /* Copy and wallet share one centre line, so neither leaves a gap under it. */
+  align-items: center;
   gap: 56px;
-}
-.lh-inner > .hw {
-  margin-top: 34px;
 }
 .lh p,
 .lh h1,
@@ -218,15 +210,17 @@ onBeforeUnmount(() => {
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
+/* Copy kept to a comfortable line length now the column is wider. */
+.lh h2,
+.lh-lede {
+  max-width: 600px;
+}
 .lh-lede {
   margin-top: 10px !important;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.6;
   color: #55506e;
-}
-.lh-lede--close {
-  color: #231d45;
 }
 
 /* "22 million homes… Just 1 million founding places." */
@@ -355,13 +349,10 @@ onBeforeUnmount(() => {
   color: #635f7b;
 }
 
-/* Big screens - same proportions as the laptop, but the wallet column is
-   narrower (the wallet itself is drawn at 85%, see HeroWallet.vue) so it
-   doesn't outweigh the copy. 494px = 580px x 0.85. */
+/* Big screens - the laptop layout, scaled with the page. */
 @media (min-width: 1367px) {
   .lh-inner {
     zoom: var(--wide-zoom, 1);
-    grid-template-columns: minmax(0, 1fr) 494px;
   }
 }
 
@@ -375,9 +366,6 @@ onBeforeUnmount(() => {
   }
 }
 @media (max-width: 1100px) {
-  .lh-inner > .hw {
-    margin-top: 0;
-  }
   .lh-inner {
     grid-template-columns: minmax(0, 620px);
     justify-content: center;
