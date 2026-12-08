@@ -110,9 +110,10 @@ const iconMap: Record<string, string> = {
   leasehold: '/op-icons/passportview/leasehold.svg',
   titleDeedsAndPlan: '/passport-seller-and-buyer-icon/titleDeedsAndPlan.png',
   searches: '/passport-seller-and-buyer-icon/searches.png',
-  // Same file as demo-umu-frontend's public/op-icons/passportview/surveys.png
+  // From demo-umu-frontend's public/op-icons/passportview/surveys.png, cropped
+  // to the drawing like the rest of the set (the original had ~30% empty margin).
   // (clipboard + magnifier over a house).
-  surveys: '/passport-seller-and-buyer-icon/surveys.png',
+  surveys: '/passport-seller-and-buyer-icon/surveys.png?v=2',
   info: '/op-icons/passportview/steps/info.svg',
   playIcon: '/op-icons/passportview/steps/play-icon.svg',
   rewardBox: '/op-icons/passportview/steps/rewardBox.svg',
