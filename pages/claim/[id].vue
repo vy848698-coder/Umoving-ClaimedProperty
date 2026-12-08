@@ -883,6 +883,11 @@
         </aside>
       </div>
     </main>
+
+    <ClaimPassportTypeDrawer
+      v-model="showTypeDrawer"
+      @confirm="onPassportTypeConfirmed"
+    />
   </div>
 </template>
 
@@ -921,14 +926,32 @@ type ClaimStep =
   | "lr-found";
 
 import { useFounderCelebration } from "~/composables/useFounderCelebration";
+import ClaimPassportTypeDrawer from "~/components/property/ClaimPassportTypeDrawer.vue";
 
 const route = useRoute();
 const config = useRuntimeConfig();
 
-// Every claim issues a Seller Passport. The drawer that used to ask seller vs
-// landlord here has been removed: the user pays, verifies, issues, and lands on
-// their Seller Passport without being asked to pick a type.
-const PASSPORT_TYPE = "seller" as const;
+// Passport-type gate, matching the mobile app: asked only once HM Land
+// Registry has verified ownership (see the 'lr-found' branch in the step
+// watcher below) - not upfront. Payment and verification don't depend on
+// knowing seller vs landlord; the backend defers that choice the same way
+// (see setPassportType in usePassportClaim.ts).
+const showTypeDrawer = ref(false);
+const chosenPassportType = ref<"seller" | "landlord" | null>(null);
+const chosenIsHmo = ref(false);
+function onPassportTypeConfirmed(payload: {
+  type: "seller" | "landlord";
+  isHmo: boolean;
+}) {
+  chosenPassportType.value = payload.type;
+  chosenIsHmo.value = payload.isHmo;
+  showTypeDrawer.value = false;
+  // The drawer only ever opens at (or after) 'lr-found' - apply the choice
+  // and finish issuing the passport straight away.
+  if (step.value === "lr-found") {
+    issuePassport();
+  }
+}
 
 // The Founding Homeowner congrats modal itself now lives on the Passport
 // page (pages/passportview/[id].vue) - it appears a beat after landing
@@ -1604,6 +1627,10 @@ watch(
   () => step.value,
   (s) => {
     if (s === "lr-searching") runLrSearch();
+    // Ownership just got verified - this is the first point the flow
+    // actually knows what to ask, so ask now rather than upfront.
+    if (s === "lr-found" && !chosenPassportType.value)
+      showTypeDrawer.value = true;
   },
 );
 // Set by the real Business Gateway Online Owner Verification call below.
@@ -1839,12 +1866,26 @@ async function issuePassport() {
         "Something went wrong with your claim. Please start again.";
       return;
     }
+    if (!chosenPassportType.value) {
+      // Shouldn't normally happen - the step watcher above opens the type
+      // drawer as soon as this step is reached - but guard in case it was
+      // dismissed without choosing.
+      showTypeDrawer.value = true;
+      return;
+    }
     const { setPassportType, activatePassport } = usePassportClaim();
-    await setPassportType(claimPassportId.value, PASSPORT_TYPE, false);
+    await setPassportType(
+      claimPassportId.value,
+      chosenPassportType.value,
+      chosenIsHmo.value,
+    );
     await activatePassport(claimPassportId.value);
     const passportId = claimPassportId.value;
 
-    issuedPassportPath.value = `/passportview/${passportId}`;
+    issuedPassportPath.value =
+      chosenPassportType.value === "landlord"
+        ? `/passportview/landlord/${passportId}`
+        : `/passportview/${passportId}`;
     issuedCertificatePath.value = `/certificate?passportId=${encodeURIComponent(passportId)}`;
 
     // Assigns (or reads) the founder number and emails the certificate in the
