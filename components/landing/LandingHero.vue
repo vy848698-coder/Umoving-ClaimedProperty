@@ -210,10 +210,13 @@ import { scrollToSection } from '~/utils/landingSections'
   color: #635f7b;
 }
 
-/* Big screens - same proportions as the laptop. */
+/* Big screens - same proportions as the laptop, but the wallet column is
+   narrower (the wallet itself is drawn at 85%, see HeroWallet.vue) so it
+   doesn't outweigh the copy. 494px = 580px x 0.85. */
 @media (min-width: 1367px) {
   .lh-inner {
     zoom: var(--wide-zoom, 1);
+    grid-template-columns: minmax(0, 1fr) 494px;
   }
 }
 
