@@ -19,24 +19,22 @@
           changes hands.
         </p>
 
-        <!-- One card for the offer: price, future benefits, then the urgency
-             line as its footer. -->
+        <!-- The offer: two aligned rows, no card and no rule. -->
         <div class="lh-facts">
-          <div class="lh-price">
+          <div>
             <strong>£19.99</strong>
             <p>
-              <b class="lh-teal">Exclusive founding offer</b>
+              <b class="lh-teal">Exclusive founding offer · you only get to be first once</b>
               The one-off cost of verifying your identity and property ownership.
             </p>
           </div>
-          <div class="lh-price lh-reward">
+          <div>
             <strong class="lh-teal">£40</strong>
             <p>
               <b>Future homeowner benefits for founders</b>
               As we roll out · subject to terms
             </p>
           </div>
-          <p class="lh-urgency">You only get to be first once</p>
         </div>
 
         <div class="lh-cta">
@@ -206,32 +204,26 @@ onBeforeUnmount(() => {
   color: #55506e;
 }
 
-/* ── Numbers: one white card ── */
+/* ── Numbers: two aligned rows ── */
 .lh-facts {
-  max-width: 640px;
+  display: grid;
+  gap: 22px;
   margin-top: 28px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: #635f7b;
-  background: #fff;
-  border: 1px solid #e4e1da;
-  border-radius: 14px;
-  overflow: hidden;
 }
 /* Both rows share the same two columns. */
 .lh-facts > div {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 148px 1fr;
   align-items: center;
   gap: 16px;
-  padding: 18px 22px;
-}
-.lh-facts > div + div {
-  border-top: 1px solid #ece9e3;
 }
 .lh-facts strong {
   display: block;
+  font-size: 40px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -244,19 +236,6 @@ onBeforeUnmount(() => {
 .lh-facts b {
   display: block;
   font-weight: 700;
-}
-.lh-price strong {
-  font-size: 38px;
-}
-.lh-reward strong {
-  font-size: 30px;
-}
-.lh-urgency {
-  padding: 10px 22px;
-  font-size: 13px;
-  font-weight: 700;
-  color: #00857f;
-  background: #e8f5f4;
 }
 
 /* ── Actions ── */
@@ -361,18 +340,11 @@ onBeforeUnmount(() => {
     font-size: 20px;
   }
   .lh-facts > div {
-    grid-template-columns: 104px 1fr;
+    grid-template-columns: 108px 1fr;
     gap: 12px;
-    padding: 16px;
   }
-  .lh-urgency {
-    padding: 10px 16px;
-  }
-  .lh-price strong {
+  .lh-facts strong {
     font-size: 30px;
-  }
-  .lh-reward strong {
-    font-size: 26px;
   }
   .lh-cta {
     flex-direction: column;
