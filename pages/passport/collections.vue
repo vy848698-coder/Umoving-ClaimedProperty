@@ -777,7 +777,11 @@ function relativeTime(iso) {
 
 function goToResume() {
   if (resumeCard.value?.id) {
-    router.push(`/passportview/${resumeCard.value.id}`)
+    const path =
+      passportType(resumeCard.value) === 'LANDLORD'
+        ? `/passportview/landlord/${resumeCard.value.id}`
+        : `/passportview/${resumeCard.value.id}`
+    router.push(path)
   }
 }
 
@@ -861,7 +865,12 @@ const onCollectionCreated = () => {
 
 const openPassport = (id) => {
   showDetailModal.value = false
-  router.push(`/passportview/${id}`)
+  const match = allPassports.value.find((p) => p.id === id)
+  const path =
+    match && passportType(match) === 'LANDLORD'
+      ? `/passportview/landlord/${id}`
+      : `/passportview/${id}`
+  router.push(path)
 }
 
 const openCollection = (collection) => {

@@ -43,10 +43,12 @@ const APP_ROUTES: RegExp[] = [
   // Passport collection - every passport the user has claimed, opened from the
   // navbar's Passport button. /passport itself only redirects there.
   /^\/passport(\/collections)?$/,
-  // Seller Passport and the pages that build it section by section. The
-  // landlord view is deliberately not listed - this app only issues Seller
-  // Passports, so /passportview/landlord/:id is unreachable.
-  /^\/passportview\/(steps\/tasks\/[^/]+|steps\/[^/]+|[^/]+)$/,
+  // Seller Passport and the pages that build it section by section, plus
+  // the Landlord Passport view (claim flow now lets a claimant choose
+  // seller vs landlord - see pages/claim/[id].vue - so this is reachable
+  // again as of 2026-12-08; it used to be deliberately excluded here from
+  // when this app only ever issued Seller Passports).
+  /^\/passportview\/(landlord\/[^/]+|steps\/tasks\/[^/]+|steps\/[^/]+|[^/]+)$/,
   /^\/profile\/(personal-information|settings)$/,
   // Founding Homeowner certificate, from the Profile menu.
   /^\/certificate$/,
