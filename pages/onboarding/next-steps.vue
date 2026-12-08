@@ -58,29 +58,18 @@
           </NuxtLink>
         </section>
       </div>
-
-      <div class="jn-founder">
-        <span class="jn-founder-rule" aria-hidden="true"></span>
-        <img src="/founder/founder-seal.png" alt="" class="jn-founder-seal" />
-        <div class="jn-founder-body">
-          <p class="jn-founder-kicker">Own a home?</p>
-          <p>Verified homeowners may be eligible to join the Founding Homeowners movement.</p>
-        </div>
-        <span class="jn-founder-rule" aria-hidden="true"></span>
-      </div>
     </main>
 
-    <!-- Borrowed as-is from the landing page (components/landing/LandingTrust.vue)
-         per client feedback - kept outside .jn-main (which already applies
-         --desk-zoom) since this component applies its own --wide-zoom and the
-         two would otherwise compound. -->
-    <LandingTrust />
+    <!-- Property Passport tabbed preview (replaced the landing Trust section,
+         client feedback 2026-12-07) - kept outside .jn-main since this
+         component applies its own --wide-zoom and the two would compound. -->
+    <PassportPreview />
   </div>
 </template>
 
 <script setup lang="ts">
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
-import LandingTrust from '~/components/landing/LandingTrust.vue'
+import PassportPreview from '~/components/onboarding/PassportPreview.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 
 definePageMeta({
@@ -268,11 +257,12 @@ definePageMeta({
 .jn-btn svg { width: 17px; height: 17px; }
 .jn-btn--solid {
   border: 0;
-  background: linear-gradient(135deg, #00a19a 0%, #00b8ae 100%);
+  /* Flat brand teal, same as the homepage's .lp-btn--solid. */
+  background: #00a19a;
   color: #fff;
-  box-shadow: 0 12px 26px rgba(0, 161, 154, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
 }
-.jn-btn--solid:hover { transform: translateY(-1px); box-shadow: 0 16px 30px rgba(0, 161, 154, 0.34); }
+.jn-btn--solid:hover { transform: translateY(-1px); background: #00857f; }
 .jn-btn--outline {
   border: 1.5px solid #00a19a;
   background: #fff;
@@ -280,57 +270,7 @@ definePageMeta({
 }
 .jn-btn--outline:hover { background: #f0fdfa; }
 
-.jn-founder {
-  margin-top: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-.jn-founder-rule {
-  flex: 1;
-  max-width: 140px;
-  height: 1px;
-  background: repeating-linear-gradient(-45deg, #e0a53a 0 3px, transparent 3px 8px);
-}
-.jn-founder-seal {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-.jn-founder-body {
-  text-align: left;
-  max-width: 340px;
-}
-.jn-founder-kicker {
-  margin: 0 0 2px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #e07a1f;
-}
-.jn-founder-body p:last-child {
-  margin: 0;
-  font-size: 14px;
-  color: #6b6783;
-  line-height: 1.5;
-}
-
-/* Bigger on desktop (client feedback, 2026-10-01 - was sized for mobile
-   even on a wide screen). */
-@media (min-width: 1200px) {
-  .jn-founder { margin-top: 72px; gap: 26px; }
-  .jn-founder-rule { max-width: 200px; }
-  .jn-founder-seal { width: 80px; height: 80px; }
-  .jn-founder-body { max-width: 440px; }
-  .jn-founder-kicker { font-size: 19px; }
-  .jn-founder-body p:last-child { font-size: 17px; }
-}
-
 @media (max-width: 760px) {
   .jn-cards { grid-template-columns: 1fr; }
-  .jn-founder { flex-direction: column; gap: 12px; text-align: center; }
-  .jn-founder-rule { display: none; }
-  .jn-founder-body { text-align: center; }
 }
 </style>
