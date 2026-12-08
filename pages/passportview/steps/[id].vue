@@ -384,22 +384,17 @@ const getTaskBadge = (task) => {
   return 'No answers yet'
 }
 
-// Same rule as the passport map's task rows (PassportMapView), so a group
-// shows the same size and time on both pages.
 const getTaskQuestionCount = (task) => {
   if (Number.isFinite(Number(task?.totalQuestions))) return Number(task.totalQuestions)
   if (Array.isArray(task?.questions)) return task.questions.length
   return 0
 }
 
-// Server estimate when there is one; otherwise ~1 min per question.
+// Matches the mobile app's section page: ~1 min per question, minimum 2.
 const getTaskMinutes = (task) => {
-  const estimated =
-    Number(task?.estimatedMinutes) ||
-    Number(task?.minimumMinutes) ||
-    Number(task?.minutes)
-  if (estimated > 0) return estimated
-  return Math.max(1, getTaskQuestionCount(task))
+  const q = getTaskQuestionCount(task)
+  if (!q) return 2
+  return Math.max(2, q)
 }
 
 const getTaskProgress = (task) => {
