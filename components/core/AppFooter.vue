@@ -32,22 +32,27 @@
             <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
             <strong class="af-brand-name">umovingu</strong>
           </component>
-          <p class="af-tagline">
-            <template v-if="!onSite">You own the home. Own its story.<br /></template>
-            One home. One record. Your information, your rules.
-          </p>
-          <p v-if="onSite" class="af-powered">
+          <!-- The same words, links and button everywhere, signed in or not
+               (client, 2026-12-09: the signed-in footer should match the site's). -->
+          <p class="af-tagline">One home. One record. Your information, your rules.</p>
+          <p class="af-powered">
             Powered by
             <a href="https://www.openproperty.io/" target="_blank" rel="noopener">
               OpenProperty<span aria-hidden="true">↗</span>
             </a>
           </p>
-          <ClaimLink v-if="onSite" class="af-join">
+          <!-- Signed in there is no sign-up to go through: straight to the claim. -->
+          <NuxtLink
+            v-if="signedIn && !onSite"
+            :to="FLOW_HOME"
+            class="af-join"
+            @click.exact="topIfHere(FLOW_HOME)"
+          >
+            Claim my Property Passport <span aria-hidden="true">↗</span>
+          </NuxtLink>
+          <ClaimLink v-else class="af-join">
             Claim my Property Passport <span aria-hidden="true">↗</span>
           </ClaimLink>
-          <NuxtLink v-else :to="FLOW_HOME" class="af-join" @click.exact="topIfHere(FLOW_HOME)">
-            Claim your property <span aria-hidden="true">↗</span>
-          </NuxtLink>
         </div>
 
         <!-- Laid out like the client's sample (2026-12-03) in the app's own
@@ -59,6 +64,14 @@
             <SiteNavLink v-if="link.section" :to="link.section" class="af-link">
               {{ link.label }}
             </SiteNavLink>
+            <NuxtLink
+              v-else-if="link.claim && signedIn && !onSite"
+              :to="FLOW_HOME"
+              class="af-link"
+              @click.exact="topIfHere(FLOW_HOME)"
+            >
+              {{ link.label }}
+            </NuxtLink>
             <ClaimLink v-else-if="link.claim" class="af-link">{{ link.label }}</ClaimLink>
             <!-- ↗ links open beside the page, so a claim in progress isn't lost. -->
             <NuxtLink
@@ -92,8 +105,6 @@ import {
   LANDING_PATH,
   SIGNIN_PATH,
   SIGNUP_PATH,
-  MEMBER_HOME,
-  PASSPORT_LIST_PATH,
   stashOnboardingAction,
   type OnboardingAction,
 } from '~/utils/appFlow'
@@ -163,33 +174,9 @@ const LEGAL_LINKS: FooterLink[] = [
   { label: 'Cookie policy', to: '/legal/cookies', arrow: true },
 ]
 
-// Signed in: the landing footer's three columns, filled with this app's own
-// pages. Settings is deliberately absent - unlinked everywhere on client
-// feedback, 2026-09-30 (see ProfileMenu.vue).
-const MEMBER_GROUPS: FooterGroup[] = [
-  {
-    title: 'Explore',
-    links: [
-      // The member hub: /founding-homeowners itself bounces signed-in users
-      // there (middleware/founding-guest.ts).
-      { label: 'Founding Homeowners', to: MEMBER_HOME },
-      { label: 'My Passports', to: PASSPORT_LIST_PATH },
-      { label: 'How Passports work', to: '/onboarding/passport-story' },
-    ],
-  },
-  {
-    title: 'Your account',
-    links: [
-      { label: 'Personal information', to: '/profile/personal-information' },
-      { label: 'Founding certificate', to: '/certificate' },
-      EMAIL,
-    ],
-  },
-  { title: 'Useful links', links: LEGAL_LINKS },
-]
-
-// Landing page: the client's three columns (2026-12-08).
-const LANDING_GROUPS: FooterGroup[] = [
+// The client's three columns (2026-12-08), on every page, signed in or not
+// (2026-12-09). Each link is a public site page, so none can bounce.
+const GROUPS: FooterGroup[] = [
   {
     title: 'Explore',
     links: [
@@ -214,7 +201,7 @@ const LANDING_GROUPS: FooterGroup[] = [
   { title: 'Useful links', links: [...LEGAL_LINKS, EMAIL] },
 ]
 
-const groups = computed(() => (onSite.value ? LANDING_GROUPS : MEMBER_GROUPS))
+const groups = GROUPS
 
 // A link to the page you're already on would do nothing, so it goes to the top.
 function topIfHere(to: string): void {
