@@ -4,21 +4,6 @@
     <LandingNav />
 
     <div class="signin-split">
-    <button type="button" class="signin-back" @click="goBack">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <line x1="19" y1="12" x2="5" y2="12" />
-        <polyline points="12 19 5 12 12 5" />
-      </svg>
-      Back
-    </button>
 
     <!-- ── Left brand panel (light) ── -->
     <aside class="signin-aside">
@@ -372,6 +357,13 @@
                   >
                     Resend code
                   </button>
+                  <button
+                    type="button"
+                    class="btn-text"
+                    @click="resetStep = 'idle'"
+                  >
+                    Back to sign in
+                  </button>
                 </template>
 
                 <!-- ── Forgot password: new password ── -->
@@ -505,6 +497,13 @@
                     <span v-if="resetLoading" class="spinner" />
                     {{ resetLoading ? "Updating…" : "Update password" }}
                   </button>
+                  <button
+                    type="button"
+                    class="btn-text"
+                    @click="resetStep = 'idle'"
+                  >
+                    Back to sign in
+                  </button>
                 </template>
               </form>
 
@@ -595,7 +594,6 @@ import { ref, computed } from "vue";
 import FounderPromo from "~/components/core/FounderPromo.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
 import { useAuth, storeTokens } from "~/composables/useAuth";
-import { useAuthBack } from "~/composables/useAuthBack";
 import { setSessionFlag } from "~/composables/useSessionFlag";
 import { resolvePostAuthPath, FLOW_HOME, MEMBER_HOME, PASSPORT_LIST_PATH } from "~/utils/appFlow";
 import { getToken } from "~/composables/useAuthToken";
@@ -613,12 +611,6 @@ const route = useRoute();
 type ResetStep = "idle" | "email" | "sent" | "otp" | "newPassword" | "success";
 const resetStep = ref<ResetStep>("idle");
 
-// Part-way through a password reset, Back returns to the sign-in form.
-const leavePage = useAuthBack();
-const goBack = () => {
-  if (resetStep.value !== "idle") resetStep.value = "idle";
-  else leavePage();
-};
 
 // Heading shown above the form (right panel)
 const formTitle = computed(() => {
@@ -911,48 +903,6 @@ const onPrimary = () => {
      scrollbar and the panel padding. Not cqi: Safari scales cqi by the zoom a
      second time, which blew the heading up past its panel on big screens. */
   --signin-col: calc((50vw - 8px) / var(--signin-zoom) - 96px);
-}
-
-/* Top right of the page, level with the logo, in every layout. */
-.signin-back {
-  position: absolute;
-  z-index: 1;
-  top: var(--signin-pad);
-  right: 40px;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 42px;
-  padding: 0 18px 0 15px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: #fff;
-  cursor: pointer;
-  background: #00a19a;
-  border: 1px solid #00a19a;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(35, 29, 69, 0.07);
-  transition:
-    background 0.18s,
-    border-color 0.18s;
-}
-.signin-back svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-  transition: transform 0.18s;
-}
-.signin-back:hover {
-  background: #00857f;
-  border-color: #00857f;
-}
-.signin-back:hover svg {
-  transform: translateX(-3px);
-}
-.signin-back:focus-visible {
-  outline: 2px solid #00a19a;
-  outline-offset: 2px;
 }
 
 /* ── Left brand panel (light) ── */
@@ -1759,10 +1709,6 @@ const onPrimary = () => {
     box-shadow: 0 0 0 100vmax #f3f2ef;
     clip-path: inset(0 -100vmax);
   }
-  /* Offsets are scaled by the zoom itself here. */
-  .signin-back {
-    zoom: var(--signin-zoom);
-  }
   .signin-aside-top,
   .signin-aside-body,
   .signin-aside-foot,
@@ -1794,27 +1740,6 @@ const onPrimary = () => {
     /* Brand band sized to its content, form panel takes the rest of the
        viewport so short states still paint to the bottom edge. */
     grid-template-rows: auto 1fr;
-  }
-  /* Across from the logo, on the same right edge as the content column. */
-  .signin-back {
-    top: 18px;
-    right: max(20px, calc((100% - 460px) / 2));
-    gap: 6px;
-    min-height: 38px;
-    padding: 0 13px 0 10px;
-    font-size: 13.5px;
-    border-radius: 10px;
-    box-shadow: none;
-  }
-  .signin-back svg {
-    width: 15px;
-    height: 15px;
-  }
-  /* Thumb-sized hit area without changing how it looks. */
-  .signin-back::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
   }
   .signin-aside {
     padding: 28px 28px 32px;
@@ -1865,11 +1790,6 @@ const onPrimary = () => {
   (min-width: 601px) and (orientation: portrait) {
   .signin-split {
     --signin-tab: 1;
-  }
-  .signin-back {
-    top: 30px;
-    right: 48px;
-    zoom: var(--signin-tab);
   }
   .signin-aside {
     padding: calc(28px * var(--signin-tab)) calc(48px * var(--signin-tab))
@@ -2066,10 +1986,6 @@ const onPrimary = () => {
   }
   .signin-main {
     padding: 22px 16px 36px;
-  }
-  .signin-back {
-    top: 14px;
-    right: 16px;
   }
   .signin-welcome {
     font-size: 24px;
