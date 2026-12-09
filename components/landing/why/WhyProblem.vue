@@ -11,12 +11,7 @@
           class="wp-card"
           :style="{ '--i': i }"
         >
-          <div class="wp-top">
-            <span class="wp-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path :d="card.icon" /></svg>
-            </span>
-            <span class="wp-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
-          </div>
+          <p class="wp-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</p>
           <h3>{{ card.title }}</h3>
           <p class="wn-text">{{ card.text }}</p>
         </article>
@@ -32,20 +27,14 @@ const { el, state } = useReveal(0.2)
 
 const cards = [
   {
-    // A box of papers.
-    icon: 'M3 4h18v4H3zM5 8v12h14V8M10 12h4',
     title: 'A lifetime of information. Nowhere permanent to keep it.',
     text: 'Every improvement, guarantee and certificate tells part of your home’s story. Yet that information is often scattered, forgotten or lost.',
   },
   {
-    // Searching.
-    icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4M11 8v3M11 14h.01',
     title: 'You don’t know what you don’t know.',
     text: 'From boundaries and planning to energy performance and hidden risks. How much do you really know about your home?',
   },
   {
-    // Round again, owner after owner.
-    icon: 'M4 11a8 8 0 0 1 14-4.5L20 8M20 3v5h-5M20 13a8 8 0 0 1-14 4.5L4 16M4 21v-5h5',
     title: 'Why should the next owner start from scratch?',
     text: 'The owners change. The property doesn’t. Its history should be preserved, not reconstructed each time it changes hands.',
   },
@@ -81,38 +70,25 @@ const cards = [
     0 28px 40px rgba(20, 58, 60, 0.12);
 }
 
-.wp-top {
+/* The number leads, in the eyebrow's teal, ruled off from the words. */
+.wp-num {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-.wp-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: #e5f4ef;
-  border-radius: 12px;
-}
-.wp-icon svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: #00857f;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wp-num {
-  font-size: 34px;
+  gap: 14px;
+  font-size: 13px;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #e6edea;
+  letter-spacing: 0.1em;
+  color: #00857f;
+}
+.wp-num::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e3ebe8;
 }
 
 .wp-card h3 {
-  margin: 22px 0 10px;
+  margin: 20px 0 10px;
   font-size: 21px;
   font-weight: 800;
   line-height: 1.22;
@@ -156,10 +132,6 @@ const cards = [
   .wp-card {
     padding: 22px 22px 24px;
     border-radius: 18px;
-  }
-  .wp-icon {
-    width: 42px;
-    height: 42px;
   }
   .wp-card h3 {
     margin-top: 16px;

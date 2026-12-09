@@ -21,14 +21,9 @@
 
         <ol class="pv-path">
           <li v-for="(step, i) in STEPS" :key="step.title" :style="{ '--i': i }">
-            <span class="pv-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path :d="step.icon" /></svg>
-            </span>
-            <div>
-              <p class="pv-step">{{ step.step }}</p>
-              <h3>{{ step.title }}</h3>
-              <p class="pv-step-text">{{ step.text }}</p>
-            </div>
+            <p class="pv-step">{{ step.step }}</p>
+            <h3>{{ step.title }}</h3>
+            <p class="pv-step-text">{{ step.text }}</p>
           </li>
         </ol>
       </div>
@@ -46,22 +41,16 @@ const STEPS = [
     step: '01 / Record',
     title: 'Show the work.',
     text: 'Keep invoices, certificates, approvals and photographs together.',
-    // A camera.
-    icon: 'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
   },
   {
     step: '02 / Preserve',
     title: 'Keep the evidence.',
     text: 'Build a record of improvements, maintenance and guarantees.',
-    // A folder.
-    icon: 'M3 6h6l2 2h10v11H3zM3 10h18',
   },
   {
     step: '03 / Demonstrate',
     title: 'Make your investment visible.',
     text: 'Share relevant evidence with an estate agent, surveyor or valuer when you choose. A better-documented home can support a better-informed valuation alongside market evidence and professional judgement.',
-    // Shared outward.
-    icon: 'M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8',
   },
 ]
 </script>
@@ -114,51 +103,23 @@ const STEPS = [
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Three steps joined by one line down their icons. */
+/* Three steps read top to bottom, split by hairlines: the label carries the
+   order, the words do the rest. */
 .pv-path {
-  position: relative;
-  display: grid;
-  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.pv-path::before {
-  content: '';
-  position: absolute;
-  top: 40px;
-  bottom: 40px;
-  left: 43px;
-  width: 2px;
-  background: rgba(157, 219, 216, 0.3);
-}
 .pv-path li {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  padding: 18px 20px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 16px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
-.pv-icon {
-  position: relative;
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: #00857f;
-  border-radius: 12px;
+.pv-path li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
-.pv-icon svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.pv-path li:last-child {
+  padding-bottom: 0;
 }
 .pv-step {
   font-size: 11.5px;
@@ -168,8 +129,8 @@ const STEPS = [
   color: #edcd83;
 }
 .pv-path h3 {
-  margin: 4px 0 6px;
-  font-size: 20px;
+  margin: 8px 0 6px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #fff;
@@ -218,18 +179,10 @@ const STEPS = [
     font-size: 16px;
   }
   .pv-path li {
-    gap: 14px;
-    padding: 16px 14px;
-  }
-  .pv-icon {
-    width: 42px;
-    height: 42px;
-  }
-  .pv-path::before {
-    left: 34px;
+    padding: 20px 0;
   }
   .pv-path h3 {
-    font-size: 18px;
+    font-size: 19px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

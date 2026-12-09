@@ -28,14 +28,8 @@
 
           <ul class="wf-checks">
             <li v-for="(step, i) in steps" :key="step.text" :style="{ '--i': i }">
-              <span class="wf-check-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path :d="step.icon" /></svg>
-              </span>
               <span class="wf-check-text">{{ step.text }}</span>
-              <span class="wf-done">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
-                Done
-              </span>
+              <span class="wf-done">Done</span>
             </li>
           </ul>
 
@@ -47,7 +41,7 @@
           <!-- Goes to sign-up, like the navbar's Create account. -->
           <NuxtLink :to="SIGNUP_PATH" class="wf-click" @click="stashOnboardingAction('join-umu')">
             <span>Sell my home <em>· one click</em></span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            <span class="wf-click-arrow" aria-hidden="true">→</span>
           </NuxtLink>
         </div>
       </div>
@@ -63,21 +57,9 @@ import { SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 const { el, state } = useReveal(0.3)
 
 const steps = [
-  {
-    // A person.
-    icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20c1.5-3.5 4.4-5 8-5s6.5 1.5 8 5',
-    text: 'Your identity verified.',
-  },
-  {
-    // A house.
-    icon: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5',
-    text: 'Your ownership confirmed.',
-  },
-  {
-    // A document.
-    icon: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
-    text: 'Your home’s information already prepared.',
-  },
+  { text: 'Your identity verified.' },
+  { text: 'Your ownership confirmed.' },
+  { text: 'Your home’s information already prepared.' },
 ]
 </script>
 
@@ -189,32 +171,13 @@ const steps = [
 }
 .wf-checks li {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   min-height: 56px;
 }
 .wf-checks li + li {
   border-top: 1px solid #eef2f0;
-}
-.wf-check-icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  background: #f1f0f5;
-  border-radius: 11px;
-  transition: background 0.3s;
-}
-.wf-check-icon svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #231d45;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.3s;
 }
 /* Same voice as the headline on the left: heavy, tight, navy. */
 .wf-check-text {
@@ -225,28 +188,11 @@ const steps = [
   color: #231d45;
 }
 .wf-done {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: #00857f;
-}
-.wf-done svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-/* Completed rows: icon tile turns teal. */
-.wf-checks li .wf-check-icon {
-  background: #e5f4ef;
-}
-.wf-checks li .wf-check-icon svg {
-  stroke: #00857f;
 }
 
 .wf-progress {
@@ -296,7 +242,7 @@ const steps = [
 .wf-click:hover {
   background: #006f6a;
 }
-.wf-click:hover svg {
+.wf-click:hover .wf-click-arrow {
   transform: translateX(3px);
 }
 .wf-click em {
@@ -305,14 +251,7 @@ const steps = [
   letter-spacing: 0;
   color: #bfe9e6;
 }
-.wf-click svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.wf-click-arrow {
   transition: transform 0.18s;
 }
 
@@ -324,12 +263,6 @@ const steps = [
 .is-armed .wf-done,
 .is-armed .wf-click {
   opacity: 0;
-}
-.is-armed .wf-check-icon {
-  background: #f1f0f5;
-}
-.is-armed .wf-check-icon svg {
-  stroke: #231d45;
 }
 .is-armed .wf-progress i {
   transform: scaleX(0);
@@ -343,14 +276,6 @@ const steps = [
 }
 .is-in .wf-done {
   animation: wf-pop 0.35s ease backwards;
-  animation-delay: calc(0.7s + var(--i) * 0.55s);
-}
-.is-in .wf-check-icon {
-  animation: wf-tile 0.35s ease backwards;
-  animation-delay: calc(0.7s + var(--i) * 0.55s);
-}
-.is-in .wf-check-icon svg {
-  animation: wf-stroke 0.35s ease backwards;
   animation-delay: calc(0.7s + var(--i) * 0.55s);
 }
 .is-in .wf-progress i {
@@ -378,16 +303,6 @@ const steps = [
 @keyframes wf-fade {
   from {
     opacity: 0;
-  }
-}
-@keyframes wf-tile {
-  from {
-    background: #f1f0f5;
-  }
-}
-@keyframes wf-stroke {
-  from {
-    stroke: #231d45;
   }
 }
 @keyframes wf-fill {
@@ -437,12 +352,7 @@ const steps = [
     padding-right: 16px;
   }
   .wf-checks li {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-  .wf-check-icon {
-    width: 36px;
-    height: 36px;
+    gap: 12px;
   }
   .wf-check-text {
     font-size: 15px;

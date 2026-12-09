@@ -10,9 +10,8 @@
             applicable.
           </p>
           <ul class="pf-family" aria-label="Planned Passports">
-            <li v-for="item in FAMILY" :key="item.label">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="item.icon" /></svg>
-              {{ item.label }}
+            <li v-for="item in FAMILY" :key="item">
+              {{ item }}
               <small>Planned</small>
             </li>
           </ul>
@@ -28,11 +27,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 
-const FAMILY = [
-  { label: 'Buyer Passport', icon: 'M4 21V10l8-6 8 6v11M9 21v-6h6v6' },
-  { label: 'Landlord Passport', icon: 'M8 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 11l9 9M16 16l2-2M18 18l2-2' },
-  { label: 'Tenant Passport', icon: 'M6 3h12v18H6zM9 12l3-2.6 3 2.6v3.6H9zM9.5 6h5' },
-]
+const FAMILY = ['Buyer Passport', 'Landlord Passport', 'Tenant Passport']
 </script>
 
 <style scoped>
@@ -80,21 +75,12 @@ const FAMILY = [
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px 8px 10px;
+  padding: 9px 14px;
   font-size: 14px;
   font-weight: 700;
   color: #231d45;
   background: #f3f2ef;
   border-radius: 10px;
-}
-.pf-family svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: #00857f;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .pf-family small {
   font-size: 11px;

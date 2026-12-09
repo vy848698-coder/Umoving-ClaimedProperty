@@ -43,12 +43,8 @@
           :style="{ '--i': i }"
           aria-hidden="true"
         >
-          <span class="ph-chip-icon"><svg viewBox="0 0 24 24"><path :d="chip.icon" /></svg></span>
-          <span>
-            <small>{{ chip.kind }}</small>
-            <b>{{ chip.label }}</b>
-          </span>
-          <svg class="ph-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+          <small>{{ chip.kind }}</small>
+          <b>{{ chip.label }}</b>
         </span>
       </div>
     </div>
@@ -63,17 +59,14 @@ const CHIPS = [
   {
     kind: 'Every document',
     label: 'Gas safety certificate',
-    icon: 'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4',
   },
   {
     kind: 'Every improvement',
     label: 'New roof, 2019',
-    icon: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5',
   },
   {
     kind: 'Every investment',
     label: 'Solar panels added',
-    icon: 'M4 19h16M6 15l3-4 3 2.5 5-6.5M14 7h3v3',
   },
 ]
 </script>
@@ -200,13 +193,12 @@ const CHIPS = [
   }
 }
 
-/* The home page's card, small: white, one solid edge. */
+/* The home page's card, small: white, one solid edge, words only - the
+   label in the eyebrow's teal over what was kept. */
 .ph-chip {
   position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px 12px 12px;
+  display: block;
+  padding: 13px 20px 14px 18px;
   background: #fff;
   border-radius: 14px;
   box-shadow:
@@ -227,26 +219,6 @@ const CHIPS = [
   bottom: 0;
   left: 48px;
 }
-.ph-chip-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: #e5f4ef;
-  border-radius: 10px;
-}
-.ph-chip svg {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.ph-chip-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke: #00857f;
-  stroke-width: 1.9;
-}
 .ph-chip small,
 .ph-chip b {
   display: block;
@@ -260,17 +232,10 @@ const CHIPS = [
   color: #007a74;
 }
 .ph-chip b {
-  margin-top: 2px;
-  font-size: 14.5px;
+  margin-top: 3px;
+  font-size: 15px;
   font-weight: 800;
   color: #231d45;
-}
-.ph-tick {
-  width: 18px;
-  height: 18px;
-  margin-left: 4px;
-  stroke: #00a19a;
-  stroke-width: 2.6;
 }
 @keyframes ph-settle {
   from {
@@ -346,12 +311,7 @@ const CHIPS = [
     margin-left: 24px;
   }
   .ph-chip {
-    gap: 10px;
-    padding: 9px 11px 9px 9px;
-  }
-  .ph-chip-icon {
-    width: 32px;
-    height: 32px;
+    padding: 10px 14px 11px;
   }
   .ph-chip b {
     font-size: 13px;

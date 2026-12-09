@@ -54,10 +54,8 @@
                   :aria-controls="`pi-a-${i}`"
                   @click="toggle(i)"
                 >
-                  <span class="pi-item-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path :d="item.icon" /></svg>
-                  </span>
-                  {{ item.title }}
+                  <span class="pi-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+                  <span class="pi-q">{{ item.title }}</span>
                   <svg class="pi-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
               </h4>
@@ -120,22 +118,19 @@ const TABS: { key: TabKey; label: string; title: string; text: string; shot: str
   },
 ]
 
-const ITEMS: { title: string; text: string; icon: string; tab?: TabKey }[] = [
+const ITEMS: { title: string; text: string; tab?: TabKey }[] = [
   {
     title: 'Build and maintain your home’s record',
     text: 'Keep property questions, documents and certificates together as your home changes.',
-    icon: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',
   },
   {
     title: 'Property history, Vault and collaborators',
     text: 'Within your Property Passport, organise records and track its history. Choose what is private and what you share with authorised people.',
-    icon: 'M5 10V7a7 7 0 0 1 14 0v3M4 10h16v11H4zM12 14v3',
     tab: 'control',
   },
   {
     title: 'Ready when you need it',
     text: 'Start while you live in the home. When the time comes to sell, relevant information can be shared with the people involved.',
-    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
   },
 ]
 
@@ -248,10 +243,12 @@ function onKey(event: KeyboardEvent) {
 .pi-item h4 {
   margin: 0;
 }
+/* Numbered like the Why Now page's accordion: no icons. */
 .pi-item button {
-  display: flex;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 20px;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   min-height: 64px;
   padding: 10px 0;
@@ -265,35 +262,27 @@ function onKey(event: KeyboardEvent) {
   border: 0;
   cursor: pointer;
 }
-.pi-item button:hover {
+.pi-item button:hover,
+.is-open button {
+  color: #007a74;
+}
+.pi-num {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9a97ad;
+  transition: color 0.18s;
+}
+.pi-item button:hover .pi-num,
+.is-open .pi-num {
   color: #00857f;
 }
-.pi-item-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: #e5f4ef;
-  border-radius: 10px;
-}
-.pi-item-icon svg,
 .pi-chev {
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.pi-item-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke: #00857f;
-  stroke-width: 1.9;
-}
-.pi-chev {
-  flex-shrink: 0;
-  width: 20px;
-  height: 20px;
-  margin-left: auto;
   stroke: #635f7b;
   stroke-width: 2.2;
   transition: transform 0.25s;
@@ -314,7 +303,7 @@ function onKey(event: KeyboardEvent) {
   overflow: hidden;
 }
 .pi-answer p {
-  padding: 0 0 18px 52px;
+  padding: 0 32px 18px 42px;
   font-size: 15px;
 }
 
@@ -398,7 +387,7 @@ function onKey(event: KeyboardEvent) {
     font-size: 15px;
   }
   .pi-answer p {
-    padding-left: 0;
+    padding: 0 0 16px;
   }
   .pi-device {
     padding: 16px 14px 14px;

@@ -19,30 +19,21 @@
           <div class="pb-marker" aria-hidden="true">
             <span class="pb-num">{{ String(i + 1).padStart(2, '0') }}</span>
             <span class="pb-verb">{{ step.verb }}</span>
-            <span v-if="i < STEPS.length - 1" class="pb-link">
-              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
-            </span>
+            <span v-if="i < STEPS.length - 1" class="pb-link" />
           </div>
 
           <article class="pb-card">
-            <span class="pb-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path :d="step.icon" /></svg>
-            </span>
             <h3><span class="sr-only">Step {{ i + 1 }}, {{ step.verb }}: </span>{{ step.title }}</h3>
             <p class="pb-text">{{ step.text }}</p>
 
             <!-- Know: what the record covers. -->
             <ul v-if="step.key === 'know'" class="pb-demo pb-list">
-              <li v-for="line in KNOW" :key="line.label">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="line.icon" /></svg>
-                {{ line.label }}
-              </li>
+              <li v-for="line in KNOW" :key="line">{{ line }}</li>
             </ul>
 
             <!-- Keep: papers filed in the Vault. -->
             <ul v-else-if="step.key === 'keep'" class="pb-demo pb-list">
               <li v-for="doc in KEEP" :key="doc">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4" /></svg>
                 {{ doc }}
                 <small>In Vault</small>
               </li>
@@ -82,36 +73,28 @@ const STEPS = [
     verb: 'Know',
     title: 'Know what you own.',
     text: 'Ownership details, boundaries, planning, alterations and the information that makes your home unique.',
-    icon: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5',
   },
   {
     key: 'keep',
     verb: 'Keep',
     title: 'Keep your home’s record together.',
     text: 'Use your Vault for guarantees, records and important paperwork, ready to find whenever you need them.',
-    icon: 'M4 4h16v16H4zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 9V7M15 12h2',
   },
   {
     key: 'control',
     verb: 'Control',
     title: 'Your information. Your rules.',
     text: 'Decide what to share, with whom and when. Invite collaborators when you need them.',
-    icon: 'M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6zM9 12l2 2 4-4',
   },
   {
     key: 'prepare',
     verb: 'Prepare',
     title: 'Whatever comes next, you’re already one step ahead.',
     text: 'Build your record gradually and keep it ready for whatever comes next. Professional checks may still be required.',
-    icon: 'M4 20 10 8l4 6 2-3 4 9zM14 4h4v4M18 4l-4 4',
   },
 ]
 
-const KNOW = [
-  { label: 'Property details', icon: 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10' },
-  { label: 'Boundaries', icon: 'M4 4h16v16H4zM4 12h16M12 4v16' },
-  { label: 'Alterations & planning', icon: 'M14.5 4.5a4 4 0 0 0-5 5L4 15l5 5 5.5-5.5a4 4 0 0 0 5-5L17 12l-5-5z' },
-]
+const KNOW = ['Property details', 'Boundaries', 'Alterations & planning']
 
 const KEEP = ['Guarantees', 'Certificates', 'Important paperwork']
 
@@ -149,25 +132,24 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   flex-direction: column;
 }
 
-/* Number, verb, and a line running on to the next step. */
+/* "01 / Know", as the home page labels its cards, and a line running on to
+   the next step. Type only: no tiles, no icons. */
 .pb-marker {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 40px;
+  gap: 8px;
+  height: 22px;
   margin-bottom: 16px;
 }
 .pb-num {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
-  color: #fff;
-  background: #00857f;
-  border-radius: 10px;
+  letter-spacing: 0.1em;
+  color: #231d45;
+}
+.pb-num::after {
+  content: ' /';
+  color: #9a97ad;
 }
 .pb-verb {
   font-size: 13px;
@@ -177,27 +159,13 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   color: #007a74;
 }
 .pb-link {
-  position: relative;
-  display: flex;
   flex: 1;
-  align-items: center;
-  justify-content: flex-end;
   /* Reaches across the gap, stopping short of the next number. */
-  margin-right: -12px;
+  margin: 0 -8px 0 8px;
   height: 2px;
   background: #bfdcd5;
   border-radius: 1px;
   transform-origin: left;
-}
-.pb-link svg {
-  width: 16px;
-  height: 16px;
-  margin-right: -6px;
-  fill: none;
-  stroke: #7fbfb3;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* The home page's card: white, one solid edge, no outline. */
@@ -212,27 +180,8 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
     0 6px 0 #d3e4de,
     0 22px 34px rgba(20, 58, 60, 0.08);
 }
-.pb-card svg {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.pb-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: #e5f4ef;
-  border-radius: 12px;
-}
-.pb-icon svg {
-  width: 22px;
-  height: 22px;
-  stroke: #00857f;
-  stroke-width: 1.9;
-}
 .pb-card h3 {
-  margin: 18px 0 8px;
+  margin: 0 0 10px;
   font-size: 20px;
   font-weight: 800;
   line-height: 1.25;
@@ -262,19 +211,12 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   align-items: center;
   gap: 10px;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 0 14px;
   font-size: 13.5px;
   font-weight: 700;
   color: #231d45;
   background: #f5f8f7;
   border-radius: 10px;
-}
-.pb-list li svg {
-  flex-shrink: 0;
-  width: 17px;
-  height: 17px;
-  stroke: #00857f;
-  stroke-width: 1.9;
 }
 .pb-list small {
   margin-left: auto;

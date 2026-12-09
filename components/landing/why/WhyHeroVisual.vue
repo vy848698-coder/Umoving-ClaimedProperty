@@ -7,7 +7,7 @@
         <i />Today: scattered everywhere
       </span>
       <span class="hv-chip hv-chip--order">
-        <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>With a Passport: all in one place
+        <i />With a Passport: all in one place
       </span>
     </div>
 
@@ -34,15 +34,12 @@
           '--d': i * 0.18 + 's',
         }"
       >
-        <span class="hv-icon"><svg viewBox="0 0 24 24"><path :d="doc.icon" /></svg></span>
         <span class="hv-body">
           <small>{{ doc.kind }}</small>
           <b>{{ doc.title }}</b>
           <span class="hv-status">
             <em class="hv-lost">{{ doc.lost }}</em>
-            <em class="hv-saved">
-              <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>Saved
-            </em>
+            <em class="hv-saved">Saved</em>
           </span>
         </span>
       </div>
@@ -59,7 +56,6 @@ const DOCS = [
     lost: 'In a drawer somewhere',
     from: [24, 16, -9],
     to: [20, 18],
-    icon: 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3',
   },
   {
     kind: 'Certificate',
@@ -67,7 +63,6 @@ const DOCS = [
     lost: 'Lost in old emails',
     from: [70, 44, 8],
     to: [20, 50],
-    icon: 'M5 4h14v12H5zM9 20l3-2 3 2v-4H9zM9 8h6M9 11h4',
   },
   {
     kind: 'Report',
@@ -75,7 +70,6 @@ const DOCS = [
     lost: 'Previous owner had it',
     from: [30, 80, 6],
     to: [20, 82],
-    icon: 'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h4',
   },
   {
     kind: 'Guarantee',
@@ -83,7 +77,6 @@ const DOCS = [
     lost: 'Still valid?',
     from: [74, 14, 7],
     to: [80, 18],
-    icon: 'M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6zM9 12l2 2 4-4',
   },
   {
     kind: 'Plans',
@@ -91,7 +84,6 @@ const DOCS = [
     lost: 'Approved or not?',
     from: [28, 46, -5],
     to: [80, 50],
-    icon: 'M4 4h16v16H4zM4 12h8V4M12 16h8',
   },
   {
     kind: 'Email',
@@ -99,7 +91,6 @@ const DOCS = [
     lost: 'Which inbox?',
     from: [72, 80, -7],
     to: [80, 82],
-    icon: 'M3 6h18v12H3zM3 7l9 6 9-6',
   },
 ]
 
@@ -155,11 +146,13 @@ const WIRES = [
   background: #fbe9e4;
   animation: hv-chaos-only var(--loop) linear infinite;
 }
-.hv-chip--chaos i {
+.hv-chip i {
   width: 7px;
   height: 7px;
   background: #c4574a;
   border-radius: 2px;
+}
+.hv-chip--chaos i {
   animation: hv-blink 0.9s steps(2, start) infinite;
 }
 .hv-chip--order {
@@ -167,14 +160,8 @@ const WIRES = [
   background: #e3f3ef;
   animation: hv-order-only var(--loop) linear infinite;
 }
-.hv-chip--order svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.hv-chip--order i {
+  background: #00a19a;
 }
 
 /* ── Stage ── */
@@ -230,14 +217,12 @@ const WIRES = [
 }
 
 /* ── Documents ── */
+/* Words only: what the paper is, and where it is. */
 .hv-doc {
   position: absolute;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 10px;
   width: 172px;
-  padding: 10px 12px;
+  padding: 10px 14px 11px;
   background: #fff;
   border: 1px solid #ecd6d1;
   border-radius: 12px;
@@ -248,24 +233,6 @@ const WIRES = [
     hv-move var(--loop) cubic-bezier(0.6, 0, 0.25, 1) infinite,
     hv-tidy var(--loop) linear infinite;
   animation-delay: var(--d), var(--d);
-}
-.hv-icon {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  background: #e5f4ef;
-  border-radius: 9px;
-}
-.hv-icon svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: #00857f;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .hv-body {
   min-width: 0;
@@ -280,8 +247,9 @@ const WIRES = [
 }
 .hv-body b {
   display: block;
-  font-size: 13px;
-  font-weight: 700;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 800;
   line-height: 1.25;
   color: #231d45;
 }
@@ -312,15 +280,6 @@ const WIRES = [
   color: #00857f;
   animation: hv-order-only var(--loop) linear infinite;
   animation-delay: var(--d);
-}
-.hv-saved svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 /* ── Timeline ── */
@@ -452,12 +411,8 @@ const WIRES = [
     font-size: 11.5px;
   }
   .hv-doc {
-    gap: 7px;
     width: 128px;
-    padding: 7px 8px;
-  }
-  .hv-icon {
-    display: none;
+    padding: 7px 9px 8px;
   }
   .hv-body b {
     font-size: 11.5px;
