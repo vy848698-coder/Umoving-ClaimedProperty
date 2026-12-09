@@ -3,7 +3,7 @@
     <header class="jn-nav">
       <div class="jn-shell jn-nav-inner">
         <button class="jn-brand" type="button" @click="navigateTo(FLOW_HOME)">
-          <img src="/op-icons/logo.png" alt="" class="jn-brand-logo" />
+          <img src="/op-icons/umu-mark.png" alt="" class="jn-brand-logo" />
           <span>umovingu</span>
         </button>
         <div class="jn-actions">

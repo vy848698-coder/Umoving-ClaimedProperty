@@ -3,7 +3,7 @@
     <div class="ln-inner">
       <!-- Same lockup as sign-in and sign-up. -->
       <SiteNavLink to="#top" class="ln-brand" aria-label="umovingu home">
-        <img src="/op-icons/logo.png" alt="" width="42" height="42" />
+        <img src="/op-icons/umu-mark.png" alt="" width="42" height="36" />
         <span>umovingu</span>
       </SiteNavLink>
 

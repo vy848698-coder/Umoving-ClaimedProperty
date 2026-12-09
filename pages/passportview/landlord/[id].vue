@@ -8,7 +8,7 @@
     <header class="hsw-nav">
       <div class="hsw-shell hsw-nav-inner">
         <button class="hsw-brand" type="button" @click="navigateTo('/claim')">
-          <img src="/op-icons/logo.png" alt="" class="hsw-brand-logo" />
+          <img src="/op-icons/umu-mark.png" alt="" class="hsw-brand-logo" />
           <span>umovingu</span><span class="hsw-brand-beta">BETA</span>
         </button>
         <div class="hsw-actions">

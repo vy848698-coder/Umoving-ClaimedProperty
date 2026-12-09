@@ -2,7 +2,7 @@
   <header class="fh-nav" :class="{ 'fh-nav--wide': wide }">
     <div class="fh-inner">
       <button class="fh-brand" type="button" @click="navigateTo(homePath ?? FLOW_HOME)">
-        <img src="/op-icons/logo.png" alt="" class="fh-brand-logo" />
+        <img src="/op-icons/umu-mark.png" alt="" class="fh-brand-logo" />
         <span>umovingu</span>
       </button>
       <div class="fh-actions">
