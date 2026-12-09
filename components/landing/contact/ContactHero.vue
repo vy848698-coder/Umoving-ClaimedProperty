@@ -16,9 +16,15 @@
         </a>
       </div>
 
-      <!-- The client's "email us directly" block, given the hero's other half
-           in place of their chat-bubble art: the home page's white card with
-           the address on a soft tint, media enquiries on their own row. -->
+      <!-- The client's chat-bubble art, between the words and the email card
+           as in their sample; it says nothing the heading doesn't, so it's
+           hidden from screen readers. -->
+      <div class="ch-art" aria-hidden="true">
+        <img src="/contact-us/chat.webp" alt="" width="640" height="523" />
+      </div>
+
+      <!-- The client's "email us directly" block: the home page's white card
+           with the address on a soft tint, media enquiries on their own row. -->
       <div class="ch-card">
         <div class="ch-main">
           <p class="ch-label">Prefer to email us directly?</p>
@@ -38,12 +44,12 @@ import { scrollToSection } from '~/utils/landingSections'
 </script>
 
 <style scoped>
-/* Copy and email card split the row, as in the other site pages' heroes. */
+/* Copy, chat art and email card share the row, as in the client's sample. */
 .ch-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) 220px minmax(0, 0.95fr);
   align-items: center;
-  gap: 64px;
+  gap: 40px;
   padding: 56px 0 24px;
 }
 
@@ -96,6 +102,40 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .ch-more:hover span {
   transform: translateY(2px);
+}
+
+/* ── Chat art: floats gently over a soft teal shadow ── */
+.ch-art {
+  position: relative;
+  padding-bottom: 26px;
+}
+.ch-art img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 18px rgba(35, 29, 69, 0.14));
+  animation: ch-float 5s ease-in-out infinite;
+}
+.ch-art::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 18px;
+  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.22), transparent);
+  border-radius: 50%;
+}
+@keyframes ch-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-art img {
+    animation: none;
+  }
 }
 
 /* ── Email card ── */
@@ -152,24 +192,33 @@ import { scrollToSection } from '~/utils/landingSections'
   text-underline-offset: 4px;
 }
 
-@media (max-width: 1100px) {
+/* Tablet: words and art share the first row; the card takes the second. */
+@media (max-width: 1180px) {
   .ch-inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: 40px 48px;
     padding-top: 40px;
   }
   .ch-copy {
     max-width: 640px;
   }
+  .ch-card {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 640px) {
   .ch-inner {
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
     padding-top: 28px;
     padding-bottom: 8px;
   }
   .ch-title {
     font-size: clamp(34px, 10vw, 44px);
+  }
+  /* Phones: the art would only push the email card below the fold. */
+  .ch-art {
+    display: none;
   }
   .ch-lede {
     font-size: 16px;
