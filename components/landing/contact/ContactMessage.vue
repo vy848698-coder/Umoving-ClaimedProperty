@@ -130,15 +130,19 @@ function send(): void {
 .cm-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
+  align-items: stretch;
   gap: 56px;
 }
 
-/* ── Topics: a numbered list on the page itself ── */
+/* ── Topics: a numbered list on the page itself. It runs the full
+   height of the form card, starting level with its eyebrow and ending
+   level with its foot, the six rows sharing the height evenly. ── */
 .cm-topics {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 36px 0 0;
   border: 0;
 }
 .cm-legend {
@@ -148,14 +152,17 @@ function send(): void {
 }
 .cm-topic-list {
   clear: both;
+  flex: 1;
   display: grid;
+  grid-auto-rows: 1fr;
   gap: 4px;
-  padding-top: 22px;
+  padding-top: 18px;
 }
 .cm-topic {
   position: relative;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
+  align-content: center;
   gap: 6px;
   padding: 16px 18px;
   color: #231d45;
@@ -358,8 +365,15 @@ function send(): void {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
+  .cm-topics {
+    padding-top: 0;
+  }
   .cm-topic-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+  .cm-topic {
+    align-content: start;
   }
 }
 
