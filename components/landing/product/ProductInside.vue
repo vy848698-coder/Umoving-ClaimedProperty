@@ -188,17 +188,14 @@ function onKey(event: KeyboardEvent) {
   margin-top: 44px;
 }
 
-/* Tabs and copy at the top, the accordion pinned to the bottom; opening a
-   row grows it upward into the space between. */
+/* Tabs, copy and the accordion one after another, with no hole between
+   the copy and the first row. */
 .pi-copy {
   display: flex;
   flex-direction: column;
 }
 .pi-copy .pi-list {
-  margin-top: auto;
-}
-.pi-panel {
-  padding-bottom: 28px;
+  margin-top: 26px;
 }
 
 /* ── Tabs: a compact white bar, each tab sized to its words (not stretched
@@ -446,8 +443,8 @@ function onKey(event: KeyboardEvent) {
     margin-right: -12px;
     margin-left: -12px;
   }
-  .pi-panel {
-    padding-bottom: 18px;
+  .pi-copy .pi-list {
+    margin-top: 18px;
   }
   .pi-item button {
     padding: 10px 12px;
