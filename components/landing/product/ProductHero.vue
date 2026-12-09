@@ -24,15 +24,17 @@
       <!-- The Passport, with the three things the lede says it keeps settling
            into it one after another. -->
       <div class="ph-art" role="img" aria-label="The Property Passport, keeping every document, improvement and investment.">
-        <span class="ph-glow" aria-hidden="true" />
-        <img
-          class="ph-passport"
-          src="/landing/product-passport.webp"
-          alt=""
-          width="640"
-          height="698"
-          fetchpriority="high"
-        />
+        <span class="ph-book">
+          <span class="ph-glow" aria-hidden="true" />
+          <img
+            class="ph-passport"
+            src="/landing/product-passport.webp"
+            alt=""
+            width="640"
+            height="698"
+            fetchpriority="high"
+          />
+        </span>
         <span
           v-for="(chip, i) in CHIPS"
           :key="chip.label"
@@ -165,21 +167,29 @@ const CHIPS = [
   transform: translateY(2px);
 }
 
-/* ── Artwork ── */
+/* ── Artwork ──
+   Each chip keeps clear of the book: Every document sits above it, Every
+   improvement beside its cover, Every investment below its stand. The book
+   is placed from the right so the improvement chip always fits beside it. */
 .ph-art {
   position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 440px;
+  min-height: 470px;
+}
+.ph-book {
+  position: absolute;
+  top: 78px;
+  right: 230px;
+  width: 270px;
 }
 .ph-glow {
   position: absolute;
-  inset: 8% 14%;
+  inset: -10% -30%;
   background: radial-gradient(closest-side, rgba(0, 161, 154, 0.16), rgba(0, 161, 154, 0));
 }
 .ph-passport {
   position: relative;
-  width: 300px;
+  display: block;
+  width: 100%;
   height: auto;
   filter: drop-shadow(0 26px 30px rgba(20, 58, 60, 0.16));
   animation: ph-float 6s ease-in-out infinite;
@@ -206,16 +216,16 @@ const CHIPS = [
   animation-delay: calc(0.3s + var(--i) * 0.35s);
 }
 .ph-chip--1 {
-  top: 10%;
+  top: 0;
   left: 0;
 }
 .ph-chip--2 {
-  top: 44%;
+  top: 168px;
   right: 0;
 }
 .ph-chip--3 {
-  bottom: 8%;
-  left: 4%;
+  bottom: 0;
+  left: 48px;
 }
 .ph-chip-icon {
   display: grid;
@@ -313,11 +323,27 @@ const CHIPS = [
     justify-content: center;
     width: 100%;
   }
+  /* Too narrow to place chips beside the book: they line up under it. */
   .ph-art {
-    min-height: 340px;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
-  .ph-passport {
-    width: 200px;
+  .ph-book {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 210px;
+    margin: 0 auto 16px;
+  }
+  .ph-chip {
+    position: relative;
+    inset: auto !important;
+  }
+  .ph-chip--2 {
+    margin-left: 24px;
   }
   .ph-chip {
     gap: 10px;
@@ -332,13 +358,6 @@ const CHIPS = [
   }
   .ph-chip small {
     font-size: 10px;
-  }
-  .ph-chip--1 {
-    top: 4%;
-  }
-  .ph-chip--3 {
-    bottom: 2%;
-    left: 0;
   }
 }
 

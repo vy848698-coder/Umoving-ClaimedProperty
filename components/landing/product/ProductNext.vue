@@ -14,14 +14,21 @@
 
       <div class="pn-grid">
         <article v-for="(tool, i) in TOOLS" :key="tool.title" class="pn-card" :style="{ '--i': i }">
-          <div class="pn-top">
-            <span class="pn-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path :d="tool.icon" /></svg>
-            </span>
+          <div class="pn-art" :class="`pn-art--${tool.key}`">
+            <img
+              :src="tool.art"
+              :alt="tool.artAlt"
+              :width="tool.artSize[0]"
+              :height="tool.artSize[1]"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="pn-soon">Coming soon</span>
           </div>
-          <h3>{{ tool.title }}</h3>
-          <p class="wn-text">{{ tool.text }}</p>
+          <div class="pn-body">
+            <h3>{{ tool.title }}</h3>
+            <p class="wn-text">{{ tool.text }}</p>
+          </div>
         </article>
       </div>
 
@@ -38,24 +45,31 @@ import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.2)
 
+// The same artwork as the home page's wallet cards (HeroWallet).
 const TOOLS = [
   {
+    key: 'explore',
     title: 'Explore',
     text: 'A new way to discover property information.',
-    // A map pin over a map.
-    icon: 'M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4zM9 4v13M15 6.5v13',
+    art: '/landing/explore.webp',
+    artAlt: 'House with a map and magnifying glass',
+    artSize: [471, 530],
   },
   {
+    key: 'homescore',
     title: 'HomeScore',
     text: 'Understand your home’s energy and running costs.',
-    // A gauge.
-    icon: 'M4 17a8 8 0 1 1 16 0M12 17l4-5M3 17h2M19 17h2M12 7V5',
+    art: '/landing/homescore.webp',
+    artAlt: 'House with a garden',
+    artSize: [549, 500],
   },
   {
+    key: 'rewards',
     title: 'Rewards Wallet',
     text: 'Future homeowner benefits, rewards and savings in one place, with exclusive founding benefits for our first million.',
-    // A wallet.
-    icon: 'M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4zM4 7l11-3v3M15 12h5v4h-5a2 2 0 0 1 0-4z',
+    art: '/landing/founding-rewards.webp',
+    artAlt: 'Illustrative Founding Rewards wallet on a phone',
+    artSize: [1122, 1402],
   },
 ]
 </script>
@@ -80,7 +94,7 @@ const TOOLS = [
 .pn-card {
   display: flex;
   flex-direction: column;
-  padding: 28px 28px 30px;
+  overflow: hidden;
   background: #fff;
   border-radius: 22px;
   box-shadow:
@@ -96,31 +110,44 @@ const TOOLS = [
     0 6px 0 #b9d8cf,
     0 28px 40px rgba(20, 58, 60, 0.12);
 }
-.pn-top {
+
+/* The artwork on a soft tint, one height for all three. */
+.pn-art {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  height: 236px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, #ffffff 0, #edf5f2 62%);
 }
-.pn-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: #e5f4ef;
-  border-radius: 12px;
+.pn-art img {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 188px;
+  filter: drop-shadow(0 16px 18px rgba(20, 58, 60, 0.14));
+  transition: transform 0.35s ease;
 }
-.pn-icon svg {
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: #00857f;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.pn-card:hover .pn-art img {
+  transform: translateY(-4px);
+}
+.pn-art--homescore img {
+  height: 176px;
+}
+/* The phone rises from the foot of the panel, its wallet screen in view. */
+.pn-art--rewards {
+  align-items: flex-start;
+}
+.pn-art--rewards img {
+  height: 320px;
+  margin-top: 46px;
 }
 /* The home page's gold, for things still on the way. */
 .pn-soon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   padding: 5px 9px;
   font-size: 11px;
   font-weight: 800;
@@ -129,6 +156,9 @@ const TOOLS = [
   color: #8a5d0c;
   background: #fbf0d8;
   border-radius: 6px;
+}
+.pn-body {
+  padding: 4px 28px 30px;
 }
 .pn-card h3 {
   margin: 22px 0 8px;
@@ -183,12 +213,13 @@ const TOOLS = [
 }
 @media (max-width: 640px) {
   .pn-card {
-    padding: 22px 22px 24px;
     border-radius: 18px;
   }
-  .pn-icon {
-    width: 42px;
-    height: 42px;
+  .pn-art {
+    height: 210px;
+  }
+  .pn-body {
+    padding: 2px 22px 24px;
   }
   .pn-card h3 {
     margin-top: 16px;
@@ -197,6 +228,7 @@ const TOOLS = [
 }
 @media (prefers-reduced-motion: reduce) {
   .pn-card,
+  .pn-art img,
   .is-in .pn-card {
     transition: none;
     animation: none;

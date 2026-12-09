@@ -144,9 +144,6 @@
             </Transition>
           </div>
 
-          <p class="pi-note">
-            Illustrative Umovingu app screens. Identifying details removed.
-          </p>
         </div>
       </div>
     </div>
@@ -273,7 +270,9 @@ function onKey(event: KeyboardEvent) {
 .pi-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  align-items: start;
+  /* Both columns run the same height: the tabs line up with the top of the
+     screen, the last accordion line with its foot. */
+  align-items: stretch;
   gap: 56px;
   margin-top: 36px;
 }
@@ -411,7 +410,9 @@ function onKey(event: KeyboardEvent) {
 
 /* ── The device: the home page's white card ── */
 .pi-device {
-  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
   background: #fff;
   border-radius: 22px;
   box-shadow:
@@ -435,20 +436,15 @@ function onKey(event: KeyboardEvent) {
 }
 .pi-screen {
   display: grid;
-  /* Fits the tallest screen (Sections), so switching tabs never moves the page. */
-  min-height: 442px;
+  /* Fits the tallest screen (Sections), so switching tabs never moves the page;
+     stretches to the copy beside it. */
+  flex: 1;
+  min-height: 398px;
   margin-top: 16px;
   padding: 20px;
   background: #f7f8f7;
   border: 1px solid #e3e9e6;
   border-radius: 16px;
-}
-.pi-note {
-  margin-top: 12px !important;
-  font-size: 12px;
-  font-weight: 500;
-  text-align: center;
-  color: #635f7b;
 }
 
 .pi-view {
@@ -607,7 +603,7 @@ function onKey(event: KeyboardEvent) {
 }
 .pi-rows {
   display: grid;
-  gap: 8px;
+  gap: 7px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -616,7 +612,7 @@ function onKey(event: KeyboardEvent) {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 7px 12px;
   background: #fff;
   border-radius: 12px;
   animation: pi-in 0.35s ease backwards;
