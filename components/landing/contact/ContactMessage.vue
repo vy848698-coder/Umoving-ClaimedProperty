@@ -1,21 +1,22 @@
 <template>
   <section id="message" class="cm" aria-labelledby="cm-title">
     <div class="wn-inner cm-inner">
-      <!-- One card, two halves that always share a height: the topics on a
-           soft tint, the form on white. The topics are the form's own topic
-           field (radios), so the client's separate "What can we help with?"
-           dropdown isn't repeated; its "Other" option is the last topic. -->
-      <form class="cm-card" @submit.prevent="send">
+      <!-- Topics sit on the page as a numbered list; only the chosen one gets
+           a white card. The form is the one white card beside them. The
+           topics are the form's own topic field (radios), so the client's
+           separate "What can we help with?" dropdown isn't repeated; its
+           "Other" option is the last topic. -->
+      <form class="cm-layout" @submit.prevent="send">
         <fieldset class="cm-topics">
           <legend class="wn-eyebrow cm-legend">What's on your mind?</legend>
           <div class="cm-topic-list">
-            <label v-for="t in TOPICS" :key="t.value" class="cm-topic">
+            <label v-for="(t, i) in TOPICS" :key="t.value" class="cm-topic">
               <input v-model="topic" class="cm-radio" type="radio" name="topic" :value="t.value" />
+              <span class="cm-topic-num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
               <span class="cm-topic-copy">
                 <strong>{{ t.title }}</strong>
                 <small>{{ t.text }}</small>
               </span>
-              <span class="cm-topic-arrow" aria-hidden="true">→</span>
             </label>
           </div>
         </fieldset>
@@ -62,10 +63,12 @@
           <button class="cm-btn" type="submit">
             Continue to email <span aria-hidden="true">↗</span>
           </button>
-          <p class="cm-note" aria-live="polite">{{ status }}</p>
-          <p class="cm-note cm-privacy">
-            Please don't include identity documents or sensitive property records in an email.
-          </p>
+          <div class="cm-notes">
+            <p class="cm-note" aria-live="polite">{{ status }}</p>
+            <p class="cm-privacy">
+              Please don't include identity documents or sensitive property records in an email.
+            </p>
+          </div>
         </div>
       </form>
     </div>
@@ -124,68 +127,58 @@ function send(): void {
   padding-top: 48px;
 }
 
-.cm-card {
+.cm-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
-  gap: 12px;
-  padding: 12px;
-  background: #fff;
-  border-radius: 22px;
-  box-shadow:
-    0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 56px;
 }
 
-/* ── Topics ── */
+/* ── Topics: a numbered list on the page itself ── */
 .cm-topics {
   min-width: 0;
   margin: 0;
-  padding: 30px 26px 26px;
-  background: #edf5f2;
+  padding: 0;
   border: 0;
-  border-radius: 16px;
 }
 .cm-legend {
   float: left;
   width: 100%;
-  padding: 0;
-  margin-bottom: 16px;
+  padding: 0 0 0 18px;
 }
 .cm-topic-list {
   clear: both;
   display: grid;
-  gap: 8px;
+  gap: 4px;
+  padding-top: 22px;
 }
 .cm-topic {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 6px;
+  padding: 16px 18px;
   color: #231d45;
-  background: #fff;
-  border: 1.5px solid transparent;
   border-radius: 14px;
   cursor: pointer;
   transition:
-    border-color 0.18s,
     background 0.18s,
-    transform 0.18s;
+    box-shadow 0.18s;
 }
 .cm-topic:hover {
-  border-color: #9fd3cf;
-  transform: translateX(2px);
+  background: rgba(255, 255, 255, 0.55);
 }
 .cm-topic:has(.cm-radio:checked) {
-  background: #f6fbfa;
-  border-color: #00a19a;
-  box-shadow: inset 4px 0 0 #00a19a;
+  background: #fff;
+  box-shadow:
+    inset 4px 0 0 #00a19a,
+    0 10px 24px rgba(20, 58, 60, 0.06);
 }
 .cm-topic:has(.cm-radio:focus-visible) {
   outline: 2px solid #00857f;
   outline-offset: 3px;
 }
-/* The real radio stays in the form, out of sight; the card is its face. */
+/* The real radio stays in the form, out of sight; the row is its face. */
 .cm-radio {
   position: absolute;
   opacity: 0;
@@ -193,10 +186,22 @@ function send(): void {
   height: 1px;
   pointer-events: none;
 }
+.cm-topic-num {
+  padding-top: 1px;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #9a97a8;
+  transition: color 0.18s;
+}
+.cm-topic:hover .cm-topic-num,
+.cm-topic:has(.cm-radio:checked) .cm-topic-num {
+  color: #00857f;
+}
 .cm-topic-copy {
   display: grid;
+  align-content: start;
   gap: 3px;
-  flex: 1;
   min-width: 0;
 }
 .cm-topic-copy strong {
@@ -211,26 +216,16 @@ function send(): void {
   line-height: 1.45;
   color: #55506e;
 }
-.cm-topic-arrow {
-  flex: none;
-  font-weight: 700;
-  color: #9a97a8;
-  transition:
-    color 0.18s,
-    transform 0.18s;
-}
-.cm-topic:hover .cm-topic-arrow,
-.cm-topic:has(.cm-radio:checked) .cm-topic-arrow {
-  color: #00857f;
-}
-.cm-topic:has(.cm-radio:checked) .cm-topic-arrow {
-  transform: translateX(3px);
-}
 
-/* ── Form ── */
+/* ── Form: the one white card ── */
 .cm-form {
   min-width: 0;
-  padding: 30px 32px 26px;
+  padding: 36px 40px 30px;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 6px 0 #d3e4de,
+    0 22px 34px rgba(20, 58, 60, 0.09);
 }
 .cm-title {
   margin-top: 12px !important;
@@ -325,20 +320,33 @@ function send(): void {
   transform: translate(2px, -2px);
 }
 
+/* The two notes, centred under the button: what happens next in the
+   ink colour, the privacy ask quieter beneath it. */
+.cm-notes {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  max-width: 440px;
+  margin: 18px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
 .cm-note {
-  margin-top: 14px !important;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 13.5px;
+  font-weight: 600;
   line-height: 1.5;
-  color: #55506e;
+  color: #231d45;
 }
 .cm-privacy {
-  margin-top: 6px !important;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #6f6a86;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cm-topic,
-  .cm-topic-arrow,
+  .cm-topic-num,
   .cm-btn span {
     transition: none;
   }
@@ -346,14 +354,12 @@ function send(): void {
 
 /* Tablet: topics above the form, two to a row. */
 @media (max-width: 960px) {
-  .cm-card {
+  .cm-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
   .cm-topic-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cm-topic {
-    align-items: flex-start;
   }
 }
 
@@ -361,31 +367,27 @@ function send(): void {
   .cm-inner {
     padding-top: 32px;
   }
-  .cm-card {
-    gap: 8px;
-    padding: 8px;
-    border-radius: 18px;
-  }
-  .cm-topics {
-    padding: 22px 12px 12px;
-    border-radius: 13px;
-  }
   .cm-legend {
-    padding-left: 6px;
+    padding-left: 14px;
   }
   .cm-topic-list {
     grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
+    gap: 2px;
+    padding-top: 14px;
   }
   .cm-topic {
-    align-items: center;
+    grid-template-columns: 34px minmax(0, 1fr);
     padding: 13px 14px;
+  }
+  .cm-topic-num {
+    font-size: 14px;
   }
   .cm-topic-copy strong {
     font-size: 15px;
   }
   .cm-form {
-    padding: 22px 12px 14px;
+    padding: 24px 18px 20px;
+    border-radius: 18px;
   }
   .cm-title {
     font-size: clamp(26px, 7.6vw, 34px);
