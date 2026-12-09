@@ -37,20 +37,20 @@ const TEXT =
 </script>
 
 <style scoped>
-/* The text column is exactly as wide as the headline, whose two sentences
-   each stay on one line; the lede and paragraph share one measure under it,
-   and the visual takes the rest of the row. */
+/* Copy and visual split the row in equal halves; the headline is sized so
+   each of its two sentences still fits one line in its half, and the lede
+   and paragraph fill the column under it. */
 .wh-inner {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 56px;
+  gap: 64px;
   padding: 56px 0 72px;
 }
 
 .wh-title {
   margin-top: 14px !important;
-  font-size: clamp(36px, 2.95vw, 40px);
+  font-size: clamp(30px, 2.45vw, 36px);
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.035em;
@@ -68,12 +68,9 @@ const TEXT =
 
 .wh-lede,
 .wh-text {
-  max-width: 560px;
   text-wrap: pretty;
 }
 .wh-lede {
-  /* Wider by its accent's indent, so both texts end at the same line. */
-  max-width: 600px;
   margin-top: 24px !important;
   padding-left: 16px;
   font-size: 17.5px;
@@ -137,6 +134,24 @@ const TEXT =
 }
 .wh-more:hover span {
   transform: translateY(2px);
+}
+
+/* Smaller laptops (1280px): the halves are narrower, so the gaps and the
+   buttons tighten to keep both actions on one line. */
+@media (min-width: 1181px) and (max-width: 1366px) {
+  .wh-inner {
+    gap: 44px;
+  }
+  .wh-actions {
+    column-gap: 18px;
+  }
+  .wh-btn {
+    padding: 0 20px;
+    font-size: 15px;
+  }
+  .wh-more {
+    font-size: 14.5px;
+  }
 }
 
 /* Narrow laptops and tablets: text above, visual below; the headline grows

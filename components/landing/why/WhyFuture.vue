@@ -44,10 +44,11 @@
             <small>Your home is ready</small>
           </div>
 
-          <p class="wf-click" aria-hidden="true">
+          <!-- Goes to sign-up, like the navbar's Create account. -->
+          <NuxtLink :to="SIGNUP_PATH" class="wf-click" @click="stashOnboardingAction('join-umu')">
             <span>Sell my home <em>· one click</em></span>
-            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </p>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </NuxtLink>
         </div>
       </div>
     </div>
@@ -57,6 +58,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import { useReveal } from '~/composables/useReveal'
+import { SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 
 const { el, state } = useReveal(0.3)
 
@@ -286,8 +288,16 @@ const steps = [
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #fff;
+  text-decoration: none;
   background: #00857f;
   border-radius: 12px;
+  transition: background 0.18s;
+}
+.wf-click:hover {
+  background: #006f6a;
+}
+.wf-click:hover svg {
+  transform: translateX(3px);
 }
 .wf-click em {
   font-style: normal;
@@ -303,6 +313,7 @@ const steps = [
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
+  transition: transform 0.18s;
 }
 
 /* ── Scroll-in: the rows complete one by one, the bar fills, the click lands. ── */
