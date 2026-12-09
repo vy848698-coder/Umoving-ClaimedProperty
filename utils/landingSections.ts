@@ -18,7 +18,7 @@ export const SITE_TABS: SiteLink[] = [
   { label: 'Product', to: '/product' },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Founding Homeowners', to: '/founding' },
-  { label: 'Contact', to: '#contact' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const AUDIENCE_TABS: SiteLink[] = [
@@ -30,7 +30,7 @@ export const AUDIENCE_TABS: SiteLink[] = [
 
 // Pages of the public site besides the home page: each shows the site navbar
 // and the landing footer, and is listed in PUBLIC_ROUTES (utils/appFlow.ts).
-export const SITE_PAGES: string[] = ['/why-now', '/product', '/our-story', '/founding']
+export const SITE_PAGES: string[] = ['/why-now', '/product', '/our-story', '/founding', '/contact']
 
 /** One of the links above, by label. */
 export function siteLink(label: string): string {

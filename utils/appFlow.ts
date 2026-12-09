@@ -77,6 +77,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/product$/,
   /^\/our-story$/,
   /^\/founding$/,
+  /^\/contact$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,
