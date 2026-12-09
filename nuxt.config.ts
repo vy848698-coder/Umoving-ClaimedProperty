@@ -374,6 +374,11 @@ export default defineNuxtConfig({
           // it matches umovingu.io's footer (client request, 2026-11-30).
           href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&family=Inter:wght@400;500;600;700&display=swap',
         },
+        // Tab icon: the navbar's house mark. Without one, the browser shows
+        // whatever icon it cached for this address (e.g. another project
+        // that once ran on localhost:3001).
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', href: '/op-icons/logo.png' },
         { rel: 'apple-touch-icon', href: '/logo.png' },
         { rel: 'manifest', href: '/manifest.webmanifest' },
       ],
