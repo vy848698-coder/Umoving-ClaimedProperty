@@ -138,12 +138,14 @@ const ITEMS: { title: string; text: string; tab?: TabKey }[] = [
 
 const current = ref<TabKey>('overview')
 const shown = computed(() => TABS.find((t) => t.key === current.value)!)
-const open = ref<number | null>(0)
+const open = ref(0)
 
+// One row is always open, so the copy column keeps a steady height beside
+// the card (an all-closed list left a hole above it).
 function toggle(i: number) {
-  open.value = open.value === i ? null : i
+  open.value = i
   const tab = ITEMS[i]?.tab
-  if (open.value === i && tab) current.value = tab
+  if (tab) current.value = tab
 }
 
 // Arrow keys move between tabs (WAI-ARIA tabs pattern).
@@ -176,13 +178,26 @@ function onKey(event: KeyboardEvent) {
 
 .pi-grid {
   display: grid;
-  /* Two even columns, both starting on one top line: the tab bar sits level
-     with the card's top, and opening an accordion row only grows the copy
-     downward instead of re-centring (and jumping) the whole column. */
+  /* Two even columns of one height: the tab bar sits level with the card's
+     top and the accordion's last row with its bottom, so neither side leaves
+     an empty corner. */
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
   gap: 72px;
   margin-top: 44px;
+}
+
+/* Tabs and copy at the top, the accordion pinned to the bottom; opening a
+   row grows it upward into the space between. */
+.pi-copy {
+  display: flex;
+  flex-direction: column;
+}
+.pi-copy .pi-list {
+  margin-top: auto;
+}
+.pi-panel {
+  padding-bottom: 28px;
 }
 
 /* ── Tabs: a compact white bar, each tab sized to its words (not stretched
@@ -241,7 +256,8 @@ function onKey(event: KeyboardEvent) {
 .pi-list {
   display: grid;
   gap: 4px;
-  margin: 28px -16px 0;
+  margin-right: -16px;
+  margin-left: -16px;
 }
 /* No rules between rows: the open row lifts onto a white tile instead. */
 .pi-item {
@@ -328,6 +344,8 @@ function onKey(event: KeyboardEvent) {
 /* ── The device: the home page's white card, the screenshot filling its
    width at its own shape (1440 x 1100) ── */
 .pi-device {
+  display: flex;
+  flex-direction: column;
   padding: 20px;
   background: #fff;
   border-radius: 24px;
@@ -344,7 +362,10 @@ function onKey(event: KeyboardEvent) {
   text-transform: uppercase;
   color: #231d45;
 }
+/* On the few widths where the copy outgrows the card, the screen centres in
+   the extra height instead of leaving it all underneath. */
 .pi-screen {
+  margin-block: auto;
   aspect-ratio: 1440 / 1100;
 }
 .pi-screen img {
@@ -376,8 +397,9 @@ function onKey(event: KeyboardEvent) {
   outline-offset: 2px;
 }
 
-/* Tablets: the screen under the copy. */
-@media (max-width: 1000px) {
+/* Tablets and small laptops: the screen under the copy (side by side, the
+   copy would run well past the card's height). */
+@media (max-width: 1100px) {
   .pi-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
@@ -404,7 +426,11 @@ function onKey(event: KeyboardEvent) {
     font-size: 23px;
   }
   .pi-list {
-    margin: 18px -12px 0;
+    margin-right: -12px;
+    margin-left: -12px;
+  }
+  .pi-panel {
+    padding-bottom: 18px;
   }
   .pi-item button {
     padding: 10px 12px;
