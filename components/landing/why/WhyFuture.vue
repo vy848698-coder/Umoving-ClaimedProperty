@@ -143,7 +143,6 @@ const steps = [
   gap: 14px;
   padding: 14px 20px;
   background: #f4f9f7;
-  border-bottom: 1px solid #e3eeea;
 }
 .wf-screen-head img {
   width: 40px;
@@ -164,9 +163,13 @@ const steps = [
   color: #00857f;
 }
 
+/* Each check on its own soft tile (as in the Product page's step cards):
+   no rules between rows. */
 .wf-checks {
+  display: grid;
+  gap: 6px;
   margin: 0;
-  padding: 2px 20px;
+  padding: 14px 20px 16px;
   list-style: none;
 }
 .wf-checks li {
@@ -174,10 +177,10 @@ const steps = [
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  min-height: 56px;
-}
-.wf-checks li + li {
-  border-top: 1px solid #eef2f0;
+  min-height: 50px;
+  padding: 0 16px;
+  background: #f5f8f7;
+  border-radius: 12px;
 }
 /* Same voice as the headline on the left: heavy, tight, navy. */
 .wf-check-text {

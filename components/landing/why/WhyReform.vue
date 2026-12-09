@@ -1,6 +1,6 @@
 <template>
   <section class="wr" aria-labelledby="wr-title">
-    <div ref="el" class="wn-inner wn-ruled" :class="state">
+    <div ref="el" class="wn-inner" :class="state">
       <div class="wr-head">
         <div>
           <p class="wn-eyebrow">The direction of travel · Government reform</p>

@@ -125,7 +125,6 @@ const WIRES = [
 .hv-head {
   position: relative;
   height: 58px;
-  border-bottom: 1px solid #edf1ef;
 }
 .hv-chip {
   position: absolute;

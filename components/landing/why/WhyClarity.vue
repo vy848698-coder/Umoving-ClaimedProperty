@@ -1,6 +1,6 @@
 <template>
   <section id="chaos-clarity" class="wc" aria-labelledby="wc-title">
-    <div class="wn-inner wn-ruled">
+    <div class="wn-inner">
       <p class="wn-eyebrow">From chaos to clarity</p>
       <h2 id="wc-title" class="wn-title">Everyone has a piece of the puzzle. Why start again?</h2>
       <p class="wn-text wc-lede">See how a prepared property record could change the experience.</p>
@@ -300,8 +300,7 @@ onBeforeUnmount(stopWatching)
   justify-content: space-between;
   gap: 12px;
   min-height: 43px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #edf1ef;
+  padding-bottom: 14px;
 }
 .wc-head strong {
   display: block;
@@ -598,7 +597,6 @@ onBeforeUnmount(stopWatching)
   padding: 12px 24px;
   text-align: center;
   background: #fbf6f4;
-  border-top: 1px solid #f0e2de;
 }
 .wc-bottom b {
   display: block;
@@ -617,7 +615,6 @@ onBeforeUnmount(stopWatching)
 }
 .wc-order .wc-bottom {
   background: #f4f9f7;
-  border-color: #dfece8;
 }
 .wc-order .wc-bottom b {
   color: #006f6a;

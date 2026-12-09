@@ -1,6 +1,6 @@
 <template>
   <section class="pb" aria-labelledby="pb-title">
-    <div ref="el" class="wn-inner wn-ruled" :class="state">
+    <div ref="el" class="wn-inner" :class="state">
       <div class="pb-head">
         <div>
           <p class="wn-eyebrow">Designed around your life</p>
@@ -19,7 +19,6 @@
           <div class="pb-marker" aria-hidden="true">
             <span class="pb-num">{{ String(i + 1).padStart(2, '0') }}</span>
             <span class="pb-verb">{{ step.verb }}</span>
-            <span v-if="i < STEPS.length - 1" class="pb-link" />
           </div>
 
           <article class="pb-card">
@@ -132,8 +131,8 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   flex-direction: column;
 }
 
-/* "01 / Know", as the home page labels its cards, and a line running on to
-   the next step. Type only: no tiles, no icons. */
+/* "01 / Know", as the home page labels its cards: the numbers alone carry
+   the order. Type only: no tiles, no icons, no joining rule. */
 .pb-marker {
   display: flex;
   align-items: center;
@@ -158,16 +157,6 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   text-transform: uppercase;
   color: #007a74;
 }
-.pb-link {
-  flex: 1;
-  /* Reaches across the gap, stopping short of the next number. */
-  margin: 0 -8px 0 8px;
-  height: 2px;
-  background: #bfdcd5;
-  border-radius: 1px;
-  transform-origin: left;
-}
-
 /* The home page's card: white, one solid edge, no outline. */
 .pb-card {
   display: flex;
@@ -299,22 +288,17 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   white-space: nowrap;
 }
 
-/* ── Scroll-in: steps arrive in order, each line drawing on to the next ── */
+/* ── Scroll-in: steps arrive in order ── */
 .is-armed .pb-step {
   opacity: 0;
   transform: translateY(24px);
 }
-.is-armed .pb-link,
 .is-armed .pb-ready-bar i {
   transform: scaleX(0);
 }
 .is-in .pb-step {
   animation: pb-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: calc(var(--i) * 0.18s);
-}
-.is-in .pb-link {
-  animation: pb-fill 0.45s ease backwards;
-  animation-delay: calc(0.35s + var(--i) * 0.18s);
 }
 .is-in .pb-ready-bar i {
   animation: pb-fill 0.5s ease backwards;
@@ -339,7 +323,7 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   }
 }
 
-/* Tablets: two steps a row; the joining line only between neighbours. */
+/* Tablets: two steps a row. */
 @media (max-width: 1100px) {
   .pb-head {
     grid-template-columns: minmax(0, 1fr);
@@ -349,9 +333,6 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 32px;
   }
-  .pb-step:nth-child(2) .pb-link {
-    visibility: hidden;
-  }
 }
 
 /* Phones: one column; the numbers alone carry the order. */
@@ -360,9 +341,6 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
     grid-template-columns: minmax(0, 1fr);
     row-gap: 24px;
     margin-top: 28px;
-  }
-  .pb-link {
-    display: none;
   }
   .pb-marker {
     margin-bottom: 12px;
@@ -378,7 +356,6 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
 
 @media (prefers-reduced-motion: reduce) {
   .pb-step,
-  .pb-link,
   .pb-ready-bar i {
     animation: none !important;
   }

@@ -419,9 +419,7 @@ onBeforeUnmount(() => {
 }
 
 .tr-notes {
-  margin-top: 32px;
-  padding-top: 20px;
-  border-top: 1px solid #d5e3df;
+  margin-top: 28px;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.6;

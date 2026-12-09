@@ -1,6 +1,6 @@
 <template>
   <section class="wd" aria-labelledby="wd-title">
-    <div class="wn-inner wn-ruled wd-inner">
+    <div class="wn-inner wd-inner">
       <div class="wd-copy">
         <p class="wn-eyebrow">Know what you don’t know</p>
         <h2 id="wd-title" class="wn-title">Small details.<br />Big consequences.</h2>
@@ -109,23 +109,33 @@ const items = [
 
 /* The home page's card: white, solid edge, soft shadow. */
 .wd-list {
-  padding: 8px 28px;
+  display: grid;
+  gap: 4px;
+  padding: 12px;
   background: #fff;
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
     0 22px 34px rgba(20, 58, 60, 0.09);
 }
-.wd-list details + details {
-  border-top: 1px solid #e8eeec;
+/* No rules between rows: each row is its own soft tile, tinted when open. */
+.wd-list details {
+  border-radius: 14px;
+  transition: background 0.18s;
+}
+.wd-list details:hover {
+  background: #f7f9f8;
+}
+.wd-list details[open] {
+  background: #f1f7f5;
 }
 .wd-list summary {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) 20px;
   align-items: center;
   gap: 12px;
-  min-height: 60px;
-  padding: 12px 0;
+  min-height: 56px;
+  padding: 10px 16px;
   font-size: 15.5px;
   font-weight: 700;
   line-height: 1.35;
@@ -168,7 +178,7 @@ const items = [
 }
 /* The answer lines up with the question, not the number. */
 .wd-list .wn-text {
-  padding: 0 32px 20px 42px;
+  padding: 0 48px 18px 58px;
   font-size: 15px;
 }
 
@@ -184,17 +194,18 @@ const items = [
 }
 @media (max-width: 640px) {
   .wd-list {
-    padding: 4px 18px;
+    padding: 8px;
     border-radius: 18px;
   }
   .wd-list summary {
     grid-template-columns: 24px minmax(0, 1fr) 18px;
     gap: 10px;
     min-height: 56px;
+    padding: 10px 12px;
     font-size: 15px;
   }
   .wd-list .wn-text {
-    padding: 0 0 18px 34px;
+    padding: 0 12px 16px 46px;
     font-size: 14.5px;
   }
 }

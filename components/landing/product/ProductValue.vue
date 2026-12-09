@@ -94,32 +94,26 @@ const STEPS = [
   text-wrap: pretty;
 }
 .pv-note {
-  margin-top: 24px !important;
-  padding-top: 16px;
+  margin-top: 22px !important;
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.6;
   color: #b9b4d1;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-/* Three steps read top to bottom, split by hairlines: the label carries the
-   order, the words do the rest. */
+/* Three steps read top to bottom, each on its own soft tile (no rules
+   between them): the label carries the order, the words do the rest. */
 .pv-path {
+  display: grid;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .pv-path li {
-  padding: 24px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-.pv-path li:first-child {
-  padding-top: 0;
-  border-top: 0;
-}
-.pv-path li:last-child {
-  padding-bottom: 0;
+  padding: 22px 26px 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
 }
 .pv-step {
   font-size: 11.5px;
@@ -179,7 +173,7 @@ const STEPS = [
     font-size: 16px;
   }
   .pv-path li {
-    padding: 20px 0;
+    padding: 18px 18px 20px;
   }
   .pv-path h3 {
     font-size: 19px;

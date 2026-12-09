@@ -2,14 +2,13 @@
    and their sections (components/landing/why, components/landing/product).
    One width, one heading scale and one vertical rhythm for every section,
    matching the home page: 1320px wide, 72px between sections (48px on
-   phones), a hairline between neighbouring sections. */
+   phones). Space alone separates sections: no hairlines or rules between
+   them, inside cards or between list rows (client feedback, 2026-12-09) -
+   use spacing, a soft tint or a card edge instead. */
 .wn-inner {
   width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 72px 0;
-}
-.wn-ruled {
-  border-top: 1px solid #dfe5e2;
 }
 .wn-inner p,
 .wn-inner h1,

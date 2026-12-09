@@ -100,25 +100,34 @@ const questions = [
   color: #55506e;
 }
 
+/* Each question on its own white tile: space between them, no rules. */
 .lq-list {
-  border-top: 1px solid #d5e3df;
+  display: grid;
+  gap: 10px;
 }
 .lq details {
-  border-bottom: 1px solid #d5e3df;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(20, 58, 60, 0.05);
+  transition: box-shadow 0.2s;
+}
+.lq details:hover,
+.lq details[open] {
+  box-shadow: 0 14px 30px rgba(20, 58, 60, 0.09);
 }
 .lq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 0;
+  padding: 20px 24px;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.015em;
   list-style: none;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 16px;
   transition: color 0.18s;
 }
 .lq summary::-webkit-details-marker {
@@ -144,8 +153,8 @@ const questions = [
     0 0;
 }
 .lq details p {
-  max-width: 600px;
-  padding: 0 38px 22px 0;
+  max-width: 640px;
+  padding: 0 62px 22px 24px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.65;
@@ -194,11 +203,11 @@ const questions = [
     font-size: clamp(26px, 8.4vw, 40px);
   }
   .lq summary {
-    padding: 17px 0;
+    padding: 17px 18px;
     font-size: 16px;
   }
   .lq details p {
-    padding-right: 0;
+    padding: 0 18px 20px;
   }
 }
 </style>

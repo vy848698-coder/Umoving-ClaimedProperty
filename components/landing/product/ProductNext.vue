@@ -1,6 +1,6 @@
 <template>
   <section class="pn" aria-labelledby="pn-title">
-    <div ref="el" class="wn-inner wn-ruled" :class="state">
+    <div ref="el" class="wn-inner" :class="state">
       <div class="pn-head">
         <div>
           <p class="wn-eyebrow">What comes next</p>

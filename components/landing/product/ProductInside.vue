@@ -1,7 +1,7 @@
 <template>
   <!-- The hero's "Explore your Passport" link lands here. -->
   <section id="inside" class="pi" aria-labelledby="pi-title">
-    <div class="wn-inner wn-ruled">
+    <div class="wn-inner">
       <p class="wn-eyebrow">Take a look inside</p>
       <h2 id="pi-title" class="wn-title">Everything in its place.</h2>
       <p class="wn-text pi-lede">
@@ -234,11 +234,23 @@ function onKey(event: KeyboardEvent) {
 
 /* ── Accordion ── */
 .pi-list {
-  margin-top: 26px;
-  border-top: 1px solid #dfe5e2;
+  display: grid;
+  gap: 4px;
+  margin: 22px -16px 0;
 }
+/* No rules between rows: the open row lifts onto a white tile instead. */
 .pi-item {
-  border-bottom: 1px solid #dfe5e2;
+  border-radius: 14px;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.pi-item:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+.pi-item.is-open {
+  background: #fff;
+  box-shadow: 0 12px 26px rgba(20, 58, 60, 0.07);
 }
 .pi-item h4 {
   margin: 0;
@@ -250,8 +262,8 @@ function onKey(event: KeyboardEvent) {
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 64px;
-  padding: 10px 0;
+  min-height: 60px;
+  padding: 10px 16px;
   font: inherit;
   font-size: 16px;
   font-weight: 800;
@@ -260,6 +272,7 @@ function onKey(event: KeyboardEvent) {
   color: #231d45;
   background: none;
   border: 0;
+  border-radius: 14px;
   cursor: pointer;
 }
 .pi-item button:hover,
@@ -303,7 +316,7 @@ function onKey(event: KeyboardEvent) {
   overflow: hidden;
 }
 .pi-answer p {
-  padding: 0 32px 18px 42px;
+  padding: 0 48px 18px 58px;
   font-size: 15px;
 }
 
@@ -383,11 +396,15 @@ function onKey(event: KeyboardEvent) {
   .pi-panel h3 {
     font-size: 23px;
   }
+  .pi-list {
+    margin: 18px -12px 0;
+  }
   .pi-item button {
+    padding: 10px 12px;
     font-size: 15px;
   }
   .pi-answer p {
-    padding: 0 0 16px;
+    padding: 0 12px 16px;
   }
   .pi-device {
     padding: 16px 14px 14px;

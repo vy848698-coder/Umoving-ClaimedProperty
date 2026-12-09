@@ -401,9 +401,7 @@ onMounted(() => dialog.value?.showModal())
   text-wrap: balance;
 }
 .wa section {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid #dfebe8;
+  margin-top: 40px;
 }
 .wa blockquote {
   margin: 20px 0 0;

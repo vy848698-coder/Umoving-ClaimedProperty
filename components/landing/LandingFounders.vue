@@ -300,12 +300,13 @@ const benefits = [
   display: flex;
   align-items: center;
   gap: 16px;
-  margin-top: 24px !important;
-  padding-top: 22px;
+  margin-top: 22px !important;
+  padding: 16px 20px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
-  border-top: 1px solid #4b4662;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
 }
 .lf-target strong {
   font-size: 48px;

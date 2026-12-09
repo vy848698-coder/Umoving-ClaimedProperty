@@ -1,6 +1,6 @@
 <template>
   <section class="wp" aria-labelledby="wp-title">
-    <div ref="el" class="wn-inner wn-ruled" :class="state">
+    <div ref="el" class="wn-inner" :class="state">
       <p class="wn-eyebrow">The problem</p>
       <h2 id="wp-title" class="wn-title">Our homes have been missing something fundamental.</h2>
 
@@ -70,25 +70,17 @@ const cards = [
     0 28px 40px rgba(20, 58, 60, 0.12);
 }
 
-/* The number leads, in the eyebrow's teal, ruled off from the words. */
+/* The number leads, in the eyebrow's teal: type alone, no rule after it. */
 .wp-num {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   font-size: 13px;
   font-weight: 800;
+  line-height: 1;
   letter-spacing: 0.1em;
   color: #00857f;
 }
-.wp-num::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #e3ebe8;
-}
 
 .wp-card h3 {
-  margin: 20px 0 10px;
+  margin: 14px 0 10px;
   font-size: 21px;
   font-weight: 800;
   line-height: 1.22;
