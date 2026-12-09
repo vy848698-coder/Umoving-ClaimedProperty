@@ -69,10 +69,7 @@
         <!-- Right: the Passport screen for the selected tab, at full card
              width under a label row, as on the client's page. -->
         <div class="pi-device">
-          <div class="pi-label" aria-hidden="true">
-            <span>Property Passport</span>
-            <span>App preview</span>
-          </div>
+          <p class="pi-label" aria-hidden="true">Property Passport</p>
           <div class="pi-screen">
             <Transition name="pi-swap" mode="out-in">
               <img
@@ -179,12 +176,13 @@ function onKey(event: KeyboardEvent) {
 
 .pi-grid {
   display: grid;
-  /* The screen gets the wider column (the client's 0.9 / 1.1); both sides
-     centre on each other. */
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: 56px;
-  margin-top: 36px;
+  /* Two even columns, both starting on one top line: the tab bar sits level
+     with the card's top, and opening an accordion row only grows the copy
+     downward instead of re-centring (and jumping) the whole column. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 72px;
+  margin-top: 44px;
 }
 
 /* ── Tabs: a compact white bar, each tab sized to its words (not stretched
@@ -225,7 +223,7 @@ function onKey(event: KeyboardEvent) {
 }
 
 .pi-panel {
-  margin-top: 28px;
+  margin-top: 34px;
 }
 .pi-panel h3 {
   font-size: 28px;
@@ -243,7 +241,7 @@ function onKey(event: KeyboardEvent) {
 .pi-list {
   display: grid;
   gap: 4px;
-  margin: 22px -16px 0;
+  margin: 28px -16px 0;
 }
 /* No rules between rows: the open row lifts onto a white tile instead. */
 .pi-item {
@@ -269,7 +267,7 @@ function onKey(event: KeyboardEvent) {
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 60px;
+  min-height: 64px;
   padding: 10px 16px;
   font: inherit;
   font-size: 16px;
@@ -338,21 +336,13 @@ function onKey(event: KeyboardEvent) {
     0 22px 34px rgba(20, 58, 60, 0.08);
 }
 .pi-label {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  margin: 0;
   padding: 4px 6px 14px;
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #231d45;
-}
-.pi-label span:last-child {
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #007a74;
 }
 .pi-screen {
   aspect-ratio: 1440 / 1100;
