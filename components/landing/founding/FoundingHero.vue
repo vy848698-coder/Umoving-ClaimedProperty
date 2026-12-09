@@ -26,18 +26,17 @@
         </div>
       </div>
 
-      <!-- The certificate every founder receives (Recognition, below). Its
-           background is the page's own #f3f2ef, so it needs no frame. -->
+      <!-- The certificate every founder receives (Recognition, below). The
+           art carries its own "Sample certificate" line, so no caption. -->
       <figure class="fh-art">
         <img
           src="/landing/founder-certificate.webp"
           alt="Sample Founding Homeowner certificate with a founder number and gold seal"
-          width="1535"
-          height="1025"
+          width="1373"
+          height="959"
           fetchpriority="high"
           decoding="async"
         />
-        <figcaption>Sample certificate</figcaption>
       </figure>
     </div>
   </section>
@@ -111,22 +110,16 @@ import { scrollToSection } from '~/utils/landingSections'
   transform: translateY(2px);
 }
 
-/* The artwork's soft edges run to the column edge; it's pulled out a little
-   so the certificate itself, not its glow, lines up with the copy. */
+/* A flat cream card on the page bg: a soft lift so it reads as paper. */
 .fh-art {
-  margin: 0 -24px 0 0;
-  text-align: center;
+  margin: 0;
 }
 .fh-art img {
   display: block;
   width: 100%;
   height: auto;
-}
-.fh-art figcaption {
-  margin-top: -6px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #635f7b;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -18px rgba(29, 27, 61, 0.28);
 }
 
 @media (max-width: 1100px) {
@@ -161,8 +154,8 @@ import { scrollToSection } from '~/utils/landingSections'
     justify-content: center;
   }
   .fh-art {
-    width: calc(100% + 32px);
-    margin: 0 -16px;
+    width: 100%;
+    margin: 0;
   }
 }
 </style>
