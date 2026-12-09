@@ -66,8 +66,8 @@
           </div>
         </div>
 
-        <!-- Right: the Passport screen for the selected tab, at full card
-             width under a label row, as on the client's page. -->
+        <!-- Right: the Passport screen for the selected tab under a label
+             row. The card takes the copy's height and the screen fills it. -->
         <div class="pi-device">
           <p class="pi-label" aria-hidden="true">Property Passport</p>
           <div class="pi-screen">
@@ -76,8 +76,9 @@
                 :key="shown.key"
                 :src="shown.shot"
                 :alt="shown.alt"
+                :class="`pi-shot-${shown.key}`"
                 width="1440"
-                height="1100"
+                height="1600"
                 decoding="async"
               />
             </Transition>
@@ -91,8 +92,9 @@
 <script setup lang="ts">
 type TabKey = 'overview' | 'sections' | 'control'
 
-// Real screens from a signed-in Passport (2026-12-09), captured at 720px
-// with the address removed. public/landing/inside-*.webp
+// Real screens from a signed-in Passport (2026-12-09), captured 720 x 800
+// at 2x with the address removed: tall, so the card can show as much as the
+// copy beside it is high. public/landing/inside-*.webp
 const TABS: { key: TabKey; label: string; title: string; text: string; shot: string; alt: string }[] = [
   {
     key: 'overview',
@@ -177,10 +179,10 @@ function onKey(event: KeyboardEvent) {
 
 .pi-grid {
   display: grid;
-  /* Two even columns of one height: the tab bar sits level with the card's
-     top and the accordion's last row with its bottom, so neither side leaves
-     an empty corner. */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* Two columns of one height: the copy sets it, and the card stretches to
+     match, so the tab bar sits level with the card's top and the accordion's
+     last row with its bottom, open or closed. */
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: stretch;
   gap: 72px;
   margin-top: 44px;
@@ -340,11 +342,15 @@ function onKey(event: KeyboardEvent) {
   font-size: 15px;
 }
 
-/* ── The device: the home page's white card, the screenshot filling its
-   width at its own shape (1440 x 1100) ── */
+/* ── The device: the home page's white card; the screenshot fills what is
+   left under the label, cropped from its foot (the visibility dialog stays
+   centred) ── */
 .pi-device {
   display: flex;
   flex-direction: column;
+  /* Tall enough that the overview screen shows down to its tab bar even
+     with every row closed; the copy's list pins to the same bottom line. */
+  min-height: 480px;
   padding: 20px;
   background: #fff;
   border-radius: 24px;
@@ -361,18 +367,24 @@ function onKey(event: KeyboardEvent) {
   text-transform: uppercase;
   color: #231d45;
 }
-/* On the few widths where the copy outgrows the card, the screen centres in
-   the extra height instead of leaving it all underneath. */
 .pi-screen {
-  margin-block: auto;
-  aspect-ratio: 1440 / 1100;
+  position: relative;
+  flex: 1;
+  min-height: 280px;
 }
 .pi-screen img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   border: 1px solid #e3e9e6;
   border-radius: 14px;
+}
+.pi-screen img.pi-shot-control {
+  object-position: center;
 }
 
 .pi-swap-enter-active,
@@ -396,25 +408,21 @@ function onKey(event: KeyboardEvent) {
   outline-offset: 2px;
 }
 
-/* Small laptops: the card is shorter here, so the rows tighten to keep an
-   open answer within its height. */
-@media (max-width: 1279px) {
-  .pi-item button {
-    min-height: 64px;
-  }
-  .pi-panel {
-    padding-bottom: 20px;
-  }
-}
-/* Tablets and narrow laptops: the screen under the copy (side by side, an
-   open answer would run past the card's height). */
-@media (max-width: 1200px) {
+/* Tablets: the screen under the copy, at a shape of its own. */
+@media (max-width: 1000px) {
   .pi-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
   .pi-device {
     width: min(100%, 680px);
+  }
+  .pi-device {
+    min-height: 0;
+  }
+  .pi-screen {
+    flex: none;
+    aspect-ratio: 6 / 5;
   }
 }
 @media (max-width: 640px) {
