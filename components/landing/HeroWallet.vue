@@ -57,7 +57,14 @@
               <span>Future homeowner benefits for founders<small>As we roll out · subject to terms</small></span>
             </div>
             <div v-else-if="card.id === 'homescore'" class="hw-detail">
-              <strong class="hw-figure hw-score">74<small>/100</small></strong>
+              <div class="hw-ring" role="img" aria-label="Example HomeScore 74 out of 100">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="hw-ring-track" cx="32" cy="32" r="28" />
+                  <circle class="hw-ring-arc" cx="32" cy="32" r="28" pathLength="100" />
+                </svg>
+                <strong>74</strong>
+                <small>/100</small>
+              </div>
               <span>
                 Example: bills 22% above similar homes<br />
                 Potential savings up to £330/year<br />
@@ -642,14 +649,56 @@ function select(id?: string, moveFocus = false) {
 .hw-card--navy .hw-figure {
   color: #f4c76b;
 }
-.hw-score {
-  font-size: 36px;
+/* HomeScore: the score inside a ring filled to 74%. */
+.hw-ring {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: -6px 0;
 }
-.hw-score small {
-  margin-left: 2px;
-  font-size: 14px;
+.hw-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.hw .hw-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+.hw .hw-ring-track {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+.hw .hw-ring-arc {
+  stroke: #fff;
+  stroke-dasharray: 74 100;
+  stroke-dashoffset: 74;
+  transition: stroke-dashoffset 0.3s;
+}
+/* The arc fills as the card opens. */
+.is-active .hw-ring-arc {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hw-ring strong {
+  position: relative;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.hw-ring small {
+  position: relative;
+  margin-top: 1px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0;
+  line-height: 1;
   color: var(--soft);
 }
 .hw-stats {
@@ -965,12 +1014,16 @@ function select(id?: string, moveFocus = false) {
     padding-top: 0;
   }
   /* Small enough that the three lines beside it don't wrap. */
-  .hw-score {
-    font-size: 26px;
+  .hw-ring {
+    width: 56px;
+    height: 56px;
+    margin: 0;
   }
-  .hw-score small {
-    margin-left: 1px;
-    font-size: 11px;
+  .hw-ring strong {
+    font-size: 18px;
+  }
+  .hw-ring small {
+    font-size: 8.5px;
   }
   .hw-stats div {
     padding: 0 12px;
