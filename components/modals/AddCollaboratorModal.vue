@@ -1312,13 +1312,15 @@ function initials(name) {
   margin-bottom: 12px;
 }
 .ac-invite-prompt p {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   color: #3d4a52;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
 .ac-invite-btn {
   width: 100%;
+  /* Keeps the button off the name box above it. */
+  margin-top: 14px;
   padding: 10px 14px;
   background: #00a19a;
   color: #fff;
