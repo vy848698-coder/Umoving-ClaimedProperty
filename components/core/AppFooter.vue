@@ -88,7 +88,10 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import {
   FLOW_HOME,
+  JOIN_PATH,
   LANDING_PATH,
+  SIGNIN_PATH,
+  SIGNUP_PATH,
   MEMBER_HOME,
   PASSPORT_LIST_PATH,
   stashOnboardingAction,
@@ -115,24 +118,29 @@ const path = computed(() => {
 // are gone in a blink), nor the offline fallback - with no network every
 // footer link would fail.
 //
-// Never on sign-in / sign-up either, whatever the sign-in state says: the
-// routing-hint cookie can be gone while the refresh cookie is still valid, so
-// guest.ts lets the page open and auth-refresh.client.ts then signs the user
-// back in underneath it. It would also pop in between a successful sign-in
-// and the redirect.
+// Not on the email verification step either.
 const HIDDEN: RegExp[] = [
   /^\/auth\//,
   /^\/passport$/,
   /^\/offline$/,
-  /^\/onboarding\/(signin|signup|join-the-million|verification)$/,
+  /^\/onboarding\/verification$/,
 ]
 const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
+// Sign-in, sign-up and Join the Million carry the site navbar, so they get the
+// site footer too (client request, 2026-12-09). Shown whatever the sign-in
+// state says, so it can't pop in or out if auth-refresh.client.ts signs the
+// visitor back in underneath the page.
+const ACCOUNT_PAGES = [SIGNIN_PATH, SIGNUP_PATH, JOIN_PATH]
+
 const signedIn = useSignedIn()
 const onLanding = computed(() => path.value === LANDING_PATH)
-// The public site: the home page and its other pages (Why Now, ...), which all
-// get the landing footer, signed in or not.
-const onSite = computed(() => onLanding.value || SITE_PAGES.includes(path.value))
+// The public site: the home page, its other pages (Why Now, ...) and the
+// account pages, which all get the landing footer, signed in or not.
+const onSite = computed(
+  () =>
+    onLanding.value || SITE_PAGES.includes(path.value) || ACCOUNT_PAGES.includes(path.value),
+)
 
 type FooterLink = {
   label: string
@@ -235,6 +243,8 @@ const WIDE_ZOOM: RegExp[] = [
   /^\/our-story$/,
   /^\/founding$/,
   /^\/contact$/,
+  // Sign-in and sign-up scale by window width too (--signin-zoom/--signup-zoom).
+  /^\/onboarding\/(signin|signup|join-the-million)$/,
   /^\/passportview\//,
   /^\/legal\//,
   // The document vault: overview, category, add and single-document pages.
