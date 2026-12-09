@@ -9,12 +9,6 @@
             your property journey. Future products are planned, with separate pricing where
             applicable.
           </p>
-          <ul class="pf-family" aria-label="Planned Passports">
-            <li v-for="item in FAMILY" :key="item">
-              {{ item }}
-              <small>Planned</small>
-            </li>
-          </ul>
         </div>
         <ClaimLink class="pf-btn">
           Claim my Property Passport <span aria-hidden="true">→</span>
@@ -26,8 +20,6 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
-
-const FAMILY = ['Buyer Passport', 'Landlord Passport', 'Tenant Passport']
 </script>
 
 <style scoped>
@@ -63,30 +55,6 @@ const FAMILY = ['Buyer Passport', 'Landlord Passport', 'Tenant Passport']
   font-size: 15px;
 }
 
-.pf-family {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.pf-family li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  font-size: 14px;
-  font-weight: 700;
-  color: #231d45;
-  background: #f3f2ef;
-  border-radius: 10px;
-}
-.pf-family small {
-  font-size: 11px;
-  font-weight: 700;
-  color: #635f7b;
-}
 
 .pf-btn {
   display: inline-flex;

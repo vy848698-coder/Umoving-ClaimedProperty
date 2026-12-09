@@ -224,29 +224,33 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   font-weight: 700;
   color: #635f7b;
 }
+/* The app's own switch (AddCollaboratorModal .ac-switch), at row size:
+   a teal pill with a round white thumb. */
 .pb-switch {
-  position: relative;
+  display: flex;
   flex-shrink: 0;
-  width: 30px;
-  height: 18px;
+  align-items: center;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
   margin-left: auto;
-  background: #d8dde0;
-  border-radius: 5px;
+  padding: 0 3px;
+  background: #d8d6e3;
+  border-radius: 999px;
 }
 .pb-switch i {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 12px;
-  height: 12px;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
   background: #fff;
-  border-radius: 3px;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .pb-switch.on {
   background: #00a19a;
 }
 .pb-switch.on i {
-  transform: translateX(12px);
+  transform: translateX(16px);
 }
 .pb-switch + small {
   width: 44px;
