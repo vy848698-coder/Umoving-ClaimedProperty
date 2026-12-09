@@ -1,19 +1,19 @@
 <template>
-  <!-- The founder's letter on one white card: the question as its heading,
-       the letter in two even columns, and its answer on a soft tile at the
-       foot beside the signature - no column left shorter than another. -->
+  <!-- The founder's letter on one white card in two parts: the letter
+       (heading, then two even columns), and below it a full-width tinted
+       band with its answer and the signature. Both parts share one inset,
+       so every line of text starts and ends on the same edges. -->
   <section id="founder" class="sl" aria-labelledby="sl-title">
     <div class="wn-inner sl-inner">
       <article class="sl-card">
-        <header class="sl-head">
+        <div class="sl-letter">
           <p class="wn-eyebrow">From the founder</p>
           <h2 id="sl-title" class="sl-title">
             You own the home. So why does everyone else seem to have control?
           </h2>
-        </header>
-
-        <div class="sl-body">
-          <p v-for="para in LETTER" :key="para" class="wn-text">{{ para }}</p>
+          <div class="sl-body">
+            <p v-for="para in LETTER" :key="para" class="wn-text">{{ para }}</p>
+          </div>
         </div>
 
         <footer class="sl-foot">
@@ -26,7 +26,7 @@
             <img src="/Our-story/profile.png" alt="" width="262" height="262" loading="lazy" />
             <p>
               <strong>Maxine Wilson</strong>
-              <span>Founder &amp; CEO</span>
+              <span>Founder &amp; CEO, Umovingu</span>
             </p>
           </div>
         </footer>
@@ -55,8 +55,10 @@ const LETTER = [
   scroll-margin-top: 40px;
 }
 
+/* One inset for the whole card: the letter and the band below both use it. */
 .sl-card {
-  padding: 48px 56px 14px;
+  --sl-pad: 64px;
+  overflow: hidden;
   background: #fff;
   border-radius: 22px;
   box-shadow:
@@ -64,6 +66,9 @@ const LETTER = [
     0 22px 34px rgba(20, 58, 60, 0.09);
 }
 
+.sl-letter {
+  padding: 56px var(--sl-pad) 48px;
+}
 .sl-title {
   max-width: 820px;
   margin-top: 12px !important;
@@ -78,9 +83,9 @@ const LETTER = [
 /* Read down the first column, then the second; the browser evens the two
    out, carrying a paragraph over when at least two lines go each side. */
 .sl-body {
-  margin-top: 30px;
+  margin-top: 32px;
   columns: 2;
-  column-gap: 56px;
+  column-gap: 64px;
 }
 .sl-body .wn-text {
   margin-bottom: 16px;
@@ -90,19 +95,20 @@ const LETTER = [
   margin-bottom: 0;
 }
 
-/* The letter's answer, on a soft tile across the card's foot. */
+/* The answer and the signature, on a soft band right across the card's
+   foot (no inset tile): the quote's bar on the letter's left edge, the
+   signature ending on its right edge. */
 .sl-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 40px;
-  margin: 18px -42px 0;
-  padding: 26px 32px;
+  gap: 48px;
+  padding: 30px var(--sl-pad) 32px;
   background: #f1f7f5;
-  border-radius: 16px;
 }
 .sl-why {
-  padding-left: 16px;
+  max-width: 760px;
+  padding-left: 18px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.6;
@@ -122,8 +128,8 @@ const LETTER = [
 .sl-sign img {
   flex: none;
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
 }
 .sl-sign p {
@@ -145,10 +151,11 @@ const LETTER = [
 
 @media (max-width: 1100px) {
   .sl-card {
-    padding: 40px 40px 12px;
+    --sl-pad: 44px;
   }
-  .sl-foot {
-    margin-inline: -28px;
+  .sl-letter {
+    padding-top: 44px;
+    padding-bottom: 40px;
   }
 }
 @media (max-width: 860px) {
@@ -157,13 +164,17 @@ const LETTER = [
   }
   .sl-foot {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 22px;
   }
 }
 @media (max-width: 640px) {
   .sl-card {
-    padding: 28px 20px 8px;
+    --sl-pad: 20px;
     border-radius: 18px;
+  }
+  .sl-letter {
+    padding-top: 30px;
+    padding-bottom: 28px;
   }
   .sl-title {
     font-size: clamp(25px, 7.2vw, 32px);
@@ -175,16 +186,16 @@ const LETTER = [
     margin-bottom: 14px;
   }
   .sl-foot {
-    margin: 10px -12px 0;
-    padding: 20px 16px;
-    border-radius: 13px;
+    padding-top: 24px;
+    padding-bottom: 26px;
   }
   .sl-why {
+    padding-left: 14px;
     font-size: 16px;
   }
   .sl-sign img {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
   }
 }
 </style>
