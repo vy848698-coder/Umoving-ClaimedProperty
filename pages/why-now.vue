@@ -28,7 +28,7 @@ import WhyProblem from '~/components/landing/why/WhyProblem.vue'
 import WhyReform from '~/components/landing/why/WhyReform.vue'
 
 definePageMeta({
-  title: 'Why now',
+  title: 'Why Now',
 })
 
 useHead({

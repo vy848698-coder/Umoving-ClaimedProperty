@@ -339,7 +339,8 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'UmovingU | Your Property Toolkit',
+      // Per-page titles are set in app.vue ("<page> | Umovingu").
+      title: 'Umovingu',
       meta: [
         { charset: 'utf-8' },
         {

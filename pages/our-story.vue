@@ -24,7 +24,7 @@ import StoryMission from '~/components/landing/story/StoryMission.vue'
 import StoryShift from '~/components/landing/story/StoryShift.vue'
 
 definePageMeta({
-  title: 'Our story',
+  title: 'Our Story',
 })
 
 useHead({

@@ -43,11 +43,23 @@ import { useAppToast } from '~/composables/useCustomToast'
 
 const { toastState, hideToast } = useAppToast()
 
-// Global app configuration
+// Global app configuration. The tab title is the page's own (definePageMeta
+// `title`) followed by the brand, e.g. "Contact | Umovingu". Pages wrote
+// their titles with assorted suffixes ("- UmovingU", "· UmovingU", ...);
+// those are dropped so every tab ends the same way. A page without a
+// title shows just the brand.
+const route = useRoute()
+const BRAND = 'Umovingu'
+const BRAND_SUFFIX = /\s*[|\-—·]\s*umovingu\s*$/i
 useHead({
   htmlAttrs: {
     lang: 'en'
-  }
+  },
+  title: () => {
+    const own = typeof route.meta.title === 'string' ? route.meta.title : ''
+    return own.replace(BRAND_SUFFIX, '').trim()
+  },
+  titleTemplate: (title) => (title ? `${title} | ${BRAND}` : BRAND)
 })
 </script>
 <style scoped>
