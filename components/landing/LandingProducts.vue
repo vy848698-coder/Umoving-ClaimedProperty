@@ -55,7 +55,7 @@
             </div>
             <div class="lp-art">
               <img
-                :src="`/landing/${product.id}.webp`"
+                :src="product.art ?? `/landing/${product.id}.webp`"
                 :alt="product.artAlt"
                 :width="product.artSize[0]"
                 :height="product.artSize[1]"
@@ -63,8 +63,14 @@
                 decoding="async"
                 draggable="false"
               />
-              <p v-if="product.id === 'homescore'" class="lp-score">
-                <strong>74</strong>Example score
+              <!-- Example score as a ring, 74 of 100 filled. -->
+              <p v-if="product.id === 'homescore'" class="lp-score" aria-label="Example score 74 out of 100">
+                <svg viewBox="0 0 36 36" aria-hidden="true">
+                  <circle class="lp-score-track" cx="18" cy="18" r="15.9" />
+                  <circle class="lp-score-arc" cx="18" cy="18" r="15.9" pathLength="100" />
+                </svg>
+                <strong aria-hidden="true">74</strong>
+                <small aria-hidden="true">Example</small>
               </p>
             </div>
           </article>
@@ -166,8 +172,10 @@ const products = [
     badge: 'Available',
     title: 'Your home’s permanent record',
     text: 'Bring together its documents, history and improvements. Choose what to share.',
-    artAlt: 'Property Passport with documents',
-    artSize: [412, 368],
+    // The teal Passport on its stand, a pair with the orange Buyer Passport.
+    art: '/landing/clarity-passport.webp',
+    artAlt: 'Teal Property Passport on a white stand',
+    artSize: [308, 336],
   },
   {
     id: 'buyer-passport',
@@ -480,26 +488,54 @@ onBeforeUnmount(() => {
 }
 .lp-score {
   position: absolute;
-  right: -6px;
-  bottom: -16px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
+  right: -10px;
+  bottom: -14px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0;
   color: #231d45;
   background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 8px 18px rgba(0, 47, 45, 0.28);
+  border-radius: 50%;
+  box-shadow: 0 10px 22px rgba(0, 47, 45, 0.3);
+}
+.lp-score svg {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  transform: rotate(-90deg);
+}
+.lp-score circle {
+  fill: none;
+  stroke-width: 3.2;
+}
+.lp-score-track {
+  stroke: #e3f1ee;
+}
+.lp-score-arc {
+  stroke: #00a19a;
+  stroke-linecap: round;
+  stroke-dasharray: 74 100;
 }
 .lp-score strong {
-  font-size: 24px;
+  position: relative;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
   color: #00766f;
+}
+.lp-score small {
+  position: relative;
+  margin-top: 2px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6c6884;
 }
 
 /* ── Controls ── */
@@ -711,12 +747,15 @@ onBeforeUnmount(() => {
   }
   .lp-score {
     right: -4px;
-    bottom: -26px;
-    gap: 6px;
-    padding: 6px 9px;
+    bottom: -22px;
+    width: 68px;
+    height: 68px;
   }
   .lp-score strong {
-    font-size: 20px;
+    font-size: 21px;
+  }
+  .lp-score small {
+    font-size: 8px;
   }
   .lp-controls {
     gap: 10px;
