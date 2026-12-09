@@ -22,7 +22,7 @@
             <img src="/landing/clarity-passport.webp" alt="" width="44" height="48" />
             <div>
               <strong>Your Property Passport</strong>
-              <small>Prepared before you need it</small>
+              <small>Ready when you’re ready to move</small>
             </div>
           </div>
 
@@ -41,11 +41,11 @@
 
           <div class="wf-progress" aria-hidden="true">
             <span><i /></span>
-            <small>3 of 3 ready</small>
+            <small>Your home is ready</small>
           </div>
 
           <p class="wf-click" aria-hidden="true">
-            Ready to sell
+            <span>Sell my home <em>· one click</em></span>
             <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </p>
         </div>
@@ -167,16 +167,17 @@ const steps = [
 }
 .wf-screen-head strong {
   display: block;
-  font-size: 15.5px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 .wf-screen-head small {
   display: block;
-  margin-top: 2px;
-  font-size: 12.5px;
+  margin-top: 3px;
+  font-size: 13.5px;
   font-weight: 600;
-  color: #6c6884;
+  color: #00857f;
 }
 
 .wf-checks {
@@ -213,10 +214,13 @@ const steps = [
   stroke-linejoin: round;
   transition: stroke 0.3s;
 }
+/* Same voice as the headline on the left: heavy, tight, navy. */
 .wf-check-text {
-  font-size: 14.5px;
-  font-weight: 700;
-  line-height: 1.35;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #231d45;
 }
 .wf-done {
   display: inline-flex;
@@ -265,7 +269,7 @@ const steps = [
   transform-origin: left;
 }
 .wf-progress small {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
   color: #00857f;
   white-space: nowrap;
@@ -275,14 +279,21 @@ const steps = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  margin: 14px 20px 20px !important;
+  min-height: 54px;
+  margin: 16px 20px 20px !important;
   padding: 0 20px;
-  font-size: 15.5px;
-  font-weight: 700;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   color: #fff;
   background: #00857f;
   border-radius: 12px;
+}
+.wf-click em {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #bfe9e6;
 }
 .wf-click svg {
   width: 20px;
@@ -423,7 +434,10 @@ const steps = [
     height: 36px;
   }
   .wf-check-text {
-    font-size: 14px;
+    font-size: 15px;
+  }
+  .wf-screen-head strong {
+    font-size: 17px;
   }
   .wf-click {
     margin: 16px !important;
