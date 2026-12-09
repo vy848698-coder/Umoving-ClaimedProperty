@@ -18,14 +18,25 @@
           The same property. The same history. The same documents. The same questions. Every time it
           changes hands.
         </p>
+        <p class="lh-lede">
+          It doesn’t have to be this way. Introducing the <b>Property Passport</b>. One digital
+          record that follows a property throughout its lifetime.
+        </p>
+        <p class="lh-story">A property can have many owners. But it has only one story.</p>
+
+        <p class="lh-scale">
+          <span>22 million homes available to claim.</span>
+          <span class="lh-teal">Just 1 million founding places.</span>
+        </p>
 
         <!-- The offer: two aligned rows, no card and no rule. -->
         <div class="lh-facts">
           <div>
             <strong>£19.99</strong>
             <p>
-              <b class="lh-teal">Exclusive founding offer · you only get to be first once</b>
+              <b class="lh-teal">Exclusive founding offer</b>
               The one-off cost of verifying your identity and property ownership.
+              <b class="lh-first">You only get to be first once</b>
             </p>
           </div>
           <div>
@@ -204,12 +215,42 @@ onBeforeUnmount(() => {
   line-height: 1.6;
   color: #55506e;
 }
+.lh-lede b {
+  font-weight: 700;
+  color: #231d45;
+}
+.lh-lede + .lh-lede {
+  margin-top: 8px !important;
+}
+/* The one-line moral: a short teal rule sets it apart, no box. */
+.lh-story {
+  margin-top: 14px !important;
+  padding-left: 14px;
+  border-left: 3px solid #00857f;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #231d45;
+}
+
+/* The scale, in the headline type: navy then teal, like the title. */
+.lh-scale {
+  margin-top: 22px !important;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #231d45;
+}
+.lh-scale span {
+  display: block;
+}
 
 /* ── Numbers: two aligned rows ── */
 .lh-facts {
   display: grid;
   gap: 22px;
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
@@ -237,6 +278,11 @@ onBeforeUnmount(() => {
 .lh-facts b {
   display: block;
   font-weight: 700;
+}
+.lh-facts .lh-first {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-style: italic;
 }
 
 /* ── Actions ── */
@@ -298,28 +344,17 @@ onBeforeUnmount(() => {
   color: #635f7b;
 }
 
-/* Side by side: the copy is spaced to the wallet's card stack, so its first
-   line sits level with the stack's top and its fine print with its bottom. */
+/* Side by side: the full copy is now taller than the wallet, so the wallet
+   is centred against it rather than the copy being stretched to the wallet. */
 @media (min-width: 1101px) {
+  .lh-inner {
+    align-items: center;
+  }
   .lh h2 {
-    margin-top: 22px;
+    margin-top: 20px;
   }
   .lh-facts {
-    gap: 30px;
-    margin-top: 54px;
-  }
-  .lh-cta {
-    margin-top: 53px;
-  }
-}
-
-/* Small laptops: the headline is smaller (56px), so the gaps make up for it. */
-@media (min-width: 1101px) and (max-width: 1240px) {
-  .lh-facts {
-    margin-top: 64px;
-  }
-  .lh-cta {
-    margin-top: 64px;
+    gap: 22px;
   }
 }
 
@@ -370,6 +405,9 @@ onBeforeUnmount(() => {
   }
   .lh h2 {
     font-size: 20px;
+  }
+  .lh-scale {
+    font-size: 21px;
   }
   .lh-facts > div {
     grid-template-columns: 108px 1fr;
