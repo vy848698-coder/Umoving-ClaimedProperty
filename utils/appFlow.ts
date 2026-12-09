@@ -75,6 +75,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   // (utils/landingSections.ts SITE_PAGES).
   /^\/why-now$/,
   /^\/product$/,
+  /^\/our-story$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,
