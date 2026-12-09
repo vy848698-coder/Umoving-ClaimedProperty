@@ -894,6 +894,7 @@ function initials(name) {
 }
 .ac-field {
   display: block;
+  margin-bottom: 12px;
 }
 .ac-field-label {
   display: block;
