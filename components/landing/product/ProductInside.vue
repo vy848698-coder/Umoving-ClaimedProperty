@@ -182,34 +182,36 @@ function onKey(event: KeyboardEvent) {
   margin-top: 36px;
 }
 
-/* ── Tabs: one segmented bar, the selected tab in flat brand teal ── */
+/* ── Tabs: a compact white bar, each tab sized to its words (not stretched
+   across the column), the selected one in flat brand teal ── */
 .pi-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  display: flex;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
   padding: 5px;
   background: #fff;
-  border-radius: 14px;
-  box-shadow:
-    0 4px 0 #d3e4de,
-    0 14px 24px rgba(20, 58, 60, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(20, 58, 60, 0.06);
 }
 .pi-tab {
-  min-height: 46px;
-  padding: 0 10px;
+  min-height: 40px;
+  padding: 0 18px;
   font: inherit;
   font-size: 14.5px;
   font-weight: 700;
-  color: #231d45;
+  white-space: nowrap;
+  color: #5c5877;
   background: none;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px;
   cursor: pointer;
   transition:
     background 0.18s,
     color 0.18s;
 }
 .pi-tab:hover {
+  color: #231d45;
   background: #edf5f1;
 }
 .pi-tab[aria-selected='true'] {
@@ -388,7 +390,12 @@ function onKey(event: KeyboardEvent) {
   .pi-grid {
     margin-top: 26px;
   }
+  /* Phones: the bar spans the width so all three tabs fit. */
+  .pi-tabs {
+    width: 100%;
+  }
   .pi-tab {
+    flex: 1;
     min-height: 44px;
     padding: 0 4px;
     font-size: 13px;
