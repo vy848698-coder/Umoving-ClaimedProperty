@@ -138,14 +138,13 @@ const ITEMS: { title: string; text: string; tab?: TabKey }[] = [
 
 const current = ref<TabKey>('overview')
 const shown = computed(() => TABS.find((t) => t.key === current.value)!)
-const open = ref(0)
+const open = ref<number | null>(null)
 
-// One row is always open, so the copy column keeps a steady height beside
-// the card (an all-closed list left a hole above it).
+// All rows start closed; each opens and closes on its own click.
 function toggle(i: number) {
-  open.value = i
+  open.value = open.value === i ? null : i
   const tab = ITEMS[i]?.tab
-  if (tab) current.value = tab
+  if (open.value === i && tab) current.value = tab
 }
 
 // Arrow keys move between tabs (WAI-ARIA tabs pattern).
@@ -283,7 +282,7 @@ function onKey(event: KeyboardEvent) {
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 64px;
+  min-height: 76px;
   padding: 10px 16px;
   font: inherit;
   font-size: 16px;
@@ -397,9 +396,19 @@ function onKey(event: KeyboardEvent) {
   outline-offset: 2px;
 }
 
-/* Tablets and small laptops: the screen under the copy (side by side, the
-   copy would run well past the card's height). */
-@media (max-width: 1100px) {
+/* Small laptops: the card is shorter here, so the rows tighten to keep an
+   open answer within its height. */
+@media (max-width: 1279px) {
+  .pi-item button {
+    min-height: 64px;
+  }
+  .pi-panel {
+    padding-bottom: 20px;
+  }
+}
+/* Tablets and narrow laptops: the screen under the copy (side by side, an
+   open answer would run past the card's height). */
+@media (max-width: 1200px) {
   .pi-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
