@@ -133,10 +133,66 @@ onBeforeUnmount(() => {
   padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
   overflow-y: auto;
 }
-/* Big screens - the back link and card scale with the window width
-   (--wide-zoom = width / 1800, nuxt.config.ts), like the page behind them. */
-@media (min-width: 1367px) {
-  .scc-page > * { zoom: var(--wide-zoom, 1); }
+/* Desktop (website): a mobile-sized card floating in a sea of empty
+   space read as broken, not "complete" - this is a full page here, not
+   a popup, so it gets a page-scale layout instead of the mobile card
+   stretched/zoomed up. */
+@media (min-width: 900px) {
+  .scc-page {
+    padding-top: 64px;
+  }
+  .scc-back {
+    font-size: 17px;
+  }
+  .scc-card {
+    max-width: 640px;
+    padding: 56px 56px 44px;
+    border-radius: 32px;
+  }
+  .scc-icon {
+    width: 150px;
+    margin: 6px auto 22px;
+  }
+  .scc-title {
+    font-size: 48px;
+  }
+  .scc-sub {
+    font-size: 19px;
+    margin: 0 0 26px;
+  }
+  .scc-stats {
+    padding: 28px 0;
+  }
+  .scc-stat-badge {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+  .scc-stat-label {
+    font-size: 15px;
+  }
+  .scc-stat-value {
+    font-size: 24px;
+  }
+  .scc-stat-value--total {
+    font-size: 30px;
+  }
+  .scc-stat-was {
+    font-size: 13px;
+  }
+  .scc-tip {
+    font-size: 15px;
+  }
+  .scc-redirect {
+    max-width: 640px;
+    padding-top: 32px;
+  }
+  .scc-redirect-title {
+    font-size: 17px;
+  }
+  .scc-redirect-sub {
+    font-size: 14px;
+  }
 }
 .scc-fade-enter-active,
 .scc-fade-leave-active {

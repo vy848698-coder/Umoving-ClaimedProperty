@@ -49,7 +49,7 @@
         type="button"
         class="pw-option-btn"
         :class="{ selected: option.label === selectedLabel }"
-        :disabled="busy || (option.requiresUpload && evidenceFiles.length === 0 && option.label !== selectedLabel)"
+        :disabled="busy"
         @click="choose(option)"
       >
         {{ option.label }}
@@ -134,7 +134,9 @@ async function onFilesSelected(e: Event) {
 function choose(option: PathwayStepOption) {
   if (busy.value) return
   if (option.label === props.selectedLabel) return // no-op, nothing changed
-  if (option.requiresUpload && evidenceFiles.value.length === 0) return
+  // Evidence upload is optional context alongside an option, never a gate on
+  // picking it — a step that offers upload shouldn't trap the user who has
+  // nothing to attach yet (client bug report, 2026-12-09).
   busy.value = true
   emit('answer', {
     stepId: step.value.id,
@@ -240,15 +242,22 @@ function choose(option: PathwayStepOption) {
   margin-bottom: 14px;
 }
 .pw-upload-btn {
-  display: inline-block;
-  padding: 10px 16px;
-  background: #f5f4f1;
-  border: 1px dashed #c9c6bd;
-  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
-  color: #231d45;
+  color: #1a1a1a;
   cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.pw-upload-btn:hover {
+  border-color: #00a19a;
+  background: #f0fffe;
 }
 .pw-upload-input {
   display: none;
