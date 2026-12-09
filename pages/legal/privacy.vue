@@ -154,7 +154,7 @@
 <script setup lang="ts">
 import LegalPage from '~/components/legal/LegalPage.vue'
 
-definePageMeta({ title: 'Privacy Policy · UMovingU' })
+definePageMeta({ title: 'Privacy Policy · UmovingU' })
 
 const meta = [
   { icon: 'i-lucide-calendar', text: 'Last updated March 2025' },

@@ -77,7 +77,7 @@
         </div>
         <label class="so-consent-row">
           <input v-model="form.consent" type="checkbox" />
-          <span>I agree to share these details with the UMovingU team so they can help arrange this.</span>
+          <span>I agree to share these details with the UmovingU team so they can help arrange this.</span>
         </label>
         <p v-if="step2Error" class="so-error">{{ step2Error }}</p>
         <button class="so-primary-btn" @click="goToReview">Continue</button>

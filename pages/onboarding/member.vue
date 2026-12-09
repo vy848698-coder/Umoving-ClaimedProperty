@@ -7,6 +7,7 @@
           <span>umovingu</span>
         </button>
         <div class="jn-actions">
+          <PassportNavButton />
           <ProfileMenu />
         </div>
       </div>
@@ -15,8 +16,8 @@
     <main class="jn-shell jn-main">
       <div class="mb-hero">
         <div class="mb-hero-copy">
-          <p class="mb-eyebrow">Welcome to Umovingu</p>
-          <h1>You're part of Umovingu.</h1>
+          <p class="mb-eyebrow">Welcome to UmovingU</p>
+          <h1>You're part of UmovingU.</h1>
           <p class="mb-sub">
             Your interests are saved. We're opening more ways to understand and
             share property information in stages.
@@ -166,12 +167,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import ProfileMenu from "~/components/core/ProfileMenu.vue";
+import PassportNavButton from "~/components/core/PassportNavButton.vue";
 import { FLOW_HOME } from "~/utils/appFlow";
 import { loadInterests, INTEREST_OPTIONS } from "~/composables/useInterests";
 
 definePageMeta({
   middleware: "auth",
-  title: "You're part of Umovingu",
+  title: "You're part of UmovingU",
 });
 
 const saved = loadInterests();
@@ -252,6 +254,23 @@ const interestLabels = computed(() => {
   .jn-brand-logo {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* Phones: the Passport button joined this row, so below 440px the logo
+   stands for the brand alone, as on /claim. Hidden visually rather than
+   display:none: the wordmark is the brand button's only accessible name. */
+@media (max-width: 440px) {
+  .jn-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .jn-actions {
+    gap: 8px;
   }
 }
 
@@ -462,13 +481,13 @@ const interestLabels = computed(() => {
 }
 .jn-btn--solid {
   border: 0;
-  background: linear-gradient(135deg, #00a19a 0%, #00b8ae 100%);
+  background: #00a19a;
   color: #fff;
   box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
 }
 .jn-btn--solid:hover {
   transform: translateY(-1px);
-  box-shadow: 0 14px 26px rgba(0, 161, 154, 0.32);
+  background: #00857f;
 }
 
 .mb-trust {

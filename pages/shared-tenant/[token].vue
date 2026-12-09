@@ -50,7 +50,7 @@
 
       <p class="st-footnote">
         This is a read-only view of the documents your landlord shared with you for this tenancy.
-        UMovingU does not store who you are.
+        UmovingU does not store who you are.
       </p>
     </template>
   </div>

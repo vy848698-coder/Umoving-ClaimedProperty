@@ -254,7 +254,7 @@
             <template v-else-if="checkResult.status === 'not-found'">
               <div class="ac-invite-prompt">
                 <p>
-                  No UMovingU account exists for <strong>{{ checkResult.email }}</strong>.
+                  No UmovingU account exists for <strong>{{ checkResult.email }}</strong>.
                   You can invite them to join - they'll be added as a
                   collaborator automatically as soon as they sign up.
                 </p>
@@ -1313,13 +1313,15 @@ function initials(name) {
   margin-bottom: 12px;
 }
 .ac-invite-prompt p {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: #3d4a52;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
 .ac-invite-btn {
   width: 100%;
+  /* Keeps the button off the name box above it. */
+  margin-top: 14px;
   padding: 10px 14px;
   background: #00a19a;
   color: #fff;

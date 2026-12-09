@@ -172,7 +172,7 @@ onBeforeUnmount(() => observer?.disconnect())
   scroll-margin-top: 40px;
 }
 .lj-inner {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 72px 0 56px;
 }

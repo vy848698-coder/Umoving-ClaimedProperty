@@ -12,8 +12,8 @@
           <p>
             {{ item.answer }}
             <template v-if="item.privacy">
-              Read the <NuxtLink to="/legal/privacy">privacy policy</NuxtLink> for details on how
-              data is processed.
+              See our <NuxtLink to="/legal/privacy">privacy policy</NuxtLink> for how verification
+              and personal information are handled.
             </template>
           </p>
         </details>
@@ -23,37 +23,36 @@
 </template>
 
 <script setup lang="ts">
+// The client's answers (2026-12-08).
 const questions = [
   {
-    question: 'What does £29.99 cover?',
+    question: 'What does £19.99 cover?',
     answer:
-      'It is the one-off founding property claim fee, including identity and ownership verification. Core Passport access has no recurring subscription under the founding offer. Additional services may cost extra. The final price and terms will be shown before payment.',
+      '£19.99 covers initial identity and ownership verification. Founding Homeowners have no ongoing core Passport subscription fee. Additional services may cost extra.',
   },
   {
     question: 'Do I have to be selling my home?',
-    answer:
-      'No. The idea is to build and maintain your record throughout ownership, so that you are better prepared if you decide to move.',
+    answer: 'No. Build and maintain your home’s record whether or not you plan to move.',
   },
   {
     question: 'What happens after I claim?',
     answer:
-      'Start building your record as Passport features become available. Add relevant documents, keep information up to date and choose what to share. Future milestone opportunities will be announced separately.',
+      'Build your record as features become available, adding documents and choosing what to share.',
   },
   {
     question: 'Who can see my information?',
-    answer:
-      'The Passport is designed to give you control over sharing. Identity verification and property checks are required to claim a home.',
+    answer: 'You choose what to share.',
     privacy: true,
   },
   {
     question: 'When can I download the app?',
     answer:
-      'The iPhone, Android and full web experiences are planned for a coordinated release. For now, start with the Founding Homeowners claim journey.',
+      'The full web, iPhone and Android experiences are coming soon. Release dates will be confirmed.',
   },
   {
-    question: 'Does a Passport guarantee a faster sale?',
+    question: 'Can a Property Passport help me sell my home faster?',
     answer:
-      'No. A Passport is intended to help you prepare and organise information. Transaction times and outcomes depend on many other factors.',
+      'Earlier preparation can help reduce avoidable delays and uncertainty, but sale times and outcomes are not guaranteed.',
   },
 ]
 </script>
@@ -69,7 +68,7 @@ const questions = [
   grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
   align-items: start;
   gap: 80px;
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 80px 0;
 }

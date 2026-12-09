@@ -69,7 +69,7 @@
                 Select your property to claim your lifetime Property Passport and become a Founding Homeowner.
               </p>
               <p class="cl-body" style="font-weight: 600">
-                £29.99 - One payment. Lifetime access.
+                £19.99 - One payment. Lifetime access.
               </p>
             </div>
 

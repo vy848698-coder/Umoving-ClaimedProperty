@@ -409,13 +409,13 @@ function continueToClaim() {
   gap: 10px;
   border: 0;
   border-radius: 14px;
-  background: linear-gradient(135deg, #00a19a 0%, #00b8ae 100%);
+  background: #00a19a;
   color: #fff;
   font-family: inherit;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 161, 154, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease,
@@ -424,7 +424,7 @@ function continueToClaim() {
 
 .cl-continue:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 16px 30px rgba(0, 161, 154, 0.34);
+  background: #00857f;
 }
 
 .cl-continue:disabled {

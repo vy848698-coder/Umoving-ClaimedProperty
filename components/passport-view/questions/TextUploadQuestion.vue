@@ -130,7 +130,7 @@
                 class="order-cta-btn"
                 @click="emit('order-cta')"
               >
-                Ask UMovingU to arrange this instead
+                Ask UmovingU to arrange this instead
               </button>
             </div>
           </div>
@@ -188,7 +188,7 @@
                 class="order-cta-btn"
                 @click="emit('order-cta')"
               >
-                Ask UMovingU to arrange this instead
+                Ask UmovingU to arrange this instead
               </button>
             </div>
           </div>

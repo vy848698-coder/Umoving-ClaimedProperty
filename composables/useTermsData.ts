@@ -16,7 +16,7 @@ export const useTermsData = () => {
       id: 2,
       title: '2. Our Services',
       content:
-        'OpenProperty provides digital infrastructure and tools for managing, sharing, and securing property-related data. Umovingu is a consumer-focused application that helps users prepare their property journeys, including property passports, document storage, task tracking, and onboarding to a more transparent transaction process.',
+        'OpenProperty provides digital infrastructure and tools for managing, sharing, and securing property-related data. UmovingU is a consumer-focused application that helps users prepare their property journeys, including property passports, document storage, task tracking, and onboarding to a more transparent transaction process.',
     },
     {
       id: 3,

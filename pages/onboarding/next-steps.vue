@@ -7,6 +7,7 @@
           <span>umovingu</span>
         </button>
         <div class="jn-actions">
+          <PassportNavButton />
           <ProfileMenu />
         </div>
       </div>
@@ -69,6 +70,7 @@
 
 <script setup lang="ts">
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
+import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import PassportPreview from '~/components/onboarding/PassportPreview.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 
@@ -144,6 +146,23 @@ definePageMeta({
   .jn-brand-logo {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* Phones: the Passport button joined this row, so below 440px the logo
+   stands for the brand alone, as on /claim. Hidden visually rather than
+   display:none: the wordmark is the brand button's only accessible name. */
+@media (max-width: 440px) {
+  .jn-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .jn-actions {
+    gap: 8px;
   }
 }
 

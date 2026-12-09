@@ -1,12 +1,29 @@
 <template>
-  <footer v-if="visible && (signedIn || onLanding)" class="af" :class="zoomClass">
+  <!-- On the landing page it is also where the navbar's Contact tab lands. -->
+  <footer
+    v-if="visible && (signedIn || onSite)"
+    :id="onLanding ? 'contact' : undefined"
+    class="af"
+    :class="zoomClass"
+  >
     <div class="af-shell">
       <div class="af-top">
         <!-- The website logo's house mark beside the navbar's wordmark, in
              white for the dark band. -->
         <div class="af-brandcol">
+          <!-- On the site's other pages it goes to the home page, like the navbar's. -->
+          <SiteNavLink
+            v-if="onSite && !onLanding"
+            to="#top"
+            class="af-brand"
+            aria-label="umovingu home"
+          >
+            <img src="/op-icons/umu-footer-mark.png" alt="" class="af-brand-mark" width="78" height="68" />
+            <strong class="af-brand-name">umovingu</strong>
+          </SiteNavLink>
           <component
             :is="onLanding ? 'a' : NuxtLink"
+            v-else
             v-bind="onLanding ? { href: '#top' } : { to: FLOW_HOME }"
             class="af-brand"
             :aria-label="onLanding ? 'umovingu, top of page' : 'umovingu home'"
@@ -16,10 +33,20 @@
             <strong class="af-brand-name">umovingu</strong>
           </component>
           <p class="af-tagline">
-            You own the home. Own its story.<br />One home. One record. Your information, your rules.
+            <template v-if="!onSite">You own the home. Own its story.<br /></template>
+            One home. One record. Your information, your rules.
           </p>
-          <NuxtLink :to="cta.to" class="af-join" @click.exact="topIfHere(cta.to)">
-            {{ cta.label }} <span aria-hidden="true">↗</span>
+          <p v-if="onSite" class="af-powered">
+            Powered by
+            <a href="https://www.openproperty.io/" target="_blank" rel="noopener">
+              OpenProperty<span aria-hidden="true">↗</span>
+            </a>
+          </p>
+          <ClaimLink v-if="onSite" class="af-join">
+            Claim my Property Passport <span aria-hidden="true">↗</span>
+          </ClaimLink>
+          <NuxtLink v-else :to="FLOW_HOME" class="af-join" @click.exact="topIfHere(FLOW_HOME)">
+            Claim your property <span aria-hidden="true">↗</span>
           </NuxtLink>
         </div>
 
@@ -29,14 +56,10 @@
         <nav v-for="group in groups" :key="group.title" class="af-col" :aria-label="group.title">
           <h2>{{ group.title }}</h2>
           <template v-for="link in group.links" :key="link.label">
-            <a
-              v-if="link.section"
-              :href="`#${link.section}`"
-              class="af-link"
-              @click.exact="scrollToSection"
-            >
+            <SiteNavLink v-if="link.section" :to="link.section" class="af-link">
               {{ link.label }}
-            </a>
+            </SiteNavLink>
+            <ClaimLink v-else-if="link.claim" class="af-link">{{ link.label }}</ClaimLink>
             <!-- ↗ links open beside the page, so a claim in progress isn't lost. -->
             <NuxtLink
               v-else-if="link.to"
@@ -61,24 +84,25 @@
 </template>
 
 <script setup lang="ts">
+import ClaimLink from '~/components/landing/ClaimLink.vue'
+import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import {
   FLOW_HOME,
-  JOIN_PATH,
   LANDING_PATH,
   MEMBER_HOME,
   PASSPORT_LIST_PATH,
-  SIGNIN_PATH,
   stashOnboardingAction,
   type OnboardingAction,
 } from '~/utils/appFlow'
-import { LANDING_SECTIONS, scrollToSection } from '~/utils/landingSections'
+import { SITE_PAGES, scrollToSection, siteLink } from '~/utils/landingSections'
 import { NuxtLink } from '#components'
 import { useSignedIn } from '~/composables/useSignedIn'
 
 // Site-wide footer, mounted once in app.vue below <NuxtPage />. Shown to
 // signed-in users only (client request, 2026-11-30) - signed-out visitors
 // (sign-in, sign-up, legal pages, share links) get no footer. The one
-// exception is the Founding Homeowners landing page (redesign, 2026-12-03).
+// exception is the public site: the Founding Homeowners landing page
+// (redesign, 2026-12-03) and its other pages (SITE_PAGES).
 
 const route = useRoute()
 
@@ -106,11 +130,16 @@ const visible = computed(() => !HIDDEN.some((re) => re.test(path.value)))
 
 const signedIn = useSignedIn()
 const onLanding = computed(() => path.value === LANDING_PATH)
+// The public site: the home page and its other pages (Why Now, ...), which all
+// get the landing footer, signed in or not.
+const onSite = computed(() => onLanding.value || SITE_PAGES.includes(path.value))
 
 type FooterLink = {
   label: string
-  // A section of the landing page to scroll to.
+  // A link of the site navigation (utils/landingSections.ts).
   section?: string
+  // Starts a claim, like every "Claim my Property Passport" button.
+  claim?: boolean
   to?: string
   href?: string
   arrow?: boolean
@@ -151,36 +180,33 @@ const MEMBER_GROUPS: FooterGroup[] = [
   { title: 'Useful links', links: LEGAL_LINKS },
 ]
 
-// Landing page: the navbar's tabs and account links.
-const landingGroups = computed<FooterGroup[]>(() => [
+// Landing page: the client's three columns (2026-12-08).
+const LANDING_GROUPS: FooterGroup[] = [
   {
     title: 'Explore',
-    links: LANDING_SECTIONS.map(({ id, label }) => ({ label, section: id })),
+    links: [
+      { label: 'Home', section: siteLink('Home') },
+      { label: 'Why now', section: siteLink('Why Now') },
+      { label: 'The product', section: siteLink('Product') },
+      { label: 'Our story', section: siteLink('Our Story') },
+    ],
   },
   {
     title: 'Get involved',
     links: [
-      { label: 'Sign in', to: SIGNIN_PATH },
-      {
-        label: 'Create account',
-        to: '/onboarding/signup',
-        // Same rule as the navbar's link (LandingNav.vue).
-        action: route.query.action === 'claim-property' ? 'claim-property' : 'join-umu',
-      },
-      EMAIL,
+      { label: 'Founding Homeowners', section: siteLink('Founding Homeowners') },
+      { label: 'Claim your property', claim: true },
+      // While the Contact tab lands on this footer, "Contact us" is the email.
+      siteLink('Contact') === '#contact'
+        ? { label: 'Contact us', href: 'mailto:hello@umovingu.io' }
+        : { label: 'Contact us', section: siteLink('Contact') },
+      { label: 'Product demo', section: siteLink('Product') },
     ],
   },
-  { title: 'Useful links', links: LEGAL_LINKS },
-])
+  { title: 'Useful links', links: [...LEGAL_LINKS, EMAIL] },
+]
 
-const groups = computed(() => (onLanding.value ? landingGroups.value : MEMBER_GROUPS))
-
-// The button under the logo.
-const cta = computed(() =>
-  onLanding.value
-    ? { label: 'Join the million', to: JOIN_PATH }
-    : { label: 'Claim your property', to: FLOW_HOME },
-)
+const groups = computed(() => (onSite.value ? LANDING_GROUPS : MEMBER_GROUPS))
 
 // A link to the page you're already on would do nothing, so it goes to the top.
 function topIfHere(to: string): void {
@@ -204,8 +230,11 @@ const year = new Date().getFullYear()
 const WIDE_ZOOM: RegExp[] = [
   /^\/claim(\/[^/]+)?$/,
   /^\/founding-homeowners$/,
+  /^\/why-now$/,
   /^\/passportview\//,
   /^\/legal\//,
+  // The document vault: overview, category, add and single-document pages.
+  /^\/vault\//,
   // The join-umu pages scale their body with --wide-zoom too.
   /^\/onboarding\/(member|next-steps|interests|passport-story)$/,
 ]
@@ -238,8 +267,10 @@ const zoomClass = computed(() => {
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* Same width as the navbar and the site's sections, so the logo and the
+   last column line up with the page above. */
 .af-shell {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
 }
 
@@ -297,6 +328,31 @@ const zoomClass = computed(() => {
   font-size: 15px;
   line-height: 1.65;
   color: #d0cce0;
+}
+
+.af-powered {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #a9a4c4;
+}
+.af-powered a {
+  margin-left: 4px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.af-powered a span {
+  margin-left: 3px;
+  color: #6adccc;
+}
+.af-powered a:hover {
+  color: #6adccc;
+}
+.af-powered a:focus-visible {
+  outline: 2px solid #6adccc;
+  outline-offset: 3px;
 }
 
 /* The navbar's button. */

@@ -4,12 +4,13 @@
       <div class="tr-head">
         <div>
           <p class="tr-eyebrow">Trust. Transparency. Progress.</p>
-          <h2 id="tr-title">Helping shape a better property market</h2>
+          <h2 id="tr-title">Changing property. For good.</h2>
+          <!-- Until Why Now has its own page its tab points at this section. -->
+          <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
+            Why now? Explore the reform story <span aria-hidden="true">→</span>
+          </SiteNavLink>
         </div>
-        <p class="tr-lede">
-          Through OpenProperty, we engage with industry and government on a more connected,
-          transparent home buying and selling experience.
-        </p>
+        <p class="tr-lede">Working with industry towards a more connected property market.</p>
       </div>
 
       <div
@@ -79,19 +80,17 @@
         </div>
       </div>
 
-      <div class="tr-notes">
-        <p>Our industry engagement also includes CFIT’s Open Property Smart Data initiative.</p>
-        <p>
-          Organisations and initiatives shown for context; their inclusion does not imply endorsement
-          or membership. Identity and ownership checks are not a substitute for conveyancing checks.
-        </p>
-      </div>
+      <p class="tr-notes">
+        Our industry engagement also includes CFIT’s Open Property Smart Data initiative.
+      </p>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import { siteLink } from '~/utils/landingSections'
 
 // height: display height of each logo, so they look the same size side by side.
 const orgs = [
@@ -101,7 +100,7 @@ const orgs = [
     logo: 'opda.png',
     height: 56,
     href: 'https://openpropdata.org.uk/',
-    text: 'OpenProperty is a member of the Open Property Data Association.',
+    text: 'Industry membership: OpenProperty (the network behind Umovingu).',
   },
   {
     kind: 'Industry reform',
@@ -212,7 +211,7 @@ onBeforeUnmount(() => {
   background: #f3f2ef;
 }
 .tr-inner {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 72px 0 56px;
 }
@@ -243,6 +242,22 @@ onBeforeUnmount(() => {
   line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
+}
+.tr-why {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00857f;
+  text-decoration: none;
+}
+.tr-why:hover {
+  color: #006f6a;
+}
+.tr-why:focus-visible {
+  outline: 2px solid #00857f;
+  outline-offset: 3px;
 }
 .tr-lede {
   padding-bottom: 6px;
@@ -407,15 +422,9 @@ onBeforeUnmount(() => {
   margin-top: 32px;
   padding-top: 20px;
   border-top: 1px solid #d5e3df;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #635f7b;
-}
-.tr-notes p:first-child {
-  margin-bottom: 4px;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.6;
   color: #231d45;
 }
 

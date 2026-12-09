@@ -9,6 +9,7 @@
         :class="[
           `hw-card--${card.tone}`,
           {
+            'hw-card--tall': card.tallArt,
             'is-active': slotOf(card.id) === 0,
             'is-leaving': leaving === card.id,
           },
@@ -52,11 +53,18 @@
 
           <div class="hw-foot">
             <div v-if="card.id === 'rewards'" class="hw-detail">
-              <strong class="hw-figure">£60</strong>
-              <span>Proposed future rewards target<small>Twice your £29.99 founding price</small></span>
+              <strong class="hw-figure">£40</strong>
+              <span>Future homeowner benefits for founders<small>As we roll out · subject to terms</small></span>
             </div>
             <div v-else-if="card.id === 'homescore'" class="hw-detail">
-              <strong class="hw-figure hw-score">74<small>/100</small></strong>
+              <div class="hw-ring" role="img" aria-label="Example HomeScore 74 out of 100">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="hw-ring-track" cx="32" cy="32" r="28" />
+                  <circle class="hw-ring-arc" cx="32" cy="32" r="28" pathLength="100" />
+                </svg>
+                <strong>74</strong>
+                <small>/100</small>
+              </div>
               <span>
                 Example: bills 22% above similar homes<br />
                 Potential savings up to £330/year<br />
@@ -66,14 +74,14 @@
             <div v-else-if="card.id === 'story'" class="hw-detail">
               <strong class="hw-figure">14 days</strong>
               <span>
-                vs UK average 179 days · £0 in lost survey fees
-                <small>Illustrative case · pending evidence review</small>
+                Illustrative offer-to-completion scenario · not a measured result
+                <small>Illustrative scenario · not an actual customer outcome</small>
               </span>
             </div>
             <dl v-else-if="card.id === 'market'" class="hw-stats">
-              <div><dt>Avg sale</dt><dd>179 days</dd></div>
+              <div><dt>Avg sale</dt><dd>120 days</dd></div>
               <div><dt>Collapse</dt><dd>1 in 3</dd></div>
-              <div><dt>Lost</dt><dd>£2.7k</dd></div>
+              <div><dt>Example cost</dt><dd>£2.7k</dd></div>
             </dl>
 
             <div class="hw-actions">
@@ -152,7 +160,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import WalletArticle from '~/components/landing/WalletArticle.vue'
-import { scrollToSection } from '~/utils/landingSections'
+import { scrollToSection, siteLink } from '~/utils/landingSections'
 
 // Card wallet in the landing hero: one open card on top of a stack of folded
 // ones, changing every few seconds. Copy is the client's sample (2026-12-03).
@@ -178,40 +186,28 @@ interface WalletCard {
   artAlt: string
   artSize: [number, number]
   wideArt?: boolean
+  // A tall picture (a phone) down the whole right side of the card.
+  tallArt?: boolean
   // None = "Coming soon".
   actions?: CardAction[]
 }
 
-// Passport first, "Join the million" last: the hero beside it already says "million" a lot.
+// The client's order (2026-12-08): Founding Homeowners first.
 const CARDS: WalletCard[] = [
   {
-    id: 'passport',
-    tone: 'navy',
-    label: 'Property Passport',
-    summary: 'Build your home’s verified digital record.',
-    badge: 'Available',
-    title: 'Everything your buyer will ask for. Before they ask.',
-    text: 'Store, verify and securely share everything from deeds and planning to guarantees and surveys.',
-    art: '/landing/passport.webp',
-    artAlt: 'Property Passport with documents',
-    artSize: [412, 368],
-    actions: [
-      { label: 'See a sample', href: '#product', quiet: true },
-      { label: 'Claim my Property Passport', claim: true },
-    ],
-  },
-  {
-    id: 'story',
-    tone: 'gold',
-    label: 'An example story',
-    summary: 'See how UMU is helping homeowners.',
-    badge: '5 min read',
-    title: 'Aisha sold in 14 days.',
-    text: 'A two-bed semi in Coventry. No surveys lost. No fall-throughs. Sold March 2026.',
-    art: '/landing/story.webp',
-    artAlt: 'Keys on a house keyring',
-    artSize: [510, 406],
-    actions: [{ label: 'Read her story', article: 'story' }],
+    id: 'founder',
+    tone: 'mint',
+    label: 'Founding Homeowners',
+    summary: 'Be among the first to redefine homeownership.',
+    badge: 'Limited edition',
+    goldBadge: true,
+    title: 'You only get to be first once.',
+    text: 'Claim your Property Passport and receive your Founding Homeowner certificate.',
+    art: '/landing/certificate.webp',
+    artAlt: 'Sample Founding Homeowner certificate',
+    artSize: [1000, 698],
+    wideArt: true,
+    actions: [{ label: 'Claim your Property Passport', claim: true }],
   },
   {
     id: 'rewards',
@@ -222,20 +218,20 @@ const CARDS: WalletCard[] = [
     goldBadge: true,
     title: 'Your Founding Rewards wallet',
     text: 'A preview of the rewards and savings you could track as a founder.',
-    art: '/landing/certificate.webp',
-    artAlt: 'Sample Founding Homeowner certificate',
-    artSize: [1000, 698],
-    wideArt: true,
+    art: '/landing/founding-rewards.webp',
+    artAlt: 'Illustrative Founding Rewards wallet on a phone',
+    artSize: [760, 950],
+    tallArt: true,
     actions: [{ label: 'Discover founding rewards', href: '#founding-promise' }],
   },
   {
     id: 'explore',
     tone: 'mint',
     label: 'Explore',
-    summary: 'See what we already know about any UK home.',
+    summary: 'Discover more about homes across England and Wales.',
     badge: 'Coming soon',
-    title: 'Explore any UK property',
-    text: 'See what we already know – value, history, energy, planning, local area and more.',
+    title: 'Explore homes across England and Wales',
+    text: 'See what we already know: value, history, energy, planning, local area and more.',
     art: '/landing/explore.webp',
     artAlt: 'House with a map and magnifying glass',
     artSize: [471, 530],
@@ -253,32 +249,45 @@ const CARDS: WalletCard[] = [
     artSize: [549, 500],
   },
   {
+    id: 'passport',
+    tone: 'navy',
+    label: 'Property Passport',
+    summary: 'Build your home’s verified digital record.',
+    badge: 'Available',
+    title: 'Everything about your home. Finally, where it belongs.',
+    text: 'Every document. Every improvement. Every investment. Store, verify and securely share everything from deeds and planning permissions to guarantees and surveys. One permanent Property Passport that grows with your home.',
+    art: '/landing/passport.webp',
+    artAlt: 'Property Passport with documents',
+    artSize: [412, 368],
+    actions: [
+      { label: 'Claim my Property Passport', claim: true },
+    ],
+  },
+  {
+    id: 'story',
+    tone: 'gold',
+    label: 'Illustrative story',
+    summary: 'Imagine what preparation could make possible.',
+    badge: '5 min read',
+    title: 'Imagine being ready before your first viewing.',
+    text: 'In this illustrative scenario, Aisha built her Property Passport before selling. Documents ready. Information organised. Her home was prepared before her buyer arrived.',
+    art: '/landing/story.webp',
+    artAlt: 'Keys on a house keyring',
+    artSize: [510, 406],
+    actions: [{ label: 'Read the illustrative story', article: 'story' }],
+  },
+  {
     id: 'market',
     tone: 'navy',
-    label: 'Why moves fail',
-    summary: 'Live property market insights.',
+    label: 'Why it matters',
+    summary: 'Understand the challenges behind a move.',
     badge: 'Why it matters',
-    title: 'UK home sales are broken.',
-    text: 'A third collapse before completion. The average that does complete takes nearly six months.',
+    title: 'The cost of not knowing.',
+    text: 'Missing documents. Hidden issues. Unexpected costs. Discover why knowing more about your home matters.',
     art: '/landing/market.webp',
     artAlt: 'Property market chart',
     artSize: [551, 440],
     actions: [{ label: 'Read the case', article: 'market' }],
-  },
-  {
-    id: 'founder',
-    tone: 'mint',
-    label: 'Founding Homeowners',
-    summary: 'Be part of the first 1 million shaping umovingu.',
-    badge: 'First 1M',
-    goldBadge: true,
-    title: 'Join the million and change the face of home buying and selling.',
-    text: 'Own your home’s story with a Property Passport and join homeowners helping shape a better way to buy and sell.',
-    art: '/landing/certificate.webp',
-    artAlt: 'Sample Founding Homeowner certificate',
-    artSize: [1000, 698],
-    wideArt: true,
-    actions: [{ label: 'Claim your Property Passport', claim: true }],
   },
 ]
 
@@ -640,14 +649,56 @@ function select(id?: string, moveFocus = false) {
 .hw-card--navy .hw-figure {
   color: #f4c76b;
 }
-.hw-score {
-  font-size: 36px;
+/* HomeScore: the score inside a ring filled to 74%. */
+.hw-ring {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: -6px 0;
 }
-.hw-score small {
-  margin-left: 2px;
-  font-size: 14px;
+.hw-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.hw .hw-ring circle {
+  fill: none;
+  stroke-width: 5;
+}
+.hw .hw-ring-track {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+.hw .hw-ring-arc {
+  stroke: #fff;
+  stroke-dasharray: 74 100;
+  stroke-dashoffset: 74;
+  transition: stroke-dashoffset 0.3s;
+}
+/* The arc fills as the card opens. */
+.is-active .hw-ring-arc {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hw-ring strong {
+  position: relative;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.hw-ring small {
+  position: relative;
+  margin-top: 1px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0;
+  line-height: 1;
   color: var(--soft);
 }
 .hw-stats {
@@ -729,6 +780,35 @@ function select(id?: string, moveFocus = false) {
 }
 .hw-soon {
   background: var(--chip);
+}
+
+/* ── Tall picture: the rewards phone ── */
+/* The picture runs down the whole right side; copy, figure and button
+   stack on the left. */
+.hw-card--tall .hw-face {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 18px;
+}
+.hw-card--tall .hw-body {
+  display: contents;
+}
+.hw-card--tall .hw-copy {
+  align-self: center;
+}
+.hw-card--tall .hw-art {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 100%;
+  max-height: 286px;
+  margin-top: -14px;
+}
+.hw-card--tall .hw-foot {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 
 /* ── Controls ── */
@@ -841,7 +921,8 @@ function select(id?: string, moveFocus = false) {
 }
 
 /* Big screens: the whole wallet at 85%, in the narrower column set by
-   LandingHero.vue. Laptops keep the full size. */
+   LandingHero.vue, so it doesn't outweigh the copy (the client's 24"
+   screen). Laptops keep the full size. */
 @media (min-width: 1367px) {
   .hw {
     zoom: 0.85;
@@ -900,6 +981,22 @@ function select(id?: string, moveFocus = false) {
     font-size: 11.5px;
     letter-spacing: 0.07em;
   }
+  .hw-card--tall .hw-face {
+    display: flex;
+  }
+  .hw-card--tall .hw-body {
+    display: grid;
+  }
+  .hw-card--tall .hw-art {
+    grid-column: auto;
+    grid-row: auto;
+    max-height: 196px;
+    margin-top: 0;
+  }
+  .hw-card--tall .hw-foot {
+    align-items: stretch;
+    gap: 12px;
+  }
   .hw-body,
   .hw-body--wide {
     grid-template-columns: 1fr;
@@ -926,12 +1023,16 @@ function select(id?: string, moveFocus = false) {
     padding-top: 0;
   }
   /* Small enough that the three lines beside it don't wrap. */
-  .hw-score {
-    font-size: 26px;
+  .hw-ring {
+    width: 56px;
+    height: 56px;
+    margin: 0;
   }
-  .hw-score small {
-    margin-left: 1px;
-    font-size: 11px;
+  .hw-ring strong {
+    font-size: 18px;
+  }
+  .hw-ring small {
+    font-size: 8.5px;
   }
   .hw-stats div {
     padding: 0 12px;

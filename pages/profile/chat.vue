@@ -85,7 +85,7 @@
                     AI
                   </span>
                 </h2>
-                <p>Powered by UMovingU AI</p>
+                <p>Powered by UmovingU AI</p>
               </div>
             </div>
             <button class="chat-inline-clear" type="button" @click="clearChat">

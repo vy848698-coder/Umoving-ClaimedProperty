@@ -30,7 +30,7 @@
     <template #extras>
       <div class="join-offer">
         <div class="join-price">
-          <strong>£29.99</strong>
+          <strong>£19.99</strong>
           <div>
             <p class="join-price-title">One-off founding price</p>
             <p class="join-price-text">

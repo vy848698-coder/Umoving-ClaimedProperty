@@ -100,7 +100,7 @@ onBeforeUnmount(() => observer?.disconnect())
   grid-template-columns: minmax(0, 1fr) 372px;
   align-items: center;
   gap: 64px;
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 28px 0 0;
 }

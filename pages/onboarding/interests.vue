@@ -13,6 +13,7 @@
             </svg>
             Back
           </button>
+          <PassportNavButton />
           <ProfileMenu />
         </div>
       </div>
@@ -20,7 +21,7 @@
 
     <main class="jn-shell jn-main">
       <div class="jn-head">
-        <h1>What brings you to Umovingu?</h1>
+        <h1>What brings you to UmovingU?</h1>
         <p>Choose as many as you like. You can change these later.</p>
       </div>
 
@@ -113,13 +114,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
+import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import { FLOW_HOME } from '~/utils/appFlow'
 import { saveInterests, loadInterests, fetchInterests, INTEREST_OPTIONS } from '~/composables/useInterests'
 import { useAppToast } from '~/composables/useCustomToast'
 
 definePageMeta({
   middleware: 'auth',
-  title: 'What brings you to Umovingu?',
+  title: 'What brings you to UmovingU?',
 })
 
 const router = useRouter()
@@ -320,6 +322,23 @@ async function save() {
   .jn-brand-logo {
     width: 34px;
     height: 34px;
+  }
+}
+
+/* Phones: the Passport button joined this row, so below 440px the logo
+   stands for the brand alone, as on /claim. Hidden visually rather than
+   display:none: the wordmark is the brand button's only accessible name. */
+@media (max-width: 440px) {
+  .jn-brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .jn-actions {
+    gap: 8px;
   }
 }
 
@@ -564,11 +583,11 @@ async function save() {
 .jn-btn svg { width: 17px; height: 17px; }
 .jn-btn--solid {
   border: 0;
-  background: linear-gradient(135deg, #00a19a 0%, #00b8ae 100%);
+  background: #00a19a;
   color: #fff;
-  box-shadow: 0 12px 26px rgba(0, 161, 154, 0.28);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26);
 }
-.jn-btn--solid:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 16px 30px rgba(0, 161, 154, 0.34); }
+.jn-btn--solid:hover:not(:disabled) { transform: translateY(-1px); background: #00857f; }
 .jn-btn--solid:disabled { opacity: 0.75; cursor: default; }
 
 @media (max-width: 900px) {

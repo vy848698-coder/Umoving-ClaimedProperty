@@ -71,6 +71,9 @@ const PUBLIC_ROUTES: RegExp[] = [
   // same claim-page layout, minus the tracker/search, offering Create
   // account / Sign in instead.
   /^\/founding-homeowners$/,
+  // The public site's own pages, one per navbar tab as each is built
+  // (utils/landingSections.ts SITE_PAGES).
+  /^\/why-now$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,

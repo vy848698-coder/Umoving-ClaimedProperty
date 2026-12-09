@@ -1,31 +1,50 @@
 <template>
   <section class="lh" aria-labelledby="lh-title">
     <div class="lh-inner">
-      <div class="lh-copy">
-        <p class="lh-eyebrow">The first 1 million · Founding Homeowners</p>
-        <h1 id="lh-title">Join the <span>million today</span></h1>
-        <h2>Change the face of home buying and selling</h2>
+      <div ref="copy" class="lh-copy">
+        <p class="lh-eyebrow">Founding Homeowners</p>
+        <!-- Typed in, line by line (client's sample). The full text holds
+             the space, so nothing below moves while it types. -->
+        <h1 id="lh-title">
+          <span class="sr-only">{{ TITLE.join(' ') }}</span>
+          <span v-for="(line, i) in TITLE" :key="line" class="lh-type" aria-hidden="true">
+            <span class="lh-type-full">{{ line }}</span>
+            <span class="lh-type-now">{{ typedTitle[i] }}</span>
+          </span>
+        </h1>
+
+        <h2>The owners change. The property doesn’t. So why do we keep starting again?</h2>
         <p class="lh-lede">
-          You own your home. Own its story. Be part of a new generation of homeowners building a
-          Property Passport that stays with the home, not just the transaction.
+          The same property. The same history. The same documents. The same questions. Every time it
+          changes hands.
+        </p>
+        <p class="lh-lede">
+          It doesn’t have to be this way. Introducing the <b>Property Passport</b>. One digital
+          record that follows a property throughout its lifetime.
+        </p>
+        <p class="lh-story">A property can have many owners. But it has only one story.</p>
+
+        <p class="lh-scale">
+          <span>22 million homes available to claim.</span>
+          <span class="lh-teal">Just 1 million founding places.</span>
         </p>
 
+        <!-- The offer: two aligned rows, no card and no rule. -->
         <div class="lh-facts">
-          <div class="lh-scale">
-            <p><strong>30 million+</strong>Homes across the UK</p>
-            <p><strong class="lh-teal">1 million</strong>Exclusive founding places</p>
-          </div>
-          <div class="lh-price">
-            <strong>£29.99</strong>
+          <div>
+            <strong>£19.99</strong>
             <p>
-              <b class="lh-teal">Only for the first million eligible claims</b>
-              One payment. Core Property Passport access for life*
-              <b class="lh-teal">You only get to be first once</b>
+              <b class="lh-teal">Exclusive founding offer</b>
+              The one-off cost of verifying your identity and property ownership.
+              <b class="lh-first">You only get to be first once</b>
             </p>
           </div>
-          <div class="lh-price lh-reward">
-            <strong class="lh-teal">£60</strong>
-            <p><b>Proposed future rewards target</b>Twice your founding price in future benefits</p>
+          <div>
+            <strong class="lh-teal">£40</strong>
+            <p>
+              <b>Future homeowner benefits for founders</b>
+              As we roll out · subject to terms
+            </p>
           </div>
         </div>
 
@@ -33,13 +52,12 @@
           <ClaimLink class="lh-btn">
             Claim my Property Passport <span aria-hidden="true">→</span>
           </ClaimLink>
-          <a href="#journey" class="lh-link" @click.exact="scrollToSection">See how it works <span aria-hidden="true">↓</span></a>
+          <a href="#founders" class="lh-link" @click.exact="scrollToSection">See how it works <span aria-hidden="true">↓</span></a>
         </div>
 
         <p class="lh-small">
-          Free to create an account. Identity and ownership checks required. *Additional services may
-          carry separate charges. UK housing stock is the national scale of the campaign; claim
-          availability and ownership checks apply.
+          No ongoing core Property Passport subscription fee for Founding Homeowners. Additional
+          services may carry separate charges. Eligibility and verification apply.
         </p>
       </div>
 
@@ -52,6 +70,72 @@
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import HeroWallet from '~/components/landing/HeroWallet.vue'
 import { scrollToSection } from '~/utils/landingSections'
+
+const TITLE = ['Join the', 'million today']
+
+// What's typed so far. The server and a visitor who prefers less motion get
+// the full text.
+const typedTitle = ref([...TITLE])
+
+// The client's timing: the title letter by letter (145ms, 350ms between the
+// lines), then again 18s later. Only while the hero is on screen.
+const copy = ref<HTMLElement | null>(null)
+let timer: ReturnType<typeof setTimeout> | undefined
+let observer: IntersectionObserver | undefined
+
+function showAll() {
+  clearTimeout(timer)
+  typedTitle.value = [...TITLE]
+}
+
+function play() {
+  typedTitle.value = TITLE.map(() => '')
+  let line = 0
+  let n = 0
+  const title = () => {
+    if (line >= TITLE.length) {
+      timer = setTimeout(play, 18000)
+      return
+    }
+    n++
+    typedTitle.value[line] = TITLE[line]!.slice(0, n)
+    if (n < TITLE[line]!.length) timer = setTimeout(title, 145)
+    else {
+      line++
+      n = 0
+      timer = setTimeout(title, 350)
+    }
+  }
+  timer = setTimeout(title, 400)
+}
+
+let onScreen = false
+function restart() {
+  showAll()
+  if (onScreen && !document.hidden) play()
+}
+const onVisibility = restart
+
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  observer = new IntersectionObserver(
+    (entries) => {
+      // The last entry is the newest; fast scrolling can deliver several.
+      const now = !!entries.at(-1)?.isIntersecting
+      if (now === onScreen) return
+      onScreen = now
+      restart()
+    },
+    { threshold: 0.3 },
+  )
+  observer.observe(copy.value!)
+  document.addEventListener('visibilitychange', onVisibility)
+})
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  observer?.disconnect()
+  document.removeEventListener('visibilitychange', onVisibility)
+})
 </script>
 
 <style scoped>
@@ -59,12 +143,14 @@ import { scrollToSection } from '~/utils/landingSections'
   background: #f3f2ef;
 }
 .lh-inner {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 40px 0 56px;
+  padding: 30px 0 56px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 580px;
-  align-items: center;
+  /* Copy and wallet both start at the top, level with the wallet's front
+     card; the side-by-side spacing below makes them end level too. */
+  align-items: start;
   gap: 56px;
 }
 .lh p,
@@ -90,16 +176,37 @@ import { scrollToSection } from '~/utils/landingSections'
   line-height: 1.04;
   letter-spacing: -0.04em;
 }
-.lh h1 span {
+.lh h1 .lh-type {
   display: block;
+}
+.lh h1 .lh-type + .lh-type {
   color: #00857f;
 }
+
+/* Typing: the full line keeps the space, the typed one sits on top. */
+.lh-type {
+  position: relative;
+}
+.lh-type-full {
+  visibility: hidden;
+}
+.lh-type-now {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
 .lh h2 {
   margin-top: 16px;
   font-size: 22px;
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.02em;
+}
+/* Copy kept to a comfortable line length now the column is wider. */
+.lh h2,
+.lh-lede {
+  max-width: 600px;
 }
 .lh-lede {
   margin-top: 10px !important;
@@ -108,18 +215,48 @@ import { scrollToSection } from '~/utils/landingSections'
   line-height: 1.6;
   color: #55506e;
 }
+.lh-lede b {
+  font-weight: 700;
+  color: #231d45;
+}
+.lh-lede + .lh-lede {
+  margin-top: 8px !important;
+}
+/* The one-line moral: a short teal rule sets it apart, no box. */
+.lh-story {
+  margin-top: 14px !important;
+  padding-left: 14px;
+  border-left: 3px solid #00857f;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #231d45;
+}
 
-/* ── Numbers ── */
+/* The scale, in the headline type: navy then teal, like the title. */
+.lh-scale {
+  margin-top: 22px !important;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #231d45;
+}
+.lh-scale span {
+  display: block;
+}
+
+/* ── Numbers: two aligned rows ── */
 .lh-facts {
   display: grid;
   gap: 22px;
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: #635f7b;
 }
-/* Every row shares the same two columns. */
+/* Both rows share the same two columns. */
 .lh-facts > div {
   display: grid;
   grid-template-columns: 148px 1fr;
@@ -128,8 +265,9 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .lh-facts strong {
   display: block;
+  font-size: 40px;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
@@ -141,14 +279,10 @@ import { scrollToSection } from '~/utils/landingSections'
   display: block;
   font-weight: 700;
 }
-.lh-scale strong {
-  font-size: 28px;
-}
-.lh-price strong {
-  font-size: 40px;
-}
-.lh-reward strong {
-  font-size: 28px;
+.lh-facts .lh-first {
+  margin-top: 2px;
+  font-size: 12.5px;
+  font-style: italic;
 }
 
 /* ── Actions ── */
@@ -210,15 +344,51 @@ import { scrollToSection } from '~/utils/landingSections'
   color: #635f7b;
 }
 
-/* Big screens - same proportions as the laptop, but the wallet column is
-   narrower (the wallet itself is drawn at 85%, see HeroWallet.vue) so it
-   doesn't outweigh the copy. 494px = 580px x 0.85. */
+/* Side by side: the full copy is now taller than the wallet, so the wallet
+   is centred against it rather than the copy being stretched to the wallet. */
+@media (min-width: 1101px) {
+  .lh-inner {
+    align-items: center;
+  }
+  /* Type a step down so the full copy stands about as tall as the wallet. */
+  .lh h1 {
+    font-size: 60px;
+  }
+  .lh h2 {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .lh-lede,
+  .lh-story {
+    font-size: 14.5px;
+  }
+  .lh-scale {
+    margin-top: 18px !important;
+    font-size: 22px;
+  }
+  .lh-facts {
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .lh-facts strong {
+    font-size: 36px;
+  }
+  .lh-cta {
+    margin-top: 24px;
+  }
+}
+
+/* Big screens - the laptop layout, scaled with the page, but the wallet is
+   drawn at 85% (see HeroWallet.vue) in a column to match: 494px = 580px x
+   0.85. Being shorter, it is centred against the copy. */
 @media (min-width: 1367px) {
   .lh-inner {
     zoom: var(--wide-zoom, 1);
     grid-template-columns: minmax(0, 1fr) 494px;
   }
-}
+  .lh-inner > .hw {
+    align-self: center;
+  }}
 
 @media (max-width: 1240px) {
   .lh-inner {
@@ -255,18 +425,14 @@ import { scrollToSection } from '~/utils/landingSections'
   .lh h2 {
     font-size: 20px;
   }
-  .lh-scale strong {
-    font-size: 23px;
+  .lh-scale {
+    font-size: 21px;
   }
   .lh-facts > div {
     grid-template-columns: 108px 1fr;
     gap: 12px;
   }
-  .lh-facts > .lh-scale {
-    grid-template-columns: 1fr auto;
-    align-items: start;
-  }
-  .lh-price strong {
+  .lh-facts strong {
     font-size: 30px;
   }
   .lh-cta {
