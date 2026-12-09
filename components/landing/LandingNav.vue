@@ -47,7 +47,22 @@
         <NuxtLink :to="SIGNUP_PATH" class="ln-link" @click="startFreeAccount">
           Create account
         </NuxtLink>
-        <ClaimLink class="ln-join">
+        <!-- On sign-in / sign-up / Join the Million it is the client's "Join
+             the million" (the founding sign-up); everywhere else a claim,
+             which starts at sign-up. -->
+        <NuxtLink
+          v-if="onAccount"
+          :to="JOIN_PATH"
+          class="ln-join"
+          @click="stashClaimIntent"
+        >
+          Join the million
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="8 7 17 7 17 16" />
+          </svg>
+        </NuxtLink>
+        <ClaimLink v-else class="ln-join">
           Claim passport
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <line x1="7" y1="17" x2="17" y2="7" />
@@ -103,12 +118,23 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
-import { LANDING_PATH, SIGNIN_PATH, SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
+import {
+  JOIN_PATH,
+  LANDING_PATH,
+  SIGNIN_PATH,
+  SIGNUP_PATH,
+  stashClaimIntent,
+  stashOnboardingAction,
+} from '~/utils/appFlow'
 import { AUDIENCE_TABS, SITE_TABS } from '~/utils/landingSections'
 
 // Navbar of the public site (the client's tabs, 2026-12-08), in the app's own
-// font and colours.
+// font and colours. Also on the sign-in, sign-up and Join the Million pages,
+// as in the client's site (2026-12-09).
 const route = useRoute()
+
+const ACCOUNT_PAGES = [SIGNIN_PATH, SIGNUP_PATH, JOIN_PATH]
+const onAccount = computed(() => ACCOUNT_PAGES.includes(route.path.replace(/\/+$/, '')))
 
 // The tab of the page you're on: Home on the home page, otherwise the tab
 // whose own page this is (Why Now, ...).

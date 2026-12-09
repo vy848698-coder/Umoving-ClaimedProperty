@@ -37,13 +37,15 @@
             <div class="lp-copy">
               <h3>{{ product.title }}</h3>
               <p>{{ product.text }}</p>
-              <ClaimLink
+              <!-- The client's sample sends this one to the Product page. -->
+              <SiteNavLink
                 v-if="product.id === 'passport'"
+                :to="siteLink('Product')"
                 class="lp-link"
                 :tabindex="i === current ? 0 : -1"
               >
                 Discover the Property Passport <span aria-hidden="true">→</span>
-              </ClaimLink>
+              </SiteNavLink>
               <SiteNavLink
                 v-else-if="product.id === 'buyer-passport'"
                 :to="siteLink('Buyers')"
@@ -134,7 +136,6 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 import { siteLink } from '~/utils/landingSections'

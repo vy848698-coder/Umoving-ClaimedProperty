@@ -1,15 +1,12 @@
 <template>
-  <NuxtLink :to="path" @click="stashClaimIntent"><slot /></NuxtLink>
+  <NuxtLink :to="SIGNUP_PATH" @click="stashClaimIntent"><slot /></NuxtLink>
 </template>
 
 <script setup lang="ts">
-import { SIGNIN_PATH, SIGNUP_PATH, hasKnownAccount, stashClaimIntent } from '~/utils/appFlow'
+import { SIGNUP_PATH, stashClaimIntent } from '~/utils/appFlow'
 
-// Every "Claim my Property Passport" link on the landing page: sign-in for
-// someone who already has an account, sign-up for everyone else. Both go on to
-// the claim. The server can't tell, so the first render is always sign-up.
-const path = ref(SIGNUP_PATH)
-onMounted(() => {
-  if (hasKnownAccount()) path.value = SIGNIN_PATH
-})
+// Every "Claim my Property Passport" link on the public site goes to
+// registration, as in the client's site (2026-12-09: "claim -> registration"),
+// then on to the claim. Someone who already has an account signs in from
+// there; the claim intent carries over either way.
 </script>

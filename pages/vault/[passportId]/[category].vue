@@ -48,6 +48,10 @@
 </template>
 
 <script setup>
+// Signed-in only, like every other page of the app: without this a
+// signed-out visitor could open the vault straight from its URL.
+definePageMeta({ middleware: "auth" })
+
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useVault, VAULT_CATEGORIES, VAULT_VISIBILITY_ICON } from '~/composables/useVault'

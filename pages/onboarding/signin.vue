@@ -1,5 +1,9 @@
 ﻿<template>
-  <div class="signin-split">
+  <div class="signin-page">
+    <!-- The site navbar, as on the client's account screens (2026-12-09). -->
+    <LandingNav />
+
+    <div class="signin-split">
     <button type="button" class="signin-back" @click="goBack">
       <svg
         viewBox="0 0 24 24"
@@ -583,11 +587,13 @@
       </div>
     </main>
   </div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import FounderPromo from "~/components/core/FounderPromo.vue";
+import LandingNav from "~/components/landing/LandingNav.vue";
 import { useAuth, storeTokens } from "~/composables/useAuth";
 import { useAuthBack } from "~/composables/useAuthBack";
 import { setSessionFlag } from "~/composables/useSessionFlag";
@@ -850,9 +856,29 @@ const onPrimary = () => {
 
 <style scoped>
 /* ── Split-screen layout ── */
+/* Height of the site navbar above the page (its bar plus 1px border), which
+   the split below takes off the window. Mirrors LandingNav.vue's sizes. */
+.signin-page {
+  --ln-h: 77px;
+}
+@media (min-width: 1367px) {
+  .signin-page {
+    --ln-h: calc(76px * var(--wide-zoom, 1) + 1px);
+  }
+}
+@media (max-width: 640px) {
+  .signin-page {
+    --ln-h: 65px;
+  }
+}
+
 .signin-split {
   position: relative;
-  min-height: 100dvh;
+  /* The window below the site navbar (LandingNav: 76px, 64px on phones,
+     scaled with the page on big screens). Every "fits one screen" sum on this
+     page works from this rather than 100vh. */
+  --signin-vh: calc(100vh - var(--ln-h));
+  min-height: calc(100dvh - var(--ln-h));
   display: grid;
   grid-template-columns: 1fr 1fr;
   font-family:
@@ -873,12 +899,12 @@ const onPrimary = () => {
      both. vh is divided by the zoom because it is used inside zoomed blocks. */
   --signin-pad: clamp(
     18px,
-    calc((100vh / var(--signin-zoom) - 607px) * 0.15 + 18px),
+    calc((var(--signin-vh) / var(--signin-zoom) - 607px) * 0.15 + 18px),
     40px
   );
   --signin-lead: clamp(
     18px,
-    calc((100vh / var(--signin-zoom) - 607px) * 0.24 + 18px),
+    calc((var(--signin-vh) / var(--signin-zoom) - 607px) * 0.24 + 18px),
     110px
   );
   /* Width of the brand column side by side: half the window, less half a
@@ -1123,8 +1149,8 @@ const onPrimary = () => {
   /* Takes any spare height on a tall window, split above and below. */
   .signin-passports {
     max-width: min(
-      max(72%, min(100%, 100vh / var(--signin-zoom) - 437px)),
-      max(300px, calc((100vh / var(--signin-zoom) - 420px) * 2))
+      max(72%, min(100%, var(--signin-vh) / var(--signin-zoom) - 437px)),
+      max(300px, calc((var(--signin-vh) / var(--signin-zoom) - 420px) * 2))
     );
     margin: auto;
     padding: 28px 0;

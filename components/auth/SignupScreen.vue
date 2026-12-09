@@ -3,7 +3,11 @@
      the form and the account flow are the same code on both. The slots replace
      parts of the left panel; left empty they show the sign-up page's own. -->
 <template>
-  <div class="signup-split">
+  <div class="signup-page">
+    <!-- The site navbar, as on the client's account screens (2026-12-09). -->
+    <LandingNav />
+
+    <div class="signup-split">
     <button type="button" class="signup-back" @click="goBack">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <line x1="19" y1="12" x2="5" y2="12" />
@@ -222,6 +226,7 @@
       @close="showTermsModal = false"
     />
   </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -231,6 +236,7 @@ import { useAuthBack } from '~/composables/useAuthBack'
 import { useSession } from '~/composables/useSession'
 import { toTitleCase } from '~/utils/form-helpres'
 import FounderPromo from '~/components/core/FounderPromo.vue'
+import LandingNav from '~/components/landing/LandingNav.vue'
 import PhoneInput from '~/components/form/PhoneInput.vue'
 import PropertySearchInput from '~/components/property/PropertySearchInput.vue'
 import TermsModal from '~/components/modals/TermsModal.vue'
@@ -419,9 +425,29 @@ const handleSubmit = async () => {
 
 <style scoped>
 /* ── Split-screen layout ── */
+/* Height of the site navbar above the page (its bar plus 1px border), which
+   the split below takes off the window. Mirrors LandingNav.vue's sizes. */
+.signup-page {
+  --ln-h: 77px;
+}
+@media (min-width: 1367px) {
+  .signup-page {
+    --ln-h: calc(76px * var(--wide-zoom, 1) + 1px);
+  }
+}
+@media (max-width: 640px) {
+  .signup-page {
+    --ln-h: 65px;
+  }
+}
+
 .signup-split {
   position: relative;
-  min-height: 100dvh;
+  /* The window below the site navbar (LandingNav: 76px, 64px on phones,
+     scaled with the page on big screens). Every "fits one screen" sum on this
+     page works from this rather than 100vh. */
+  --signup-vh: calc(100vh - var(--ln-h));
+  min-height: calc(100dvh - var(--ln-h));
   display: grid;
   grid-template-columns: 1fr 1fr;
   font-family:
@@ -442,12 +468,12 @@ const handleSubmit = async () => {
      both. vh is divided by the zoom because it is used inside zoomed blocks. */
   --signup-pad: clamp(
     18px,
-    calc((100vh / var(--signup-zoom) - 607px) * 0.15 + 18px),
+    calc((var(--signup-vh) / var(--signup-zoom) - 607px) * 0.15 + 18px),
     40px
   );
   --signup-lead: clamp(
     18px,
-    calc((100vh / var(--signup-zoom) - 607px) * 0.24 + 18px),
+    calc((var(--signup-vh) / var(--signup-zoom) - 607px) * 0.24 + 18px),
     110px
   );
   /* Width of the brand column side by side: half the window, less half a
