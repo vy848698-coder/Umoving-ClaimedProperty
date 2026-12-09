@@ -327,8 +327,9 @@ function startFreeAccount() {
 
 /* Narrower laptops (1280px): a touch more compact so all seven tabs fit. */
 @media (min-width: 1260px) and (max-width: 1349px) {
+  /* Width stays the page's (24px margins), so the logo and button line up
+     with every section below; the tabs still fit. */
   .ln-inner {
-    width: calc(100% - 32px);
     gap: 10px;
   }
   .ln-tabs > a,

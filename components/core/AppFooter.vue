@@ -267,8 +267,10 @@ const zoomClass = computed(() => {
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
+/* Same width as the navbar and the site's sections, so the logo and the
+   last column line up with the page above. */
 .af-shell {
-  width: min(1180px, calc(100% - 48px));
+  width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
 }
 
