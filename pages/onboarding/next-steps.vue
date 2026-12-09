@@ -76,7 +76,7 @@ import { FLOW_HOME } from '~/utils/appFlow'
 
 definePageMeta({
   middleware: 'auth',
-  title: 'What would you like to do now?',
+  title: 'Next Steps',
 })
 </script>
 

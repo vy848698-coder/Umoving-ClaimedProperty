@@ -861,6 +861,7 @@ import { onMounted, ref, computed } from 'vue'
 
 definePageMeta({
   middleware: 'auth',
+  title: 'Property Passport',
 })
 
 const { steps, loading: sectionsLoading, loadPassport, loadAccess, isOwner } = usePassportRuntime()

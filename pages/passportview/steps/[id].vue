@@ -234,6 +234,7 @@
 </template>
 
 <script setup>
+definePageMeta({ title: 'Passport Section' })
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
 import OPIcon from '~/components/ui/OPIcon.vue'
 import HelpDrawer from '@/components/passport-view/HelpDrawer.vue'

@@ -176,7 +176,7 @@
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
 import PassportNavButton from '~/components/core/PassportNavButton.vue'
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: 'auth', title: 'Expert Help' })
 
 const router = useRouter()
 function goBack() {

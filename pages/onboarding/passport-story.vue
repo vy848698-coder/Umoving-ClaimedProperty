@@ -115,7 +115,7 @@ import { FLOW_HOME } from "~/utils/appFlow";
 
 definePageMeta({
   middleware: "auth",
-  title: "A home's story, all in one place",
+  title: "How Passports Work",
 });
 </script>
 

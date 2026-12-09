@@ -913,7 +913,7 @@ import AddressHelp from "~/components/claim/AddressHelp.vue";
 import { toTitleCase } from "~/utils/form-helpres";
 import { FLOW_HOME } from "~/utils/appFlow";
 import { CLAIM_STEPS } from "~/utils/claimSteps";
-definePageMeta({ middleware: "auth" });
+definePageMeta({ middleware: "auth", title: "Claim your Property Passport" });
 
 type ClaimStep =
   | "search"

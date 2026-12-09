@@ -403,6 +403,7 @@
 </template>
 
 <script setup>
+definePageMeta({ title: 'Passport Questions' })
 import { usePassportRuntime } from '~/composables/usePassportRuntime'
 import ArrangeServiceModal from '~/components/passport-view/ArrangeServiceModal.vue'
 import {

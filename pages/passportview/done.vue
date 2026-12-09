@@ -127,7 +127,7 @@ import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import Toast from '~/components/ui/Toast.vue'
 import { useAppToast } from '~/composables/useCustomToast'
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: 'auth', title: 'Passport Complete' })
 
 const route = useRoute()
 const router = useRouter()

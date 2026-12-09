@@ -504,7 +504,7 @@ import { formatAddressLine, formatPostcodeDisplay } from '~/utils/addressDisplay
 
 const { profile, fetchProfile } = useProfile()
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: 'auth', title: 'My Passports' })
 
 const router = useRouter()
 const config = useRuntimeConfig()

@@ -98,7 +98,7 @@
 <script setup>
 // Signed-in only, like every other page of the app: without this a
 // signed-out visitor could open the vault straight from its URL.
-definePageMeta({ middleware: "auth" })
+definePageMeta({ middleware: "auth", title: "Document Vault" })
 
 import { ref, computed, watch, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'

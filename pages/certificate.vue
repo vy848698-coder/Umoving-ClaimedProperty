@@ -91,7 +91,7 @@
 <script setup lang="ts">
 import FlowHeader from '~/components/core/FlowHeader.vue'
 
-definePageMeta({ middleware: 'auth' })
+definePageMeta({ middleware: 'auth', title: 'Founding Certificate' })
 
 interface CertificatePassport {
   id: string

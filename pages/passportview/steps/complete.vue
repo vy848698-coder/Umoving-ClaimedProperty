@@ -39,6 +39,7 @@
 </template>
 
 <script setup>
+definePageMeta({ title: 'Section Complete' })
 import ProfileMenu from '~/components/core/ProfileMenu.vue'
 import PassportNavButton from '~/components/core/PassportNavButton.vue'
 import { usePassportSteps } from '~/composables/usePassportSteps'

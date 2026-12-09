@@ -173,7 +173,7 @@ import { loadInterests, INTEREST_OPTIONS } from "~/composables/useInterests";
 
 definePageMeta({
   middleware: "auth",
-  title: "You're part of UmovingU",
+  title: "My Account",
 });
 
 const saved = loadInterests();

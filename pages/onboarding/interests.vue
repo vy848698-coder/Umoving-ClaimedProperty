@@ -121,7 +121,7 @@ import { useAppToast } from '~/composables/useCustomToast'
 
 definePageMeta({
   middleware: 'auth',
-  title: 'What brings you to UmovingU?',
+  title: 'Your Interests',
 })
 
 const router = useRouter()
