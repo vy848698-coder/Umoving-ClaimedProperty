@@ -22,16 +22,10 @@
           <textarea
             :value="textValue"
             @input="onTextInput"
-            :placeholder="
-              question.placeholder ||
-              'E.g., The irregular boundary near the stream at the rear of the property is owned by...'
-            "
+            :placeholder="question.placeholder || 'Start typing here.....'"
             class="text-input ciw-textarea"
             rows="3"
-           aria-label="
-              question.placeholder ||
-              'E.g., The irregular boundary near the stream at the rear of the property is owned by...'
-            "></textarea>
+            :aria-label="question.placeholder || question.title || 'Answer'"></textarea>
         </div>
 
         <div class="ciw-or">
@@ -139,16 +133,10 @@
         <textarea
           :value="textValue"
           @input="onTextInput"
-          :placeholder="
-            question.placeholder ||
-            'E.g., Back fence in the garden has been moved back 2 yards...'
-          "
+          :placeholder="question.placeholder || 'Start typing here.....'"
           class="text-input"
           rows="6"
-         aria-label="
-            question.placeholder ||
-            'E.g., Back fence in the garden has been moved back 2 yards...'
-          "></textarea>
+          :aria-label="question.placeholder || question.title || 'Answer'"></textarea>
       </div>
     </template>
 

@@ -1418,8 +1418,18 @@ const isAnswerValid = computed(() => {
       // Counter is always valid (0 is a valid numeric answer)
       if (partType === 'counter') return true
 
-      if (partType === 'checkbox')
+      if (partType === 'checkbox') {
+        // When otherPlaceholder is set, CheckboxQuestion emits {values, otherText}
+        if (
+          partAnswer &&
+          typeof partAnswer === 'object' &&
+          !Array.isArray(partAnswer) &&
+          Array.isArray(partAnswer.values)
+        ) {
+          return partAnswer.values.length > 0
+        }
         return Array.isArray(partAnswer) && partAnswer.length > 0
+      }
       if (partType === 'upload') {
         if (
           partAnswer &&

@@ -138,13 +138,17 @@
             >
               {{ formatDateForDisplay(localAnswers[part.partKey + '_date']) }}
             </span>
-            <span v-else class="date-badge-placeholder">Select date</span>
-            <input
-              type="date"
+            <span v-else class="date-badge-placeholder">Select year</span>
+            <select
               class="date-badge-input"
               :value="localAnswers[part.partKey + '_date'] || ''"
-              @input="(e) => updateDatePartInput(part.partKey, e.target.value)"
-            />
+              @change="(e) => updateDatePartInput(part.partKey, e.target.value)"
+            >
+              <option value="" disabled></option>
+              <option v-for="y in yearOptions" :key="y" :value="String(y)">
+                {{ y }}
+              </option>
+            </select>
           </div>
         </div>
 
@@ -372,6 +376,14 @@ const showTaskHelp = computed(
 // Link cards from prewritten.links (rendered after all parts)
 const questionLinks = computed(() => props.question?.prewritten?.links || [])
 
+// Case/whitespace-insensitive match - a conditional part's showOnValues and
+// the triggering option's actual value are authored in separate content
+// passes (the radio option's label/value vs. the follow-up's own config),
+// and a mismatch as small as "Attached" vs "attached" silently hid the
+// follow-up with no error anywhere (client bug report, 2026-12-09: "Attach"
+// never revealed its upload box).
+const normValue = (v) => String(v ?? '').trim().toLowerCase()
+
 const isPartVisible = (part) => {
   // If no conditional, always show
   if (!part.conditionalOn) return true
@@ -390,7 +402,8 @@ const isPartVisible = (part) => {
 
   // Check if the answer is in showOnValues
   if (!part.showOnValues || !Array.isArray(part.showOnValues)) return false
-  return part.showOnValues.includes(dependentPartAnswer)
+  const normalizedAnswer = normValue(dependentPartAnswer)
+  return part.showOnValues.some((v) => normValue(v) === normalizedAnswer)
 }
 
 const visibleParts = computed(() => {
@@ -606,6 +619,13 @@ const addVoiceChip = (part, text) => {
   emit('update', { ...localAnswers.value })
 }
 
+// These questions only ever need the year (e.g. "when was it installed/
+// built") - a full day/month/year picker asked for precision nobody has
+// and nobody was asked for (client bug report, 2026-12-09).
+const currentYear = new Date().getFullYear()
+const yearOptions = []
+for (let y = currentYear; y >= 1900; y--) yearOptions.push(y)
+
 const updateDatePartInput = (partKey, value) => {
   localAnswers.value[partKey + '_date'] = value
   emit('update', { ...localAnswers.value })
@@ -613,14 +633,13 @@ const updateDatePartInput = (partKey, value) => {
 
 const formatDateForDisplay = (isoDate) => {
   if (!isoDate) return ''
+  // Plain 4-digit year (current format, and what a year-only picker stores).
+  if (/^\d{4}$/.test(isoDate)) return isoDate
+  // Full ISO date (answers saved before this became year-only) - show just
+  // the year so old and new answers read the same way.
   try {
-    const [y, m, d] = isoDate.split('-').map(Number)
-    const date = new Date(y, m - 1, d)
-    return date.toLocaleDateString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-    })
+    const [y] = isoDate.split('-').map(Number)
+    return String(y)
   } catch {
     return isoDate
   }
@@ -642,11 +661,12 @@ const updatePartAnswer = (partKey, value) => {
       value !== null && typeof value === 'object' && 'value' in value
         ? value.value
         : value
+    const normalizedPicked = normValue(normalizedValue)
     const revealsFollowUp = sortedParts.value.some(
       (p) =>
         p.conditionalOn === partKey &&
         Array.isArray(p.showOnValues) &&
-        p.showOnValues.includes(normalizedValue),
+        p.showOnValues.some((v) => normValue(v) === normalizedPicked),
     )
     if (!revealsFollowUp) {
       emit('part-ready-to-advance', { partKey, value: normalizedValue })

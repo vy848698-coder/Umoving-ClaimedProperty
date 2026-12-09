@@ -15,6 +15,7 @@
 // auth endpoints themselves so a failed login/OTP attempt doesn't bounce
 // the user through a redirect loop.
 import { clearSessionFlag } from '~/composables/useSessionFlag'
+import { useAuth } from '~/composables/useAuth'
 
 const SKIP_PATHS = ['/auth/login', '/auth/request-otp', '/auth/verify-otp', '/auth/register', '/auth/refresh']
 
@@ -23,7 +24,7 @@ export default defineNuxtPlugin(() => {
   if (!original || typeof (original as any).create !== 'function') return
 
   globalThis.$fetch = original.create({
-    onResponseError({ request, options, response }) {
+    async onResponseError({ request, options, response }) {
       if (response?.status !== 401) return
       const url = typeof request === 'string' ? request : (request as Request)?.url ?? ''
       if (SKIP_PATHS.some((p) => url.includes(p))) return
@@ -34,6 +35,23 @@ export default defineNuxtPlugin(() => {
       // the page's first request comes back 401, so "no token left" doesn't
       // mean "already handled".
       if (!new Headers(options?.headers as HeadersInit).has('authorization')) return
+
+      // The access token is only 1h-lived and auth-refresh.client.ts renews
+      // it every 45 minutes in the background - but a backgrounded/throttled
+      // tab can miss a tick and let it actually expire mid-session, so a 401
+      // here doesn't always mean the user is really signed out. Try one
+      // silent refresh before forcing a sign-in redirect: if the refresh
+      // cookie is still good, this just quietly re-arms the access token and
+      // the user's next click (e.g. "Save" again) goes through normally
+      // instead of them being bounced out of a form they were mid-filling.
+      try {
+        const { refreshAccessToken } = useAuth()
+        await refreshAccessToken()
+        return
+      } catch {
+        // Refresh token is genuinely dead (expired/revoked/reused) - fall
+        // through to the real sign-out handling below.
+      }
 
       try {
         clearToken()
