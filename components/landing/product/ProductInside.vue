@@ -66,8 +66,13 @@
           </div>
         </div>
 
-        <!-- Right: the Passport screen for the selected tab. -->
+        <!-- Right: the Passport screen for the selected tab, at full card
+             width under a label row, as on the client's page. -->
         <div class="pi-device">
+          <div class="pi-label" aria-hidden="true">
+            <span>Property Passport</span>
+            <span>App preview</span>
+          </div>
           <div class="pi-screen">
             <Transition name="pi-swap" mode="out-in">
               <img
@@ -174,10 +179,10 @@ function onKey(event: KeyboardEvent) {
 
 .pi-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  /* Both columns run the same height: the tabs line up with the top of the
-     screen, the last accordion line with its foot. */
-  align-items: stretch;
+  /* The screen gets the wider column (the client's 0.9 / 1.1); both sides
+     centre on each other. */
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
   gap: 56px;
   margin-top: 36px;
 }
@@ -322,31 +327,40 @@ function onKey(event: KeyboardEvent) {
   font-size: 15px;
 }
 
-/* ── The device: the home page's white card ── */
+/* ── The device: the home page's white card, the screenshot filling its
+   width at its own shape (1440 x 1100) ── */
 .pi-device {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
+  padding: 20px;
   background: #fff;
-  border-radius: 22px;
+  border-radius: 24px;
   box-shadow:
     0 6px 0 #d3e4de,
     0 22px 34px rgba(20, 58, 60, 0.08);
 }
-/* The preview runs as tall as the copy beside it; the screenshot keeps its
-   own shape (1440 x 1100) and sits centred inside, as large as fits. */
+.pi-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 6px 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #231d45;
+}
+.pi-label span:last-child {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #007a74;
+}
 .pi-screen {
-  position: relative;
-  flex: 1;
-  min-height: 360px;
+  aspect-ratio: 1440 / 1100;
 }
 .pi-screen img {
-  position: absolute;
-  inset: 0;
   display: block;
-  max-width: 100%;
-  max-height: 100%;
-  margin: auto;
+  width: 100%;
+  height: auto;
   border: 1px solid #e3e9e6;
   border-radius: 14px;
 }
@@ -379,11 +393,7 @@ function onKey(event: KeyboardEvent) {
     gap: 32px;
   }
   .pi-device {
-    width: min(100%, 620px);
-  }
-  .pi-screen {
-    min-height: 0;
-    aspect-ratio: 1440 / 1100;
+    width: min(100%, 680px);
   }
 }
 @media (max-width: 640px) {
@@ -414,12 +424,12 @@ function onKey(event: KeyboardEvent) {
     padding: 0 12px 16px;
   }
   .pi-device {
-    padding: 16px 14px 14px;
+    padding: 14px;
     border-radius: 18px;
   }
-  .pi-screen {
-    min-height: 0;
-    aspect-ratio: 1440 / 1100;
+  .pi-label {
+    padding: 2px 4px 12px;
+    font-size: 10.5px;
   }
   .pi-screen img {
     border-radius: 10px;

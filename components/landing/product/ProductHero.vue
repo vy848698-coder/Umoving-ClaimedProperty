@@ -21,9 +21,9 @@
         </div>
       </div>
 
-      <!-- The Passport, with the three things the lede says it keeps settling
-           into it one after another. -->
-      <div class="ph-art" role="img" aria-label="The Property Passport, keeping every document, improvement and investment.">
+      <!-- One large Passport on its own: a single strong shape to balance the
+           headline (the lede already names what it keeps). -->
+      <div class="ph-art" role="img" aria-label="The Property Passport">
         <span class="ph-book">
           <span class="ph-glow" aria-hidden="true" />
           <img
@@ -35,17 +35,6 @@
             fetchpriority="high"
           />
         </span>
-        <span
-          v-for="(chip, i) in CHIPS"
-          :key="chip.label"
-          class="ph-chip"
-          :class="`ph-chip--${i + 1}`"
-          :style="{ '--i': i }"
-          aria-hidden="true"
-        >
-          <small>{{ chip.kind }}</small>
-          <b>{{ chip.label }}</b>
-        </span>
       </div>
     </div>
   </section>
@@ -54,28 +43,13 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import { scrollToSection } from '~/utils/landingSections'
-
-const CHIPS = [
-  {
-    kind: 'Every document',
-    label: 'Gas safety certificate',
-  },
-  {
-    kind: 'Every improvement',
-    label: 'New roof, 2019',
-  },
-  {
-    kind: 'Every investment',
-    label: 'Solar panels added',
-  },
-]
 </script>
 
 <style scoped>
-/* Copy and artwork split the row in halves, as in the Why Now hero. */
+/* Copy a little wider than the artwork, which is one large book. */
 .ph-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   align-items: center;
   gap: 64px;
   padding: 56px 0 72px;
@@ -160,24 +134,21 @@ const CHIPS = [
   transform: translateY(2px);
 }
 
-/* ── Artwork ──
-   Each chip keeps clear of the book: Every document sits above it, Every
-   improvement beside its cover, Every investment below its stand. The book
-   is placed from the right so the improvement chip always fits beside it. */
+/* ── Artwork: the book alone, large and centred in its half ── */
 .ph-art {
-  position: relative;
-  min-height: 470px;
+  display: grid;
+  place-items: center;
+  min-height: 520px;
 }
 .ph-book {
-  position: absolute;
-  top: 78px;
-  right: 230px;
-  width: 270px;
+  position: relative;
+  width: 430px;
+  max-width: 100%;
 }
 .ph-glow {
   position: absolute;
-  inset: -10% -30%;
-  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.16), rgba(0, 161, 154, 0));
+  inset: -6% -24%;
+  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.2), rgba(0, 161, 154, 0));
 }
 .ph-passport {
   position: relative;
@@ -193,57 +164,6 @@ const CHIPS = [
   }
 }
 
-/* The home page's card, small: white, one solid edge, words only - the
-   label in the eyebrow's teal over what was kept. */
-.ph-chip {
-  position: absolute;
-  display: block;
-  padding: 13px 20px 14px 18px;
-  background: #fff;
-  border-radius: 14px;
-  box-shadow:
-    0 4px 0 #d3e4de,
-    0 16px 26px rgba(20, 58, 60, 0.1);
-  animation: ph-settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(0.3s + var(--i) * 0.35s);
-}
-.ph-chip--1 {
-  top: 0;
-  left: 0;
-}
-.ph-chip--2 {
-  top: 168px;
-  right: 0;
-}
-.ph-chip--3 {
-  bottom: 0;
-  left: 48px;
-}
-.ph-chip small,
-.ph-chip b {
-  display: block;
-  white-space: nowrap;
-}
-.ph-chip small {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #007a74;
-}
-.ph-chip b {
-  margin-top: 3px;
-  font-size: 15px;
-  font-weight: 800;
-  color: #231d45;
-}
-@keyframes ph-settle {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-}
-
 /* Smaller laptops: the halves are narrower. */
 @media (min-width: 1181px) and (max-width: 1366px) {
   .ph-inner {
@@ -251,6 +171,9 @@ const CHIPS = [
   }
   .ph-title {
     font-size: 50px;
+  }
+  .ph-book {
+    width: 380px;
   }
 }
 
@@ -261,8 +184,10 @@ const CHIPS = [
     gap: 36px;
   }
   .ph-art {
-    width: min(100%, 560px);
-    margin: 0 auto;
+    min-height: 0;
+  }
+  .ph-book {
+    width: 340px;
   }
 }
 
@@ -288,42 +213,13 @@ const CHIPS = [
     justify-content: center;
     width: 100%;
   }
-  /* Too narrow to place chips beside the book: they line up under it. */
-  .ph-art {
-    display: flex;
-    min-height: 0;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
   .ph-book {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 210px;
-    margin: 0 auto 16px;
-  }
-  .ph-chip {
-    position: relative;
-    inset: auto !important;
-  }
-  .ph-chip--2 {
-    margin-left: 24px;
-  }
-  .ph-chip {
-    padding: 10px 14px 11px;
-  }
-  .ph-chip b {
-    font-size: 13px;
-  }
-  .ph-chip small {
-    font-size: 10px;
+    width: min(240px, 70%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ph-passport,
-  .ph-chip {
+  .ph-passport {
     animation: none;
   }
 }
