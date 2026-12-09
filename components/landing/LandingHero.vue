@@ -350,11 +350,31 @@ onBeforeUnmount(() => {
   .lh-inner {
     align-items: center;
   }
+  /* Type a step down so the full copy stands about as tall as the wallet. */
+  .lh h1 {
+    font-size: 60px;
+  }
   .lh h2 {
-    margin-top: 20px;
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  .lh-lede,
+  .lh-story {
+    font-size: 14.5px;
+  }
+  .lh-scale {
+    margin-top: 18px !important;
+    font-size: 22px;
   }
   .lh-facts {
-    gap: 22px;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .lh-facts strong {
+    font-size: 36px;
+  }
+  .lh-cta {
+    margin-top: 24px;
   }
 }
 
@@ -368,8 +388,7 @@ onBeforeUnmount(() => {
   }
   .lh-inner > .hw {
     align-self: center;
-  }
-}
+  }}
 
 @media (max-width: 1240px) {
   .lh-inner {
