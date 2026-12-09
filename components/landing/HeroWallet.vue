@@ -920,6 +920,15 @@ function select(id?: string, moveFocus = false) {
   border-radius: 14px;
 }
 
+/* Big screens: the whole wallet at 85%, in the narrower column set by
+   LandingHero.vue, so it doesn't outweigh the copy (the client's 24"
+   screen). Laptops keep the full size. */
+@media (min-width: 1367px) {
+  .hw {
+    zoom: 0.85;
+  }
+}
+
 /* Small laptops: narrower card beside the copy. */
 @media (min-width: 1101px) and (max-width: 1240px) {
   .hw-body {

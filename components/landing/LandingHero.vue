@@ -323,10 +323,16 @@ onBeforeUnmount(() => {
   }
 }
 
-/* Big screens - the laptop layout, scaled with the page. */
+/* Big screens - the laptop layout, scaled with the page, but the wallet is
+   drawn at 85% (see HeroWallet.vue) in a column to match: 494px = 580px x
+   0.85. Being shorter, it is centred against the copy. */
 @media (min-width: 1367px) {
   .lh-inner {
     zoom: var(--wide-zoom, 1);
+    grid-template-columns: minmax(0, 1fr) 494px;
+  }
+  .lh-inner > .hw {
+    align-self: center;
   }
 }
 
