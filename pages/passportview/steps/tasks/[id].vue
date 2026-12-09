@@ -1221,6 +1221,21 @@ const isAutoSaveType = computed(
     !currentQuestion.value?.additionalInfoType,
 )
 
+// A top-level DATE question offers both date-requiring options ("Yes,
+// select year" - hasDate: true, something still needs filling in) and
+// plain options with nothing further to add ("No", "I'm not sure" -
+// hasDate: false/absent). DateQuestion.vue emits a bare string for the
+// latter and {value, date} for the former, so a bare-string answer means
+// a non-date pick was made - autosave it the same way a RADIO question's
+// non-revealing pick does, instead of leaving it waiting on an explicit
+// Save click the user has no reason to expect (client bug report,
+// 2026-12-10: Services drainage "last serviced"/"last emptied" dates).
+const isAutoSaveDatePick = computed(
+  () =>
+    currentQuestion.value?.type?.toLowerCase() === 'date' &&
+    typeof currentQuestion.value?.answer === 'string',
+)
+
 // Why Save is still disabled. A Notes question isn't answered by picking
 // anything - it completes when its notes are opened and closed.
 const submitHint = computed(() =>
@@ -1597,8 +1612,9 @@ const updateAnswer = async (answer) => {
     return
   }
 
-  // Auto-save plain RADIO questions immediately on selection
-  if (isAutoSaveType.value) {
+  // Auto-save plain RADIO questions immediately on selection, and DATE
+  // questions when a non-date option (nothing left to fill in) was picked
+  if (isAutoSaveType.value || isAutoSaveDatePick.value) {
     isSaving.value = true
     saveError.value = ''
     try {
