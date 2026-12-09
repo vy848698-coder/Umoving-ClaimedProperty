@@ -53,7 +53,18 @@
                 Discover the Buyer Passport <span aria-hidden="true">→</span>
               </SiteNavLink>
             </div>
-            <div class="lp-art">
+            <!-- HomeScore shows its example score as a ring instead of a picture. -->
+            <div v-if="product.id === 'homescore'" class="lp-art lp-art--score">
+              <p class="lp-score" aria-label="Example score 74 out of 100">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="lp-score-track" cx="60" cy="60" r="52" />
+                  <circle class="lp-score-arc" cx="60" cy="60" r="52" pathLength="100" />
+                </svg>
+                <strong aria-hidden="true">74</strong>
+                <small aria-hidden="true">Example score</small>
+              </p>
+            </div>
+            <div v-else class="lp-art">
               <img
                 :src="product.art ?? `/landing/${product.id}.webp`"
                 :alt="product.artAlt"
@@ -63,15 +74,6 @@
                 decoding="async"
                 draggable="false"
               />
-              <!-- Example score as a ring, 74 of 100 filled. -->
-              <p v-if="product.id === 'homescore'" class="lp-score" aria-label="Example score 74 out of 100">
-                <svg viewBox="0 0 36 36" aria-hidden="true">
-                  <circle class="lp-score-track" cx="18" cy="18" r="15.9" />
-                  <circle class="lp-score-arc" cx="18" cy="18" r="15.9" pathLength="100" />
-                </svg>
-                <strong aria-hidden="true">74</strong>
-                <small aria-hidden="true">Example</small>
-              </p>
             </div>
           </article>
         </div>
@@ -486,56 +488,60 @@ onBeforeUnmount(() => {
   width: 100%;
   height: auto;
 }
+/* The score ring: a soft inner disc, a faint track, a mint arc 74% round. */
+.lp-art--score {
+  display: grid;
+  place-items: center;
+}
 .lp-score {
-  position: absolute;
-  right: -10px;
-  bottom: -14px;
+  position: relative;
   display: grid;
   place-content: center;
   justify-items: center;
-  width: 84px;
-  height: 84px;
+  width: 150px;
+  height: 150px;
   margin: 0;
-  color: #231d45;
-  background: #fff;
+  color: #fff;
+}
+.lp-score::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 50%;
-  box-shadow: 0 10px 22px rgba(0, 47, 45, 0.3);
 }
 .lp-score svg {
   position: absolute;
-  inset: 6px;
-  width: calc(100% - 12px);
-  height: calc(100% - 12px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   transform: rotate(-90deg);
 }
 .lp-score circle {
   fill: none;
-  stroke-width: 3.2;
+  stroke-width: 12;
 }
 .lp-score-track {
-  stroke: #e3f1ee;
+  stroke: rgba(255, 255, 255, 0.22);
 }
 .lp-score-arc {
-  stroke: #00a19a;
-  stroke-linecap: round;
+  stroke: #b6efe6;
   stroke-dasharray: 74 100;
 }
 .lp-score strong {
   position: relative;
-  font-size: 26px;
+  font-size: 46px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: #00766f;
 }
 .lp-score small {
   position: relative;
-  margin-top: 2px;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  margin-top: 5px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6c6884;
 }
 
 /* ── Controls ── */
@@ -746,13 +752,14 @@ onBeforeUnmount(() => {
     font-size: 13.5px;
   }
   .lp-score {
-    right: -4px;
-    bottom: -22px;
-    width: 68px;
-    height: 68px;
+    width: 112px;
+    height: 112px;
+  }
+  .lp-score::before {
+    inset: 12px;
   }
   .lp-score strong {
-    font-size: 21px;
+    font-size: 34px;
   }
   .lp-score small {
     font-size: 8px;
