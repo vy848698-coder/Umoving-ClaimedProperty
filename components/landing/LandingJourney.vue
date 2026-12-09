@@ -1,7 +1,8 @@
 <template>
   <!-- The hero's "See how it works" links here. -->
-  <section id="journey" class="lj" aria-labelledby="lj-title">
+  <section id="journey" class="lj" :class="{ 'lj--panel': panel }" aria-labelledby="lj-title">
     <div class="lj-inner">
+      <div class="lj-box">
       <p class="lj-eyebrow">More than a claim</p>
       <h2 id="lj-title">Every step builds something</h2>
       <p class="lj-lede">
@@ -60,7 +61,7 @@
         </div>
       </div>
 
-      <div class="lj-campaigns">
+      <div v-if="!panel" class="lj-campaigns">
         <article v-for="item in campaigns" :key="item.title">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="item.icon" /></svg>
           <div>
@@ -70,16 +71,22 @@
           </div>
         </article>
       </div>
-      <p class="lj-note">
+      <p v-if="!panel" class="lj-note">
         Our Passport rewards experience is designed to recognise progress. More details will be
         announced as features become available. No particular reward or discount is guaranteed.
       </p>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+
+// panel: a navy panel inside the page width on the page background (the
+// Product page), instead of a full-width navy band, and without the future
+// rewards campaigns underneath.
+defineProps<{ panel?: boolean }>()
 
 const steps = [
   {
@@ -175,6 +182,18 @@ onBeforeUnmount(() => observer?.disconnect())
   width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
   padding: 72px 0 56px;
+}
+/* Product page: the same content in a navy panel on the page background. */
+.lj--panel {
+  background: none;
+}
+.lj--panel .lj-inner {
+  padding: 0 0 72px;
+}
+.lj--panel .lj-box {
+  padding: 52px 56px 56px;
+  background: #231d45;
+  border-radius: 22px;
 }
 .lj p,
 .lj h2,
@@ -454,6 +473,9 @@ onBeforeUnmount(() => observer?.disconnect())
 
 /* Steps two by two, details underneath. */
 @media (max-width: 900px) {
+  .lj--panel .lj-box {
+    padding: 40px 32px 36px;
+  }
   .lj-journey {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -531,6 +553,12 @@ onBeforeUnmount(() => observer?.disconnect())
   }
   .lj-campaigns article {
     flex-direction: row;
+  }  .lj--panel .lj-inner {
+    padding-bottom: 48px;
+  }
+  .lj--panel .lj-box {
+    padding: 30px 18px 22px;
+    border-radius: 18px;
   }
 }
 /* No timer, so the steps stay put until chosen. */

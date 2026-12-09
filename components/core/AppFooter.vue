@@ -231,6 +231,7 @@ const WIDE_ZOOM: RegExp[] = [
   /^\/claim(\/[^/]+)?$/,
   /^\/founding-homeowners$/,
   /^\/why-now$/,
+  /^\/product$/,
   /^\/passportview\//,
   /^\/legal\//,
   // The document vault: overview, category, add and single-document pages.

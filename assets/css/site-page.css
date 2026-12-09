@@ -1,0 +1,91 @@
+/* Shared by the public site's inner pages (pages/why-now.vue, pages/product.vue)
+   and their sections (components/landing/why, components/landing/product).
+   One width, one heading scale and one vertical rhythm for every section,
+   matching the home page: 1320px wide, 72px between sections (48px on
+   phones), a hairline between neighbouring sections. */
+.wn-inner {
+  width: min(1320px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 72px 0;
+}
+.wn-ruled {
+  border-top: 1px solid #dfe5e2;
+}
+.wn-inner p,
+.wn-inner h1,
+.wn-inner h2,
+.wn-inner h3 {
+  margin: 0;
+}
+
+.wn-eyebrow {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00857f;
+}
+.wn-title {
+  margin-top: 12px !important;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: #231d45;
+}
+.wn-text {
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: #55506e;
+}
+
+/* Underlined teal text link, as in the client's pages. */
+.wn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00857f;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  border-radius: 4px;
+  transition: color 0.18s;
+}
+.wn-link:hover {
+  color: #006f6a;
+}
+
+.wn-inner a:focus-visible,
+.wn-inner button:focus-visible,
+.wn-inner summary:focus-visible {
+  outline: 2px solid #00857f;
+  outline-offset: 3px;
+}
+
+/* Big screens - the laptop page, scaled by width (like the home page). */
+@media (min-width: 1367px) {
+  .wn-inner {
+    zoom: var(--wide-zoom, 1);
+  }
+}
+
+@media (max-width: 640px) {
+  .wn-inner {
+    width: calc(100% - 32px);
+    padding: 48px 0;
+  }
+  .wn-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .wn-title {
+    font-size: clamp(28px, 8.4vw, 40px);
+  }
+  .wn-text {
+    font-size: 15px;
+  }
+}

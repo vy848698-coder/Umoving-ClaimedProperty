@@ -74,6 +74,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   // The public site's own pages, one per navbar tab as each is built
   // (utils/landingSections.ts SITE_PAGES).
   /^\/why-now$/,
+  /^\/product$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,
