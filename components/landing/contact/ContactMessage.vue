@@ -60,13 +60,13 @@
             </div>
           </div>
 
-          <button class="cm-btn" type="submit">
-            Continue to email <span aria-hidden="true">↗</span>
+          <button class="cm-btn" type="submit" :disabled="sending">
+            {{ sending ? 'Sending…' : 'Send message' }} <span aria-hidden="true">↗</span>
           </button>
           <div class="cm-notes">
             <p class="cm-note" aria-live="polite">{{ status }}</p>
             <p class="cm-privacy">
-              Please don't include identity documents or sensitive property records in an email.
+              Please don't include identity documents or sensitive property records in your message.
             </p>
           </div>
         </div>
@@ -110,15 +110,34 @@ const topic = ref(TOPICS[0].value)
 const name = ref('')
 const email = ref('')
 const message = ref('')
-const status = ref('Your email app will open with your message ready to send.')
+const sending = ref(false)
+const status = ref("We'll reply to the email address you give us.")
 
-// No backend: as on the client's page, the form opens a ready-to-send email
-// (press questions to the press address, everything else to hello@).
-function send(): void {
-  const to = topic.value === 'Press & media' ? 'press@openproperty.io' : 'hello@umovingu.io'
-  const body = `Name: ${name.value}\nEmail: ${email.value}\n\n${message.value}`
-  window.location.href = `mailto:${to}?subject=${encodeURIComponent(topic.value)}&body=${encodeURIComponent(body)}`
-  status.value = 'Your email draft has been requested. Please send it from your email app.'
+const config = useRuntimeConfig()
+
+async function send(): Promise<void> {
+  if (sending.value) return
+  sending.value = true
+  status.value = 'Sending your message…'
+  try {
+    await $fetch(`${config.public.apiBase}/support/request`, {
+      method: 'POST',
+      body: {
+        name: name.value,
+        email: email.value,
+        subject: topic.value,
+        message: message.value,
+      },
+    })
+    status.value = "Thanks — we've got your message and will be in touch soon."
+    name.value = ''
+    email.value = ''
+    message.value = ''
+  } catch {
+    status.value = 'Something went wrong sending your message. Please try again.'
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
