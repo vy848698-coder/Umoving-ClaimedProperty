@@ -72,6 +72,24 @@
         </div>
       </form>
     </div>
+
+    <Teleport to="body">
+      <Transition name="cm-modal">
+        <div v-if="showSent" class="cm-modal-overlay" @click="showSent = false">
+          <div class="cm-modal" role="alertdialog" aria-labelledby="cm-sent-title" @click.stop>
+            <svg class="cm-check" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+              <circle class="cm-check-circle" cx="32" cy="32" r="29" fill="none" stroke-width="4" />
+              <path class="cm-check-mark" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M19 33.5 27.5 42 45 22" />
+            </svg>
+            <h3 id="cm-sent-title" class="cm-modal-title">Message sent</h3>
+            <p class="cm-modal-text">
+              Thanks — we've got your message and will be in touch soon.
+            </p>
+            <button class="cm-modal-btn" type="button" @click="showSent = false">Done</button>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
   </section>
 </template>
 
@@ -111,6 +129,7 @@ const name = ref('')
 const email = ref('')
 const message = ref('')
 const sending = ref(false)
+const showSent = ref(false)
 const status = ref("We'll reply to the email address you give us.")
 
 const config = useRuntimeConfig()
@@ -129,7 +148,8 @@ async function send(): Promise<void> {
         message: message.value,
       },
     })
-    status.value = "Thanks — we've got your message and will be in touch soon."
+    status.value = "We'll reply to the email address you give us."
+    showSent.value = true
     name.value = ''
     email.value = ''
     message.value = ''
@@ -375,6 +395,108 @@ async function send(): Promise<void> {
   .cm-topic-num,
   .cm-btn span {
     transition: none;
+  }
+}
+
+/* ── Success modal ── */
+.cm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 30, 29, 0.45);
+  backdrop-filter: blur(2px);
+}
+.cm-modal {
+  width: 100%;
+  max-width: 380px;
+  padding: 40px 32px 32px;
+  text-align: center;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow:
+    0 6px 0 #d3e4de,
+    0 24px 48px rgba(20, 58, 60, 0.18);
+}
+.cm-check-circle {
+  stroke: #00a19a;
+  stroke-dasharray: 182;
+  stroke-dashoffset: 182;
+  animation: cm-draw-circle 0.5s ease-out forwards;
+}
+.cm-check-mark {
+  stroke: #00857f;
+  stroke-dasharray: 36;
+  stroke-dashoffset: 36;
+  animation: cm-draw-check 0.35s 0.45s ease-out forwards;
+}
+@keyframes cm-draw-circle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cm-draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cm-modal-title {
+  margin: 20px 0 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #231d45;
+}
+.cm-modal-text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #55506e;
+}
+.cm-modal-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: #00857f;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.cm-modal-btn:hover {
+  background: #006f6a;
+}
+.cm-modal-enter-active,
+.cm-modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+.cm-modal-enter-from,
+.cm-modal-leave-to {
+  opacity: 0;
+}
+.cm-modal-enter-active .cm-modal,
+.cm-modal-leave-active .cm-modal {
+  transition: transform 0.2s ease;
+}
+.cm-modal-enter-from .cm-modal,
+.cm-modal-leave-to .cm-modal {
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-check-circle,
+  .cm-check-mark {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
 
