@@ -28,24 +28,18 @@
         </template>
       </div>
 
-      <div class="sch-pull">
-        <h3>It works both ways.</h3>
-        <p class="wn-text">
-          Give the people buying your home the information you would want when buying theirs. If the
-          owner of your next home has a Property Passport too, you can ask them to share relevant
-          information earlier. You cannot control the whole chain, but you can start with the part
-          that belongs to you.
-        </p>
-        <SiteNavLink :to="siteLink('Buyers')" class="wn-link sch-link">
-          See how a Property Passport helps buyers <span aria-hidden="true">→</span>
-        </SiteNavLink>
-      </div>
+      <AudiencePull
+        title="It works both ways."
+        text="Give the people buying your home the information you would want when buying theirs. If the owner of your next home has a Property Passport too, you can ask them to share relevant information earlier. You cannot control the whole chain, but you can start with the part that belongs to you."
+        link-label="See how a Property Passport helps buyers"
+        :to="siteLink('Buyers')"
+      />
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import AudiencePull from '~/components/landing/audience/AudiencePull.vue'
 import { useReveal } from '~/composables/useReveal'
 import { siteLink } from '~/utils/landingSections'
 
@@ -142,28 +136,6 @@ const CHAIN = [
   color: #e4e1ef;
 }
 
-/* A soft teal tile, no edge rule. */
-.sch-pull {
-  margin-top: 36px;
-  padding: 36px 40px 38px;
-  background: #e3f0ec;
-  border-radius: 22px;
-}
-.sch-pull h3 {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: #231d45;
-}
-.sch-pull .wn-text {
-  max-width: 900px;
-  margin-top: 10px !important;
-  text-wrap: pretty;
-}
-.sch-link {
-  margin-top: 22px;
-}
-
 /* ── Entrance ── */
 .is-armed .sch-node {
   opacity: 0;
@@ -201,14 +173,8 @@ const CHAIN = [
     padding: 22px 22px 24px;
     border-radius: 18px;
   }
-  .sch-node h3,
-  .sch-pull h3 {
+  .sch-node h3 {
     font-size: 21px;
-  }
-  .sch-pull {
-    margin-top: 28px;
-    padding: 24px 22px 26px;
-    border-radius: 18px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

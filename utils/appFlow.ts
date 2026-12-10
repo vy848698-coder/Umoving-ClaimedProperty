@@ -80,6 +80,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/contact$/,
   /^\/homeowners$/,
   /^\/sellers$/,
+  /^\/buyers$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,

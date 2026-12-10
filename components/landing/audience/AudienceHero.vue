@@ -8,8 +8,10 @@
           <em>{{ accent }}</em>
         </h1>
         <p class="hh-lede">{{ lede }}</p>
-        <ClaimLink class="hm-btn hh-btn"> {{ cta }} <span aria-hidden="true">→</span> </ClaimLink>
-        <p class="hm-micro hh-micro">Founding eligibility and verification apply.</p>
+        <component :is="free ? FreeAccountLink : ClaimLink" class="hm-btn hh-btn">
+          {{ cta }} <span aria-hidden="true">→</span>
+        </component>
+        <p class="hm-micro hh-micro">{{ micro }}</p>
       </div>
 
       <!-- The client's Passport artwork, with its caption. -->
@@ -22,7 +24,7 @@
           fetchpriority="high"
           decoding="async"
         />
-        <figcaption>Property Passport · Available now</figcaption>
+        <figcaption>{{ caption }}</figcaption>
       </figure>
     </div>
   </section>
@@ -32,16 +34,28 @@
 // The hero of a "Who it's for" page (pages/homeowners.vue, pages/sellers.vue):
 // the client's words for that audience beside the Passport artwork.
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
 
-defineProps<{
-  eyebrow: string
-  /** The headline's first line, in navy. */
-  title: string
-  /** Its second line, in teal. */
-  accent: string
-  lede: string
-  cta: string
-}>()
+withDefaults(
+  defineProps<{
+    eyebrow: string
+    /** The headline's first line, in navy. */
+    title: string
+    /** Its second line, in teal. */
+    accent: string
+    lede: string
+    cta: string
+    /** The button opens a free account instead of a claim. */
+    free?: boolean
+    micro?: string
+    caption?: string
+  }>(),
+  {
+    free: false,
+    micro: 'Founding eligibility and verification apply.',
+    caption: 'Property Passport · Available now',
+  },
+)
 </script>
 
 <style scoped>

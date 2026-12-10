@@ -1,5 +1,6 @@
-/* Shared by the "Who it's for" pages (pages/homeowners.vue, pages/sellers.vue)
-   and their sections (components/landing/audience, components/landing/sellers).
+/* Shared by the "Who it's for" pages (pages/homeowners.vue, pages/sellers.vue,
+   pages/buyers.vue) and their sections (components/landing/audience,
+   components/landing/sellers, components/landing/buyers).
    Loaded after site-page.css. */
 
 /* Each page's sections, one rhythm: the hero, then 88px under each section
