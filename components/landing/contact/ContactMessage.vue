@@ -421,6 +421,10 @@ async function send(): Promise<void> {
     0 6px 0 #d3e4de,
     0 24px 48px rgba(20, 58, 60, 0.18);
 }
+.cm-check {
+  display: block;
+  margin: 0 auto;
+}
 .cm-check-circle {
   stroke: #00a19a;
   stroke-dasharray: 182;
