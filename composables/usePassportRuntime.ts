@@ -230,6 +230,32 @@ const saveAnswer = async (questionId, value) => {
     q.completed = true
     q.answer = value
   }
+
+  // Cross-question skip (client report, 2026-12-08): answering a question
+  // can make the backend auto-skip/un-skip sibling questions in the same
+  // task (QuestionTemplate.dependsOn). The backend updates those sibling
+  // PassportQuestion rows in the DB immediately, but the frontend never
+  // re-fetches the task's question list after a save — allSectionQuestions
+  // is only loaded once per section visit (loadSectionQuestions) — so
+  // without this, moveToNextQuestion() would still see the stale,
+  // pre-update `skipped` flag and land on a question that no longer
+  // applies. The backend now returns exactly which siblings it changed, so
+  // patch them in directly instead of refetching.
+  if (Array.isArray(res?.updatedSiblings)) {
+    for (const sibling of res.updatedSiblings) {
+      const target = allSectionQuestions.value.find((q) => q.id === sibling.id)
+      if (target) {
+        target.skipped = sibling.skipped
+        target.completed = sibling.status === 'COMPLETED'
+      }
+      const targetInCurrent = currentQuestions.value.find((q) => q.id === sibling.id)
+      if (targetInCurrent && targetInCurrent !== target) {
+        targetInCurrent.skipped = sibling.skipped
+        targetInCurrent.completed = sibling.status === 'COMPLETED'
+      }
+    }
+  }
+
   applyQuestionVisibility()
 
   // Real points just earned for this specific answer — 0 when the question
