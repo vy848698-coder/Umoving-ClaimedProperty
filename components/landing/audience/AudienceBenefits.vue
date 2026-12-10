@@ -12,6 +12,9 @@
           <p class="wn-text">{{ item.text }}</p>
         </article>
       </div>
+
+      <!-- Anything after the cards (Landlords' two actions). -->
+      <slot />
     </div>
   </section>
 </template>

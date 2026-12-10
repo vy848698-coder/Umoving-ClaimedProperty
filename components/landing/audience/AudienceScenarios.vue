@@ -12,7 +12,7 @@
           <p class="wn-text sq-story">{{ item.story }}</p>
           <!-- The answer sits in a tinted tile instead of under a rule. -->
           <p class="sq-answer">
-            <strong>{{ answerLabel }}:</strong> {{ item.answer }}
+            <strong>{{ item.label ?? answerLabel }}:</strong> {{ item.answer }}
           </p>
         </article>
       </div>
@@ -34,8 +34,9 @@ defineProps<{
   eyebrow: string
   title: string
   lead: string
-  items: { tag: string; quote: string; story: string; answer: string }[]
-  answerLabel: string
+  /** `label` names the card's answer, in place of answerLabel. */
+  items: { tag: string; quote: string; story: string; answer: string; label?: string }[]
+  answerLabel?: string
   note: string
 }>()
 

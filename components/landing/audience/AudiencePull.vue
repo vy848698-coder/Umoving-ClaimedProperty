@@ -4,7 +4,7 @@
   <div class="ap">
     <h3>{{ title }}</h3>
     <p class="wn-text">{{ text }}</p>
-    <SiteNavLink :to="to" class="wn-link ap-link">
+    <SiteNavLink v-if="to" :to="to" class="wn-link ap-link">
       {{ linkLabel }} <span aria-hidden="true">→</span>
     </SiteNavLink>
   </div>
@@ -13,7 +13,7 @@
 <script setup lang="ts">
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 
-defineProps<{ title: string; text: string; linkLabel: string; to: string }>()
+defineProps<{ title: string; text: string; linkLabel?: string; to?: string }>()
 </script>
 
 <style scoped>

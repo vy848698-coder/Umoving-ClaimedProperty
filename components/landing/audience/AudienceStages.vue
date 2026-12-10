@@ -1,21 +1,16 @@
 <template>
   <!-- The client's dark band, as three navy cards on the page background
-       (one page background, no section bands), as on the Sellers page. -->
+       (one page background, no section bands). -->
   <section class="bm" aria-labelledby="bm-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
-      <p class="wn-eyebrow">The moment everything changes</p>
+      <p class="wn-eyebrow">{{ eyebrow }}</p>
       <h2 id="bm-title" class="wn-title">
-        You have fallen in love.<br />
-        Now you need the facts.
+        <template v-for="(line, i) in lines" :key="line"><br v-if="i" />{{ line }}</template>
       </h2>
-      <p class="wn-text bm-lead">
-        You make an offer based on what you know at the time. Then the legal work, searches and
-        survey begin. You may have spent money, imagined your future and even agreed a sale on your
-        own home before the answers arrive.
-      </p>
+      <p class="wn-text bm-lead">{{ lead }}</p>
 
       <ol class="bm-stages">
-        <li v-for="(stage, i) in STAGES" :key="stage.when" class="bm-card" :style="{ '--i': i }">
+        <li v-for="(stage, i) in stages" :key="stage.when" class="bm-card" :style="{ '--i': i }">
           <p class="bm-when">
             <span>{{ String(i + 1).padStart(2, '0') }}</span> {{ stage.when }}
           </p>
@@ -28,27 +23,19 @@
 </template>
 
 <script setup lang="ts">
+// Three numbered navy stage cards under a heading, on a "Who it's for" page
+// (the client's dark bands: Buyers' moment, Landlords' rental life).
 import { useReveal } from '~/composables/useReveal'
 
-const { el, state } = useReveal(0.2)
+defineProps<{
+  eyebrow: string
+  /** The heading, one line each. */
+  lines: string[]
+  lead: string
+  stages: { when: string; title: string; text: string }[]
+}>()
 
-const STAGES = [
-  {
-    when: 'Before the offer',
-    title: 'What you can see.',
-    text: 'The rooms, the garden, the location and the asking price. You ask questions, but the answers and supporting evidence may not be available yet.',
-  },
-  {
-    when: 'After the offer',
-    title: 'What you start to discover.',
-    text: "Lease conditions, charges, missing approvals, access rights or problems with the property's condition. You may already have paid for a survey, searches or legal work.",
-  },
-  {
-    when: 'The decision',
-    title: 'What it could cost you.',
-    text: 'Can you afford the extra work or charges? Will your lender accept the property? Do you renegotiate or walk away? If you are in a chain, the decision can affect other households too.',
-  },
-]
+const { el, state } = useReveal(0.2)
 </script>
 
 <style scoped>

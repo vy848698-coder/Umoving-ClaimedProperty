@@ -17,7 +17,12 @@
         micro="Free to register. Upcoming products are not yet available."
         caption="Property Passport · Discover the benefits"
       />
-      <BuyersMoment />
+      <AudienceStages
+        eyebrow="The moment everything changes"
+        :lines="['You have fallen in love.', 'Now you need the facts.']"
+        lead="You make an offer based on what you know at the time. Then the legal work, searches and survey begin. You may have spent money, imagined your future and even agreed a sale on your own home before the answers arrive."
+        :stages="STAGES"
+      />
       <BuyersLook />
       <AudienceScenarios
         eyebrow="The questions you wish you had asked"
@@ -40,25 +45,52 @@
         lead="The seller’s Property Passport brings together the information they hold about their home. Ask to see the relevant records before you make an offer, where the owner has made them available. Understand what is known, what is missing and what deserves a closer look."
         :items="BENEFITS"
       />
-      <BuyersPassport />
+      <AudienceComingSoon
+        title="Meet your future Buyer Passport"
+        text="The green Property Passport belongs to the home. The orange Buyer Passport is about you. We’re building a separate, private way to prepare for buying your next home, bringing together relevant personal information when you choose to share it. The Buyer Passport is coming soon. You can register for free today."
+        :art="{
+          src: '/landing/buyer-passport.webp',
+          alt: 'Existing orange Buyer Passport artwork with white pedestal and transparent background',
+          width: 308,
+          height: 336,
+        }"
+      />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
 import AudienceBenefits from '~/components/landing/audience/AudienceBenefits.vue'
+import AudienceComingSoon from '~/components/landing/audience/AudienceComingSoon.vue'
 import AudienceHero from '~/components/landing/audience/AudienceHero.vue'
 import AudiencePull from '~/components/landing/audience/AudiencePull.vue'
 import AudienceScenarios from '~/components/landing/audience/AudienceScenarios.vue'
+import AudienceStages from '~/components/landing/audience/AudienceStages.vue'
 import BuyersLook from '~/components/landing/buyers/BuyersLook.vue'
-import BuyersMoment from '~/components/landing/buyers/BuyersMoment.vue'
-import BuyersPassport from '~/components/landing/buyers/BuyersPassport.vue'
 import LandingNav from '~/components/landing/LandingNav.vue'
 import { siteLink } from '~/utils/landingSections'
 
 definePageMeta({
   title: 'For Buyers',
 })
+
+const STAGES = [
+  {
+    when: 'Before the offer',
+    title: 'What you can see.',
+    text: 'The rooms, the garden, the location and the asking price. You ask questions, but the answers and supporting evidence may not be available yet.',
+  },
+  {
+    when: 'After the offer',
+    title: 'What you start to discover.',
+    text: "Lease conditions, charges, missing approvals, access rights or problems with the property's condition. You may already have paid for a survey, searches or legal work.",
+  },
+  {
+    when: 'The decision',
+    title: 'What it could cost you.',
+    text: 'Can you afford the extra work or charges? Will your lender accept the property? Do you renegotiate or walk away? If you are in a chain, the decision can affect other households too.',
+  },
+]
 
 const SCENARIOS = [
   {

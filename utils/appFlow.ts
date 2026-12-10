@@ -81,6 +81,7 @@ const PUBLIC_ROUTES: RegExp[] = [
   /^\/homeowners$/,
   /^\/sellers$/,
   /^\/buyers$/,
+  /^\/landlords$/,
   /^\/auth\/(google|apple)\/callback$/,
   // Linked from the sign-up form's terms line and from Settings.
   /^\/legal\/(terms|privacy|cookies)$/,

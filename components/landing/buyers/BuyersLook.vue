@@ -11,39 +11,7 @@
 
       <div class="bl-grid">
         <div>
-          <!-- One open at a time, the first open to start (the Product
-               page's numbered accordion: no rules between rows). -->
-          <div class="bl-list">
-            <div
-              v-for="(item, i) in ITEMS"
-              :key="item.title"
-              class="bl-item"
-              :class="{ 'is-open': open === i }"
-            >
-              <h3>
-                <button
-                  :id="`bl-q-${i}`"
-                  type="button"
-                  :aria-expanded="open === i"
-                  :aria-controls="`bl-a-${i}`"
-                  @click="open = open === i ? -1 : i"
-                >
-                  <span class="bl-num" aria-hidden="true">{{
-                    String(i + 1).padStart(2, '0')
-                  }}</span>
-                  <span>{{ item.title }}</span>
-                  <svg class="bl-chev" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </button>
-              </h3>
-              <div :id="`bl-a-${i}`" class="bl-answer" role="region" :aria-labelledby="`bl-q-${i}`">
-                <div>
-                  <p class="wn-text">{{ item.text }}</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <AudienceAccordion :items="ITEMS" />
           <p class="hm-micro bl-note">
             Information depends on the property, the records available and what the owner chooses to
             share. A missing answer is a reason to ask, not proof that there is a problem.
@@ -92,10 +60,9 @@
 </template>
 
 <script setup lang="ts">
+import AudienceAccordion from '~/components/landing/audience/AudienceAccordion.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { siteLink } from '~/utils/landingSections'
-
-const open = ref(0)
 
 const ITEMS = [
   {
@@ -143,92 +110,6 @@ const ITEMS = [
   align-items: start;
   gap: 56px;
   margin-top: 40px;
-}
-
-/* ── Accordion ── */
-.bl-list {
-  display: grid;
-  gap: 4px;
-  margin: 0 -16px;
-}
-.bl-item {
-  border-radius: 14px;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
-}
-.bl-item:hover {
-  background: rgba(255, 255, 255, 0.55);
-}
-.bl-item.is-open {
-  background: #fff;
-  box-shadow: 0 12px 26px rgba(20, 58, 60, 0.07);
-}
-.bl-item h3 {
-  margin: 0;
-}
-.bl-item button {
-  display: grid;
-  grid-template-columns: 30px minmax(0, 1fr) 20px;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 64px;
-  padding: 10px 16px;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  text-align: left;
-  color: #231d45;
-  cursor: pointer;
-  background: none;
-  border: 0;
-  border-radius: 14px;
-}
-.bl-item button:hover,
-.is-open button {
-  color: #007a74;
-}
-.bl-num {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #9a97ad;
-  transition: color 0.18s;
-}
-.bl-item button:hover .bl-num,
-.is-open .bl-num {
-  color: #00857f;
-}
-.bl-chev {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: #635f7b;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.25s;
-}
-.is-open .bl-chev {
-  transform: rotate(180deg);
-}
-.bl-answer {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
-}
-.is-open .bl-answer {
-  grid-template-rows: 1fr;
-}
-.bl-answer > div {
-  overflow: hidden;
-}
-.bl-answer p {
-  padding: 0 48px 18px 58px;
-  font-size: 15px;
-  text-wrap: pretty;
 }
 
 .bl-note {
@@ -301,26 +182,8 @@ const ITEMS = [
   .bl-grid {
     margin-top: 28px;
   }
-  .bl-list {
-    margin: 0 -8px;
-  }
-  .bl-item button {
-    grid-template-columns: 24px minmax(0, 1fr) 18px;
-    gap: 10px;
-    padding: 10px 8px;
-    font-size: 15px;
-  }
-  .bl-answer p {
-    padding: 0 12px 16px 42px;
-  }
   .bl-scroll {
     max-height: 280px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .bl-answer,
-  .bl-chev {
-    transition: none;
   }
 }
 </style>

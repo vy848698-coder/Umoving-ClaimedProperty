@@ -1,17 +1,12 @@
 <template>
-  <!-- The closing: the orange Buyer Passport, coming soon. Copy beside the
-       art on the page background, like the hero; no card. -->
+  <!-- The closing of a "Who it's for" page: a Passport that is coming soon.
+       Copy beside the art on the page background, like the hero; no card. -->
   <section class="bp" aria-labelledby="bp-title">
     <div class="wn-inner bp-inner">
       <div class="bp-copy">
         <p class="wn-eyebrow">Coming soon</p>
-        <h2 id="bp-title" class="wn-title">Meet your future Buyer Passport</h2>
-        <p class="wn-text bp-text">
-          The green Property Passport belongs to the home. The orange Buyer Passport is about you.
-          We’re building a separate, private way to prepare for buying your next home, bringing
-          together relevant personal information when you choose to share it. The Buyer Passport is
-          coming soon. You can register for free today.
-        </p>
+        <h2 id="bp-title" class="wn-title">{{ title }}</h2>
+        <p class="wn-text bp-text">{{ text }}</p>
         <FreeAccountLink class="hm-btn bp-btn">
           Register for free <span aria-hidden="true">→</span>
         </FreeAccountLink>
@@ -22,10 +17,10 @@
       </div>
       <img
         class="bp-art"
-        src="/landing/buyer-passport.webp"
-        alt="Existing orange Buyer Passport artwork with white pedestal and transparent background"
-        width="308"
-        height="336"
+        :src="art.src"
+        :alt="art.alt"
+        :width="art.width"
+        :height="art.height"
         loading="lazy"
         decoding="async"
       />
@@ -35,6 +30,12 @@
 
 <script setup lang="ts">
 import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
+
+defineProps<{
+  title: string
+  text: string
+  art: { src: string; alt: string; width: number; height: number }
+}>()
 </script>
 
 <style scoped>
@@ -59,11 +60,15 @@ import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
   max-width: 560px;
   margin-top: 16px !important;
 }
+/* Sized by height, so a portrait (Buyer) and a landscape (Landlord)
+   artwork stand at the same height. */
 .bp-art {
   justify-self: center;
-  width: min(100%, 300px);
-  height: auto;
-  filter: drop-shadow(0 26px 30px rgba(120, 50, 10, 0.16));
+  width: auto;
+  max-width: 100%;
+  height: 330px;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 30px rgba(35, 29, 69, 0.14));
 }
 
 @media (max-width: 900px) {
@@ -73,7 +78,7 @@ import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
   }
   .bp-art {
     grid-row: 1;
-    width: min(70%, 240px);
+    height: 250px;
   }
 }
 @media (max-width: 640px) {
