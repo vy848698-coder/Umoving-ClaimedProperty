@@ -55,8 +55,10 @@
         :art="{
           src: '/landing/landlord-passport.webp',
           alt: 'Original Landlord Passport artwork, coming soon',
-          width: 610,
-          height: 541,
+          width: 704,
+          height: 614,
+          scale: 1.18,
+          shadow: false,
         }"
       />
     </main>

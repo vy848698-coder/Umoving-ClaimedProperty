@@ -17,6 +17,8 @@
       </div>
       <img
         class="bp-art"
+        :class="{ 'is-flat': art.shadow === false }"
+        :style="{ '--art-scale': art.scale ?? 1 }"
         :src="art.src"
         :alt="art.alt"
         :width="art.width"
@@ -34,7 +36,19 @@ import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
 defineProps<{
   title: string
   text: string
-  art: { src: string; alt: string; width: number; height: number }
+  /**
+   * `scale` enlarges art whose file has room around the book (so the books
+   * stand at the same height); `shadow: false` for art that carries its own
+   * backdrop and shadow.
+   */
+  art: {
+    src: string
+    alt: string
+    width: number
+    height: number
+    scale?: number
+    shadow?: boolean
+  }
 }>()
 </script>
 
@@ -66,9 +80,12 @@ defineProps<{
   justify-self: center;
   width: auto;
   max-width: 100%;
-  height: 330px;
+  height: calc(330px * var(--art-scale, 1));
   object-fit: contain;
   filter: drop-shadow(0 26px 30px rgba(35, 29, 69, 0.14));
+}
+.bp-art.is-flat {
+  filter: none;
 }
 
 @media (max-width: 900px) {
@@ -78,7 +95,7 @@ defineProps<{
   }
   .bp-art {
     grid-row: 1;
-    height: 250px;
+    height: calc(250px * var(--art-scale, 1));
   }
 }
 @media (max-width: 640px) {
