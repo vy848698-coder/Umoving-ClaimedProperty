@@ -138,14 +138,27 @@ const emitAnswer = (values) => {
   }
 }
 
-const toggleOption = (value) => {
-  const newValues = [...selectedValues.value]
-  const index = newValues.indexOf(value)
+const isExclusive = (value) =>
+  !!props.question?.options?.find((o) => o.value === value)?.exclusive
 
-  if (index > -1) {
-    newValues.splice(index, 1)
+// An `exclusive: true` option (e.g. "No central heating" among a list of
+// heating types) represents the opposite of every other option, so it
+// can't coexist with them: picking it clears any other picks, and picking
+// any other option clears it. Keeps the data itself from contradicting
+// (both "Mains gas" and "No central heating" selected at once).
+const toggleOption = (value) => {
+  let newValues
+
+  if (isExclusive(value)) {
+    newValues = isSelected(value) ? [] : [value]
   } else {
-    newValues.push(value)
+    newValues = selectedValues.value.filter((v) => !isExclusive(v))
+    const index = newValues.indexOf(value)
+    if (index > -1) {
+      newValues.splice(index, 1)
+    } else {
+      newValues.push(value)
+    }
   }
 
   emitAnswer(newValues)

@@ -1400,14 +1400,25 @@ const isAnswerValid = computed(() => {
     const parts = currentQuestion.value.parts
     if (!parts || !Array.isArray(parts)) return false
 
-    // Helper function to check if a part is visible (not hidden by conditional logic)
+    // Helper function to check if a part is visible (not hidden by
+    // conditional logic). Mirrors MultipartQuestion.vue's isPartVisible -
+    // same case/whitespace-insensitive match and DATE-answer unwrapping,
+    // kept in sync so a part never reads as "visible, must answer" here
+    // while the component itself has it hidden (client bug report,
+    // 2026-12-09: a mismatch here silently blocked auto-save/Save-button
+    // enabling even though nothing was shown on screen to answer).
+    const normValue = (v) => String(v ?? '').trim().toLowerCase()
     const isPartVisible = (part) => {
       if (!part.conditionalOn) return true
-      const dependentPartAnswer = answer[part.conditionalOn]
-      if (dependentPartAnswer === undefined || dependentPartAnswer === null)
-        return false
+      const rawAnswer = answer[part.conditionalOn]
+      if (rawAnswer === undefined || rawAnswer === null) return false
+      const dependentPartAnswer =
+        rawAnswer !== null && typeof rawAnswer === 'object' && 'value' in rawAnswer
+          ? rawAnswer.value
+          : rawAnswer
       if (!part.showOnValues || !Array.isArray(part.showOnValues)) return false
-      return part.showOnValues.includes(dependentPartAnswer)
+      const normalizedAnswer = normValue(dependentPartAnswer)
+      return part.showOnValues.some((v) => normValue(v) === normalizedAnswer)
     }
 
     const checkPart = (part) => {
@@ -1635,12 +1646,12 @@ const updateAnswer = async (answer) => {
   }
 
   // Legacy, explicitly-configured multipart auto-save - kept for trigger
-  // parts that AREN'T a plain RADIO (e.g. "any upload completes the
-  // question"). A RADIO trigger is handled generically below instead, via
-  // the part-ready-to-advance event: that covers every option on the
-  // radio (not just one hardcoded value), so e.g. a Yes/No/Not-known
-  // question auto-saves on both "No" and "Not known" without needing a
-  // second configured value.
+  // parts that aren't a discrete-triage RADIO or multi-option DATE (e.g.
+  // "any upload completes the question"). Those are handled generically
+  // below instead, via the part-ready-to-advance event: that covers every
+  // option on the part (not just one hardcoded value), so e.g. a
+  // Yes/No/Not-known question auto-saves on "No" AND "Not known" without
+  // needing a second configured value here.
   if (
     currentQuestion.value.type?.toLowerCase() === 'multipart' &&
     currentQuestion.value.autoSaveOn
@@ -1649,7 +1660,13 @@ const updateAnswer = async (answer) => {
     const triggerPart = currentQuestion.value.parts?.find(
       (p) => p.partKey === partKey,
     )
-    if (triggerPart?.type?.toLowerCase?.() !== 'radio') {
+    const triggerPartType = triggerPart?.type?.toLowerCase?.()
+    const isHandledGenerically =
+      triggerPartType === 'radio' ||
+      (triggerPartType === 'date' &&
+        Array.isArray(triggerPart?.options) &&
+        triggerPart.options.length > 1)
+    if (!isHandledGenerically) {
       const rawTrigger = answer[partKey]
       // DATE parts emit { value, date } — extract scalar for comparison
       const triggerPartAnswer =

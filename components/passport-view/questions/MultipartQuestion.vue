@@ -655,8 +655,19 @@ const updatePartAnswer = (partKey, value) => {
   // fill in as a direct result of picking it. Let the parent decide
   // whether the whole question is now complete and worth auto-advancing -
   // this only reports that this particular choice has no follow-up.
+  //
+  // A DATE part with more than one option is the same discrete-triage
+  // shape (e.g. "Yes, select year" / "No" / "I'm not sure") rather than a
+  // bare date picker, so it gets the same treatment - otherwise picking
+  // the one option that reveals nothing (often a third "not sure"/"unknown"
+  // choice added after the question was first authored) silently never
+  // auto-saves, since nothing else is listening for that value.
   const part = sortedParts.value.find((p) => p.partKey === partKey)
-  if (part?.type?.toLowerCase?.() === 'radio') {
+  const partType = part?.type?.toLowerCase?.()
+  const isDiscreteTriage =
+    partType === 'radio' ||
+    (partType === 'date' && Array.isArray(part?.options) && part.options.length > 1)
+  if (isDiscreteTriage) {
     const normalizedValue =
       value !== null && typeof value === 'object' && 'value' in value
         ? value.value
