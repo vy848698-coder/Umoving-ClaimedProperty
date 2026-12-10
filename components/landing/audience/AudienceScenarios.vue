@@ -20,7 +20,7 @@
       <!-- Anything between the cards and the small print (an AudiencePull). -->
       <slot />
 
-      <p class="hm-micro sq-note">{{ note }}</p>
+      <p v-if="note" class="hm-micro sq-note">{{ note }}</p>
     </div>
   </section>
 </template>
@@ -37,7 +37,8 @@ defineProps<{
   /** `label` names the card's answer, in place of answerLabel. */
   items: { tag: string; quote: string; story: string; answer: string; label?: string }[]
   answerLabel?: string
-  note: string
+  /** Small print under the cards (Landlords has none). */
+  note?: string
 }>()
 
 const { el, state } = useReveal(0.15)

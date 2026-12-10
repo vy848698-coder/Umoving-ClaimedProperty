@@ -33,7 +33,8 @@ defineProps<{ title: string; text: string }>()
   padding-bottom: 88px;
   text-align: center;
 }
-/* One line on laptops and up, as the other closings. */
+/* One line on laptops and up, as the other closings (1200px+: the longest,
+   Sellers', needs about 1150px). */
 .ho-title {
   margin-top: 12px !important;
   font-size: 54px;
@@ -57,7 +58,7 @@ defineProps<{ title: string; text: string }>()
   text-wrap: balance;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1199px) {
   .ho-title {
     white-space: normal;
     text-wrap: balance;

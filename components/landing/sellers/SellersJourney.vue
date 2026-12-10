@@ -458,9 +458,10 @@ onBeforeUnmount(stop)
     width: 100%;
   }
   .sj-quiet {
-    flex: 1;
+    flex: 1 1 auto;
     padding: 0 10px;
     font-size: 14px;
+    white-space: nowrap;
   }
 }
 @media (prefers-reduced-motion: reduce) {
