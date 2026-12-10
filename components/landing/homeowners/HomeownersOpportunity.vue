@@ -1,18 +1,17 @@
 <template>
+  <!-- Centred on the page background, like the other site pages' closings
+       (FoundingClosing.vue). -->
   <section class="ho" aria-labelledby="ho-title">
-    <div class="wn-inner hm-section">
-      <!-- A soft teal tile on the page bg, not a band. -->
-      <div class="ho-card">
-        <p class="wn-eyebrow">Available now</p>
-        <h2 id="ho-title" class="wn-title ho-title">The Founding Homeowners opportunity</h2>
-        <p class="wn-text ho-text">
-          Join the first million eligible homeowners. Start your home’s Property Passport for the
-          one-off founding claim price of £19.99, subject to identity and ownership checks.
-        </p>
-        <ClaimLink class="hm-btn ho-btn">
-          Claim my Property Passport <span aria-hidden="true">→</span>
-        </ClaimLink>
-      </div>
+    <div class="wn-inner ho-inner">
+      <p class="wn-eyebrow">Available now</p>
+      <h2 id="ho-title" class="ho-title">The Founding Homeowners opportunity</h2>
+      <p class="wn-text ho-text">
+        Join the first million eligible homeowners. Start your home’s Property Passport for the
+        one‑off founding claim price of £19.99, subject to identity and ownership checks.
+      </p>
+      <ClaimLink class="hm-btn ho-btn">
+        Claim my Property Passport <span aria-hidden="true">→</span>
+      </ClaimLink>
       <p class="hm-micro ho-micro">
         Your Property Passport supports preparation; it does not guarantee a particular transaction
         outcome.
@@ -26,42 +25,51 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
 </script>
 
 <style scoped>
-.ho-card {
-  padding: 48px 48px 52px;
-  background: #e4f1ed;
-  border-radius: 24px;
+.ho-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8px;
+  padding-bottom: 88px;
+  text-align: center;
 }
+/* One line on laptops and up, as the other closings. */
 .ho-title {
-  font-size: 42px;
+  margin-top: 12px !important;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: #231d45;
 }
 .ho-text {
-  max-width: 760px;
+  max-width: 680px;
   margin-top: 16px !important;
-  font-size: 17px;
-  color: #4a4462;
   text-wrap: pretty;
 }
 .ho-btn {
-  margin-top: 30px;
+  margin-top: 28px;
 }
 .ho-micro {
   max-width: 560px;
-  margin-top: 20px !important;
+  margin-top: 18px !important;
+  text-wrap: balance;
 }
 
+@media (max-width: 1100px) {
+  .ho-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
 @media (max-width: 640px) {
-  .ho-card {
-    padding: 30px 22px 28px;
-    border-radius: 18px;
+  .ho-inner {
+    padding-top: 0;
+    padding-bottom: 56px;
   }
   .ho-title {
-    font-size: clamp(28px, 8.4vw, 36px);
-  }
-  .ho-text {
-    font-size: 15.5px;
-  }
-  .ho-btn {
-    margin-top: 24px;
+    font-size: clamp(30px, 9.6vw, 44px);
   }
 }
 </style>

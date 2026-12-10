@@ -2,10 +2,7 @@
   <section class="hh" aria-labelledby="hh-title">
     <div class="wn-inner hh-inner">
       <div class="hh-copy">
-        <SiteNavLink :to="siteLink('Home')" class="hh-back">
-          <span aria-hidden="true">←</span> Back to Umovingu
-        </SiteNavLink>
-        <p class="wn-eyebrow hh-eyebrow">For homeowners</p>
+        <p class="wn-eyebrow">For homeowners</p>
         <h1 id="hh-title" class="hh-title">
           <span>You own your home.</span>
           <em>Own its story.</em>
@@ -38,8 +35,6 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
-import SiteNavLink from '~/components/landing/SiteNavLink.vue'
-import { siteLink } from '~/utils/landingSections'
 </script>
 
 <style scoped>
@@ -48,37 +43,9 @@ import { siteLink } from '~/utils/landingSections'
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: 48px;
-  padding: 40px 0 88px;
+  padding: 56px 0 88px;
 }
 
-.hh-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 40px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #00857f;
-  text-decoration: none;
-  border-radius: 6px;
-}
-.hh-back span {
-  transition: transform 0.18s;
-}
-.hh-back:hover {
-  color: #006f6a;
-}
-.hh-back:hover span {
-  transform: translateX(-3px);
-}
-.hh-back:focus-visible {
-  outline: 2px solid #00857f;
-  outline-offset: 3px;
-}
-
-.hh-eyebrow {
-  margin-top: 28px !important;
-}
 .hh-title {
   margin-top: 14px !important;
   font-size: 68px;
@@ -152,9 +119,6 @@ import { siteLink } from '~/utils/landingSections'
   .hh-inner {
     gap: 32px;
     padding: 24px 0 56px;
-  }
-  .hh-eyebrow {
-    margin-top: 20px !important;
   }
   .hh-title {
     font-size: clamp(38px, 11.4vw, 52px);
