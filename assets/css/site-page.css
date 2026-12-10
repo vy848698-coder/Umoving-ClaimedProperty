@@ -1,5 +1,5 @@
 /* Shared by the public site's inner pages (pages/why-now.vue, pages/product.vue,
-   pages/our-story.vue, pages/homeowners.vue)
+   pages/our-story.vue, pages/homeowners.vue, pages/sellers.vue)
    and their sections (components/landing/why, components/landing/product).
    One width, one heading scale and one vertical rhythm for every section,
    matching the home page: 1320px wide, 72px between sections (48px on

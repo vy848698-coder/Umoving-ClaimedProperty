@@ -1,21 +1,13 @@
 <template>
   <section class="hr" aria-labelledby="hr-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
-      <p class="wn-eyebrow">Property, made clearer</p>
-      <h2 id="hr-title" class="wn-title">Your home deserves a record of its own.</h2>
-      <p class="wn-text hr-lead">
-        Keep the evidence of the work you have done and the documents you may need, so you do not
-        have to start again when circumstances change.
-      </p>
+      <p class="wn-eyebrow">{{ eyebrow }}</p>
+      <h2 id="hr-title" class="wn-title">{{ title }}</h2>
+      <p class="wn-text hr-lead">{{ lead }}</p>
 
       <div class="hr-cards">
-        <article
-          v-for="(item, i) in BENEFITS"
-          :key="item.num"
-          class="hr-card"
-          :style="{ '--i': i }"
-        >
-          <p class="hr-num">{{ item.num }}</p>
+        <article v-for="(item, i) in items" :key="item.title" class="hr-card" :style="{ '--i': i }">
+          <p class="hr-num">{{ String(i + 1).padStart(2, '0') }}</p>
           <h3>{{ item.title }}</h3>
           <p class="wn-text">{{ item.text }}</p>
         </article>
@@ -25,27 +17,17 @@
 </template>
 
 <script setup lang="ts">
+// Three numbered benefit cards under a heading, on a "Who it's for" page.
 import { useReveal } from '~/composables/useReveal'
 
-const { el, state } = useReveal(0.2)
+defineProps<{
+  eyebrow: string
+  title: string
+  lead: string
+  items: { title: string; text: string }[]
+}>()
 
-const BENEFITS = [
-  {
-    num: '01',
-    title: 'Know what you own',
-    text: 'Bring together key information about your home and its history.',
-  },
-  {
-    num: '02',
-    title: 'Keep your records together',
-    text: 'Organise guarantees, certificates and details of improvements.',
-  },
-  {
-    num: '03',
-    title: 'Be ready for what comes next',
-    text: 'Find important information when you need it, not just when you sell.',
-  },
-]
+const { el, state } = useReveal(0.2)
 </script>
 
 <style scoped>

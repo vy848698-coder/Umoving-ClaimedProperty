@@ -7,22 +7,51 @@
          page's style. The footer is AppFooter, mounted in app.vue (landing
          columns here). -->
     <main class="hm-main">
-      <HomeownersHero />
-      <HomeownersRecord />
-      <HomeownersOpportunity />
+      <AudienceHero
+        eyebrow="For homeowners"
+        title="You own your home."
+        accent="Own its story."
+        lede="Your home is more than an address. It is years of care, improvements and investment. Give its important information a permanent place, whether or not you ever plan to move."
+        cta="Claim your Property Passport"
+      />
+      <AudienceBenefits
+        eyebrow="Property, made clearer"
+        title="Your home deserves a record of its own."
+        lead="Keep the evidence of the work you have done and the documents you may need, so you do not have to start again when circumstances change."
+        :items="BENEFITS"
+      />
+      <AudienceClosing
+        title="The Founding Homeowners opportunity"
+        text="Join the first million eligible homeowners. Start your home’s Property Passport for the one‑off founding claim price of £19.99, subject to identity and ownership checks."
+      />
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
-import HomeownersHero from '~/components/landing/homeowners/HomeownersHero.vue'
-import HomeownersOpportunity from '~/components/landing/homeowners/HomeownersOpportunity.vue'
-import HomeownersRecord from '~/components/landing/homeowners/HomeownersRecord.vue'
+import AudienceBenefits from '~/components/landing/audience/AudienceBenefits.vue'
+import AudienceClosing from '~/components/landing/audience/AudienceClosing.vue'
+import AudienceHero from '~/components/landing/audience/AudienceHero.vue'
 import LandingNav from '~/components/landing/LandingNav.vue'
 
 definePageMeta({
   title: 'For Homeowners',
 })
+
+const BENEFITS = [
+  {
+    title: 'Know what you own',
+    text: 'Bring together key information about your home and its history.',
+  },
+  {
+    title: 'Keep your records together',
+    text: 'Organise guarantees, certificates and details of improvements.',
+  },
+  {
+    title: 'Be ready for what comes next',
+    text: 'Find important information when you need it, not just when you sell.',
+  },
+]
 
 useHead({
   meta: [
@@ -62,59 +91,5 @@ useHead({
 <!-- The site pages' shared section styles (.wn-inner, .wn-title, ...). -->
 <style src="~/assets/css/site-page.css"></style>
 
-<style>
-/* This page's sections, one rhythm: the hero, then 88px under each section
-   (56px on phones) - as on the Founding Homeowners page. */
-.hm-section {
-  padding-top: 0 !important;
-  padding-bottom: 88px !important;
-}
-
-/* The flat teal button of the site pages. */
-.hm-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
-  font-size: 15.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #fff;
-  text-decoration: none;
-  background: #00857f;
-  border-radius: 12px;
-  transition: background 0.18s;
-}
-.hm-btn:hover {
-  background: #006f6a;
-}
-.hm-btn span {
-  display: inline-block;
-  transition: transform 0.18s;
-}
-.hm-btn:hover span {
-  transform: translateX(3px);
-}
-
-/* Small print under a call to action. */
-.hm-micro {
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.55;
-  color: #6b6684;
-}
-
-@media (max-width: 640px) {
-  .hm-section {
-    padding-bottom: 56px !important;
-  }
-  .hm-btn {
-    width: 100%;
-    gap: 8px;
-    padding: 0 8px;
-    font-size: clamp(13.5px, 4.2vw, 15px);
-  }
-}
-</style>
+<!-- The "Who it's for" pages' button, small print and section rhythm. -->
+<style src="~/assets/css/audience-page.css"></style>

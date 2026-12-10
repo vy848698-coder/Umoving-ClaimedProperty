@@ -2,18 +2,13 @@
   <section class="hh" aria-labelledby="hh-title">
     <div class="wn-inner hh-inner">
       <div class="hh-copy">
-        <p class="wn-eyebrow">For homeowners</p>
+        <p class="wn-eyebrow">{{ eyebrow }}</p>
         <h1 id="hh-title" class="hh-title">
-          <span>You own your home.</span>
-          <em>Own its story.</em>
+          <span>{{ title }}</span>
+          <em>{{ accent }}</em>
         </h1>
-        <p class="hh-lede">
-          Your home is more than an address. It is years of care, improvements and investment. Give
-          its important information a permanent place, whether or not you ever plan to move.
-        </p>
-        <ClaimLink class="hm-btn hh-btn">
-          Claim your Property Passport <span aria-hidden="true">→</span>
-        </ClaimLink>
+        <p class="hh-lede">{{ lede }}</p>
+        <ClaimLink class="hm-btn hh-btn"> {{ cta }} <span aria-hidden="true">→</span> </ClaimLink>
         <p class="hm-micro hh-micro">Founding eligibility and verification apply.</p>
       </div>
 
@@ -34,7 +29,19 @@
 </template>
 
 <script setup lang="ts">
+// The hero of a "Who it's for" page (pages/homeowners.vue, pages/sellers.vue):
+// the client's words for that audience beside the Passport artwork.
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+
+defineProps<{
+  eyebrow: string
+  /** The headline's first line, in navy. */
+  title: string
+  /** Its second line, in teal. */
+  accent: string
+  lede: string
+  cta: string
+}>()
 </script>
 
 <style scoped>

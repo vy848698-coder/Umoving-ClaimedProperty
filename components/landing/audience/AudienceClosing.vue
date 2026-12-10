@@ -4,11 +4,8 @@
   <section class="ho" aria-labelledby="ho-title">
     <div class="wn-inner ho-inner">
       <p class="wn-eyebrow">Available now</p>
-      <h2 id="ho-title" class="ho-title">The Founding Homeowners opportunity</h2>
-      <p class="wn-text ho-text">
-        Join the first million eligible homeowners. Start your home’s Property Passport for the
-        one‑off founding claim price of £19.99, subject to identity and ownership checks.
-      </p>
+      <h2 id="ho-title" class="ho-title">{{ title }}</h2>
+      <p class="wn-text ho-text">{{ text }}</p>
       <ClaimLink class="hm-btn ho-btn">
         Claim my Property Passport <span aria-hidden="true">→</span>
       </ClaimLink>
@@ -21,7 +18,10 @@
 </template>
 
 <script setup lang="ts">
+// The closing call to claim, on a "Who it's for" page.
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+
+defineProps<{ title: string; text: string }>()
 </script>
 
 <style scoped>

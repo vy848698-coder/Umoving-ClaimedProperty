@@ -244,6 +244,7 @@ const WIDE_ZOOM: RegExp[] = [
   /^\/founding$/,
   /^\/contact$/,
   /^\/homeowners$/,
+  /^\/sellers$/,
   // Sign-in and sign-up scale by window width too (--signin-zoom/--signup-zoom).
   /^\/onboarding\/(signin|signup|join-the-million)$/,
   /^\/passportview\//,
