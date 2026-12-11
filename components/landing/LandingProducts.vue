@@ -117,7 +117,7 @@
       <div id="audiences" class="lp-register">
         <div>
           <p class="lp-eyebrow">Free to join</p>
-          <h3>Your next property journey starts here</h3>
+          <h3>Your next property journey <TypedPhrase text="starts here" /></h3>
           <p class="lp-register-text">
             Buying, renting, selling or letting? Exciting new products are coming to Umovingu.
             Create your free account today and be part of what comes next.
@@ -637,6 +637,7 @@ onBeforeUnmount(() => {
   scroll-margin-top: 100px;
 }
 .lp-register h3 {
+  --tp-color: #00a19a;
   margin-top: 8px;
   font-size: 26px;
 }
