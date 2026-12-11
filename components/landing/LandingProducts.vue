@@ -695,10 +695,15 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 
-/* Big screens - same proportions as the laptop. */
+/* Big screens - same proportions as the laptop, and the card ring at 85%
+   like the hero wallet, so the cards don't look oversized on the client's
+   24" screen. Laptops keep the full size. */
 @media (min-width: 1367px) {
   .lp-inner {
     zoom: var(--wide-zoom, 1);
+  }
+  .lp-track {
+    zoom: 0.85;
   }
 }
 
