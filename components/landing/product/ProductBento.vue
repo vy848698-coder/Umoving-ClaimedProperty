@@ -4,7 +4,7 @@
       <div class="pb-head">
         <div>
           <p class="wn-eyebrow">Designed around your life</p>
-          <h2 id="pb-title" class="wn-title">A smarter way to own a home</h2>
+          <h2 id="pb-title" class="wn-title">A smarter way to <TypedPhrase text="own a home" /></h2>
         </div>
         <p class="wn-text">
           Four steps, taken at your own pace: know what you own, keep it together, control who
@@ -63,6 +63,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '~/composables/useReveal'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 const { el, state } = useReveal(0.15)
 

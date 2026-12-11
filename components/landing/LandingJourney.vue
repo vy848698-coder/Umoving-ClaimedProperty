@@ -4,7 +4,7 @@
     <div class="lj-inner">
       <div class="lj-box">
       <p class="lj-eyebrow">More than a claim</p>
-      <h2 id="lj-title">Every step builds something</h2>
+      <h2 id="lj-title">Every step builds <TypedPhrase text="something" /></h2>
       <p class="lj-lede">
         Your Passport is not a document you put away and forget. Start today, build it over time and
         be better prepared for whatever comes next.
@@ -82,6 +82,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 // panel: a navy panel inside the page width on the page background (the
 // Product page), instead of a full-width navy band, and without the future

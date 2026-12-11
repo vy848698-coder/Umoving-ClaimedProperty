@@ -3,7 +3,7 @@
   <section id="inside" class="pi" aria-labelledby="pi-title">
     <div class="wn-inner">
       <p class="wn-eyebrow">Take a look inside</p>
-      <h2 id="pi-title" class="wn-title">Everything in its place</h2>
+      <h2 id="pi-title" class="wn-title">Everything in <TypedPhrase text="its place" /></h2>
       <p class="wn-text pi-lede">
         Explore the Passport screens. Select a tab to see how your home record works.
       </p>
@@ -90,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 type TabKey = 'overview' | 'sections' | 'control'
 
 // Real screens from a signed-in Passport (2026-12-09), captured 720 x 800

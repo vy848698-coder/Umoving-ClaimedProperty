@@ -6,7 +6,9 @@
       <div class="pv-panel">
         <div class="pv-copy">
           <p class="wn-eyebrow">Every investment tells a story</p>
-          <h2 id="pv-title" class="wn-title">Your home is more than its last sale price</h2>
+          <h2 id="pv-title" class="wn-title">
+            Your home is more than <TypedPhrase text="its last sale price" flow />
+          </h2>
           <p class="pv-lede">
             Two homes on the same street can have very different stories. The new roof. The
             extension. The energy improvements.
@@ -33,6 +35,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '~/composables/useReveal'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 const { el, state } = useReveal(0.2)
 

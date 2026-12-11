@@ -4,7 +4,7 @@
       <div class="pn-head">
         <div>
           <p class="wn-eyebrow">What comes next</p>
-          <h2 id="pn-title" class="wn-title">More than a Passport</h2>
+          <h2 id="pn-title" class="wn-title">More than <TypedPhrase text="a Passport" /></h2>
         </div>
         <p class="wn-text">
           We’re building a family of tools to help people understand homes, make better-informed
@@ -42,6 +42,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '~/composables/useReveal'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 const { el, state } = useReveal(0.2)
 
