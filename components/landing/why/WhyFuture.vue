@@ -74,11 +74,11 @@ const steps = [
 .wf-panel {
   /* Copy and screen side by side, the screen only as wide as it needs. */
   display: grid;
-  grid-template-columns: minmax(0, 560px) minmax(0, 470px);
+  grid-template-columns: minmax(0, 600px) minmax(0, 440px);
   justify-content: center;
   align-items: center;
-  gap: 64px;
-  padding: 44px 48px;
+  gap: 56px;
+  padding: 40px 48px;
   color: #fff;
   background: #231d45;
   border-radius: 22px;
@@ -87,13 +87,16 @@ const steps = [
   color: #9ddbd8;
 }
 .wf-panel .wn-title {
-  max-width: 560px;
-  font-size: 44px;
+  max-width: 600px;
+  margin-top: 10px !important;
+  font-size: 52px;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   color: #fff;
 }
 .wf-text {
-  max-width: 520px;
-  margin-top: 16px !important;
+  max-width: 500px;
+  margin-top: 14px !important;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.65;
@@ -106,7 +109,7 @@ const steps = [
   align-items: center;
   gap: 10px;
   min-height: 50px;
-  margin-top: 26px;
+  margin-top: 24px;
   padding: 0 22px;
   font-size: 15px;
   font-weight: 700;
@@ -134,34 +137,33 @@ const steps = [
 .wf-screen {
   color: #231d45;
   background: #fff;
-  border-radius: 20px;
+  border-radius: 18px;
   box-shadow:
-    0 6px 0 #231d45,
-    0 26px 44px rgba(0, 0, 0, 0.28);
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 24px 48px -12px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 .wf-screen-head {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 20px;
-  background: #f4f9f7;
+  gap: 12px;
+  padding: 14px 18px 4px;
 }
 .wf-screen-head img {
-  width: 40px;
+  width: 34px;
   height: auto;
 }
 .wf-screen-head strong {
   display: block;
-  font-size: 19px;
+  font-size: 17px;
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
 .wf-screen-head small {
   display: block;
-  margin-top: 3px;
-  font-size: 13.5px;
+  margin-top: 2px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #00a19a;
 }
@@ -170,33 +172,33 @@ const steps = [
    no rules between rows. */
 .wf-checks {
   display: grid;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
-  padding: 14px 20px 16px;
+  padding: 12px 18px 14px;
   list-style: none;
 }
 .wf-checks li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  min-height: 50px;
-  padding: 0 16px;
+  gap: 14px;
+  min-height: 42px;
+  padding: 0 14px;
   background: #f5f8f7;
-  border-radius: 12px;
+  border-radius: 10px;
 }
 /* Same voice as the headline on the left: heavy, tight, navy. */
 .wf-check-text {
-  font-size: 16.5px;
-  font-weight: 800;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.3;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   color: #231d45;
 }
 .wf-done {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #00a19a;
 }
@@ -205,14 +207,14 @@ const steps = [
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 2px 20px 0;
+  padding: 0 18px;
 }
 .wf-progress span {
   flex: 1;
-  height: 6px;
+  height: 4px;
   overflow: hidden;
   background: #ecf1ef;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 .wf-progress i {
   display: block;
@@ -223,7 +225,7 @@ const steps = [
   transform-origin: left;
 }
 .wf-progress small {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: #00a19a;
   white-space: nowrap;
@@ -233,16 +235,16 @@ const steps = [
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 54px;
-  margin: 16px 20px 20px !important;
-  padding: 0 20px;
-  font-size: 17px;
+  min-height: 48px;
+  margin: 14px 18px 18px !important;
+  padding: 0 18px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #fff;
   text-decoration: none;
   background: #00a19a;
-  border-radius: 12px;
+  border-radius: 10px;
   transition: background 0.18s;
 }
 .wf-click:hover {
