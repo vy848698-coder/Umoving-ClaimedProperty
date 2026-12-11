@@ -5,12 +5,12 @@
         <div>
           <p class="tr-eyebrow">Trust. Transparency. Progress.</p>
           <h2 id="tr-title">Changing property <TypedPhrase text="for good" /></h2>
-          <!-- Until Why Now has its own page its tab points at this section. -->
-          <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
-            Why now? Explore the reform story <span aria-hidden="true">→</span>
-          </SiteNavLink>
+          <p class="tr-lede">Working with industry towards a more connected property market.</p>
         </div>
-        <p class="tr-lede">Working with industry towards a more connected property market.</p>
+        <!-- Until Why Now has its own page its tab points at this section. -->
+        <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
+          Why now? Explore the reform story <span aria-hidden="true">→</span>
+        </SiteNavLink>
       </div>
 
       <div
@@ -245,8 +245,9 @@ onBeforeUnmount(() => {
 }
 .tr-why {
   display: inline-flex;
+  justify-self: start;
   gap: 8px;
-  margin-top: 14px;
+  padding-bottom: 6px;
   font-size: 15px;
   font-weight: 700;
   color: #00857f;
@@ -260,7 +261,7 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 .tr-lede {
-  padding-bottom: 6px;
+  margin-top: 14px;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.6;
@@ -419,7 +420,8 @@ onBeforeUnmount(() => {
 }
 
 .tr-notes {
-  margin-top: 28px;
+  margin-top: 56px;
+  text-align: center;
   font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
