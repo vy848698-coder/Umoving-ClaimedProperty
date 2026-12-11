@@ -3,7 +3,7 @@
     <div class="wn-inner fh-inner">
       <div class="fh-copy">
         <p class="wn-eyebrow">Project One Million</p>
-        <h1 id="fh-title" class="fh-title">One day, every home will have a Property Passport</h1>
+        <h1 id="fh-title" class="fh-title">One day, every home will have a <TypedPhrase text="Property Passport" /></h1>
         <p class="fh-lede">
           Why shouldn’t yours be one of the first? Cars have logbooks. People have passports. How
           did we overlook our most valuable asset?
@@ -18,7 +18,7 @@
         </p>
         <div class="fh-actions">
           <ClaimLink class="fd-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
+            Become a founding member <span aria-hidden="true">→</span>
           </ClaimLink>
           <a href="#offer" class="fh-more" @click.exact="scrollToSection">
             See the founding offer <span aria-hidden="true">↓</span>

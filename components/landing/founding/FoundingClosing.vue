@@ -3,7 +3,7 @@
   <section class="fz" aria-labelledby="fz-title">
     <div class="wn-inner fz-inner">
       <p class="wn-eyebrow">Project One Million</p>
-      <h2 id="fz-title" class="fz-title">One home. More possibilities</h2>
+      <h2 id="fz-title" class="fz-title">One home. <TypedPhrase text="More possibilities" /></h2>
       <p class="wn-text fz-text">
         Discover the Property Passport and our growing family of tools for your property journey.
       </p>

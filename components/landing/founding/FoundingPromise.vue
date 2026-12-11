@@ -4,7 +4,7 @@
       <article class="fp-panel">
         <div class="fp-copy">
           <p class="fp-eyebrow">The Founding Homeowner promise</p>
-          <h2 id="fp-title" class="fp-title">Being first has its rewards</h2>
+          <h2 id="fp-title" class="fp-title">Being first has <TypedPhrase text="its rewards" /></h2>
           <p class="fp-text">
             You don’t need to be moving to benefit. Your Umovingu Rewards Wallet will bring
             homeowner benefits, rewards and savings together in one place.

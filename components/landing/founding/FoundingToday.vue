@@ -6,7 +6,7 @@
       <div class="ft-head">
         <div>
           <p class="wn-eyebrow">Your Property Passport</p>
-          <h2 id="ft-title" class="wn-title">Want to see what your Passport can do today?</h2>
+          <h2 id="ft-title" class="wn-title">Want to see what your Passport <TypedPhrase text="can do today?" /></h2>
         </div>
         <SiteNavLink :to="siteLink('Product')" class="wn-link ft-link">
           Explore the Property Passport <span aria-hidden="true">→</span>
