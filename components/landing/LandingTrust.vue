@@ -5,12 +5,14 @@
         <div>
           <p class="tr-eyebrow">Trust. Transparency. Progress.</p>
           <h2 id="tr-title">Changing property <TypedPhrase text="for good" /></h2>
-          <p class="tr-lede">Working with industry towards a more connected property market.</p>
         </div>
-        <!-- Until Why Now has its own page its tab points at this section. -->
-        <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
-          Why now? Explore the reform story <span aria-hidden="true">→</span>
-        </SiteNavLink>
+        <div class="tr-side">
+          <p class="tr-lede">Working with industry towards a more connected property market.</p>
+          <!-- Until Why Now has its own page its tab points at this section. -->
+          <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
+            Why now? Explore the reform story <span aria-hidden="true">→</span>
+          </SiteNavLink>
+        </div>
       </div>
 
       <div
@@ -243,11 +245,13 @@ onBeforeUnmount(() => {
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
+.tr-side {
+  padding-bottom: 6px;
+}
 .tr-why {
   display: inline-flex;
-  justify-self: start;
   gap: 8px;
-  padding-bottom: 6px;
+  margin-top: 12px;
   font-size: 15px;
   font-weight: 700;
   color: #00857f;
@@ -261,7 +265,6 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 .tr-lede {
-  margin-top: 14px;
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.6;
