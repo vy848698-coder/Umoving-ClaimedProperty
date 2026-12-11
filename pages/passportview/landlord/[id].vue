@@ -620,7 +620,7 @@
                   </div>
                   <div class="lp-leg-cta-go">›</div>
                 </div>
-                <div v-else class="lp-leg-result lp-leg-result--medium" style="background: linear-gradient(140deg,#2d2466,#231d45 60%,#15102e)">
+                <div v-else class="lp-leg-result lp-leg-result--medium" style="background: #231d45">
                   <div class="lp-leg-result-eyebrow">{{ invSavedRecord.type === 'checkout' ? 'Check-out complete' : 'Inventory complete' }}</div>
                   <div class="lp-leg-result-level">{{ invSavedRecord.rooms.length }} rooms recorded</div>
                   <div class="lp-leg-result-meta">Completed {{ new Date(invSavedRecord.completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }}</div>
@@ -656,7 +656,7 @@
                   </div>
                   <div class="lp-leg-cta-go">›</div>
                 </div>
-                <div v-else class="lp-leg-result lp-leg-result--medium" style="background: linear-gradient(140deg,#2d2466,#231d45 60%,#15102e)">
+                <div v-else class="lp-leg-result lp-leg-result--medium" style="background: #231d45">
                   <div class="lp-leg-result-eyebrow">Tenancy agreement ready</div>
                   <div class="lp-leg-result-level">{{ tnSavedRecord.tenantName || 'Agreement generated' }}</div>
                   <div class="lp-leg-result-meta">Created {{ new Date(tnSavedRecord.completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }}</div>
@@ -4748,7 +4748,7 @@ const SectionCard = defineComponent({
 .lp-page {
   --color-border: #e7ecf2;
   min-height: 100dvh;
-  color: #0e2840;
+  color: #231d45;
   position: relative;
   background: #f3f2ef;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
@@ -4765,6 +4765,8 @@ const SectionCard = defineComponent({
 }
 
 .lp-ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   border-radius: 999px;
   filter: blur(48px);
   opacity: 0.16;
@@ -4790,8 +4792,8 @@ const SectionCard = defineComponent({
   inset: 0;
   opacity: 0.02;
   background-image:
-    linear-gradient(rgba(18, 42, 72, 0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 42, 72, 0.8) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.8) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000, transparent 86%);
 }
@@ -4827,7 +4829,7 @@ const SectionCard = defineComponent({
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #0d1835;
+  color: #231d45;
   cursor: pointer;
   font-size: 20px;
   font-weight: 800;
@@ -4846,7 +4848,7 @@ const SectionCard = defineComponent({
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -4874,12 +4876,12 @@ const SectionCard = defineComponent({
 }
 
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -4900,7 +4902,7 @@ const SectionCard = defineComponent({
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -4928,12 +4930,13 @@ const SectionCard = defineComponent({
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  background: #00857f;
-  box-shadow: 0 10px 20px rgba(47, 93, 223, 0.18);
+  background: #00a19a;
+  box-shadow: 0 10px 20px rgba(0, 161, 154, 0.18);
   transition: transform 0.18s;
 }
 
 .hsw-cta:hover:not(:disabled) {
+  background: #00857f;
   transform: translateY(-1px);
 }
 
@@ -4983,7 +4986,7 @@ const SectionCard = defineComponent({
   object-fit: contain;
   flex-shrink: 0;
   margin-top: -6px;
-  filter: drop-shadow(0 24px 36px rgba(31, 61, 98, 0.16));
+  filter: drop-shadow(0 24px 36px rgba(35, 29, 69, 0.16));
   pointer-events: none;
   user-select: none;
 }
@@ -5008,7 +5011,7 @@ const SectionCard = defineComponent({
   z-index: 0;
 }
 .atm-bg.teal {
-  background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(31, 122, 102, 0.18), transparent 65%);
+  background: transparent;
 }
 
 .lp-loading { padding: 60px 22px; text-align: center; color: #8a95a0; font-weight: 600; position: relative; z-index: 1; }
@@ -5022,8 +5025,7 @@ const SectionCard = defineComponent({
   position: relative;
   z-index: 1;
   align-items: stretch;
-  background:
-    radial-gradient(ellipse 70% 100% at 50% 0%, rgba(61, 189, 163, 0.14), transparent 60%);
+  background: transparent;
   border-radius: 22px;
   margin: 4px 14px 14px;
 }
@@ -5031,7 +5033,7 @@ const SectionCard = defineComponent({
   position: absolute;
   inset: 0;
   border-radius: 22px;
-  background: radial-gradient(ellipse 60% 80% at 30% 0%, rgba(61, 189, 163, 0.15), transparent 70%);
+  background: transparent;
   pointer-events: none;
 }
 .pp-hero-book {
@@ -5047,7 +5049,7 @@ const SectionCard = defineComponent({
   width: 110px;
 }
 .pp-hero-book :deep(.passport-image) {
-  filter: drop-shadow(0 10px 24px rgba(14, 40, 64, 0.3));
+  filter: drop-shadow(0 10px 24px rgba(35, 29, 69, 0.3));
 }
 
 .pp-hero-info {
@@ -5062,7 +5064,7 @@ const SectionCard = defineComponent({
   font-weight: 800;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #008a84;
+  color: #00a19a;
   margin-bottom: 4px;
 }
 .pp-hero-addr-row { display: flex; align-items: center; gap: 6px; }
@@ -5070,7 +5072,7 @@ const SectionCard = defineComponent({
 .pp-hero-addr-l1 {
   font-size: 18px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.5px;
   line-height: 1.1;
 }
@@ -5089,7 +5091,7 @@ const SectionCard = defineComponent({
 .pp-hero-stat-val {
   font-size: 19px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.5px;
   font-feature-settings: 'tnum';
   line-height: 1;
@@ -5116,17 +5118,17 @@ const SectionCard = defineComponent({
   color: #4a5868;
   margin-bottom: 5px;
 }
-.pp-hero-dash-pct { color: #008a84; font-feature-settings: 'tnum'; }
+.pp-hero-dash-pct { color: #00a19a; font-feature-settings: 'tnum'; }
 .pp-hero-dash-bar {
   height: 8px;
-  background: rgba(31, 122, 102, 0.12);
+  background: rgba(0, 161, 154, 0.12);
   border-radius: 100px;
   overflow: visible;
   position: relative;
 }
 .pp-hero-dash-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #008a84);
+  background: #00a19a;
   border-radius: 100px;
   transition: width 0.3s ease;
   position: relative;
@@ -5151,7 +5153,7 @@ const SectionCard = defineComponent({
   font-weight: 800;
   letter-spacing: -0.1px;
 }
-.pp-hero-dash-issued { color: #008a84; }
+.pp-hero-dash-issued { color: #00a19a; }
 .pp-hero-dash-warn { color: #b85b36; }
 .pp-hero-dash-dot { width: 7px; height: 7px; background: #00a19a; border-radius: 50%; }
 .pp-hero-dash-warn-dot { width: 7px; height: 7px; background: #ff8b5a; border-radius: 50%; }
@@ -5160,9 +5162,7 @@ const SectionCard = defineComponent({
 .lp-convert-card {
   width: calc(100% - 44px);
   margin: 4px 22px 16px;
-  background:
-    radial-gradient(ellipse 70% 70% at 30% 30%, rgba(255, 255, 255, 0.18), transparent 60%),
-    linear-gradient(135deg, #00a19a, #008a84);
+  background: #00a19a;
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 16px;
   padding: 14px 16px;
@@ -5178,9 +5178,9 @@ const SectionCard = defineComponent({
   box-shadow: 0 6px 18px rgba(0, 161, 154, 0.32);
 }
 .lp-convert-card--linked {
-  background: linear-gradient(135deg, #f1f9f4, #e2f1ea);
-  border: 1px solid rgba(31, 122, 102, 0.3);
-  color: #0e2840;
+  background: #e2f1ea;
+  border: 1px solid rgba(0, 161, 154, 0.3);
+  color: #231d45;
   box-shadow: none;
 }
 .lp-convert-icon {
@@ -5194,7 +5194,7 @@ const SectionCard = defineComponent({
   flex-shrink: 0;
 }
 .lp-convert-card--linked .lp-convert-icon {
-  background: #008a84;
+  background: #00a19a;
   color: #fff;
 }
 .lp-convert-icon svg { width: 18px; height: 18px; }
@@ -5230,9 +5230,9 @@ const SectionCard = defineComponent({
   gap: 6px;
 }
 .lp-tab.active {
-  background: #0e2840;
+  background: #231d45;
   color: #fff;
-  border-color: #0e2840;
+  border-color: #231d45;
 }
 .lp-tab-count {
   font-size: 10px;
@@ -5284,9 +5284,9 @@ const SectionCard = defineComponent({
   position: relative;
   z-index: 1;
   transition: all 0.15s;
-  box-shadow: 0 1px 2px rgba(14, 40, 64, 0.04);
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.04);
 }
-.lp-sec:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(14, 40, 64, 0.08); }
+.lp-sec:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(35, 29, 69, 0.08); }
 .lp-sec-icon {
   width: 64px; height: 64px;
   display: flex;
@@ -5311,7 +5311,7 @@ const SectionCard = defineComponent({
 .lp-sec-name {
   font-size: 14.5px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.3px;
   line-height: 1.2;
 }
@@ -5342,7 +5342,7 @@ const SectionCard = defineComponent({
 }
 .lp-sec-pill--doc { background: #f0f2f1; color: #4a5868; }
 .lp-sec-pill-ic { width: 10px; height: 10px; object-fit: contain; }
-.lp-sec-pill--good { background: #d6efe2; color: #008a84; }
+.lp-sec-pill--good { background: #d6efe2; color: #00a19a; }
 .lp-sec-pill--warn { background: #fef3c7; color: #92400e; }
 .lp-sec-pill--pending { background: #f5f4f0; color: #8a95a0; }
 
@@ -5358,7 +5358,7 @@ const SectionCard = defineComponent({
   border-radius: 100px;
   transition: width 0.3s ease;
 }
-.lp-sec-bar-fill--good { background: linear-gradient(90deg, #00a19a, #008a84); }
+.lp-sec-bar-fill--good { background: #00a19a; }
 .lp-sec-bar-fill--warn { background: linear-gradient(90deg, #f5c44c, #d4a659); }
 .lp-sec-bar-fill--pending { background: #d9dee2; }
 
@@ -5371,7 +5371,7 @@ const SectionCard = defineComponent({
   letter-spacing: -0.1px;
   font-feature-settings: 'tnum';
 }
-.lp-sec-pct--good { color: #008a84; }
+.lp-sec-pct--good { color: #00a19a; }
 
 .lp-sec-actionby {
   text-align: right;
@@ -5412,7 +5412,7 @@ const SectionCard = defineComponent({
 .lp-doc-name {
   font-size: 12.5px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.2px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5453,14 +5453,14 @@ const SectionCard = defineComponent({
 }
 .lp-tenancy-row:not(:last-child) { border-bottom: 1px solid #f0f2f1; }
 .lp-tenancy-lbl { color: #4a5868; font-weight: 600; }
-.lp-tenancy-val { color: #0e2840; font-weight: 800; }
-.lp-tenancy-val.ok { color: #008a84; }
+.lp-tenancy-val { color: #231d45; font-weight: 800; }
+.lp-tenancy-val.ok { color: #00a19a; }
 
 /* Modal pattern */
 .lp-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 40, 64, 0.55);
+  background: rgba(35, 29, 69, 0.55);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -5480,7 +5480,7 @@ const SectionCard = defineComponent({
   flex-direction: column;
   max-height: min(88vh, 760px);
   overflow: hidden;
-  box-shadow: 0 30px 80px rgba(14, 40, 64, 0.34);
+  box-shadow: 0 30px 80px rgba(35, 29, 69, 0.34);
   animation: lp-pop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes lp-pop {
@@ -5501,7 +5501,7 @@ const SectionCard = defineComponent({
   .lp-modal-handle { display: block; }
 }
 .lp-modal-header { display: flex; align-items: center; padding: 12px 18px 10px; }
-.lp-modal-title { flex: 1; font-size: 16px; font-weight: 800; color: #0e2840; letter-spacing: -0.4px; }
+.lp-modal-title { flex: 1; font-size: 16px; font-weight: 800; color: #231d45; letter-spacing: -0.4px; }
 .lp-modal-close {
   width: 30px; height: 30px;
   border-radius: 50%;
@@ -5543,7 +5543,7 @@ const SectionCard = defineComponent({
 }
 .lp-modal-doc-tick {
   width: 22px; height: 22px;
-  background: #008a84;
+  background: #00a19a;
   border-radius: 50%;
   color: #fff;
   display: flex;
@@ -5552,7 +5552,7 @@ const SectionCard = defineComponent({
   flex-shrink: 0;
 }
 .lp-modal-doc-tick svg { width: 12px; height: 12px; }
-.lp-modal-doc-name { flex: 1; font-size: 12.5px; font-weight: 800; color: #0e2840; }
+.lp-modal-doc-name { flex: 1; font-size: 12.5px; font-weight: 800; color: #231d45; }
 .lp-modal-doc-meta { font-size: 10.5px; font-weight: 700; color: #8a95a0; }
 .lp-modal-legal {
   font-size: 11px;
@@ -5560,7 +5560,7 @@ const SectionCard = defineComponent({
   color: #4a5868;
   line-height: 1.55;
   background: #f1f9f4;
-  border: 1px solid rgba(61, 189, 163, 0.25);
+  border: 1px solid rgba(0, 161, 154, 0.25);
   border-radius: 10px;
   padding: 10px 12px;
 }
@@ -5577,7 +5577,7 @@ const SectionCard = defineComponent({
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
-  color: #0e2840;
+  color: #231d45;
   outline: none;
 }
 .lp-share-copy { flex: 0 0 auto; }
@@ -5593,7 +5593,7 @@ const SectionCard = defineComponent({
 .btn-secondary {
   flex: 1;
   background: #f0f2f1;
-  color: #0e2840;
+  color: #231d45;
   border: none;
   border-radius: 10px;
   padding: 11px 14px;
@@ -5619,7 +5619,7 @@ const SectionCard = defineComponent({
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-shadow: 0 4px 12px rgba(61, 189, 163, 0.32);
+  box-shadow: 0 4px 12px rgba(0, 161, 154, 0.32);
 }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 .btn-primary svg { width: 14px; height: 14px; }
@@ -5630,8 +5630,8 @@ const SectionCard = defineComponent({
   align-items: center;
   gap: 12px;
   padding: 12px;
-  background: linear-gradient(135deg, #f1f9f4, #ffffff);
-  border: 1px solid rgba(31, 122, 102, 0.25);
+  background: #f1f9f4;
+  border: 1px solid rgba(0, 161, 154, 0.25);
   border-radius: 14px;
   margin-bottom: 14px;
 }
@@ -5651,13 +5651,13 @@ const SectionCard = defineComponent({
 .lp-doc-preview-name {
   font-size: 13px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .lp-doc-preview-meta {
   font-size: 11px;
   font-weight: 700;
-  color: #008a84;
+  color: #00a19a;
   margin-top: 2px;
 }
 .lp-doc-preview-btn {
@@ -5701,13 +5701,13 @@ const SectionCard = defineComponent({
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(31, 122, 102, 0.32);
+  box-shadow: 0 4px 12px rgba(0, 161, 154, 0.32);
 }
 .lp-upload-icon svg { width: 18px; height: 18px; }
 .lp-upload-text {
   font-size: 13.5px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .lp-upload-text small {
@@ -5736,11 +5736,11 @@ const SectionCard = defineComponent({
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
-  color: #0e2840;
+  color: #231d45;
   outline: none;
   transition: all 0.18s;
 }
-.mform-input:focus { border-color: #00a19a; box-shadow: 0 0 0 3px rgba(61, 189, 163, 0.18); }
+.mform-input:focus { border-color: #00a19a; box-shadow: 0 0 0 3px rgba(0, 161, 154, 0.18); }
 .lp-modal-hint {
   font-size: 11px;
   font-weight: 600;
@@ -5763,7 +5763,7 @@ const SectionCard = defineComponent({
   justify-content: space-between;
   font-size: 13px;
   font-weight: 700;
-  color: #0e2840;
+  color: #231d45;
   margin-bottom: 10px;
 }
 .lp-repeat-rm {
@@ -5797,8 +5797,8 @@ const SectionCard = defineComponent({
 }
 .lp-toggle-chip.on {
   background: #e7f6ef;
-  border-color: #0f8a6e;
-  color: #0f8a6e;
+  border-color: #00a19a;
+  color: #00a19a;
 }
 .lp-add-row {
   width: 100%;
@@ -5810,7 +5810,7 @@ const SectionCard = defineComponent({
   border: 1.5px dashed #00a19a;
   background: #f2faf8;
   border-radius: 12px;
-  color: #008a84;
+  color: #00a19a;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
@@ -5865,7 +5865,7 @@ const SectionCard = defineComponent({
 }
 .lp-leg-link-ic-img { width: 22px; height: 22px; object-fit: contain; }
 .lp-leg-link-bd { flex: 1; min-width: 0; }
-.lp-leg-link-t { font-size: 13.5px; font-weight: 700; color: #0e2840; }
+.lp-leg-link-t { font-size: 13.5px; font-weight: 700; color: #231d45; }
 .lp-leg-link-s { font-size: 11px; font-weight: 500; color: #6b7089; margin-top: 1px; }
 .lp-leg-link-go { font-size: 15px; color: #a8a9ad; flex-shrink: 0; }
 
@@ -5881,13 +5881,13 @@ const SectionCard = defineComponent({
   width: 22px; height: 22px;
   border-radius: 50%;
   background: #e7f6ef;
-  color: #0f8a6e;
+  color: #00a19a;
   display: flex; align-items: center; justify-content: center;
   font-size: 12px; font-weight: 800;
   flex-shrink: 0;
 }
 .lp-pi-tx { flex: 1; }
-.lp-pi-t { font-size: 13.5px; font-weight: 700; color: #0e2840; }
+.lp-pi-t { font-size: 13.5px; font-weight: 700; color: #231d45; }
 .lp-pi-s { font-size: 11.5px; font-weight: 500; color: #6b7089; margin-top: 1px; line-height: 1.4; }
 
 /* Legionella - drawer entry point (CTA card / saved-result summary) */
@@ -5905,7 +5905,7 @@ const SectionCard = defineComponent({
 .lp-leg-cta-ic { font-size: 26px; flex-shrink: 0; }
 .lp-leg-cta-ic-img { width: 36px; height: 36px; object-fit: contain; flex-shrink: 0; }
 .lp-leg-cta-bd { flex: 1; }
-.lp-leg-cta-t { font-size: 14.5px; font-weight: 700; color: #0e2840; }
+.lp-leg-cta-t { font-size: 14.5px; font-weight: 700; color: #231d45; }
 .lp-leg-cta-s { font-size: 11.5px; font-weight: 500; color: #6b7089; margin-top: 2px; line-height: 1.4; }
 .lp-leg-cta-go { font-size: 18px; color: #00a19a; flex-shrink: 0; }
 .lp-leg-result {
@@ -5913,7 +5913,7 @@ const SectionCard = defineComponent({
   border-radius: 16px;
   margin-bottom: 12px;
   color: #fff;
-  background: linear-gradient(140deg, #0f8a6e, #0c6e58);
+  background: #00a19a;
 }
 .lp-leg-result--medium { background: linear-gradient(140deg, #c98a2c, #a9761c); }
 .lp-leg-result--higher { background: linear-gradient(140deg, #c0492f, #992e1a); }
@@ -5969,22 +5969,22 @@ const SectionCard = defineComponent({
 .lp-assess-back {
   background: none;
   border: none;
-  color: #008a84;
+  color: #00a19a;
   font-size: 24px;
   font-weight: 500;
   cursor: pointer;
   line-height: 1;
   padding: 0 2px;
 }
-.lp-assess-title { flex: 1; font-size: 17px; font-weight: 700; color: #0e2840; letter-spacing: -0.3px; }
+.lp-assess-title { flex: 1; font-size: 17px; font-weight: 700; color: #231d45; letter-spacing: -0.3px; }
 .lp-assess-count { font-size: 14px; font-weight: 600; color: #a8a9ad; }
 .lp-assess-scroll { flex: 1; overflow-y: auto; padding: 6px 20px 20px; }
 .lp-assess-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #e8eceb; flex-shrink: 0; }
 .lp-assess-steps { display: flex; gap: 5px; padding: 6px 20px 12px; }
 .lp-assess-step { flex: 1; height: 4px; border-radius: 100px; background: #e7e7ee; }
 .lp-assess-step.on { background: #00a19a; }
-.lp-assess-qnum { font-size: 11px; font-weight: 800; color: #008a84; letter-spacing: 1px; text-transform: uppercase; }
-.lp-assess-qh { font-size: 21px; font-weight: 700; letter-spacing: -0.5px; color: #0e2840; margin-top: 8px; line-height: 1.2; }
+.lp-assess-qnum { font-size: 11px; font-weight: 800; color: #00a19a; letter-spacing: 1px; text-transform: uppercase; }
+.lp-assess-qh { font-size: 21px; font-weight: 700; letter-spacing: -0.5px; color: #231d45; margin-top: 8px; line-height: 1.2; }
 .lp-assess-qs { font-size: 13.5px; font-weight: 500; color: #6b7089; line-height: 1.5; margin-top: 8px; margin-bottom: 20px; }
 .lp-assess-opt {
   display: flex;
@@ -6003,12 +6003,12 @@ const SectionCard = defineComponent({
 .lp-assess-opt.on .lp-assess-opt-ic { background: #fff; }
 .lp-assess-opt-ic-img { width: 30px; height: 30px; object-fit: contain; }
 .lp-assess-opt-bd { flex: 1; }
-.lp-assess-opt-t { font-size: 14.5px; font-weight: 700; color: #0e2840; letter-spacing: -0.2px; }
+.lp-assess-opt-t { font-size: 14.5px; font-weight: 700; color: #231d45; letter-spacing: -0.2px; }
 .lp-assess-opt-d { font-size: 12px; font-weight: 500; color: #6b7089; margin-top: 2px; line-height: 1.4; }
 .lp-assess-opt-r { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #e8eceb; flex-shrink: 0; align-self: center; position: relative; }
 .lp-assess-opt.on .lp-assess-opt-r { border-color: #00a19a; }
 .lp-assess-opt.on .lp-assess-opt-r::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #00a19a; }
-.lp-assess-resband { padding: 20px; border-radius: 18px; color: #fff; margin-bottom: 10px; background: linear-gradient(140deg, #0f8a6e, #0c6e58); }
+.lp-assess-resband { padding: 20px; border-radius: 18px; color: #fff; margin-bottom: 10px; background: #00a19a; }
 .lp-assess-resband--medium { background: linear-gradient(140deg, #c98a2c, #a9761c); }
 .lp-assess-resband--higher { background: linear-gradient(140deg, #c0492f, #992e1a); }
 .lp-assess-res-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; opacity: 0.8; }
@@ -6025,23 +6025,23 @@ const SectionCard = defineComponent({
 .lp-assess-action-ic { width: 38px; height: 38px; border-radius: 10px; background: #f2faf8; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
 .lp-assess-action-ic-img { width: 26px; height: 26px; object-fit: contain; }
 .lp-assess-action-bd { flex: 1; }
-.lp-assess-action-t { font-size: 14px; font-weight: 700; color: #0e2840; }
+.lp-assess-action-t { font-size: 14px; font-weight: 700; color: #231d45; }
 .lp-assess-action-s { font-size: 12px; font-weight: 500; color: #6b7089; margin-top: 2px; line-height: 1.45; }
-.lp-assess-action-freq { font-size: 10.5px; font-weight: 800; color: #008a84; background: #f2faf8; padding: 3px 8px; border-radius: 100px; margin-top: 7px; display: inline-block; }
+.lp-assess-action-freq { font-size: 10.5px; font-weight: 800; color: #00a19a; background: #f2faf8; padding: 3px 8px; border-radius: 100px; margin-top: 7px; display: inline-block; }
 .lp-assess-sum { background: #fff; border: 1px solid #e8eceb; border-radius: 14px; overflow: hidden; }
 .lp-assess-sum-row { display: flex; justify-content: space-between; padding: 12px 15px; border-bottom: 1px solid #f0f0f4; font-size: 13px; }
 .lp-assess-sum-row:last-child { border-bottom: none; }
 .lp-assess-sum-row span:first-child { color: #6b7089; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
 .lp-assess-sum-ic-img { width: 16px; height: 16px; object-fit: contain; }
-.lp-assess-sum-row span:last-child { color: #0e2840; font-weight: 700; text-align: right; max-width: 60%; }
+.lp-assess-sum-row span:last-child { color: #231d45; font-weight: 700; text-align: right; max-width: 60%; }
 .lp-assess-intro-ic { width: 70px; height: 70px; border-radius: 20px; background: #f2faf8; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 8px auto 0; }
 .lp-assess-intro-ic-img { width: 42px; height: 42px; object-fit: contain; }
-.lp-assess-intro-h { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; color: #0e2840; text-align: center; margin-top: 16px; padding: 0 22px; }
+.lp-assess-intro-h { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; color: #231d45; text-align: center; margin-top: 16px; padding: 0 22px; }
 .lp-assess-intro-s { font-size: 14px; font-weight: 500; color: #6b7089; line-height: 1.55; text-align: center; margin: 10px 0 0; }
 .lp-assess-info { margin: 20px 0 0; padding: 16px; background: #e7f6ef; border: 1px solid #bfe6d5; border-radius: 14px; }
-.lp-assess-info-t { font-size: 13.5px; font-weight: 800; color: #0c6e58; }
-.lp-assess-info-s { font-size: 12.5px; font-weight: 500; color: #0c6e58; line-height: 1.5; margin-top: 6px; }
-.lp-assess-ok { width: 80px; height: 80px; border-radius: 50%; background: #e7f6ef; display: flex; align-items: center; justify-content: center; margin: 20px auto 0; font-size: 38px; color: #0f8a6e; }
+.lp-assess-info-t { font-size: 13.5px; font-weight: 800; color: #00a19a; }
+.lp-assess-info-s { font-size: 12.5px; font-weight: 500; color: #00a19a; line-height: 1.5; margin-top: 6px; }
+.lp-assess-ok { width: 80px; height: 80px; border-radius: 50%; background: #e7f6ef; display: flex; align-items: center; justify-content: center; margin: 20px auto 0; font-size: 38px; color: #00a19a; }
 
 /* Inventory & Schedule of Condition */
 .lp-inv-chiprow { display: flex; gap: 9px; }
@@ -6062,19 +6062,19 @@ const SectionCard = defineComponent({
   cursor: pointer;
 }
 .lp-inv-chip-ic { width: 22px; height: 22px; object-fit: contain; }
-.lp-inv-chip.on { border-color: #00a19a; background: #f2faf8; color: #0e2840; }
+.lp-inv-chip.on { border-color: #00a19a; background: #f2faf8; color: #231d45; }
 .lp-inv-pw-heading { font-size: 11.5px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: #6b7089; margin: 18px 0 8px; }
 .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
 .pgrid-item { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #f2faf8; }
 .pgrid-img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
-.pgrid-rm { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(14,40,64,0.65); color: #fff; border: none; font-size: 11px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pgrid-rm { position: absolute; top: 4px; right: 4px; width: 20px; height: 20px; border-radius: 50%; background: rgba(35, 29, 69, 0.65); color: #fff; border: none; font-size: 11px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .pgrid-add { aspect-ratio: 1; border-radius: 12px; border: 1.5px dashed #b9c3c1; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; font-weight: 700; color: #6b7089; position: relative; cursor: pointer; }
 .pgrid-add span { pointer-events: none; }
 .lp-inv-prog { margin-bottom: 14px; }
 .lp-inv-pbar { height: 8px; background: #e7e7ee; border-radius: 100px; overflow: hidden; }
-.lp-inv-pfill { height: 100%; background: linear-gradient(90deg, #00a19a, #00c4bc); border-radius: 100px; transition: width 0.5s cubic-bezier(.22,1,.36,1); }
+.lp-inv-pfill { height: 100%; background: #00a19a; border-radius: 100px; transition: width 0.5s cubic-bezier(.22,1,.36,1); }
 .lp-inv-ptext { display: flex; justify-content: space-between; margin-top: 7px; font-size: 12px; font-weight: 600; color: #6b7089; }
-.lp-inv-ptext b { color: #0e2840; }
+.lp-inv-ptext b { color: #231d45; }
 .lp-inv-room {
   display: flex;
   align-items: center;
@@ -6091,10 +6091,10 @@ const SectionCard = defineComponent({
 .lp-assess-title--iconrow { display: flex; align-items: center; gap: 7px; }
 .lp-assess-title-ic-img { width: 22px; height: 22px; object-fit: contain; }
 .lp-inv-room-bd { flex: 1; min-width: 0; }
-.lp-inv-room-n { font-size: 15px; font-weight: 700; color: #0e2840; letter-spacing: -0.2px; }
+.lp-inv-room-n { font-size: 15px; font-weight: 700; color: #231d45; letter-spacing: -0.2px; }
 .lp-inv-room-m { font-size: 11.5px; font-weight: 500; color: #6b7089; margin-top: 2px; }
 .lp-inv-badge { font-size: 10.5px; font-weight: 800; padding: 5px 10px; border-radius: 100px; }
-.lp-inv-badge.done { background: #e7f6ef; color: #0f8a6e; }
+.lp-inv-badge.done { background: #e7f6ef; color: #00a19a; }
 .lp-inv-badge.todo { background: #f1f4f3; color: #a8a9ad; }
 .lp-inv-room-remove {
   width: 26px;
@@ -6126,7 +6126,7 @@ const SectionCard = defineComponent({
   background: #fafaf8;
   font-size: 13px;
   font-family: inherit;
-  color: #0e2840;
+  color: #231d45;
 }
 .lp-inv-addroom-input:focus {
   outline: none;
@@ -6139,7 +6139,7 @@ const SectionCard = defineComponent({
   padding: 0 16px;
   border: none;
   border-radius: 13px;
-  background: #0e2840;
+  background: #231d45;
   color: #fff;
   font-size: 12.5px;
   font-weight: 800;
@@ -6152,7 +6152,7 @@ const SectionCard = defineComponent({
 }
 .lp-inv-item { background: #fff; border: 1px solid #e8eceb; border-radius: 14px; padding: 14px; margin-bottom: 10px; }
 .lp-inv-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.lp-inv-item-n { font-size: 14.5px; font-weight: 700; color: #0e2840; }
+.lp-inv-item-n { font-size: 14.5px; font-weight: 700; color: #231d45; }
 .lp-inv-item-rm {
   width: 22px;
   height: 22px;
@@ -6176,7 +6176,7 @@ const SectionCard = defineComponent({
 .lp-inv-changes { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(35, 29, 69, 0.06); }
 .lp-inv-change-row { padding: 12px 15px; border-bottom: 1px solid #f0f0f4; }
 .lp-inv-change-row:last-child { border-bottom: none; }
-.lp-inv-change-t { font-size: 13px; font-weight: 800; color: #0e2840; }
+.lp-inv-change-t { font-size: 13px; font-weight: 800; color: #231d45; }
 .lp-inv-change-s { font-size: 12px; font-weight: 600; color: #c0492f; margin-top: 3px; text-transform: capitalize; }
 .lp-inv-change-note { font-size: 11.5px; font-weight: 500; color: #6b7089; font-style: italic; margin-top: 4px; }
 .lp-inv-crow { display: flex; gap: 6px; }
@@ -6193,7 +6193,7 @@ const SectionCard = defineComponent({
   text-align: center;
   transition: all 0.12s;
 }
-.lp-inv-cd.g.on, .lp-inv-cd.cl.on { background: #e7f6ef; border-color: #0f8a6e; color: #0f8a6e; }
+.lp-inv-cd.g.on, .lp-inv-cd.cl.on { background: #e7f6ef; border-color: #00a19a; color: #00a19a; }
 .lp-inv-cd.f.on, .lp-inv-cd.mk.on { background: #fbf1df; border-color: #c98a2c; color: #c98a2c; }
 .lp-inv-cd.p.on, .lp-inv-cd.dt.on { background: #fbeae5; border-color: #c0492f; color: #c0492f; }
 .lp-inv-note {
@@ -6204,7 +6204,7 @@ const SectionCard = defineComponent({
   padding: 10px 12px;
   font-family: inherit;
   font-size: 13px;
-  color: #0e2840;
+  color: #231d45;
   outline: none;
   resize: none;
   height: 38px;
@@ -6223,15 +6223,15 @@ const SectionCard = defineComponent({
   border-radius: 13px;
   font-size: 12.5px;
   font-weight: 600;
-  color: #0c6e58;
+  color: #00a19a;
   line-height: 1.4;
 }
 .lp-tn-pending { display: block; color: #8a6420; font-weight: 700; margin-top: 4px; }
 .lp-tn-mand { padding: 14px; background: #e8edfb; border: 1px solid #c7d3f0; border-radius: 13px; }
-.lp-tn-mand-t { font-size: 12.5px; font-weight: 800; color: #3d63c9; }
-.lp-tn-mand-item { display: flex; gap: 9px; padding: 5px 0; font-size: 12px; font-weight: 600; color: #2c4aa0; }
-.lp-tn-mand-s { font-size: 11.5px; font-weight: 500; color: #2c4aa0; margin-top: 5px; line-height: 1.5; }
-.lp-tn-pulled { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; color: #008a84; margin-top: 6px; }
+.lp-tn-mand-t { font-size: 12.5px; font-weight: 800; color: #231d45; }
+.lp-tn-mand-item { display: flex; gap: 9px; padding: 5px 0; font-size: 12px; font-weight: 600; color: #231d45; }
+.lp-tn-mand-s { font-size: 11.5px; font-weight: 500; color: #231d45; margin-top: 5px; line-height: 1.5; }
+.lp-tn-pulled { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; color: #00a19a; margin-top: 6px; }
 
 /* Tenancy Agreement - Next steps / e-signature */
 .lp-tn-readydoc {
@@ -6241,9 +6241,9 @@ const SectionCard = defineComponent({
 }
 .lp-tn-readydoc-ic { width: 40px; height: 40px; border-radius: 10px; background: #f1f9f4; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
 .lp-tn-readydoc-bd { flex: 1; min-width: 0; }
-.lp-tn-readydoc-t { font-size: 14px; font-weight: 800; color: #0e2840; }
+.lp-tn-readydoc-t { font-size: 14px; font-weight: 800; color: #231d45; }
 .lp-tn-readydoc-s { font-size: 11.5px; font-weight: 600; color: #6b7089; margin-top: 2px; }
-.lp-tn-readydoc-v { font-size: 10px; font-weight: 800; color: #008a84; background: #e6f7f6; padding: 4px 8px; border-radius: 100px; flex-shrink: 0; }
+.lp-tn-readydoc-v { font-size: 10px; font-weight: 800; color: #00a19a; background: #e6f7f6; padding: 4px 8px; border-radius: 100px; flex-shrink: 0; }
 
 .lp-tn-step {
   display: flex; align-items: flex-start; gap: 12px;
@@ -6254,10 +6254,10 @@ const SectionCard = defineComponent({
 .lp-tn-step--plain { cursor: default; }
 .lp-tn-step-ic { width: 36px; height: 36px; border-radius: 10px; background: #f4f4f8; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
 .lp-tn-step-bd { flex: 1; min-width: 0; }
-.lp-tn-step-t { font-size: 13.5px; font-weight: 800; color: #0e2840; }
+.lp-tn-step-t { font-size: 13.5px; font-weight: 800; color: #231d45; }
 .lp-tn-step-s { font-size: 11.5px; font-weight: 600; color: #6b7089; margin-top: 2px; }
 .lp-tn-step-pill { display: inline-block; margin-top: 8px; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 100px; background: #fdf1dc; color: #a06b1a; }
-.lp-tn-step-pill.done { background: #e7f6ef; color: #0f8a6e; }
+.lp-tn-step-pill.done { background: #e7f6ef; color: #00a19a; }
 .lp-tn-step-go { color: #b9b9c4; font-size: 18px; align-self: center; flex-shrink: 0; }
 
 /* "Kept up to date" - status band + template history */
@@ -6269,10 +6269,10 @@ const SectionCard = defineComponent({
 .lp-tn-status-band.action { background: #fbf1df; border: 1px solid #f0d9a8; }
 .lp-tn-status-ic { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0; }
 .lp-tn-status-t { font-size: 15px; font-weight: 800; }
-.lp-tn-status-band.current .lp-tn-status-t { color: #0c6e58; }
+.lp-tn-status-band.current .lp-tn-status-t { color: #00a19a; }
 .lp-tn-status-band.action .lp-tn-status-t { color: #7a5500; }
 .lp-tn-status-s { font-size: 12px; font-weight: 600; margin-top: 4px; line-height: 1.5; }
-.lp-tn-status-band.current .lp-tn-status-s { color: #0c6e58; }
+.lp-tn-status-band.current .lp-tn-status-s { color: #00a19a; }
 .lp-tn-status-band.action .lp-tn-status-s { color: #8a6420; }
 
 .lp-tn-history {
@@ -6283,7 +6283,7 @@ const SectionCard = defineComponent({
 .lp-tn-history-row:last-child { border-bottom: none; }
 .lp-tn-history-dot { width: 10px; height: 10px; border-radius: 50%; background: #b9b9c4; flex-shrink: 0; margin-top: 5px; }
 .lp-tn-history-dot.current { background: #00a19a; }
-.lp-tn-history-v { font-size: 13px; font-weight: 800; color: #0e2840; }
+.lp-tn-history-v { font-size: 13px; font-weight: 800; color: #231d45; }
 .lp-tn-history-date { font-size: 11px; font-weight: 600; color: #a8a9ad; margin-top: 1px; }
 .lp-tn-history-changes { font-size: 12px; font-weight: 500; color: #6b7089; line-height: 1.45; margin-top: 5px; }
 
@@ -6295,29 +6295,29 @@ const SectionCard = defineComponent({
 
 .lp-tn-linkbox {
   background: #f4f4f8; border: 1px solid #e8eceb; border-radius: 10px;
-  padding: 10px 12px; font-size: 12px; font-weight: 600; color: #0e2840;
+  padding: 10px 12px; font-size: 12px; font-weight: 600; color: #231d45;
   word-break: break-all;
 }
 .lp-tn-audit-row { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 12.5px; font-weight: 600; color: #3a3f52; }
 .lp-tn-audit-dot { width: 8px; height: 8px; border-radius: 50%; background: #e8eceb; flex-shrink: 0; }
-.lp-tn-audit-dot.done { background: #0f8a6e; }
+.lp-tn-audit-dot.done { background: #00a19a; }
 .lp-tn-doc {
   margin: 8px 0 0;
   background: #fff;
   border: 1px solid #e8eceb;
   border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(35, 29, 65, 0.07);
+  box-shadow: 0 4px 16px rgba(35, 29, 69, 0.07);
   padding: 22px 20px;
   font-size: 12px;
   line-height: 1.6;
   color: #2a2a38;
 }
-.lp-tn-doc h1 { font-size: 16px; font-weight: 800; color: #0e2840; text-align: center; letter-spacing: -0.2px; }
+.lp-tn-doc h1 { font-size: 16px; font-weight: 800; color: #231d45; text-align: center; letter-spacing: -0.2px; }
 .lp-tn-docsub { text-align: center; font-size: 10.5px; color: #6b7089; font-weight: 600; margin-top: 3px; margin-bottom: 16px; }
-.lp-tn-doc h2 { font-size: 11px; font-weight: 800; color: #008a84; letter-spacing: 0.6px; text-transform: uppercase; margin: 16px 0 6px; border-bottom: 1px solid #f0f0f4; padding-bottom: 4px; }
+.lp-tn-doc h2 { font-size: 11px; font-weight: 800; color: #00a19a; letter-spacing: 0.6px; text-transform: uppercase; margin: 16px 0 6px; border-bottom: 1px solid #f0f0f4; padding-bottom: 4px; }
 .lp-tn-kvr { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .lp-tn-kvr .k { color: #6b7089; font-weight: 600; }
-.lp-tn-kvr .v { color: #0e2840; font-weight: 700; text-align: right; }
+.lp-tn-kvr .v { color: #231d45; font-weight: 700; text-align: right; }
 .lp-tn-clause { font-size: 11.5px; color: #3a3a48; margin-bottom: 7px; }
 .lp-tn-docver { text-align: center; font-size: 10px; color: #a8a9ad; font-weight: 600; margin-top: 16px; border-top: 1px solid #f0f0f4; padding-top: 10px; }
 .lp-tn-legalnote { margin: 14px 0 0; padding: 13px 15px; background: #fbf1df; border: 1px solid #f0d9a8; border-radius: 12px; font-size: 11.5px; font-weight: 600; color: #7a5500; line-height: 1.5; }
@@ -6355,10 +6355,8 @@ const SectionCard = defineComponent({
     margin: 0 0 20px;
     border-radius: 26px;
     border: 1px solid #e6ece9;
-    background:
-      radial-gradient(ellipse 70% 100% at 22% 0%, rgba(61, 189, 163, 0.16), transparent 62%),
-      #fff;
-    box-shadow: 0 18px 44px rgba(14, 40, 64, 0.07);
+    background: #fff;
+    box-shadow: 0 18px 44px rgba(35, 29, 69, 0.07);
   }
   .pp-hero-book :deep(.passport-container) { max-width: 170px; width: 170px; }
   .pp-hero-info { justify-content: center; }
@@ -6424,7 +6422,7 @@ const SectionCard = defineComponent({
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(14, 40, 64, 0.55);
+    background: rgba(35, 29, 69, 0.55);
     backdrop-filter: blur(4px);
     z-index: 99;
     animation: lp-fade 0.2s ease;
@@ -6437,7 +6435,7 @@ const SectionCard = defineComponent({
     transform: translate(-50%, -50%);
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(14, 40, 64, 0.34);
+    box-shadow: 0 30px 80px rgba(35, 29, 69, 0.34);
     animation: lp-pop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
@@ -6483,7 +6481,7 @@ const SectionCard = defineComponent({
   .lp-sec:hover {
     transform: translateY(-2px);
     border-color: #cfe7de;
-    box-shadow: 0 14px 30px rgba(14, 40, 64, 0.09);
+    box-shadow: 0 14px 30px rgba(35, 29, 69, 0.09);
   }
 
   /* Emblem sits on its own tinted plate at the top of the card rather than
@@ -6547,5 +6545,10 @@ const SectionCard = defineComponent({
 /* Three across once there is room for it without squeezing the pills. */
 @media (min-width: 1120px) {
   .lp-sec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.btn-primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

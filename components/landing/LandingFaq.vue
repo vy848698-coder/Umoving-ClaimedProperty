@@ -84,7 +84,7 @@ const questions = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .lq h2 {
   margin-top: 12px;
@@ -110,12 +110,12 @@ const questions = [
 .lq details {
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 10px 24px rgba(20, 58, 60, 0.05);
+  box-shadow: 0 10px 24px rgba(35, 29, 69, 0.05);
   transition: box-shadow 0.2s;
 }
 .lq details:hover,
 .lq details[open] {
-  box-shadow: 0 14px 30px rgba(20, 58, 60, 0.09);
+  box-shadow: 0 14px 30px rgba(35, 29, 69, 0.09);
 }
 .lq summary {
   display: flex;
@@ -146,8 +146,8 @@ const questions = [
   height: 14px;
   margin-right: 4px;
   background:
-    linear-gradient(#00857f, #00857f) center / 100% 2px no-repeat,
-    linear-gradient(#00857f, #00857f) center / 2px 100% no-repeat;
+    linear-gradient(#00a19a, #00a19a) center / 100% 2px no-repeat,
+    linear-gradient(#00a19a, #00a19a) center / 2px 100% no-repeat;
 }
 .lq details[open] summary::after {
   background-size:
@@ -164,14 +164,14 @@ const questions = [
 }
 .lq a {
   font-weight: 700;
-  color: #007a74;
+  color: #00a19a;
   text-decoration: underline;
   text-underline-offset: 3px;
   border-radius: 4px;
 }
 .lq summary:focus-visible,
 .lq a:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

@@ -512,7 +512,7 @@ onMounted(() => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -533,7 +533,7 @@ onMounted(() => {
   background: #fff;
   border: 1px solid #00a19a;
   border-radius: 8px;
-  color: #00726c;
+  color: #00a19a;
   font-size: 0.75rem;
   font-weight: 700;
   cursor: pointer;
@@ -569,7 +569,7 @@ onMounted(() => {
 .section-title {
   font-size: 16px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   margin: 0;
 }
 
@@ -765,7 +765,7 @@ onMounted(() => {
   background: #fbfbfa;
   transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
   box-sizing: border-box;
-  color: #2a2540;
+  color: #231d45;
   color-scheme: light;
 }
 

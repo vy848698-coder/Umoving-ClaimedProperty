@@ -505,7 +505,7 @@ onBeforeUnmount(() => stopStream())
   font-weight: 700;
   cursor: pointer;
 }
-.cs-fallback-btn:hover { background: #008a84; }
+.cs-fallback-btn:hover { background: #00857f; }
 
 .cs-controls {
   flex-shrink: 0;

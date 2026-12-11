@@ -59,6 +59,8 @@ function retry() {
   overflow: hidden;
 }
 .offline-ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   position: fixed;
   border-radius: 999px;
   filter: blur(56px);
@@ -77,7 +79,7 @@ function retry() {
   text-align: center;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 24px 56px rgba(23, 52, 92, 0.1);
+    0 24px 56px rgba(35, 29, 69, 0.1);
   position: relative;
   z-index: 1;
 }
@@ -112,17 +114,17 @@ function retry() {
   padding: 0 28px;
   border: 0;
   border-radius: 12px;
-  background: #00857f;
+  background: #00a19a;
   color: #fff;
   font-family: inherit;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(47, 93, 223, 0.18);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.18);
   transition: transform 0.18s;
   margin-bottom: 20px;
 }
-.offline-btn:hover { transform: translateY(-1px); }
+.offline-btn:hover { background: #00857f; transform: translateY(-1px); }
 .offline-btn svg { width: 16px; height: 16px; }
 
 .offline-hint {
@@ -145,7 +147,7 @@ function retry() {
   z-index: 1;
 }
 .offline-logo { width: 24px; height: 24px; object-fit: contain; }
-.offline-beta { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #00857f; background: rgba(0, 161, 154, 0.1); border: 1px solid rgba(0, 161, 154, 0.3); border-radius: 6px; padding: 2px 6px; margin-left: 2px; }
+.offline-beta { font-size: 9px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #00a19a; background: rgba(0, 161, 154, 0.1); border: 1px solid rgba(0, 161, 154, 0.3); border-radius: 6px; padding: 2px 6px; margin-left: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .offline-btn { transition: none; }

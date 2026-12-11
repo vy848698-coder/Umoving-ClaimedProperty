@@ -967,10 +967,10 @@ const executeDelete = async () => {
 /* ── Tokens (shared with landing/explore) ─────────────────────────── */
 .pp-root {
   --navy: #231d45;
-  --navy-2: #2c2456;
+  --navy-2: #231d45;
   --teal: #00a19a;
-  --teal-dark: #00857f;
-  --teal-bright: #2fd0c6;
+  --teal-dark: #00a19a;
+  --teal-bright: #00a19a;
   --ink: #231d45;
   --ink-soft: #5a5570;
   --ink-faint: #8b8799;
@@ -1145,7 +1145,7 @@ const executeDelete = async () => {
 
 .ppn-cta:hover {
   transform: translateY(-1px);
-  background: var(--teal-dark);
+  background: #00857f;
 }
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
@@ -1298,7 +1298,7 @@ const executeDelete = async () => {
   width: 330px;
   height: 330px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 161, 154, 0.12), transparent 66%);
+  background: transparent;
   z-index: 0;
 }
 
@@ -1705,7 +1705,7 @@ const executeDelete = async () => {
   width: 190px;
   height: 190px;
   flex-shrink: 0;
-  filter: drop-shadow(0 10px 18px rgba(0, 140, 134, 0.2));
+  filter: drop-shadow(0 10px 18px rgba(0, 161, 154, 0.2));
 }
 
 .prop-book :deep(.passport-card) {
@@ -1937,7 +1937,7 @@ const executeDelete = async () => {
   width: 100%;
   margin: 0;
   padding: 16px;
-  background: linear-gradient(135deg, #f3fbfa, #eef9f3);
+  background: #f3fbfa;
   border: 1px solid #d9efe7;
   border-radius: 18px;
   cursor: pointer;
@@ -1945,18 +1945,18 @@ const executeDelete = async () => {
   position: relative;
   overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.2s ease;
-  box-shadow: 0 6px 16px rgba(31, 122, 102, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 161, 154, 0.08);
   font-family: inherit;
 }
 .coll-resume:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(31, 122, 102, 0.16);
+  box-shadow: 0 12px 26px rgba(0, 161, 154, 0.16);
 }
 .coll-resume-book {
   /* Was 70px, where the address printed on the cover was unreadable. */
   width: 96px;
   flex-shrink: 0;
-  filter: drop-shadow(0 6px 12px rgba(0, 140, 134, 0.22));
+  filter: drop-shadow(0 6px 12px rgba(0, 161, 154, 0.22));
 }
 .coll-resume-book :deep(.passport-card) {
   margin: 0;
@@ -2010,7 +2010,7 @@ const executeDelete = async () => {
 }
 .coll-resume-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #00b5ad);
+  background: #00a19a;
   border-radius: 999px;
   transition: width 0.5s ease;
 }
@@ -2134,7 +2134,7 @@ const executeDelete = async () => {
   transition: background 0.15s, transform 0.15s;
 }
 .create-collection-btn:hover {
-  background: var(--teal-dark);
+  background: #00857f;
   transform: translateY(-1px);
 }
 .create-collection-btn:focus-visible {
@@ -2605,5 +2605,12 @@ const executeDelete = async () => {
   .ppw-chip--compliance {
     flex-basis: 100%;
   }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.coll-state-btn:hover:not(:disabled),
+.coll-resume-cta:hover:not(:disabled),
+.delete-btn-confirm:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

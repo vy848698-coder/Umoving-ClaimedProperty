@@ -1832,7 +1832,7 @@ const handleContinue = () => {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -1857,11 +1857,11 @@ const handleContinue = () => {
   transition: background 0.18s, color 0.18s;
 }
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -1880,7 +1880,7 @@ const handleContinue = () => {
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -1905,9 +1905,7 @@ const handleContinue = () => {
   min-height: calc(100dvh - 66px);
   padding: 40px 34px;
   color: #fff;
-  background:
-    radial-gradient(120% 80% at 8% 4%, rgba(0, 161, 154, 0.26), transparent 46%),
-    linear-gradient(165deg, #2b2456 0%, #221d45 46%, #1a1636 100%);
+  background: #231d45;
 }
 
 .side-badge {
@@ -1915,8 +1913,8 @@ const handleContinue = () => {
   align-items: center;
   gap: 8px;
   background: rgba(0, 161, 154, 0.14);
-  border: 1px solid rgba(47, 208, 198, 0.3);
-  color: #7fe6dd;
+  border: 1px solid rgba(0, 161, 154, 0.3);
+  color: #00a19a;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1928,7 +1926,7 @@ const handleContinue = () => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2fd0c6;
+  background: #00a19a;
 }
 
 /* The teal plate plus brightness(0) invert(1) turned a detailed 3D render
@@ -1982,7 +1980,7 @@ const handleContinue = () => {
   border-radius: 50%;
   background: conic-gradient(
     from -90deg,
-    #2fd0c6 calc(var(--p) * 1%),
+    #00a19a calc(var(--p) * 1%),
     rgba(255, 255, 255, 0.12) 0
   );
   display: grid;
@@ -1992,7 +1990,7 @@ const handleContinue = () => {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #221d44;
+  background: #231d45;
   display: grid;
   place-items: center;
   font-size: 15px;
@@ -2068,7 +2066,7 @@ const handleContinue = () => {
   box-shadow: 0 12px 24px -10px rgba(0, 161, 154, 0.7);
 }
 .side-btn.teal:hover {
-  background: #00b3ab;
+  background: #00857f;
 }
 
 /* ── Right content ─────────────────────────────────────────────────── */
@@ -2093,7 +2091,7 @@ const handleContinue = () => {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .eyebrow-line {
   width: 22px;
@@ -2130,7 +2128,7 @@ const handleContinue = () => {
 .q-nav-btn {
   background: #fff;
   border: 1px solid #ececf2;
-  color: #00857f;
+  color: #00a19a;
   padding: 11px 18px;
   border-radius: 999px;
   cursor: pointer;
@@ -2163,7 +2161,7 @@ const handleContinue = () => {
   position: relative;
 }
 .q-seg.done {
-  background: linear-gradient(90deg, #00a19a, #2fd0c6);
+  background: #00a19a;
 }
 .q-seg.current {
   background: #b6ede8;
@@ -2177,7 +2175,7 @@ const handleContinue = () => {
   position: absolute;
   inset: 0;
   width: 55%;
-  background: linear-gradient(90deg, #00a19a, #2fd0c6);
+  background: #00a19a;
   border-radius: 999px;
 }
 .q-seg-labels {
@@ -2223,7 +2221,7 @@ const handleContinue = () => {
   margin-bottom: 3px;
   font-size: 12.5px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
 }
 .qtip-body p {
   margin: 0;
@@ -2238,7 +2236,7 @@ const handleContinue = () => {
   background: #fff;
   border: 1px solid #00a19a;
   border-radius: 8px;
-  color: #00726c;
+  color: #00a19a;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
@@ -2297,7 +2295,7 @@ const handleContinue = () => {
   justify-content: center;
   gap: 10px;
   padding: 18px 20px;
-  background: linear-gradient(135deg, #00a19a, #00857f);
+  background: #00a19a;
   color: white;
   border: none;
   border-radius: 16px;
@@ -2316,6 +2314,7 @@ const handleContinue = () => {
   height: 18px;
 }
 .submit-btn:hover:not(:disabled) {
+  background: #00857f;
   transform: translateY(-1px);
   box-shadow: 0 20px 34px -10px rgba(0, 161, 154, 0.6);
 }
@@ -2336,7 +2335,7 @@ const handleContinue = () => {
    anything was happening). */
 .submit-btn.submit-btn--saving:disabled {
   color: #fff;
-  background: linear-gradient(135deg, #00a19a, #00857f);
+  background: #00a19a;
   box-shadow: 0 16px 30px -10px rgba(0, 161, 154, 0.55);
   cursor: default;
   opacity: 0.85;
@@ -2550,7 +2549,7 @@ const handleContinue = () => {
     margin: 12px 20px 0;
     padding: 26px 22px 8px;
     border-radius: 24px;
-    box-shadow: 0 18px 40px rgba(29, 24, 56, 0.24);
+    box-shadow: 0 18px 40px rgba(35, 29, 69, 0.24);
   }
   .side-title {
     font-size: 28px;
@@ -2677,5 +2676,10 @@ const handleContinue = () => {
   .hsw-nav-inner { gap: 8px; }
   .hsw-actions { gap: 6px; }
   .hsw-back { width: 38px; height: 38px; }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.add-photos-btn:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

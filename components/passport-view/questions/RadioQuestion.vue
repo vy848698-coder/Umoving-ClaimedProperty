@@ -156,7 +156,7 @@ const selectOption = (value) => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -276,7 +276,7 @@ const selectOption = (value) => {
 }
 
 .radio-option.selected .option-label {
-  color: #0c5f5a;
+  color: #00a19a;
   font-weight: 700;
 }
 </style>

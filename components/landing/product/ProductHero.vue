@@ -121,7 +121,7 @@ const SHARE = [
   padding: 48px 0 72px;
 }
 .ph-teal {
-  color: #00857f;
+  color: #00a19a;
 }
 
 .ph-title {
@@ -138,7 +138,7 @@ const SHARE = [
 }
 .ph-title em {
   font-style: normal;
-  color: #007a74;
+  color: #00a19a;
 }
 
 .ph-lede {
@@ -171,12 +171,12 @@ const SHARE = [
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .ph-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .ph-btn span,
 .ph-more span {
@@ -220,7 +220,7 @@ const SHARE = [
   color: #231d45;
 }
 .ph-facts dt.ph-teal {
-  color: #00857f;
+  color: #00a19a;
 }
 .ph-facts dd {
   margin: 8px 0 0;
@@ -249,28 +249,28 @@ const SHARE = [
 }
 .ph-glow {
   position: absolute;
-  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.2), rgba(0, 161, 154, 0));
+  background: transparent;
   pointer-events: none;
 }
 .ph-passport {
   position: relative;
   display: block;
   height: auto;
-  filter: drop-shadow(0 26px 30px rgba(20, 58, 60, 0.16));
+  filter: drop-shadow(0 26px 30px rgba(35, 29, 69, 0.16));
 }
 .ph-card {
   background: #fff;
   border-radius: 18px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.1);
+    0 22px 34px rgba(35, 29, 69, 0.1);
 }
 .ph-label {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .ph-bar {
   display: block;
@@ -309,7 +309,7 @@ const SHARE = [
   margin-left: auto;
   font-size: 11.5px;
   font-weight: 600;
-  color: #00857f;
+  color: #00a19a;
 }
 .ph-switch {
   display: flex;

@@ -218,10 +218,10 @@ async function send(): Promise<void> {
   background: #fff;
   box-shadow:
     inset 4px 0 0 #00a19a,
-    0 10px 24px rgba(20, 58, 60, 0.06);
+    0 10px 24px rgba(35, 29, 69, 0.06);
 }
 .cm-topic:has(.cm-radio:focus-visible) {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 /* The real radio stays in the form, out of sight; the row is its face. */
@@ -271,7 +271,7 @@ async function send(): Promise<void> {
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 .cm-title {
   margin-top: 12px !important;
@@ -350,14 +350,14 @@ async function send(): Promise<void> {
   font-size: 15.5px;
   font-weight: 700;
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
   border: 0;
   border-radius: 12px;
   cursor: pointer;
   transition: background 0.18s;
 }
 .cm-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .cm-btn span {
   transition: transform 0.18s;
@@ -419,7 +419,7 @@ async function send(): Promise<void> {
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 24px 48px rgba(20, 58, 60, 0.18);
+    0 24px 48px rgba(35, 29, 69, 0.18);
 }
 .cm-check {
   display: block;
@@ -432,7 +432,7 @@ async function send(): Promise<void> {
   animation: cm-draw-circle 0.5s ease-out forwards;
 }
 .cm-check-mark {
-  stroke: #00857f;
+  stroke: #00a19a;
   stroke-dasharray: 36;
   stroke-dashoffset: 36;
   animation: cm-draw-check 0.35s 0.45s ease-out forwards;
@@ -470,14 +470,14 @@ async function send(): Promise<void> {
   font-size: 15px;
   font-weight: 700;
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
   border: 0;
   border-radius: 12px;
   cursor: pointer;
   transition: background 0.18s;
 }
 .cm-modal-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .cm-modal-enter-active,
 .cm-modal-leave-active {

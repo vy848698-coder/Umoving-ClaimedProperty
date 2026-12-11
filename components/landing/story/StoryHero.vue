@@ -83,7 +83,7 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .sh-title em {
   font-style: normal;
-  color: #007a74;
+  color: #00a19a;
 }
 
 .sh-lede {
@@ -116,12 +116,12 @@ import { scrollToSection } from '~/utils/landingSections'
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .sh-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .sh-btn span,
 .sh-more span {
@@ -155,14 +155,14 @@ import { scrollToSection } from '~/utils/landingSections'
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 .sh-person {
   display: flex;
   align-items: center;
   gap: 26px;
   padding: 26px 28px;
-  background: radial-gradient(circle at 20% 50%, #ffffff 0, #edf5f2 70%);
+  background: #edf5f2;
   border-radius: 16px;
 }
 .sh-photo {
@@ -172,7 +172,7 @@ import { scrollToSection } from '~/utils/landingSections'
   height: 132px;
   /* The photo arrives on a dark square; only its round crop is shown. */
   border-radius: 50%;
-  box-shadow: 0 14px 22px rgba(20, 58, 60, 0.18);
+  box-shadow: 0 14px 22px rgba(35, 29, 69, 0.18);
 }
 .sh-name {
   font-size: 24px;
@@ -199,7 +199,7 @@ import { scrollToSection } from '~/utils/landingSections'
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.06em;
-  color: #007a74;
+  color: #00a19a;
 }
 .sh-stat-title {
   font-size: 21px;

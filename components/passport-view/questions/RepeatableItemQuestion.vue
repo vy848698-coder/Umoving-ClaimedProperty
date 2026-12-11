@@ -316,7 +316,7 @@ const itemSubtext = (item) => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
 }
@@ -573,7 +573,7 @@ const itemSubtext = (item) => {
   cursor: pointer;
   transition: background 0.2s;
 }
-.save-btn:active { background: #009d90; }
+.save-btn:active { background: #00857f; }
 
 /* "What is this?" lightbulb - the same illustrated icon the app uses. */
 .help-icon-img {
@@ -583,6 +583,11 @@ const itemSubtext = (item) => {
   flex-shrink: 0;
   vertical-align: -2px;
   margin-right: 5px;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.save-btn:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>
 

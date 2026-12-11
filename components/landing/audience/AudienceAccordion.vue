@@ -59,7 +59,7 @@ const open = ref(0)
 }
 .aa-item.is-open {
   background: #fff;
-  box-shadow: 0 12px 26px rgba(20, 58, 60, 0.07);
+  box-shadow: 0 12px 26px rgba(35, 29, 69, 0.07);
 }
 .aa-item h3 {
   margin: 0;
@@ -85,10 +85,10 @@ const open = ref(0)
 }
 .aa-item button:hover,
 .is-open button {
-  color: #007a74;
+  color: #00857f;
 }
 .aa-item button:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .aa-num {

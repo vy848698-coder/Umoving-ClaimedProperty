@@ -66,14 +66,14 @@ const { el, state } = useReveal(0.15)
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .sq-tag {
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .sq-card h3 {
   margin-top: 12px !important;
@@ -102,7 +102,7 @@ const { el, state } = useReveal(0.15)
 }
 .sq-answer strong {
   font-weight: 800;
-  color: #006f6a;
+  color: #00a19a;
 }
 
 .sq-note {

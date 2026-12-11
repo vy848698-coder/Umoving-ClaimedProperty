@@ -355,6 +355,11 @@ watch(
   transform: scale(0.95);
   opacity: 0;
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.close-btn:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>
 
 

@@ -254,14 +254,14 @@ onBeforeUnmount(revoke)
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .ct-head h1 {
   margin: 0;
   font-size: clamp(26px, 4vw, 34px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #0d1835;
+  color: #231d45;
 }
 .ct-lede {
   margin: 0;
@@ -305,7 +305,7 @@ onBeforeUnmount(revoke)
   color: #8a94a6;
 }
 .ct-switch-count {
-  color: #00857f;
+  color: #00a19a;
   letter-spacing: 0.06em;
 }
 
@@ -337,7 +337,7 @@ onBeforeUnmount(revoke)
   width: 22px;
   height: 22px;
   margin-left: 14px;
-  color: #00857f;
+  color: #00a19a;
   flex-shrink: 0;
 }
 .ct-switch-icon svg {
@@ -354,7 +354,7 @@ onBeforeUnmount(revoke)
   padding: 0 38px 0 10px;
   border: 0;
   background: transparent;
-  color: #0d1835;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -409,7 +409,7 @@ onBeforeUnmount(revoke)
   margin: 0;
   font-size: 14px;
   font-weight: 700;
-  color: #0d1835;
+  color: #231d45;
   font-variant-numeric: tabular-nums;
 }
 
@@ -421,7 +421,7 @@ onBeforeUnmount(revoke)
   padding: 0 18px;
   border: 0;
   border-radius: 10px;
-  background: #00857f;
+  background: #00a19a;
   color: #fff;
   font-family: inherit;
   font-size: 14px;
@@ -431,7 +431,7 @@ onBeforeUnmount(revoke)
   transition: background 0.18s;
 }
 .ct-btn:hover {
-  background: #00736e;
+  background: #00857f;
 }
 .ct-btn:focus-visible {
   outline: 2px solid #00a19a;
@@ -439,7 +439,7 @@ onBeforeUnmount(revoke)
 }
 .ct-btn--ghost {
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   border: 1px solid #d8e3ee;
 }
 .ct-btn--ghost:hover {
@@ -472,7 +472,7 @@ onBeforeUnmount(revoke)
   font-size: 14px;
 }
 .ct-state strong {
-  color: #0d1835;
+  color: #231d45;
   font-size: 15px;
 }
 .ct-state--error {
@@ -483,8 +483,8 @@ onBeforeUnmount(revoke)
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2.5px solid rgba(0, 133, 127, 0.2);
-  border-top-color: #00857f;
+  border: 2.5px solid rgba(0, 161, 154, 0.2);
+  border-top-color: #00a19a;
   animation: ct-spin 0.8s linear infinite;
 }
 @keyframes ct-spin {

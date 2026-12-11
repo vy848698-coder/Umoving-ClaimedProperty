@@ -186,7 +186,7 @@ onBeforeUnmount(() => {
   margin: 0;
 }
 .lh-teal {
-  color: #00857f;
+  color: #00a19a;
 }
 
 .lh-eyebrow {
@@ -194,7 +194,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .lh h1 {
   margin-top: 12px;
@@ -207,7 +207,7 @@ onBeforeUnmount(() => {
   display: block;
 }
 .lh h1 .lh-type + .lh-type {
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* Typing: the full line keeps the space, the typed one sits on top. */
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
   margin-top: 4px;
   font-size: 1.24em;
   line-height: 1.15;
-  color: #00857f;
+  color: #00a19a;
 }
 /* Unlike the title, the full text stays readable to screen readers and the
    typed copy may wrap with it on a narrow phone. */
@@ -343,10 +343,10 @@ onBeforeUnmount(() => {
 .lh-btn {
   padding: 0 24px;
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
 }
 .lh-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .lh-link {
   color: #231d45;
@@ -366,7 +366,7 @@ onBeforeUnmount(() => {
 }
 .lh-btn:focus-visible,
 .lh-link:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .lh-small {

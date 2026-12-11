@@ -118,7 +118,7 @@ const WIRES = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 
 /* ── Status chip ── */
@@ -155,7 +155,7 @@ const WIRES = [
   animation: hv-blink 0.9s steps(2, start) infinite;
 }
 .hv-chip--order {
-  color: #006f6a;
+  color: #00a19a;
   background: #e3f3ef;
   animation: hv-order-only var(--loop) linear infinite;
 }
@@ -202,7 +202,7 @@ const WIRES = [
 .hv-passport img {
   width: 108px;
   height: auto;
-  filter: drop-shadow(0 16px 20px rgba(0, 100, 95, 0.22));
+  filter: drop-shadow(0 16px 20px rgba(0, 161, 154, 0.22));
 }
 .hv-passport b {
   /* Sits over the wires, so it gets the card's white behind it. */
@@ -242,7 +242,7 @@ const WIRES = [
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .hv-body b {
   display: block;
@@ -276,7 +276,7 @@ const WIRES = [
   animation-delay: var(--d);
 }
 .hv-saved {
-  color: #00857f;
+  color: #00a19a;
   animation: hv-order-only var(--loop) linear infinite;
   animation-delay: var(--d);
 }
@@ -325,7 +325,7 @@ const WIRES = [
     border-color: #d8e9e4;
     box-shadow:
       0 3px 0 #d3e4de,
-      0 10px 18px rgba(20, 58, 60, 0.08);
+      0 10px 18px rgba(35, 29, 69, 0.08);
   }
 }
 @keyframes hv-passport {

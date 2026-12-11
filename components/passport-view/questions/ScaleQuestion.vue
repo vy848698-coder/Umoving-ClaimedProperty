@@ -474,11 +474,7 @@ const handleCurrencyBlur = (event) => {
 
 .budget-slider__scale-tick--minor {
   height: 19px;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 161, 154, 0.1) 0%,
-    rgba(255, 255, 255, 0.1) 100%
-  );
+  background: rgba(0, 161, 154, 0.1);
 }
 
 /* The real (invisible) range input over the drawn track. The whole bar
@@ -654,7 +650,7 @@ const handleCurrencyBlur = (event) => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;

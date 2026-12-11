@@ -95,13 +95,13 @@ const CHAIN = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .sch-node.is-you {
   color: #fff;
   background: #231d45;
   box-shadow:
-    0 6px 0 #0f0b26,
+    0 6px 0 #231d45,
     0 22px 34px rgba(35, 29, 69, 0.2);
 }
 .sch-tag {
@@ -109,7 +109,7 @@ const CHAIN = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .is-you .sch-tag {
   color: #a3e9e5;

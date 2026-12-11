@@ -227,7 +227,7 @@ function startFreeAccount() {
   font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
-  color: #201b3e;
+  color: #231d45;
   text-decoration: none;
   border-radius: 12px;
   transition: color 0.18s;
@@ -236,7 +236,7 @@ function startFreeAccount() {
 .ln-tabs > a[aria-current],
 .ln-audience-btn:hover,
 .ln-audience-btn[aria-expanded='true'] {
-  color: #007c79;
+  color: #00857f;
 }
 
 /* ── Who it's for ── */
@@ -286,7 +286,7 @@ function startFreeAccount() {
   border-radius: 9px;
 }
 .ln-audience-list a:hover {
-  color: #007c79;
+  color: #00857f;
   background: #f3f2ef;
 }
 
@@ -313,10 +313,10 @@ function startFreeAccount() {
 }
 .ln-link {
   padding: 0 10px;
-  color: #201b3e;
+  color: #231d45;
 }
 .ln-link:hover {
-  color: #007c79;
+  color: #00857f;
 }
 
 .ln-join {
@@ -325,10 +325,10 @@ function startFreeAccount() {
   padding: 0 18px;
   font-size: 14.5px;
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
 }
 .ln-join:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .ln-join svg {
   width: 15px;
@@ -347,7 +347,7 @@ function startFreeAccount() {
 
 .ln-nav a:focus-visible,
 .ln-nav button:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 
@@ -442,7 +442,7 @@ function startFreeAccount() {
   }
   .ln-menu a:hover,
   .ln-menu a[aria-current] {
-    color: #007c79;
+    color: #00857f;
   }
   .ln-menu-label {
     margin: 0;
@@ -451,7 +451,7 @@ function startFreeAccount() {
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #00857f;
+    color: #00a19a;
     border-top: 1px solid #e0e8e4;
   }
   .ln-menu .ln-menu-sub {

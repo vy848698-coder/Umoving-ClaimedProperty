@@ -36,7 +36,7 @@ withDefaults(
   background: #231d45;
 }
 .lt:focus-visible {
-  outline: 2px solid #7be0d5;
+  outline: 2px solid #00a19a;
   outline-offset: -4px;
 }
 .lt-track {
@@ -74,7 +74,7 @@ withDefaults(
   width: 6px;
   height: 6px;
   margin: 0 28px 0 20px;
-  background: #00a69d;
+  background: #00a19a;
   border-radius: 1px;
   transform: rotate(45deg);
 }
@@ -82,7 +82,7 @@ withDefaults(
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #7be0d5;
+  color: #00a19a;
 }
 .lt span {
   font-size: 12.5px;
@@ -98,7 +98,7 @@ withDefaults(
 
 /* Teal, so it stands apart from the indigo footer. */
 .lt-slim {
-  background: #007a74;
+  background: #00a19a;
 }
 .lt-slim li {
   gap: 16px;
@@ -107,7 +107,7 @@ withDefaults(
   width: 7px;
   height: 7px;
   margin: 0 40px 0 28px;
-  background: #7be0d5;
+  background: #00a19a;
 }
 .lt-slim span {
   font-size: 14.5px;

@@ -457,4 +457,9 @@ onMounted(async () => {
     clip-path: inset(0 -100vmax);
   }
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.vlt-save-btn:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>

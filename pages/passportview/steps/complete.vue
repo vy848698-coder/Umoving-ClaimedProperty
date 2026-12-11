@@ -75,15 +75,15 @@ const goNextStep = () => {
 }
 .sc-ambient,
 .sc-mesh { pointer-events: none; position: fixed; }
-.sc-ambient { border-radius: 999px; filter: blur(48px); opacity: 0.16; }
+.sc-ambient { display: none; border-radius: 999px; filter: blur(48px); opacity: 0.16; }
 .sc-ambient-a { width: 300px; height: 300px; left: -100px; top: 120px; background: #00a19a; }
 .sc-ambient-b { width: 320px; height: 320px; right: -120px; top: 160px; background: #5a4cf0; }
 .sc-mesh {
   inset: 0;
   opacity: 0.02;
   background-image:
-    linear-gradient(rgba(18, 42, 72, 0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 42, 72, 0.8) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.8) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000, transparent 86%);
 }
@@ -97,15 +97,15 @@ const goNextStep = () => {
   border-bottom: 1px solid rgba(35, 29, 69, 0.07);
 }
 .hsw-nav-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.hsw-brand { border: 0; background: transparent; display: inline-flex; align-items: center; gap: 10px; color: #0d1835; cursor: pointer; font-size: 20px; font-weight: 800; flex-shrink: 0; font-family: inherit; }
+.hsw-brand { border: 0; background: transparent; display: inline-flex; align-items: center; gap: 10px; color: #231d45; cursor: pointer; font-size: 20px; font-weight: 800; flex-shrink: 0; font-family: inherit; }
 .hsw-brand-logo { width: 28px; height: 28px; object-fit: contain; }
-.hsw-brand-beta { font-size: 9.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #00857f; background: rgba(0, 161, 154, 0.1); border: 1px solid rgba(0, 161, 154, 0.3); border-radius: 6px; padding: 2px 7px; margin-left: 2px; }
+.hsw-brand-beta { font-size: 9.5px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: #00a19a; background: rgba(0, 161, 154, 0.1); border: 1px solid rgba(0, 161, 154, 0.3); border-radius: 6px; padding: 2px 7px; margin-left: 2px; }
 .hsw-links { display: flex; gap: 6px; }
 .hsw-links button { border: 0; background: transparent; color: #475a7b; cursor: pointer; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 10px; white-space: nowrap; font-family: inherit; transition: background 0.18s, color 0.18s; }
-.hsw-links button:hover { color: #0c2342; background: rgba(0, 161, 154, 0.08); }
-.hsw-links button.active { color: #00857f; background: rgba(0, 161, 154, 0.1); box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24); }
+.hsw-links button:hover { color: #231d45; background: rgba(0, 161, 154, 0.08); }
+.hsw-links button.active { color: #00a19a; background: rgba(0, 161, 154, 0.1); box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24); }
 .hsw-actions { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.hsw-back { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #d8e3ee; background: #fff; color: #0c2342; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: border-color 0.18s, background 0.18s; }
+.hsw-back { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid #d8e3ee; background: #fff; color: #231d45; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; transition: border-color 0.18s, background 0.18s; }
 .hsw-back:hover { border-color: #bfd1e4; background: #f8fbff; }
 .hsw-back svg { width: 15px; height: 15px; }
 
@@ -127,7 +127,7 @@ const goNextStep = () => {
   background: rgba(255, 255, 255, 0.92);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 24px 56px rgba(23, 52, 92, 0.12);
+    0 24px 56px rgba(35, 29, 69, 0.12);
 }
 .sc-emoji { font-size: 52px; margin-bottom: 14px; }
 .sc-title { margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: -0.4px; color: #231d45; }
@@ -145,11 +145,11 @@ const goNextStep = () => {
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  background: #00857f;
-  box-shadow: 0 10px 22px rgba(47, 93, 223, 0.2);
+  background: #00a19a;
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.2);
   transition: transform 0.18s;
 }
-.sc-cta:hover { transform: translateY(-1px); }
+.sc-cta:hover { background: #00857f; transform: translateY(-1px); }
 .sc-cta svg { width: 16px; height: 16px; }
 
 @media (max-width: 899px) {

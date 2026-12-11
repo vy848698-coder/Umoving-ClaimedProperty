@@ -436,4 +436,10 @@ function formatPrice(price: number) {
   padding: 20px 0 40px;
   margin: 0;
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.shared-home-btn:hover:not(:disabled),
+.shared-cta-btn:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>

@@ -38,7 +38,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .pf-copy {
   max-width: 760px;
@@ -68,12 +68,12 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .pf-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .pf-btn span {
   transition: transform 0.18s;

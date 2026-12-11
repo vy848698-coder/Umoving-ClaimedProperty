@@ -109,12 +109,12 @@ const steps = [
   font-weight: 700;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .wf-cta:hover {
-  background: #00a19a;
+  background: #00857f;
 }
 .wf-cta span {
   transition: transform 0.18s;
@@ -133,7 +133,7 @@ const steps = [
   background: #fff;
   border-radius: 20px;
   box-shadow:
-    0 6px 0 #0f0b26,
+    0 6px 0 #231d45,
     0 26px 44px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
@@ -160,7 +160,7 @@ const steps = [
   margin-top: 3px;
   font-size: 13.5px;
   font-weight: 600;
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* Each check on its own soft tile (as in the Product page's step cards):
@@ -195,7 +195,7 @@ const steps = [
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 
 .wf-progress {
@@ -222,7 +222,7 @@ const steps = [
 .wf-progress small {
   font-size: 13px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   white-space: nowrap;
 }
 
@@ -238,12 +238,12 @@ const steps = [
   letter-spacing: -0.02em;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .wf-click:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .wf-click:hover .wf-click-arrow {
   transform: translateX(3px);

@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
   position: relative;
   display: inline-block;
   white-space: nowrap;
-  color: var(--tp-color, #00857f);
+  color: var(--tp-color, #00a19a);
 }
 .tp-full {
   opacity: 0;

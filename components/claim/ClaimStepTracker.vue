@@ -62,7 +62,7 @@ defineProps<{ current: number }>()
 }
 .cst-step.done::before,
 .cst-step.current::before {
-  background: linear-gradient(90deg, #00a19a, #4dd4ce);
+  background: #00a19a;
 }
 
 .cst-ic {
@@ -74,7 +74,7 @@ defineProps<{ current: number }>()
   place-items: center;
   background: #fff;
   border: 1px solid #e7ecf2;
-  box-shadow: 0 6px 16px rgba(17, 52, 88, 0.08);
+  box-shadow: 0 6px 16px rgba(35, 29, 69, 0.08);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 /* The artwork is detailed 3D render, so it is given most of the tile and only
@@ -133,7 +133,7 @@ defineProps<{ current: number }>()
   color: #4a5570;
 }
 .cst-step.current .cst-label {
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
 }
 

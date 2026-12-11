@@ -143,7 +143,7 @@ const benefits = [
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .lf-eyebrow--section {
   font-size: 12.5px;
@@ -194,7 +194,7 @@ const benefits = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 var(--edge),
-    0 22px 34px rgba(20, 58, 60, 0.13);
+    0 22px 34px rgba(35, 29, 69, 0.13);
 }
 .lf-offer {
   display: grid;
@@ -255,11 +255,11 @@ const benefits = [
 .lf-more a {
   font-size: 15px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: none;
 }
 .lf-more a:hover {
-  color: #006f6a;
+  color: #00857f;
 }
 
 /* ── Promise ── */
@@ -280,7 +280,7 @@ const benefits = [
   color: #f4c76b;
 }
 .lf-promise h3 {
-  --tp-color: #7be0d5;
+  --tp-color: #00a19a;
   margin-top: 12px;
   font-size: 42px;
   line-height: 1.1;
@@ -365,12 +365,12 @@ const benefits = [
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .lf-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .lf-btn span,
 .lf-more span {
@@ -382,11 +382,11 @@ const benefits = [
   transform: translateX(3px);
 }
 .lf a:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .lf .lf-promise a:focus-visible {
-  outline-color: #7be0d5;
+  outline-color: #00a19a;
 }
 
 /* Big screens - same proportions as the laptop. */

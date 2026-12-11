@@ -71,12 +71,12 @@ import { siteLink } from '~/utils/landingSections'
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .sm-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .sm-btn span {
   transition: transform 0.18s;

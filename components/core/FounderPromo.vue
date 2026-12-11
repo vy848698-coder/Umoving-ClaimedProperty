@@ -112,7 +112,7 @@ withDefaults(
   width: 100%;
   height: auto;
   border-radius: 6px;
-  box-shadow: 0 6px 16px rgba(20, 30, 60, 0.2);
+  box-shadow: 0 6px 16px rgba(35, 29, 69, 0.2);
 }
 
 .fp-compact-body {
@@ -149,7 +149,7 @@ withDefaults(
   gap: 6px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: underline;
 }
 .fp-compact-link:hover {
@@ -206,7 +206,7 @@ withDefaults(
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .fp-hero-title {
   margin: 0;

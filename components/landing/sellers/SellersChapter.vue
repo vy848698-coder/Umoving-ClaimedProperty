@@ -72,7 +72,7 @@ const STAGES = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .sp-stage h3 {
   margin-top: 12px !important;

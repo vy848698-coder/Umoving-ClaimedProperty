@@ -93,7 +93,7 @@ const BENEFITS = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d9a843,
-    0 22px 34px rgba(20, 58, 60, 0.12);
+    0 22px 34px rgba(35, 29, 69, 0.12);
 }
 /* The file is cut off at the top, so it hangs from the card's edge. */
 .fo-price img {
@@ -160,7 +160,7 @@ const BENEFITS = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .fo-benefit h3 {
   margin-top: 10px !important;

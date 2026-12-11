@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .tr h2 {
   margin-top: 12px;
@@ -254,14 +254,14 @@ onBeforeUnmount(() => {
   margin-top: 12px;
   font-size: 15px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: none;
 }
 .tr-why:hover {
-  color: #006f6a;
+  color: #00857f;
 }
 .tr-why:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .tr-lede {
@@ -294,7 +294,7 @@ onBeforeUnmount(() => {
   /* Solid edge like a thick card, soft shadow - as in the hero. */
   box-shadow:
     0 5px 0 #cbdcd7,
-    0 14px 26px rgba(20, 58, 60, 0.1);
+    0 14px 26px rgba(35, 29, 69, 0.1);
   cursor: pointer;
   transform: translateX(calc(var(--d) * var(--step))) scale(0.92);
   transition:
@@ -305,8 +305,8 @@ onBeforeUnmount(() => {
 .tr-card.is-front {
   z-index: 2;
   box-shadow:
-    0 6px 0 #00857f,
-    0 24px 38px rgba(20, 58, 60, 0.18);
+    0 6px 0 #00a19a,
+    0 24px 38px rgba(35, 29, 69, 0.18);
   cursor: default;
   transform: none;
 }
@@ -319,7 +319,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .tr h3 {
   margin-top: 8px;
@@ -414,11 +414,11 @@ onBeforeUnmount(() => {
   transition: background 0.3s;
 }
 .tr-dots button[aria-current]::before {
-  background: #00857f;
+  background: #00a19a;
 }
 .tr a:focus-visible,
 .tr button:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

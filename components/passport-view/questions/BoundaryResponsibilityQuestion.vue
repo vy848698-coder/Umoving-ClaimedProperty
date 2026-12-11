@@ -356,7 +356,7 @@ const emitUpdate = () => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;

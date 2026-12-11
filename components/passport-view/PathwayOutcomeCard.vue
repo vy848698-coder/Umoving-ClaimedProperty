@@ -423,4 +423,9 @@ const outcomeExplanation = computed(() => {
   font-size: 14px;
   cursor: pointer;
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.pwo-continue-btn:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>

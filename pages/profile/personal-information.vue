@@ -293,7 +293,7 @@
              unsupported browser) - see openCamera(). -->
         <button type="button" class="avatar-pick-row" @click="openCamera">
           <div class="apr-content">
-            <Icon name="i-heroicons-camera" class="w-5 h-5 text-[#0e2840]" />
+            <Icon name="i-heroicons-camera" class="w-5 h-5 text-[#231d45]" />
             <span>Take picture</span>
           </div>
           <Icon
@@ -311,7 +311,7 @@
         />
         <label class="avatar-pick-row">
           <div class="apr-content">
-            <Icon name="i-heroicons-photo" class="w-5 h-5 text-[#0e2840]" />
+            <Icon name="i-heroicons-photo" class="w-5 h-5 text-[#231d45]" />
             <span>Upload from gallery</span>
           </div>
           <Icon
@@ -718,7 +718,7 @@ const ringStyle = computed(() => ({
   --fx-indigo: #4f4ff2;
   /* Unified brand color — solid teal, used across CTAs, avatar, toggles, popups */
   --fx-grad: #00a19a;
-  --fx-text: #1f2b3f;
+  --fx-text: #231d45;
   --fx-muted: #6f8199;
   min-height: 100dvh;
   background: #f3f2ef;
@@ -729,7 +729,7 @@ const ringStyle = computed(() => ({
 /* match landing-page cream navbar on this page */
 .pi-shell :deep(.bpnav) {
   background: rgba(243, 242, 239, 0.88);
-  border-bottom: 1px solid rgba(40, 95, 150, 0.08);
+  border-bottom: 1px solid rgba(35, 29, 69, 0.08);
 }
 
 /* Body */
@@ -744,11 +744,11 @@ const ringStyle = computed(() => ({
   border-radius: 24px;
   padding: 26px 30px;
   margin-bottom: 26px;
-  background: linear-gradient(120deg, #e8f7f2 0%, #eef3ff 55%, #f1ecfe 100%);
+  background: #e8f7f2;
   border: 1px solid #e6eef8;
-  box-shadow: 0 14px 38px rgba(15, 44, 76, 0.06);
+  box-shadow: 0 14px 38px rgba(35, 29, 69, 0.06);
 }
-.pi-welcome-greet { font-size: 15px; font-weight: 700; color: #2a4055; margin-bottom: 2px; }
+.pi-welcome-greet { font-size: 15px; font-weight: 700; color: #231d45; margin-bottom: 2px; }
 .pi-wave { display: inline-block; }
 .pi-welcome-title { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: #231d45; line-height: 1.1; margin-bottom: 6px; }
 .pi-welcome-sub { font-size: 14px; color: #5f7488; line-height: 1.5; max-width: 320px; }
@@ -762,7 +762,7 @@ const ringStyle = computed(() => ({
 
 .pi-card {
   border-radius: 20px; background: #fff; border: 1px solid #e8eef5;
-  box-shadow: 0 10px 30px rgba(15, 44, 76, 0.05); padding: 22px 22px 18px;
+  box-shadow: 0 10px 30px rgba(35, 29, 69, 0.05); padding: 22px 22px 18px;
   display: flex; flex-direction: column;
 }
 .pi-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
@@ -790,17 +790,17 @@ const ringStyle = computed(() => ({
 .pi-field:hover { border-color: #cfe0f1; background: #f4f9ff; }
 .pi-field--locked { cursor: default; }
 .pi-field--locked:hover { border-color: #eef3f9; background: #f9fbfe; }
-.pi-field-ic { width: 34px; height: 34px; border-radius: 10px; background: #eaf0ff; color: #5b6ef0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pi-field-ic { width: 34px; height: 34px; border-radius: 10px; background: #e5f4f2; color: #00a19a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .pi-field-ic :deep(svg) { width: 17px; height: 17px; }
 .pi-field-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pi-field-label { font-size: 11px; font-weight: 700; color: #8195aa; }
-.pi-field-value { font-size: 14px; font-weight: 700; color: #16314a; word-break: break-word; }
+.pi-field-value { font-size: 14px; font-weight: 700; color: #231d45; word-break: break-word; }
 .pi-field-value.empty { color: #00a19a; }
 .pi-field-edit { width: 16px; height: 16px; color: #9fb0c2; flex-shrink: 0; }
 
 .pi-card-note {
   display: flex; align-items: center; gap: 8px; margin-top: 14px;
-  font-size: 12px; font-weight: 600; color: #2f7d6f; background: #e9f6f1;
+  font-size: 12px; font-weight: 600; color: #00a19a; background: #e9f6f1;
   border-radius: 11px; padding: 9px 12px;
 }
 .pi-card-note-ic { width: 22px; height: 22px; flex-shrink: 0; object-fit: contain; }
@@ -824,7 +824,7 @@ const ringStyle = computed(() => ({
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   box-shadow: 0 10px 22px rgba(0, 161, 154, 0.26); transition: transform 0.2s, box-shadow 0.2s;
 }
-.pi-verify-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(0, 161, 154, 0.32); }
+.pi-verify-btn:hover:not(:disabled) { background: #00857f; transform: translateY(-2px); box-shadow: 0 14px 26px rgba(0, 161, 154, 0.32); }
 .pi-verify-btn:disabled { opacity: 0.6; cursor: default; }
 .pi-verify-btn-ic { width: 15px; height: 15px; }
 
@@ -837,7 +837,7 @@ const ringStyle = computed(() => ({
 .pi-check:last-child { border-bottom: none; }
 .pi-check-ic { width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; }
 .pi-check-label { flex: 1; font-size: 12px; font-weight: 600; color: #3c5165; }
-.pi-check.done .pi-check-label { color: #16314a; }
+.pi-check.done .pi-check-label { color: #231d45; }
 .pi-check-state { flex-shrink: 0; font-size: 13px; font-weight: 800; color: #cbd3da; }
 .pi-check-state.ok { width: 18px; height: 18px; border-radius: 50%; background: #e3f5ec; color: #18a558; display: inline-flex; align-items: center; justify-content: center; }
 .pi-check-state.ok :deep(svg) { width: 12px; height: 12px; }
@@ -892,7 +892,7 @@ const ringStyle = computed(() => ({
 .pi-df-input:focus-within .pi-df-ic { color: #00a19a; }
 .pi-df-input input {
   width: 100%; background: transparent; border: none; outline: none;
-  font-family: inherit; font-size: 15px; font-weight: 600; color: #16314a;
+  font-family: inherit; font-size: 15px; font-weight: 600; color: #231d45;
 }
 .pi-df-input input::placeholder { color: #8a95a0; font-weight: 500; }
 .pi-df-hint { margin-top: 7px; font-size: 12.5px; color: #8e8e93; padding-left: 2px; line-height: 1.45; }
@@ -922,6 +922,7 @@ const ringStyle = computed(() => ({
     filter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .drawer-cta:hover {
+  background: #00857f;
   transform: translateY(-2px);
   box-shadow: 0 18px 30px rgba(0, 161, 154, 0.36);
   filter: saturate(1.04);
@@ -934,7 +935,7 @@ const ringStyle = computed(() => ({
 .avatar-pick-row {
   width: 100%;
   height: 64px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  background: #f8fbff;
   border: 1px solid #dfe8f3;
   border-radius: 16px;
   padding: 0 18px;
@@ -945,7 +946,7 @@ const ringStyle = computed(() => ({
   font: inherit;
   color: inherit;
   text-align: left;
-  box-shadow: 0 8px 16px rgba(19, 51, 82, 0.06);
+  box-shadow: 0 8px 16px rgba(35, 29, 69, 0.06);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -954,7 +955,7 @@ const ringStyle = computed(() => ({
 .avatar-pick-row:hover {
   transform: translateY(-2px);
   border-color: #b9d5ea;
-  box-shadow: 0 14px 24px rgba(21, 58, 95, 0.12);
+  box-shadow: 0 14px 24px rgba(35, 29, 69, 0.12);
 }
 .apr-content {
   display: flex;
@@ -962,7 +963,7 @@ const ringStyle = computed(() => ({
   gap: 12px;
   font-size: 15px;
   font-weight: 700;
-  color: #17314a;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 

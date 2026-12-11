@@ -1056,7 +1056,7 @@ function runConfetti() {
   const colors = [
     '#00A19A',
     '#231d45',
-    '#00b5ad',
+    '#00a19a',
     '#ffffff',
     '#e2f1ea',
     '#00a19a',
@@ -1124,9 +1124,9 @@ onMounted(() => {
   --navy-soft: #4a4566;
   --navy-faint: #6e6985;
   --teal: #00a19a;
-  --teal-bright: #00b6ae;
-  --teal-dark: #007e78;
-  --teal-deep: #00514d;
+  --teal-bright: #00a19a;
+  --teal-dark: #00a19a;
+  --teal-deep: #231d45;
   --teal-pale: #e5f4f2;
   --teal-paler: #f2faf8;
   --text: #231d45;
@@ -1160,9 +1160,7 @@ onMounted(() => {
 .pf-side {
   flex: 0 0 clamp(340px, 30%, 460px);
   padding: 36px 40px;
-  background:
-    radial-gradient(circle at 80% 6%, rgba(47, 191, 182, 0.10) 0%, transparent 44%),
-    linear-gradient(158deg, #241d47 0%, #2c2658 55%, #201b46 100%);
+  background: #231d45;
 }
 .pf-side-inner {
   max-width: 400px;
@@ -1182,7 +1180,7 @@ onMounted(() => {
   font-weight: 800;
   letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: #6fe6dc;
+  color: #00a19a;
 }
 .pf-side-title {
   font-size: 29px;
@@ -1239,9 +1237,9 @@ onMounted(() => {
   border-color: #fff;
 }
 .pf-step.done .pf-step-num {
-  background: #17b3a6;
+  background: #00a19a;
   color: #fff;
-  border-color: #17b3a6;
+  border-color: #00a19a;
 }
 .pf-step-info {
   display: flex;
@@ -1274,7 +1272,7 @@ onMounted(() => {
 }
 .pf-info-ic {
   flex-shrink: 0;
-  color: #6fe6dc;
+  color: #00a19a;
 }
 .pf-info-ic svg {
   width: 22px;
@@ -1640,7 +1638,7 @@ onMounted(() => {
 }
 .pf-onpage-item.current {
   background: rgba(0, 161, 154, 0.16);
-  border-color: rgba(47, 191, 182, 0.55);
+  border-color: rgba(0, 161, 154, 0.55);
 }
 .pf-onpage-ic {
   width: 34px;
@@ -1713,7 +1711,7 @@ onMounted(() => {
   height: 17px;
 }
 .pf-cta:hover:not(:disabled) {
-  background: #00b6ae;
+  background: #00857f;
   transform: translateY(-1px);
 }
 .pf-cta:disabled,
@@ -2260,7 +2258,7 @@ onMounted(() => {
   box-shadow: 0 8px 20px rgba(0, 161, 154, 0.28);
 }
 .cta-primary:hover {
-  background: var(--teal-bright);
+  background: #00857f;
   transform: translateY(-1px);
   box-shadow: 0 10px 24px rgba(0, 161, 154, 0.34);
 }

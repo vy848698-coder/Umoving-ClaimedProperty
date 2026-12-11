@@ -113,7 +113,7 @@ onMounted(async () => {
 .st-page {
   min-height: 100dvh;
   background: #f3f2ef;
-  color: #0e2840;
+  color: #231d45;
   position: relative;
   padding: 14px 0 32px;
 }
@@ -126,7 +126,7 @@ onMounted(async () => {
   z-index: 0;
 }
 .atm-bg.teal {
-  background: radial-gradient(ellipse 60% 80% at 50% 0%, rgba(31, 122, 102, 0.16), transparent 65%);
+  background: transparent;
 }
 
 .st-loading,
@@ -137,7 +137,7 @@ onMounted(async () => {
 .st-error h2 {
   font-size: 18px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   margin-bottom: 4px;
 }
 .st-error p { font-size: 13px; color: #4a5868; font-weight: 600; }
@@ -159,13 +159,13 @@ onMounted(async () => {
   font-family: 'Instrument Serif', 'Times New Roman', Georgia, serif;
   font-style: italic;
   font-size: 16px;
-  color: #1f7a66;
+  color: #00a19a;
   margin-bottom: 4px;
 }
 .st-h1 {
   font-size: 26px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.8px;
   line-height: 1.05;
 }
@@ -215,7 +215,7 @@ onMounted(async () => {
   flex: 1;
   font-size: 13px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .st-card-pill {
@@ -226,7 +226,7 @@ onMounted(async () => {
   padding: 3px 8px;
   border-radius: 100px;
 }
-.st-card-pill.good { background: #1f7a66; color: #fff; }
+.st-card-pill.good { background: #00a19a; color: #fff; }
 .st-card-pill.pending { background: #f0f2f1; color: #4a5868; }
 .st-card-sub { font-size: 11px; font-weight: 600; color: #4a5868; margin-bottom: 8px; }
 
@@ -251,12 +251,12 @@ onMounted(async () => {
 .st-doc-name {
   font-size: 12px;
   font-weight: 800;
-  color: #0e2840;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .st-doc-meta { font-size: 10px; font-weight: 600; color: #8a95a0; margin-top: 1px; }
 .st-doc-action {
-  background: #3dbda3;
+  background: #00a19a;
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -281,7 +281,7 @@ onMounted(async () => {
 .st-text-value {
   font-size: 12.5px;
   font-weight: 700;
-  color: #0e2840;
+  color: #231d45;
 }
 
 .st-footnote {

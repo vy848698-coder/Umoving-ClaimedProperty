@@ -164,7 +164,7 @@ const updateAnswer = (event) => {
   background: #fbfbfa;
   transition: border-color 0.16s, background 0.16s;
   box-sizing: border-box;
-  color: #2a2540;
+  color: #231d45;
   color-scheme: light;
 }
 
@@ -215,7 +215,7 @@ const updateAnswer = (event) => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;

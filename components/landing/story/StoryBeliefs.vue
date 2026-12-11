@@ -55,7 +55,7 @@ const BELIEFS = [
   display: block;
 }
 .sb-head .wn-title span + span {
-  color: #007a74;
+  color: #00a19a;
 }
 
 .sb-card {
@@ -67,7 +67,7 @@ const BELIEFS = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .sb-num {
   font-size: 34px;

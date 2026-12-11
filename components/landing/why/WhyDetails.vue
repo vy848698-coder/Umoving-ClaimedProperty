@@ -93,12 +93,12 @@ const items = [
   margin-top: 24px;
   font-size: 15px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: none;
   border-radius: 6px;
 }
 .wd-cta:hover {
-  color: #006f6a;
+  color: #00857f;
 }
 .wd-cta span {
   transition: transform 0.18s;
@@ -116,7 +116,7 @@ const items = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 /* No rules between rows: each row is its own soft tile, tinted when open. */
 .wd-list details {
@@ -157,7 +157,7 @@ const items = [
 }
 .wd-list summary:hover,
 .wd-list details[open] summary {
-  color: #007a74;
+  color: #00857f;
 }
 .wd-list summary:hover .wd-num,
 .wd-list details[open] .wd-num {

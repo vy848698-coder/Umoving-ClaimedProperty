@@ -59,7 +59,7 @@ const selectOption = (value) => emit('update:modelValue', value)
   font-size: 16px;
   font-weight: 600;
   transition: all 0.25s ease;
-  color: #00a89a;
+  color: #00a19a;
 }
 
 /* Inactive Button Matches Your Light Aqua Toggle */

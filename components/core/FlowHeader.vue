@@ -96,7 +96,7 @@ const goBack = useGoBack(() => props.backFallback ?? FLOW_HOME)
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -119,7 +119,7 @@ const goBack = useGoBack(() => props.backFallback ?? FLOW_HOME)
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;

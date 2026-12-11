@@ -203,7 +203,7 @@ const cancelEdit = () => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -285,7 +285,7 @@ const cancelEdit = () => {
   font-size: 13px;
   font-weight: 700;
   font-family: inherit;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
   transition: background-color 0.16s;
   flex-shrink: 0;
@@ -311,7 +311,7 @@ const cancelEdit = () => {
   font-size: 15px;
   font-family: inherit;
   background: #fbfbfa;
-  color: #2a2540;
+  color: #231d45;
   color-scheme: light;
   transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
   box-sizing: border-box;
@@ -336,7 +336,7 @@ const cancelEdit = () => {
   font-size: 14px;
   font-weight: 700;
   font-family: inherit;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -455,7 +455,7 @@ const cancelEdit = () => {
 }
 
 .save-btn:hover {
-  background: #008b82;
+  background: #00857f;
 }
 </style>
 

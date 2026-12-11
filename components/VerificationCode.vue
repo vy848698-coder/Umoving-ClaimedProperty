@@ -199,7 +199,7 @@ const {
   height: 18px;
 }
 .otp-continue:hover:not(:disabled) {
-  background: #00b6ae;
+  background: #00857f;
   transform: translateY(-1px);
 }
 .otp-continue:disabled {

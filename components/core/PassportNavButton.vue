@@ -65,7 +65,7 @@ onMounted(() => {
 }
 /* On the collection page itself: the darker teal, no lift. */
 .pn-btn.active {
-  background: #00857f;
+  background: #00a19a;
   box-shadow:
     inset 0 0 0 2px rgba(255, 255, 255, 0.28),
     0 10px 22px rgba(0, 161, 154, 0.26);

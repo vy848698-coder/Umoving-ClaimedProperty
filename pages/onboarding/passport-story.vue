@@ -300,7 +300,7 @@ definePageMeta({
   background: #fff;
   border: 1px solid #eef0f5;
   border-radius: 20px;
-  box-shadow: 0 14px 34px rgba(17, 52, 88, 0.05);
+  box-shadow: 0 14px 34px rgba(35, 29, 69, 0.05);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -321,7 +321,7 @@ definePageMeta({
   height: 32px;
   border-radius: 50%;
   background: #f0fdfa;
-  color: #00857f;
+  color: #00a19a;
   font-size: 13px;
   font-weight: 800;
 }
@@ -357,7 +357,7 @@ definePageMeta({
   border-radius: 14px;
   font-size: 14px;
   font-weight: 600;
-  color: #00625d;
+  color: #00a19a;
   text-align: center;
 }
 .ps-lock svg {

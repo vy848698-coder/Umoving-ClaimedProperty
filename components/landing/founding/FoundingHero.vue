@@ -119,7 +119,7 @@ import { scrollToSection } from '~/utils/landingSections'
   width: 100%;
   height: auto;
   border-radius: 4px;
-  box-shadow: 0 18px 40px -18px rgba(29, 27, 61, 0.28);
+  box-shadow: 0 18px 40px -18px rgba(35, 29, 69, 0.28);
 }
 
 @media (max-width: 1100px) {

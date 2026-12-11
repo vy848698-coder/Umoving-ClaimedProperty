@@ -358,7 +358,7 @@ function select(id?: string, moveFocus = false) {
   box-shadow:
     inset 0 0 0 1.5px var(--rim),
     0 4px 0 var(--edge),
-    0 12px 19px rgba(27, 51, 67, 0.2);
+    0 12px 19px rgba(35, 29, 69, 0.2);
   transform: translateY(calc(var(--face) - var(--lap) + (var(--slot) - 1) * var(--tab)))
     scale(calc(1 - var(--slot) * 0.01));
   transform-origin: top center;
@@ -379,7 +379,7 @@ function select(id?: string, moveFocus = false) {
   box-shadow:
     inset 0 0 0 1.5px var(--rim),
     0 6px 0 var(--edge),
-    0 22px 32px rgba(20, 58, 60, 0.25);
+    0 22px 32px rgba(35, 29, 69, 0.25);
   transform: translateY(0) scale(1);
 }
 /* Folds as it drops, then sinks behind the others to its new place. */
@@ -403,36 +403,36 @@ function select(id?: string, moveFocus = false) {
   --rim: rgba(255, 255, 255, 0.9);
   --text: #231d45;
   --soft: #55506e;
-  --accent: #00766f;
-  --edge: #8fcec2;
-  --line: rgba(0, 133, 127, 0.2);
-  --chip: rgba(0, 133, 127, 0.1);
-  --bg: linear-gradient(135deg, #f2faf8 0%, #d9f1ed 55%, #b9e6e0 100%);
+  --accent: #00a19a;
+  --edge: #00a19a;
+  --line: rgba(0, 161, 154, 0.2);
+  --chip: rgba(0, 161, 154, 0.1);
+  --bg: #d9f1ed;
 }
 .hw-card--navy {
   --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #cfcbe0;
   --accent: #fff;
-  --edge: #110d28;
+  --edge: #231d45;
   --line: rgba(255, 255, 255, 0.14);
   --chip: rgba(255, 255, 255, 0.12);
-  --bg: linear-gradient(135deg, #2f2859 0%, #231d45 60%, #1b1637 100%);
+  --bg: #231d45;
 }
 .hw-card--teal {
   --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #e2f5f3;
   --accent: #fff;
-  --edge: #004f4c;
+  --edge: #231d45;
   --line: rgba(255, 255, 255, 0.24);
   --chip: rgba(255, 255, 255, 0.16);
-  --bg: linear-gradient(135deg, #00857f 0%, #00766f 55%, #006560 100%);
+  --bg: #00a19a;
 }
 .hw-card--gold {
   --rim: rgba(255, 255, 255, 0.6);
   --text: #231d45;
-  --soft: #40375c;
+  --soft: #231d45;
   --accent: #231d45;
   --edge: #b07f2c;
   --line: rgba(35, 29, 69, 0.18);
@@ -751,13 +751,13 @@ function select(id?: string, moveFocus = false) {
   font-family: inherit;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border: 0;
   cursor: pointer;
   transition: background 0.18s;
 }
 .hw-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .hw-btn span {
   transition: transform 0.18s;
@@ -776,7 +776,7 @@ function select(id?: string, moveFocus = false) {
   background: #231d45;
 }
 .hw-card--gold .hw-btn:hover {
-  background: #352d63;
+  background: #231d45;
 }
 .hw-soon {
   background: var(--chip);
@@ -851,7 +851,7 @@ function select(id?: string, moveFocus = false) {
   content: '';
   position: absolute;
   inset: 0;
-  background: #00857f;
+  background: #00a19a;
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -908,7 +908,7 @@ function select(id?: string, moveFocus = false) {
 
 .hw button:focus-visible,
 .hw-btn:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
 .hw-tab:focus-visible,

@@ -155,7 +155,7 @@ definePageMeta({
   top: 66%;
   height: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.2), rgba(0, 161, 154, 0));
+  background: transparent;
   filter: blur(6px);
   animation: otp-glow 6s ease-in-out infinite;
 }

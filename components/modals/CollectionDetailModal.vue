@@ -408,6 +408,12 @@ const addPassport = async (passport) => {
 .cdm-slide-enter-from .cdm-sheet, .cdm-slide-leave-to .cdm-sheet {
   transform: translateY(100%);
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.cdm-add-btn:hover:not(:disabled),
+.cdm-close-btn:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>
 
 

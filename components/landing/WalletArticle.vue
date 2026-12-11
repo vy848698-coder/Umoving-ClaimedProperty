@@ -286,17 +286,17 @@ onMounted(() => dialog.value?.showModal())
   padding: 0;
   overflow: hidden;
   color: #231d45;
-  background: linear-gradient(180deg, #fff 0%, #f2fbf9 100%);
+  background: #f2fbf9;
   border: 0;
   border-radius: 24px;
-  box-shadow: 0 30px 80px rgba(14, 40, 64, 0.34);
+  box-shadow: 0 30px 80px rgba(35, 29, 69, 0.34);
   animation: wa-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wa[open] {
   display: flex;
 }
 .wa::backdrop {
-  background: rgba(14, 40, 64, 0.55);
+  background: rgba(35, 29, 69, 0.55);
   backdrop-filter: blur(4px);
   animation: wa-fade 0.2s ease;
 }
@@ -376,7 +376,7 @@ onMounted(() => dialog.value?.showModal())
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00766f;
+  color: #00a19a;
 }
 .wa h2 {
   margin: 10px 0 0;
@@ -390,7 +390,7 @@ onMounted(() => dialog.value?.showModal())
   white-space: nowrap;
 }
 .wa h2 .wa-accent {
-  color: #00857f;
+  color: #00a19a;
 }
 .wa h3 {
   margin: 8px 0 0;
@@ -409,7 +409,7 @@ onMounted(() => dialog.value?.showModal())
   font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
-  border-left: 3px solid #00857f;
+  border-left: 3px solid #00a19a;
 }
 .wa blockquote small {
   display: block;
@@ -421,10 +421,10 @@ onMounted(() => dialog.value?.showModal())
 
 /* ── Colours, as on the wallet cards ── */
 .wa-navy {
-  background: linear-gradient(135deg, #2f2859 0%, #231d45 60%, #1b1637 100%);
+  background: #231d45;
 }
 .wa-teal {
-  background: linear-gradient(135deg, #00857f 0%, #00766f 55%, #006560 100%);
+  background: #00a19a;
 }
 .wa-gold {
   background: linear-gradient(135deg, #f8d99a 0%, #f0c169 50%, #e0a43a 100%);
@@ -506,7 +506,7 @@ onMounted(() => dialog.value?.showModal())
   color: #fff;
 }
 .wa .wa-navy a:focus-visible {
-  outline: 2px solid #7be0d5;
+  outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
 .wa-versus {
@@ -547,12 +547,12 @@ onMounted(() => dialog.value?.showModal())
   font-weight: 700;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .wa-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .wa-btn span {
   transition: transform 0.18s;
@@ -561,7 +561,7 @@ onMounted(() => dialog.value?.showModal())
   transform: translateX(3px);
 }
 .wa :is(button, a):focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
 

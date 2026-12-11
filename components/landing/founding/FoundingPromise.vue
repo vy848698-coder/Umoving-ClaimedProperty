@@ -133,7 +133,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   color: #c9c5de;
 }
 .fp a:focus-visible {
-  outline-color: #7be0d5;
+  outline-color: #00a19a;
 }
 
 /* ── Wallet art ── */
@@ -141,7 +141,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   position: relative;
   min-height: 440px;
   margin: 0;
-  background: radial-gradient(circle at 50% 70%, #3a3266 0, #2a2352 45%, #231d45 75%);
+  background: #231d45;
 }
 .fp-art img {
   position: absolute;
@@ -188,7 +188,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   .fp-art {
     min-height: 0;
     height: 380px;
-    background: radial-gradient(circle at 50% 100%, #3a3266 0, #2a2352 45%, #231d45 75%);
+    background: #231d45;
   }
   .fp-art img {
     top: 56px;

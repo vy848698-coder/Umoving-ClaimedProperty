@@ -86,7 +86,7 @@ const STATS = [
   background: #231d45;
   border-radius: 22px;
   box-shadow:
-    0 6px 0 #0f0b26,
+    0 6px 0 #231d45,
     0 22px 34px rgba(35, 29, 69, 0.2);
 }
 .sc-figure {
@@ -94,7 +94,7 @@ const STATS = [
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
-  color: #4fc8bf;
+  color: #00a19a;
 }
 .sc-text {
   flex: 1;

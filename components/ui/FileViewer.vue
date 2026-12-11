@@ -281,7 +281,7 @@ watch(
 .fv-fallback-link {
   display: block;
   margin-top: 12px;
-  color: #6fe3dc;
+  color: #00a19a;
   font-weight: 600;
 }
 </style>

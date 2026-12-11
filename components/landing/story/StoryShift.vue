@@ -135,10 +135,10 @@ const OWNERS = [
 /* You: the home page's white card on navy, with the panel's solid edge. */
 .ss-owners li.is-you {
   background: #fff;
-  box-shadow: 0 6px 0 #0f0b26;
+  box-shadow: 0 6px 0 #231d45;
 }
 .is-you .ss-who {
-  color: #007a74;
+  color: #00a19a;
 }
 .is-you h3 {
   color: #231d45;

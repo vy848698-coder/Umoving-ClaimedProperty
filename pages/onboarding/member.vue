@@ -295,7 +295,7 @@ const interestLabels = computed(() => {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .mb-hero-copy h1 {
   margin: 0;
@@ -364,7 +364,7 @@ const interestLabels = computed(() => {
   padding: 8px 14px;
   border-radius: 999px;
   background: #f0fdfa;
-  color: #00857f;
+  color: #00a19a;
   font-size: 13px;
   font-weight: 700;
 }
@@ -376,7 +376,7 @@ const interestLabels = computed(() => {
   margin-left: auto;
   font-size: 13.5px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: none;
 }
 .mb-edit-link:hover {
@@ -427,7 +427,7 @@ const interestLabels = computed(() => {
   background: #fff;
   border: 1px solid #eef0f5;
   border-radius: 20px;
-  box-shadow: 0 14px 34px rgba(17, 52, 88, 0.05);
+  box-shadow: 0 14px 34px rgba(35, 29, 69, 0.05);
   display: flex;
   flex-direction: column;
   align-items: center;

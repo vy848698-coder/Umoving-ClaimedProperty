@@ -585,7 +585,7 @@ const handleSubmit = async () => {
   margin: 0;
   font-size: 15px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
 }
 .signup-note-text {
   margin: 3px 0 0;
@@ -877,7 +877,7 @@ const handleSubmit = async () => {
 .postcode-prompt-h {
   font-size: 14px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 5px;
 }
 .postcode-prompt-text {
@@ -912,7 +912,7 @@ const handleSubmit = async () => {
   border: none;
   font-size: 12.5px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
   padding: 4px 8px;
   flex-shrink: 0;
@@ -1028,7 +1028,7 @@ const handleSubmit = async () => {
   background: #f2fbfa;
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 12px;
-  color: #00625d;
+  color: #00a19a;
   font-size: 13px;
   line-height: 1.5;
 }

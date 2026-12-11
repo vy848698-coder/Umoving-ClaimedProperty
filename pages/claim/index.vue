@@ -188,9 +188,9 @@ function continueToClaim() {
   --brand: #00a19a;
   --brand-pale: #f0fdfa;
   --brand-soft: #99f6e4;
-  --brand-dark: #007d78;
+  --brand-dark: #00a19a;
   --navy: #231d45;
-  --ink: #1a1a2e;
+  --ink: #231d45;
   --ink-soft: #4a4a6a;
   --ink-faint: #9090a8;
   --line: #dbe7f5;
@@ -221,6 +221,8 @@ function continueToClaim() {
 }
 
 .cl-ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   border-radius: 999px;
   filter: blur(48px);
   opacity: 0.16;
@@ -246,8 +248,8 @@ function continueToClaim() {
   inset: 0;
   opacity: 0.02;
   background-image:
-    linear-gradient(rgba(18, 42, 72, 0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 42, 72, 0.8) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.8) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000, transparent 86%);
 }
@@ -303,7 +305,7 @@ function continueToClaim() {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -333,12 +335,12 @@ function continueToClaim() {
 }
 
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -359,7 +361,7 @@ function continueToClaim() {
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -454,16 +456,11 @@ function continueToClaim() {
 /* ── Search card ──────────────────────────────────────────────────── */
 .clw-card {
   padding: 32px 30px 34px;
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.96) 0%,
-    rgba(246, 252, 255, 0.94) 52%,
-    rgba(239, 255, 251, 0.95) 100%
-  );
+  background: #effffb;
   border: 1px solid rgba(174, 201, 231, 0.48);
   border-radius: 22px;
   box-shadow:
-    0 18px 44px rgba(17, 52, 88, 0.1),
+    0 18px 44px rgba(35, 29, 69, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
@@ -483,7 +480,7 @@ function continueToClaim() {
   width: 92px;
   height: 92px;
   object-fit: contain;
-  filter: drop-shadow(0 10px 18px rgba(0, 110, 104, 0.2));
+  filter: drop-shadow(0 10px 18px rgba(0, 161, 154, 0.2));
 }
 
 .cl-h2 {
@@ -584,7 +581,7 @@ function continueToClaim() {
   border: 1px solid rgba(231, 236, 242, 0.9);
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 14px 34px rgba(17, 52, 88, 0.06);
+  box-shadow: 0 14px 34px rgba(35, 29, 69, 0.06);
 }
 
 .clw-aside-title {
@@ -627,7 +624,7 @@ function continueToClaim() {
 .clw-step-h {
   font-size: 14.5px;
   font-weight: 800;
-  color: #1a1535;
+  color: #231d45;
   margin-bottom: 3px;
 }
 

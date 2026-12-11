@@ -1024,7 +1024,7 @@ const onPrimary = () => {
   margin: 0;
   font-size: 15px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
 }
 .signin-note-text {
   margin: 3px 0 0;
@@ -1214,7 +1214,7 @@ const onPrimary = () => {
 .signin-panel-wrap .logged-out-toast--teal {
   background: #e9f7f5;
   border: 1px solid #c3e7e2;
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* Inputs */
@@ -1290,7 +1290,7 @@ const onPrimary = () => {
   margin: 0;
   padding: 8px 0;
   font-size: 13.5px;
-  color: #00857f;
+  color: #00a19a;
 }
 .signin-forgot .btn-text:hover {
   color: #231d45;
@@ -1356,7 +1356,7 @@ const onPrimary = () => {
 .logged-out-toast--teal {
   background: #f2faf8;
   border: 1px solid #e5f4f2;
-  color: #007e78;
+  color: #00a19a;
 }
 .logged-out-toast--yellow {
   background: rgba(245, 158, 11, 0.1);
@@ -1530,7 +1530,7 @@ const onPrimary = () => {
   margin-top: 8px;
 }
 .btn-primary:hover {
-  background: #00b6ae;
+  background: #00857f;
 }
 .btn-primary:disabled {
   opacity: 0.65;
@@ -1626,7 +1626,7 @@ const onPrimary = () => {
   text-decoration: none;
 }
 .auth-footer a:hover {
-  color: #0d928b;
+  color: #00857f;
 }
 
 .error-banner {

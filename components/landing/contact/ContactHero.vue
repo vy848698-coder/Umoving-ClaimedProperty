@@ -67,7 +67,7 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .ch-title em {
   font-style: normal;
-  color: #007a74;
+  color: #00a19a;
 }
 
 .ch-lede {
@@ -124,7 +124,7 @@ import { scrollToSection } from '~/utils/landingSections'
   right: 12%;
   bottom: 0;
   height: 18px;
-  background: radial-gradient(closest-side, rgba(0, 161, 154, 0.22), transparent);
+  background: transparent;
   border-radius: 50%;
 }
 @keyframes ch-float {
@@ -145,11 +145,11 @@ import { scrollToSection } from '~/utils/landingSections'
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 .ch-main {
   padding: 30px 30px 32px;
-  background: radial-gradient(circle at 20% 50%, #ffffff 0, #edf5f2 70%);
+  background: #edf5f2;
   border-radius: 16px;
 }
 .ch-label {
@@ -161,7 +161,7 @@ import { scrollToSection } from '~/utils/landingSections'
 .ch-press-email {
   display: inline-block;
   font-weight: 800;
-  color: #007a74;
+  color: #00a19a;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
@@ -176,7 +176,7 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .ch-email:hover,
 .ch-press-email:hover {
-  color: #005d58;
+  color: #00857f;
 }
 .ch-press {
   display: flex;

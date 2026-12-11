@@ -83,7 +83,7 @@ const toggle = (value) => {
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  color: #00857f;
+  color: #00a19a;
   transition: background 0.16s, border-color 0.16s, color 0.16s,
     transform 0.12s;
 }

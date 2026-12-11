@@ -497,7 +497,7 @@ const goToNextSection = () => {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -525,12 +525,12 @@ const goToNextSection = () => {
 }
 
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -551,7 +551,7 @@ const goToNextSection = () => {
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -596,7 +596,7 @@ const goToNextSection = () => {
   color: #00857f;
 }
 .stw-crumbs strong {
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
 }
 
@@ -610,10 +610,8 @@ const goToNextSection = () => {
   align-items: center;
   gap: 28px;
   color: #fff;
-  background:
-    radial-gradient(120% 130% at 88% 8%, rgba(0, 161, 154, 0.28), transparent 46%),
-    linear-gradient(135deg, #2c2559 0%, #221d45 52%, #1b1838 100%);
-  box-shadow: 0 22px 50px rgba(29, 24, 56, 0.28);
+  background: #231d45;
+  box-shadow: 0 22px 50px rgba(35, 29, 69, 0.28);
 }
 .hero-num {
   position: absolute;
@@ -639,8 +637,8 @@ const goToNextSection = () => {
   align-items: center;
   gap: 8px;
   background: rgba(0, 161, 154, 0.16);
-  border: 1px solid rgba(47, 208, 198, 0.32);
-  color: #7fe6dd;
+  border: 1px solid rgba(0, 161, 154, 0.32);
+  color: #00a19a;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -652,7 +650,7 @@ const goToNextSection = () => {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2fd0c6;
+  background: #00a19a;
 }
 .hero-title {
   font-size: 40px;
@@ -734,7 +732,7 @@ const goToNextSection = () => {
   box-shadow: 0 12px 24px -10px rgba(0, 161, 154, 0.7);
 }
 .hbtn.teal:hover {
-  background: #00b3ab;
+  background: #00857f;
 }
 .hbtn.ghost {
   background: rgba(255, 255, 255, 0.08);
@@ -761,7 +759,7 @@ const goToNextSection = () => {
   border-radius: 50%;
   background: conic-gradient(
     from -90deg,
-    #2fd0c6 calc(var(--p) * 1%),
+    #00a19a calc(var(--p) * 1%),
     rgba(255, 255, 255, 0.12) 0
   );
   display: grid;
@@ -771,7 +769,7 @@ const goToNextSection = () => {
   width: 132px;
   height: 132px;
   border-radius: 50%;
-  background: #221d44;
+  background: #231d45;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -857,14 +855,14 @@ const goToNextSection = () => {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #00a19a, #2fd0c6);
+  background: #00a19a;
   transition: width 0.4s ease;
 }
 .prog-count {
   flex-shrink: 0;
   font-size: 17px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* ── Two-column body ──────────────────────────────────────────────── */
@@ -890,7 +888,7 @@ const goToNextSection = () => {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .eyebrow-line {
   width: 22px;
@@ -994,7 +992,7 @@ const goToNextSection = () => {
   background: #00a19a;
 }
 .task-title {
-  color: #00857f;
+  color: #00a19a;
 }
 .task-card:active {
   transform: translateY(-1px);
@@ -1090,7 +1088,7 @@ const goToNextSection = () => {
 }
 .task-badge.done {
   background: rgba(0, 161, 154, 0.1);
-  color: #00857f;
+  color: #00a19a;
 }
 .task-badge.progress {
   background: rgba(231, 154, 43, 0.12);
@@ -1112,7 +1110,7 @@ const goToNextSection = () => {
   transition: width 0.4s ease;
 }
 .task-fill.done {
-  background: linear-gradient(90deg, #00a19a, #2fd0c6);
+  background: #00a19a;
 }
 .task-fill.progress {
   background: linear-gradient(90deg, #f6b63f, #e79a2b);
@@ -1207,7 +1205,7 @@ const goToNextSection = () => {
   padding: 18px 20px;
   border-radius: 20px;
   border: 1px solid rgba(0, 161, 154, 0.2);
-  background: linear-gradient(135deg, #e7f7f4, #edf9f6);
+  background: #e7f7f4;
   cursor: pointer;
   font-family: inherit;
   transition: transform 0.14s ease, box-shadow 0.16s ease;
@@ -1240,7 +1238,7 @@ const goToNextSection = () => {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 4px;
 }
 .upnext-text strong {
@@ -1252,7 +1250,7 @@ const goToNextSection = () => {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* ── Big screens ──────────────────────────────────────────────────── */

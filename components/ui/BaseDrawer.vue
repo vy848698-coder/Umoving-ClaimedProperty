@@ -118,7 +118,7 @@ onUnmounted(() => {
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(15, 23, 42, 0.55);
+  background-color: rgba(35, 29, 69, 0.55);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 1000;
@@ -130,7 +130,7 @@ onUnmounted(() => {
   animation: drawer-overlay-in 0.22s ease-out;
   /* Keep the fallback overlay scrollbar slim and unobtrusive */
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 23, 42, 0.28) transparent;
+  scrollbar-color: rgba(35, 29, 69, 0.28) transparent;
 }
 .drawer-overlay::-webkit-scrollbar {
   width: 10px;
@@ -139,7 +139,7 @@ onUnmounted(() => {
   background: transparent;
 }
 .drawer-overlay::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.22);
+  background: rgba(35, 29, 69, 0.22);
   border-radius: 100px;
   border: 3px solid transparent;
   background-clip: padding-box;
@@ -179,7 +179,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(15, 44, 76, 0.28);
+  box-shadow: 0 24px 60px rgba(35, 29, 69, 0.28);
   animation: drawer-pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -260,7 +260,7 @@ onUnmounted(() => {
 .drawer__title {
   font-size: 1.125rem;
   font-weight: 600;
-  color: #111827;
+  color: #231d45;
   text-align: center;
   flex: 1;
   margin: 0;
@@ -307,7 +307,7 @@ onUnmounted(() => {
 .drawer__illustration-title {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #111827;
+  color: #231d45;
   margin: 0 0 0.5rem 0;
 }
 
@@ -326,7 +326,7 @@ onUnmounted(() => {
   padding: 1.25rem 1.5rem;
   min-height: 0;
   scrollbar-width: thin;
-  scrollbar-color: rgba(15, 23, 42, 0.25) transparent;
+  scrollbar-color: rgba(35, 29, 69, 0.25) transparent;
 }
 
 .drawer__content--large {
@@ -350,14 +350,14 @@ onUnmounted(() => {
 }
 
 .drawer__content::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.2);
+  background: rgba(35, 29, 69, 0.2);
   border-radius: 100px;
   border: 3px solid transparent;
   background-clip: padding-box;
 }
 
 .drawer__content::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.35);
+  background: rgba(35, 29, 69, 0.35);
   background-clip: padding-box;
 }
 
@@ -377,7 +377,7 @@ onUnmounted(() => {
     /* Inset on three sides, so every corner is rounded rather than just the
        top two. */
     border-radius: 1.25rem;
-    box-shadow: 0 -10px 40px rgba(15, 44, 76, 0.18);
+    box-shadow: 0 -10px 40px rgba(35, 29, 69, 0.18);
     /* Slide up from the bottom on mobile */
     animation: drawer-slide-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   }

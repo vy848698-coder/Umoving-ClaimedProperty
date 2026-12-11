@@ -93,6 +93,11 @@ const getInitials = (f, l) => ((f ? f[0] : '?') + (l ? l[0] : '')).toUpperCase()
   margin-bottom: 8px;
   color: #111;
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.btn-add:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>
 
 

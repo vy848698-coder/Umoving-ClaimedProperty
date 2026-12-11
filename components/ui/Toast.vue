@@ -80,13 +80,13 @@ watch(
 }
 
 .toast {
-  background: linear-gradient(135deg, #00a19a 0%, #00d4c3 100%);
+  background: #00a19a;
   border-radius: 100px;
   padding: 16px 20px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 8px 24px rgba(0, 184, 169, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 161, 154, 0.4);
   min-width: 280px;
   max-width: 400px;
   pointer-events: all;

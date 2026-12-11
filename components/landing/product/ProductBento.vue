@@ -155,7 +155,7 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 /* The home page's card: white, one solid edge, no outline. */
 .pb-card {
@@ -167,7 +167,7 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   border-radius: 20px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .pb-card h3 {
   margin: 0 0 10px;
@@ -262,7 +262,7 @@ const STAGES = ['Started', 'Kept current', 'Ready to share']
   color: #55506e;
 }
 .pb-ready li:last-child {
-  color: #007a74;
+  color: #00a19a;
 }
 .pb-ready-bar {
   display: block;

@@ -394,7 +394,7 @@ async function save() {
   background: #fff;
   border: 1.5px solid #eef0f5;
   border-radius: 18px;
-  box-shadow: 0 14px 34px rgba(17, 52, 88, 0.05);
+  box-shadow: 0 14px 34px rgba(35, 29, 69, 0.05);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -126,7 +126,7 @@ const ITEMS = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 /* The overview, cropped to its Passport card. */
 .bl-overview {
@@ -149,7 +149,7 @@ const ITEMS = [
   border-radius: 12px;
 }
 .bl-scroll:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .bl-screen figcaption {

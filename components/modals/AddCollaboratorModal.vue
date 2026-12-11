@@ -1259,7 +1259,7 @@ function initials(name) {
 }
 .ac-check-ok {
   margin: 0 0 8px;
-  color: #008a84;
+  color: #00a19a;
   font-size: 0.8125rem;
   font-weight: 600;
 }
@@ -1333,7 +1333,7 @@ function initials(name) {
   cursor: pointer;
 }
 .ac-invite-btn:hover:not(:disabled) {
-  background: #008a84;
+  background: #00857f;
 }
 .ac-invite-btn:disabled {
   opacity: 0.6;
@@ -1367,14 +1367,14 @@ function initials(name) {
   border-radius: 20px;
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #008a84;
+  color: #00a19a;
 }
 .ac-chip-tag {
   font-size: 0.625rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  color: #008a84;
+  color: #00a19a;
   background: #fff;
   padding: 2px 6px;
   border-radius: 999px;
@@ -1382,7 +1382,7 @@ function initials(name) {
 .ac-chip-x {
   border: none;
   background: transparent;
-  color: #008a84;
+  color: #00a19a;
   font-size: 1.125rem;
   line-height: 1;
   cursor: pointer;
@@ -1409,7 +1409,7 @@ function initials(name) {
   background: #e5f4f2;
   border: 1px solid #b8e0dc;
   border-radius: 10px;
-  color: #008a84;
+  color: #00a19a;
   font-size: 0.8125rem;
   font-weight: 600;
   margin-bottom: 12px;
@@ -1440,13 +1440,13 @@ function initials(name) {
   justify-content: center;
   cursor: pointer;
 }
-.ac-add-fab:hover { background: #008a84; }
+.ac-add-fab:hover { background: #00857f; }
 
 /* remove-collaborator confirm sheet */
 .ac-confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 15, 25, 0.45);
+  background: rgba(35, 29, 69, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1538,7 +1538,7 @@ function initials(name) {
   transition: background 0.15s;
 }
 .ac-submit:hover:not(:disabled) {
-  background: #008a84;
+  background: #00857f;
 }
 .ac-submit:disabled {
   background: #cbd5e1;

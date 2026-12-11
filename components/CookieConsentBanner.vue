@@ -36,7 +36,7 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
   gap: 12px;
   padding: 16px 18px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #241e4c, #14102f 70%);
+  background: #231d45;
   color: #ffffff;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 }
@@ -49,7 +49,7 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
 }
 
 .ccb-link {
-  color: #5fd3cd;
+  color: #00a19a;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -109,6 +109,11 @@ const { consent, accept, rejectNonEssential } = useCookieConsent()
     flex: 1;
     min-height: 44px;
   }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.ccb-btn--primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>
 

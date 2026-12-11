@@ -40,7 +40,7 @@ function resizeCanvas() {
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     ctx.lineWidth = 2.5
-    ctx.strokeStyle = '#0e2840'
+    ctx.strokeStyle = '#231d45'
   }
 }
 

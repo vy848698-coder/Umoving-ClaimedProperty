@@ -196,7 +196,7 @@ onUnmounted(() => {
   padding: 10px 12px;
   outline: none;
   font-size: 15px;
-  color: #2a2540;
+  color: #231d45;
   background: transparent;
   font-family: inherit;
   border-radius: 100px;
@@ -253,7 +253,7 @@ onUnmounted(() => {
 }
 
 .submit-btn:hover {
-  background: #008f89;
+  background: #00857f;
 }
 
 .submit-btn__icon {

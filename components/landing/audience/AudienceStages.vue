@@ -61,7 +61,7 @@ const { el, state } = useReveal(0.2)
   background: #231d45;
   border-radius: 22px;
   box-shadow:
-    0 6px 0 #0f0b26,
+    0 6px 0 #231d45,
     0 22px 34px rgba(35, 29, 69, 0.2);
 }
 .bm-when {
@@ -73,7 +73,7 @@ const { el, state } = useReveal(0.2)
 }
 .bm-when span {
   margin-right: 6px;
-  color: #4fc8bf;
+  color: #00a19a;
 }
 .bm-card h3 {
   margin-top: 14px !important;

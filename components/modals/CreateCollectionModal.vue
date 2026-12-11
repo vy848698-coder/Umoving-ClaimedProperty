@@ -267,7 +267,7 @@ const submit = async () => {
 .ccm-back-btn {
   background: none;
   border: none;
-  color: #00857f;
+  color: #00a19a;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -335,7 +335,7 @@ const submit = async () => {
   font-family: inherit;
   font-size: 12.5px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
 }
 .ccm-select-all:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -425,7 +425,7 @@ const submit = async () => {
   height: 6px;
   border-radius: 50%;
 }
-.ccm-type--seller { color: #00857f; }
+.ccm-type--seller { color: #00a19a; }
 .ccm-type--seller .ccm-type-dot { background: #00a19a; }
 .ccm-type--landlord { color: #b8730c; }
 .ccm-type--landlord .ccm-type-dot { background: #f0a020; }

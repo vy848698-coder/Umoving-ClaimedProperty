@@ -243,7 +243,7 @@ const emitUpdate = () => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -369,7 +369,7 @@ const emitUpdate = () => {
   font-size: 15px;
   font-family: inherit;
   background: #fbfbfa;
-  color: #2a2540;
+  color: #231d45;
   color-scheme: light;
   transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
   box-sizing: border-box;
@@ -395,7 +395,7 @@ const emitUpdate = () => {
   background: rgba(0, 161, 154, 0.08);
   border: 1.5px dashed rgba(0, 161, 154, 0.4);
   border-radius: 14px;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
   display: flex;
   align-items: center;

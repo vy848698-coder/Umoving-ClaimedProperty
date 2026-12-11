@@ -406,7 +406,7 @@ const handleDrawerClose = () => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -475,7 +475,7 @@ const handleDrawerClose = () => {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 6px;
 }
 
@@ -528,7 +528,7 @@ const handleDrawerClose = () => {
 
 .tab.active {
   background: #fff;
-  color: #00857f;
+  color: #00a19a;
   box-shadow: 0 2px 6px rgba(35, 29, 69, 0.12);
 }
 
@@ -644,7 +644,7 @@ const handleDrawerClose = () => {
 
 .note-callout__text {
   font-size: 14px;
-  color: #1f6f66;
+  color: #00a19a;
   font-weight: 600;
   line-height: 1.55;
 }
@@ -665,7 +665,7 @@ const handleDrawerClose = () => {
   position: absolute;
   inset: 0 auto 0 0;
   width: 4px;
-  background: linear-gradient(180deg, #00a19a, #2fd0c6);
+  background: #00a19a;
 }
 
 .info-card__header {
@@ -700,7 +700,7 @@ const handleDrawerClose = () => {
   align-items: center;
   font-size: 12.5px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: none;
   border-bottom: 1.5px solid rgba(0, 161, 154, 0.4);
   padding-bottom: 1px;
@@ -809,6 +809,11 @@ const handleDrawerClose = () => {
   flex-shrink: 0;
   vertical-align: -2px;
   margin-right: 5px;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.link-card__btn:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>
 

@@ -191,7 +191,7 @@ function choose(option: PathwayStepOption) {
 .pw-chip {
   font-size: 12px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   background: #e6f6f5;
   padding: 4px 10px;
   border-radius: 20px;
@@ -278,7 +278,7 @@ function choose(option: PathwayStepOption) {
   border-radius: 999px;
   border: 1.5px solid #00a19a;
   background: #fff;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 700;
   font-size: 14px;
   cursor: pointer;

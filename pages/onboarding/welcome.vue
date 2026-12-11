@@ -42,15 +42,15 @@
               <line x1="118" y1="216" x2="118" y2="272" stroke="#231d45" stroke-width="4" />
               <line x1="90" y1="244" x2="146" y2="244" stroke="#231d45" stroke-width="4" />
               <!-- main teal body -->
-              <rect x="150" y="150" width="160" height="152" rx="4" fill="#18B0A4" />
+              <rect x="150" y="150" width="160" height="152" rx="4" fill="#00a19a" />
               <!-- roof + chimney -->
-              <rect x="286" y="92" width="24" height="48" fill="#2C2551" />
+              <rect x="286" y="92" width="24" height="48" fill="#231d45" />
               <path d="M126 160 L219 72 L334 160 Z" fill="#231d45" />
               <!-- upper split window -->
-              <rect x="196" y="170" width="54" height="62" rx="3" fill="#100D28" />
+              <rect x="196" y="170" width="54" height="62" rx="3" fill="#231d45" />
               <rect x="199" y="173" width="21" height="27" fill="#F6C560" />
               <!-- door -->
-              <rect x="250" y="224" width="42" height="78" rx="3" fill="#2C2551" />
+              <rect x="250" y="224" width="42" height="78" rx="3" fill="#231d45" />
               <rect x="269" y="252" width="6" height="30" rx="3" fill="#F6C560" />
               <!-- fence -->
               <g fill="#231d45">
@@ -141,11 +141,11 @@ function runConfetti() {
   const colors = [
     '#00A19A',
     '#231d45',
-    '#00b5ad',
+    '#00a19a',
     '#ffffff',
     '#e2f1ea',
     '#C18A38',
-    '#6BD4CD',
+    '#00a19a',
   ]
   const pieces = Array.from({ length: 120 }, () => ({
     x: Math.random() * canvas.width,
@@ -224,7 +224,7 @@ function runConfetti() {
   right: 4%;
   width: 480px;
   height: 380px;
-  background: radial-gradient(ellipse, rgba(23, 179, 166, 0.12) 0%, transparent 65%);
+  background: transparent;
   pointer-events: none;
   z-index: 0;
 }
@@ -242,14 +242,14 @@ function runConfetti() {
   font-weight: 800;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 22px;
 }
 .wl-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #17b3a6;
+  background: #00a19a;
 }
 .wl-allset {
   font-size: 13px;
@@ -297,7 +297,7 @@ function runConfetti() {
 }
 .wl-cta:hover {
   transform: translateY(-2px);
-  background: #00b6ae;
+  background: #00857f;
 }
 .wl-cta svg {
   width: 18px;
@@ -326,7 +326,7 @@ function runConfetti() {
 }
 .wl-illus {
   border-radius: 20px;
-  background: linear-gradient(168deg, #e7f5f0 0%, #eef3ee 100%);
+  background: #e7f5f0;
   padding: 34px 30px 26px;
   display: flex;
   align-items: center;
@@ -360,9 +360,9 @@ function runConfetti() {
   border-radius: 50%;
   z-index: 0;
 }
-.wl-fleck-a { width: 12px; height: 12px; background: #17b3a6; top: 6%; left: 2%; }
+.wl-fleck-a { width: 12px; height: 12px; background: #00a19a; top: 6%; left: 2%; }
 .wl-fleck-b { width: 10px; height: 10px; background: #e0a43a; bottom: 4%; left: 12%; }
-.wl-fleck-c { width: 12px; height: 12px; background: #17b3a6; top: 44%; right: -2%; }
+.wl-fleck-c { width: 12px; height: 12px; background: #00a19a; top: 44%; right: -2%; }
 
 /* ── Big screens ── scale the centred hero, not the full-height page. */
 @media (min-width: 1536px) {

@@ -99,7 +99,7 @@ const TOOLS = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -108,7 +108,7 @@ const TOOLS = [
   transform: translateY(-3px);
   box-shadow:
     0 6px 0 #b9d8cf,
-    0 28px 40px rgba(20, 58, 60, 0.12);
+    0 28px 40px rgba(35, 29, 69, 0.12);
 }
 
 /* The artwork on a soft tint, one height for all three. */
@@ -119,14 +119,14 @@ const TOOLS = [
   justify-content: center;
   height: 236px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 62%, #ffffff 0, #edf5f2 62%);
+  background: #edf5f2;
 }
 .pn-art img {
   position: relative;
   display: block;
   width: auto;
   height: 188px;
-  filter: drop-shadow(0 16px 18px rgba(20, 58, 60, 0.14));
+  filter: drop-shadow(0 16px 18px rgba(35, 29, 69, 0.14));
   transition: transform 0.35s ease;
 }
 .pn-card:hover .pn-art img {

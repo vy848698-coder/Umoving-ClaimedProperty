@@ -288,7 +288,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .lp {
   overflow-x: clip;
-  background: radial-gradient(ellipse at 50% 66%, #cce8e2 0%, #edf5f1 39%, transparent 71%) #f3f2ef;
+  background: #f3f2ef;
   /* Keeps the first line clear of the navbar. */
   scroll-margin-top: 40px;
 }
@@ -308,7 +308,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .lp h2 {
   margin-top: 12px;
@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
   box-shadow:
     inset 0 0 0 1.5px var(--rim),
     0 6px 0 var(--edge),
-    0 22px 32px rgba(20, 58, 60, 0.2);
+    0 22px 32px rgba(35, 29, 69, 0.2);
   cursor: pointer;
   transform: translate3d(
       calc(var(--side) * var(--reach)),
@@ -386,19 +386,19 @@ onBeforeUnmount(() => {
   --rim: rgba(255, 255, 255, 0.9);
   --text: #231d45;
   --soft: #55506e;
-  --accent: #00766f;
-  --edge: #8fcec2;
-  --chip: rgba(0, 133, 127, 0.1);
-  --bg: linear-gradient(135deg, #f2faf8 0%, #d9f1ed 55%, #b9e6e0 100%);
+  --accent: #00a19a;
+  --edge: #00a19a;
+  --chip: rgba(0, 161, 154, 0.1);
+  --bg: #d9f1ed;
 }
 .lp-card--homescore {
   --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #e2f5f3;
   --accent: #fff;
-  --edge: #004f4c;
+  --edge: #231d45;
   --chip: rgba(255, 255, 255, 0.16);
-  --bg: linear-gradient(135deg, #00857f 0%, #00766f 55%, #006560 100%);
+  --bg: #00a19a;
 }
 .lp-card--buyer-passport {
   --rim: rgba(255, 255, 255, 0.7);
@@ -410,16 +410,16 @@ onBeforeUnmount(() => {
   --bg: linear-gradient(160deg, #fff4d9 0%, #fbdd9b 100%);
 }
 .lp-card--buyer-passport .lp-link {
-  color: #00766f;
+  color: #00a19a;
 }
 .lp-card--passport {
   --rim: rgba(255, 255, 255, 0.45);
   --text: #fff;
   --soft: #cfcbe0;
   --accent: #fff;
-  --edge: #110d28;
+  --edge: #231d45;
   --chip: rgba(255, 255, 255, 0.12);
-  --bg: linear-gradient(135deg, #2f2859 0%, #231d45 60%, #1b1637 100%);
+  --bg: #231d45;
 }
 
 .lp-top {
@@ -468,7 +468,7 @@ onBeforeUnmount(() => {
   font-size: 13.5px;
   font-weight: 700;
   white-space: nowrap;
-  color: #7be0d5;
+  color: #00a19a;
   text-decoration: none;
   border-radius: 4px;
 }
@@ -607,7 +607,7 @@ onBeforeUnmount(() => {
   transition: background 0.3s;
 }
 .lp-dots button[aria-current]::before {
-  background: #00857f;
+  background: #00a19a;
 }
 .lp-hint {
   margin-top: 14px !important;
@@ -633,7 +633,7 @@ onBeforeUnmount(() => {
   border-radius: 22px;
   box-shadow:
     0 6px 0 #c3dad3,
-    0 22px 34px rgba(20, 58, 60, 0.13);
+    0 22px 34px rgba(35, 29, 69, 0.13);
   scroll-margin-top: 100px;
 }
 .lp-register h3 {
@@ -672,12 +672,12 @@ onBeforeUnmount(() => {
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .lp-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .lp-btn span {
   transition: transform 0.18s;
@@ -686,15 +686,15 @@ onBeforeUnmount(() => {
   transform: translateX(3px);
 }
 .lp .lp-btn:focus-visible {
-  outline-color: #00857f;
+  outline-color: #00a19a;
 }
 
 .lp button:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 .lp a:focus-visible {
-  outline: 2px solid #7be0d5;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

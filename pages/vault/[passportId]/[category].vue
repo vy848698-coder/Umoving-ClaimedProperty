@@ -225,7 +225,7 @@ onMounted(async () => {
   flex-shrink: 0;
 }
 .vlt-visibility-pill--private { background: #f1f1f4; color: #6b7089; }
-.vlt-visibility-pill--selected { background: #e5f4f2; color: #008a84; }
+.vlt-visibility-pill--selected { background: #e5f4f2; color: #00a19a; }
 .vlt-visibility-pill--eligible { background: #fdf4dc; color: #92650d; }
 .vlt-visibility-pill--published { background: #e8f1fd; color: #2563eb; }
 .vlt-visibility-pill-ic { width: 12px; height: 12px; object-fit: contain; display: block; }
@@ -260,5 +260,10 @@ onMounted(async () => {
     box-shadow: 0 0 0 100vmax #f3f2ef;
     clip-path: inset(0 -100vmax);
   }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.vlt-upload-btn:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

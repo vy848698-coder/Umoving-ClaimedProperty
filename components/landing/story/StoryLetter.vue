@@ -131,7 +131,7 @@ const BEATS = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 .sl-letter {
   padding: 52px var(--sl-pad) 48px;
@@ -193,7 +193,7 @@ const BEATS = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .sl-beat h3 {
   margin: 10px 0 18px;
@@ -216,7 +216,7 @@ const BEATS = [
   font-size: 14.5px;
   font-weight: 600;
   line-height: 1.45;
-  color: #3b3659;
+  color: #231d45;
   background: #fff;
   border-radius: 10px;
 }
@@ -226,7 +226,7 @@ const BEATS = [
   font-weight: 800;
   line-height: 1.45;
   letter-spacing: -0.01em;
-  color: #007a74;
+  color: #00a19a;
   text-wrap: balance;
 }
 
@@ -263,7 +263,7 @@ const BEATS = [
 }
 .sl-why strong {
   font-weight: 800;
-  color: #007a74;
+  color: #00a19a;
 }
 .sl-sign {
   display: flex;

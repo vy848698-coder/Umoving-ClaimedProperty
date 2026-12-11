@@ -89,7 +89,7 @@ function viewCertificate() {
 .fmm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(14, 40, 64, 0.55);
+  background: rgba(35, 29, 69, 0.55);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -106,11 +106,11 @@ function viewCertificate() {
 .fmm-modal {
   width: 100%;
   max-width: 26rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f2fbf9 100%);
+  background: #f2fbf9;
   border-radius: 24px;
   padding: 8px 26px 26px;
   text-align: center;
-  box-shadow: 0 30px 80px rgba(14, 40, 64, 0.34);
+  box-shadow: 0 30px 80px rgba(35, 29, 69, 0.34);
   animation: fmm-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes fmm-pop {
@@ -163,7 +163,7 @@ function viewCertificate() {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 6px;
 }
 .fmm-title {
@@ -187,7 +187,7 @@ function viewCertificate() {
 .fmm-hint {
   font-size: 12.5px;
   font-weight: 600;
-  color: #00857f;
+  color: #00a19a;
   background: #eafaf8;
   border: 1px solid #cdeeea;
   border-radius: 10px;
@@ -207,7 +207,7 @@ function viewCertificate() {
 .fmm-btn-primary {
   width: 100%;
   padding: 14px 18px;
-  background: linear-gradient(135deg, #00a19a 0%, #00b6ae 60%, #0f8f88 100%);
+  background: #00a19a;
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -222,10 +222,15 @@ function viewCertificate() {
   padding: 6px;
   background: transparent;
   border: none;
-  color: #00857f;
+  color: #00a19a;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.fmm-btn-primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

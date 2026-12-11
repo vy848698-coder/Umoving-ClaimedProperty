@@ -265,7 +265,7 @@ async function sendRequest() {
   font-family: inherit;
   resize: vertical;
   box-sizing: border-box;
-  color: #2a2540;
+  color: #231d45;
   margin-bottom: 16px;
 }
 
@@ -299,5 +299,10 @@ async function sendRequest() {
 .asm-btn--primary:disabled {
   opacity: 0.7;
   cursor: not-allowed;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.asm-btn--primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

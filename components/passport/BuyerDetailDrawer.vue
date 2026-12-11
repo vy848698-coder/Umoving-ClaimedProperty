@@ -47,7 +47,7 @@
                 <circle class="bg-track" cx="40" cy="40" r="34" stroke-width="6" fill="none" />
                 <circle
                   class="bg-fill" cx="40" cy="40" r="34"
-                  stroke="#5EEAD4" stroke-width="6" fill="none"
+                  stroke="#00a19a" stroke-width="6" fill="none"
                   stroke-dasharray="213.63"
                   :stroke-dashoffset="213.63 - (buyer.matchScore / 100) * 213.63"
                   stroke-linecap="round" transform="rotate(-90 40 40)"
@@ -322,7 +322,7 @@ const factors = computed(() => {
   --navy-70: #4A5876;
   --navy-40: #A8B0C2;
   --teal: #00A19A;
-  --teal-dk: #008A84;
+  --teal-dk: #00a19a;
   --teal-wash: #E9F6F5;
   --lilac: #8B75E8;
   --lilac-bg: #EEEAFB;
@@ -425,7 +425,7 @@ const factors = computed(() => {
   gap: 14px;
   margin: 0 22px;
   padding: 22px 20px;
-  background: linear-gradient(140deg, #3A2E7C, #231D45 55%, #17122E);
+  background: #231d45;
   border-radius: 22px;
   color: #fff;
   box-shadow: 0 8px 22px rgba(35, 29, 69, 0.25);
@@ -438,7 +438,7 @@ const factors = computed(() => {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #00BFB4, #00817C);
+  background: #00a19a;
   color: #fff;
   font-size: 26px;
   font-weight: 800;
@@ -494,7 +494,7 @@ const factors = computed(() => {
 .bdd-hero-gauge .bg-track { stroke: rgba(255, 255, 255, 0.18); }
 .bdd-hero-gauge .bg-fill {
   transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-  filter: drop-shadow(0 0 6px rgba(94, 234, 212, 0.6));
+  filter: drop-shadow(0 0 6px rgba(0, 161, 154, 0.6));
 }
 .bdd-hero-gauge-num {
   position: absolute;
@@ -687,7 +687,7 @@ const factors = computed(() => {
   width: calc(100% - 44px);
   margin: 16px 22px 0;
   padding: 16px 18px;
-  background: linear-gradient(135deg, #00B0A8, var(--teal));
+  background: #00a19a;
   color: #fff;
   border: 0;
   border-radius: 16px;
@@ -870,5 +870,10 @@ const factors = computed(() => {
   .bdd-sheet { max-width: 34rem; }
   .bdd-body { grid-template-columns: minmax(0, 1fr); }
   .bdd-actions { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.bdd-cta-primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

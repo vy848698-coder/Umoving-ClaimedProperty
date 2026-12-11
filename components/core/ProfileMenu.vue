@@ -184,7 +184,7 @@ watch(
 /* Menu open: darker teal with an inner ring, like the Passport button on its own page. */
 .pm-trigger.open {
   transform: none;
-  background: #00857f;
+  background: #00a19a;
   box-shadow:
     inset 0 0 0 2px rgba(255, 255, 255, 0.28),
     0 10px 22px rgba(0, 161, 154, 0.26);
@@ -372,7 +372,7 @@ watch(
   background: rgba(0, 161, 154, 0.08);
 }
 .pm-item.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
 }
 .pm-item:disabled {

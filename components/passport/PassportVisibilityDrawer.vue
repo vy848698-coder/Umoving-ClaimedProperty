@@ -134,7 +134,7 @@ async function save() {
   background: #f8fafc;
   border-radius: 10px;
 }
-.pv-current strong { color: #0d1835; }
+.pv-current strong { color: #231d45; }
 
 .pv-option {
   display: flex;
@@ -152,7 +152,7 @@ async function save() {
   background: #f0fdfa;
 }
 .pv-option input { margin-top: 3px; accent-color: #00a19a; }
-.pv-option b { display: block; font-size: 14px; font-weight: 800; color: #0d1835; }
+.pv-option b { display: block; font-size: 14px; font-weight: 800; color: #231d45; }
 .pv-option small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: #5b6d89; }
 
 .pv-preview {
@@ -194,14 +194,14 @@ async function save() {
 }
 
 .pv-error { margin: 0; font-size: 13px; color: #b42318; }
-.pv-result { margin: 0; font-size: 13px; color: #00857f; font-weight: 700; }
+.pv-result { margin: 0; font-size: 13px; color: #00a19a; font-weight: 700; }
 
 .pv-cta {
   width: 100%;
   height: 46px;
   border: 0;
   border-radius: 12px;
-  background: #00857f;
+  background: #00a19a;
   color: #fff;
   font-family: inherit;
   font-size: 14.5px;
@@ -209,6 +209,6 @@ async function save() {
   cursor: pointer;
   transition: background 0.18s, opacity 0.18s;
 }
-.pv-cta:hover:not(:disabled) { background: #00736e; }
+.pv-cta:hover:not(:disabled) { background: #00857f; }
 .pv-cta:disabled { opacity: 0.5; cursor: not-allowed; }
 </style>

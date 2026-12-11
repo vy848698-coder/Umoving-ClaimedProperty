@@ -58,7 +58,7 @@ const cards = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -67,7 +67,7 @@ const cards = [
   transform: translateY(-3px);
   box-shadow:
     0 6px 0 #b9d8cf,
-    0 28px 40px rgba(20, 58, 60, 0.12);
+    0 28px 40px rgba(35, 29, 69, 0.12);
 }
 
 /* The number leads, in the eyebrow's teal: type alone, no rule after it. */
@@ -76,7 +76,7 @@ const cards = [
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.1em;
-  color: #00857f;
+  color: #00a19a;
 }
 
 .wp-card h3 {

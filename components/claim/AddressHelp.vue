@@ -76,6 +76,6 @@
 .ah-tips em {
   font-style: normal;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
 }
 </style>

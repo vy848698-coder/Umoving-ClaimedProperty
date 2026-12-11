@@ -382,7 +382,7 @@
                     v-if="!personaPolling"
                     type="button"
                     class="cl-err-retry"
-                    style="background: transparent; color: #1f7a66"
+                    style="background: transparent; color: #00a19a"
                     @click="runPolling"
                   >
                     Resume auto-check
@@ -1964,6 +1964,8 @@ async function issuePassport() {
 }
 
 .cl-ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   border-radius: 999px;
   filter: blur(48px);
   opacity: 0.16;
@@ -1989,8 +1991,8 @@ async function issuePassport() {
   inset: 0;
   opacity: 0.02;
   background-image:
-    linear-gradient(rgba(18, 42, 72, 0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 42, 72, 0.8) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.8) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000, transparent 86%);
 }
@@ -2046,7 +2048,7 @@ async function issuePassport() {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -2076,12 +2078,12 @@ async function issuePassport() {
 }
 
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -2102,7 +2104,7 @@ async function issuePassport() {
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -2156,7 +2158,7 @@ async function issuePassport() {
   border-radius: 22px;
   padding: 38px 34px 28px;
   box-shadow:
-    0 18px 44px rgba(17, 52, 88, 0.09),
+    0 18px 44px rgba(35, 29, 69, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 /* Brand accent along the top edge (no overflow clipping — the address
@@ -2169,7 +2171,7 @@ async function issuePassport() {
   right: -1px;
   height: 4px;
   border-radius: 22px 22px 0 0;
-  background: linear-gradient(90deg, #00a19a 0%, #4dd4ce 55%, #8b7cf6 100%);
+  background: #00a19a;
 }
 .claim-aside-prop {
   margin-bottom: 16px;
@@ -2187,7 +2189,7 @@ async function issuePassport() {
   border: 1px solid rgba(231, 236, 242, 0.9);
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 14px 34px rgba(17, 52, 88, 0.06);
+  box-shadow: 0 14px 34px rgba(35, 29, 69, 0.06);
 }
 .claim-aside-eyebrow {
   font-size: 11px;
@@ -2235,7 +2237,7 @@ async function issuePassport() {
   height: 22px;
   border-radius: 50%;
   background: #f2faf8;
-  color: #00857f;
+  color: #00a19a;
   font-size: 11.5px;
   font-weight: 800;
   display: grid;
@@ -2306,7 +2308,7 @@ async function issuePassport() {
   border-radius: 20px;
   background: rgba(249, 252, 255, 0.92);
   box-shadow:
-    0 12px 28px rgba(17, 52, 88, 0.1),
+    0 12px 28px rgba(35, 29, 69, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   padding: 14px 18px 8px;
@@ -2374,7 +2376,7 @@ async function issuePassport() {
 .cl-prog-strip span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #3dbda3);
+  background: #00a19a;
   transition: width 0.35s ease;
 }
 
@@ -2464,7 +2466,7 @@ async function issuePassport() {
   margin: 0 auto 18px;
   font-size: 30px;
   box-shadow:
-    0 10px 24px rgba(17, 52, 88, 0.08),
+    0 10px 24px rgba(35, 29, 69, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .cl-icon-square.cl-icon-lg {
@@ -2507,7 +2509,7 @@ async function issuePassport() {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(160deg, #ffffff 0%, #eefaf8 100%);
+  background: #eefaf8;
   border: 1px solid rgba(0, 161, 154, 0.2);
   box-shadow:
     0 0 0 8px rgba(0, 161, 154, 0.06),
@@ -2558,7 +2560,7 @@ async function issuePassport() {
 }
 .cl-fee-term {
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   padding: 1px 6px;
   border-radius: 6px;
@@ -2595,7 +2597,7 @@ async function issuePassport() {
   border: 1.5px solid #e2e8f0;
   border-radius: 10px;
   font-size: 0.875rem;
-  color: #1e293b;
+  color: #231d45;
   background: #fff;
 }
 .cl-edit-input:focus {
@@ -2617,7 +2619,7 @@ async function issuePassport() {
   background: #f8fafc;
 }
 .cl-refund-link {
-  color: #00726c;
+  color: #00a19a;
   font-weight: 600;
   text-decoration: underline;
 }
@@ -2650,13 +2652,13 @@ async function issuePassport() {
 
 /* ── Selected address card ─────────────────────────── */
 .cl-sel-card {
-  background: linear-gradient(170deg, #fbfdff 0%, #f6f9ff 100%);
+  background: #fbfdff;
   border: 1px solid rgba(174, 201, 231, 0.52);
   border-radius: 16px;
   padding: 12px 16px;
   margin-bottom: 14px;
   box-shadow:
-    0 10px 24px rgba(17, 52, 88, 0.08),
+    0 10px 24px rgba(35, 29, 69, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
     transform 0.18s ease,
@@ -2665,13 +2667,13 @@ async function issuePassport() {
 .cl-sel-card:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 14px 30px rgba(17, 52, 88, 0.12),
+    0 14px 30px rgba(35, 29, 69, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 .cl-sel-eyebrow {
   font-size: 10px;
   font-weight: 700;
-  color: #1f7a66;
+  color: #00a19a;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 4px;
@@ -2732,7 +2734,7 @@ async function issuePassport() {
   top: -20px;
   width: 100px;
   height: 100px;
-  background: radial-gradient(circle, rgba(0, 161, 154, 0.14), transparent 70%);
+  background: transparent;
   border-radius: 50%;
 }
 .cl-navy-img {
@@ -2815,7 +2817,7 @@ async function issuePassport() {
   flex-shrink: 0;
   background: #e3f5f1;
   border: 1px solid #c7ebe5;
-  color: #00857f;
+  color: #00a19a;
   display: grid;
   place-items: center;
 }
@@ -2839,7 +2841,7 @@ async function issuePassport() {
   letter-spacing: -0.005em;
 }
 .cl-info-body strong {
-  color: #16233f;
+  color: #231d45;
   font-weight: 700;
 }
 
@@ -2855,7 +2857,7 @@ async function issuePassport() {
     transform 0.15s ease;
 }
 .cl-link-center:hover {
-  color: #0f8f88;
+  color: #00857f;
   transform: translateY(-1px);
 }
 
@@ -2866,14 +2868,14 @@ async function issuePassport() {
   border-radius: 18px;
   padding: 16px;
   box-shadow:
-    0 10px 24px rgba(17, 52, 88, 0.08),
+    0 10px 24px rgba(35, 29, 69, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
 .cl-card-pale {
-  background: linear-gradient(140deg, #f2faf8 0%, #edf8ff 100%);
+  background: #f2faf8;
   border: 1px solid #e5f4f2;
   border-radius: 14px;
   padding: 14px;
@@ -2907,7 +2909,7 @@ async function issuePassport() {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
-  color: #00857f;
+  color: #00a19a;
   display: grid;
   place-items: center;
 }
@@ -3029,7 +3031,7 @@ async function issuePassport() {
 .cl-slot-text {
   font-size: 13px;
   font-weight: 600;
-  color: #1f7a66;
+  color: #00a19a;
 }
 .cl-slot-text-muted {
   color: #94a3b8;
@@ -3052,7 +3054,7 @@ async function issuePassport() {
   place-items: center;
   font-size: 14px;
   font-weight: 800;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 2px 6px rgba(0, 161, 154, 0.4);
 }
 
 .cl-pills {
@@ -3073,7 +3075,7 @@ async function issuePassport() {
 }
 .cl-pill-good {
   background: rgba(0, 161, 154, 0.1);
-  color: #00766f;
+  color: #00a19a;
   border: 1px solid rgba(0, 161, 154, 0.24);
   font-size: 12px;
   font-weight: 800;
@@ -3152,7 +3154,7 @@ async function issuePassport() {
 .cl-big-check {
   width: 90px;
   height: 90px;
-  background: linear-gradient(135deg, #1f7a66, #00a19a);
+  background: #00a19a;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -3224,7 +3226,7 @@ async function issuePassport() {
 .cl-lr-bar span {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #4dd4ce);
+  background: #00a19a;
   transition: width 0.5s ease;
 }
 .cl-lr-step-active {
@@ -3274,7 +3276,7 @@ async function issuePassport() {
   align-items: center;
   gap: 12px;
   padding: 16px;
-  background: linear-gradient(135deg, #1f7a66, #00a19a);
+  background: #00a19a;
   border-radius: 16px;
   margin-bottom: 18px;
   color: #fff;
@@ -3329,7 +3331,7 @@ async function issuePassport() {
   color: #231d45;
 }
 .cl-lrf-v-good {
-  color: #00857f;
+  color: #00a19a;
 }
 /* "No hidden fees" reassurance (client + ChatGPT copy, 2026-09-28) - the
    claim fee is one-off; makes clear no ongoing charges follow it. */
@@ -3346,7 +3348,7 @@ async function issuePassport() {
   gap: 14px;
   padding: 16px 18px;
   border-radius: 18px;
-  background: linear-gradient(140deg, #effaf8 0%, #eef5ff 100%);
+  background: #effaf8;
   border: 1px solid rgba(0, 161, 154, 0.28);
   box-shadow: 0 12px 28px rgba(0, 161, 154, 0.12);
   text-align: left;
@@ -3358,7 +3360,7 @@ async function issuePassport() {
   height: 64px;
   flex-shrink: 0;
   object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(0, 110, 104, 0.25));
+  filter: drop-shadow(0 6px 10px rgba(0, 161, 154, 0.25));
 }
 .cl-ready-text {
   flex: 1;
@@ -3431,7 +3433,7 @@ async function issuePassport() {
   flex-shrink: 0;
 }
 .cl-err-link:hover {
-  background: #00a19a;
+  background: #00857f;
 }
 
 /* ── Bottom CTA bar ──────────────────────────────── */
@@ -3451,7 +3453,7 @@ async function issuePassport() {
 .cl-btn-brand {
   width: min(100%, 620px);
   padding: 14px 18px;
-  background: linear-gradient(135deg, #00a19a 0%, #00b6ae 60%, #0f8f88 100%);
+  background: #00a19a;
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -3469,7 +3471,7 @@ async function issuePassport() {
     transform 0.15s;
 }
 .cl-btn-brand:hover:not(:disabled) {
-  filter: brightness(1.04);
+  background: #00857f;
   transform: translateY(-1px);
 }
 .cl-btn-brand:disabled {
@@ -3514,7 +3516,7 @@ async function issuePassport() {
   height: 84px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: drop-shadow(0 8px 16px rgba(0, 110, 104, 0.18));
+  filter: drop-shadow(0 8px 16px rgba(0, 161, 154, 0.18));
 }
 .cl-owned-t {
   font-size: 1.35rem;

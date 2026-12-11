@@ -590,7 +590,7 @@ const navigateToStep = (stepId) => {
 }
 
 .map-placeholder {
-  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  background: #e8f5e9;
   border-radius: 16px;
   padding: 40px 20px;
   /* The tiles' glow may bleed past the canvas; keep it inside the panel's
@@ -729,8 +729,8 @@ const navigateToStep = (stepId) => {
 }
 
 .step-platform.status-completed .map-shadow-tile {
-  filter: drop-shadow(0 8px 14px rgba(0, 212, 195, 0.5))
-    drop-shadow(0 0 12px rgba(59, 245, 228, 0.5));
+  filter: drop-shadow(0 8px 14px rgba(0, 161, 154, 0.5))
+    drop-shadow(0 0 12px rgba(0, 161, 154, 0.5));
 }
 
 .step-platform.status-completed .map-background-tile {
@@ -847,7 +847,7 @@ const navigateToStep = (stepId) => {
 
 /* ── Currently viewing card ──────────────────────────────────── */
 .map-now-card {
-  background: linear-gradient(135deg, #f4fbfa, #fff);
+  background: #f4fbfa;
   border: 1px solid #e2f1ea;
   border-radius: 14px;
   padding: 12px 14px;
@@ -995,7 +995,7 @@ const navigateToStep = (stepId) => {
 .sheet-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(14, 40, 64, 0.4);
+  background: rgba(35, 29, 69, 0.4);
   z-index: 1100;
   display: flex;
   align-items: center;
@@ -1040,7 +1040,7 @@ const navigateToStep = (stepId) => {
 .sheet-icon {
   width: 52px;
   height: 52px;
-  background: linear-gradient(165deg, #f4fbf7, #e2f1ea);
+  background: #e2f1ea;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -1069,7 +1069,7 @@ const navigateToStep = (stepId) => {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(61, 189, 163, 0.12);
+  background: rgba(0, 161, 154, 0.12);
   color: #00a19a;
   font-size: 10px;
   font-weight: 800;
@@ -1079,7 +1079,7 @@ const navigateToStep = (stepId) => {
 }
 
 .sheet-progress {
-  background: linear-gradient(135deg, #f4fbf7, #f1f9f4);
+  background: #f4fbf7;
   border-radius: 12px;
   padding: 10px 12px;
   margin: 4px 0 12px;
@@ -1096,7 +1096,7 @@ const navigateToStep = (stepId) => {
 }
 .sheet-progress .pgr-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #00a19a);
+  background: #00a19a;
   border-radius: 4px;
   transition: width 0.6s ease;
 }
@@ -1258,5 +1258,10 @@ const navigateToStep = (stepId) => {
 .sheet-enter-from.sheet-backdrop,
 .sheet-leave-to.sheet-backdrop {
   opacity: 0;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.map-now-cta:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

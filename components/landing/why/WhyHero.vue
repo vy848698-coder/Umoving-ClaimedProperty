@@ -61,7 +61,7 @@ const TEXT =
 }
 .wh-title em {
   font-style: normal;
-  color: #007a74;
+  color: #00a19a;
 }
 
 .wh-lede,
@@ -98,12 +98,12 @@ const TEXT =
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .wh-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .wh-btn span,
 .wh-more span {

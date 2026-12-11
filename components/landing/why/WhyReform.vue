@@ -102,14 +102,14 @@ const phases = [
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 /* Where it is all heading: the navy card. */
 .wr-card.is-goal {
   color: #fff;
   background: #231d45;
   box-shadow:
-    0 6px 0 #0f0b26,
+    0 6px 0 #231d45,
     0 22px 34px rgba(35, 29, 69, 0.2);
 }
 
@@ -118,7 +118,7 @@ const phases = [
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .is-goal .wr-step {
   color: #edcd83;
@@ -164,7 +164,7 @@ const phases = [
   background: rgba(255, 255, 255, 0.14);
 }
 .is-goal .wr-meter i.on {
-  background: #4fc8bf;
+  background: #00a19a;
 }
 
 .wr-link {

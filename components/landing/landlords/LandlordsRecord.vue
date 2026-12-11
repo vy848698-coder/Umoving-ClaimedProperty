@@ -100,12 +100,12 @@ const ITEMS = [
 }
 .lr-note a {
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .lr-note a:hover {
-  color: #006f6a;
+  color: #00857f;
 }
 
 @media (max-width: 1000px) {

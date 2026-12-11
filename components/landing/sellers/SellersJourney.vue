@@ -201,7 +201,7 @@ onBeforeUnmount(stop)
   border-radius: 26px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 
 .sj-banner {
@@ -257,7 +257,7 @@ onBeforeUnmount(stop)
   color: #6b6684;
 }
 .is-prepared .sj-tag {
-  color: #00857f;
+  color: #00a19a;
 }
 .sj-track h3 {
   margin-top: 8px !important;
@@ -282,7 +282,7 @@ onBeforeUnmount(stop)
   color: #231d45;
 }
 .is-prepared .sj-days strong {
-  color: #007a74;
+  color: #00a19a;
 }
 
 .sj-meter {
@@ -344,7 +344,7 @@ onBeforeUnmount(stop)
 }
 .is-prepared .sj-steps li.is-done .sj-n,
 .is-prepared .sj-steps li.is-now .sj-n {
-  color: #00857f;
+  color: #00a19a;
 }
 
 .sj-controls {
@@ -367,7 +367,7 @@ onBeforeUnmount(stop)
   font: inherit;
   font-size: 15px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   cursor: pointer;
   background: #e3f0ec;
   border: 0;

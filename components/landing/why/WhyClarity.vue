@@ -268,7 +268,7 @@ onBeforeUnmount(stopWatching)
   border-radius: 22px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.09);
+    0 22px 34px rgba(35, 29, 69, 0.09);
 }
 
 .wc-scene {
@@ -330,7 +330,7 @@ onBeforeUnmount(stopWatching)
   border-radius: 8px;
 }
 .wc-order .wc-status {
-  color: #006f6a;
+  color: #00a19a;
   background: #d9eee7;
 }
 
@@ -530,7 +530,7 @@ onBeforeUnmount(stopWatching)
   border-color: #dbe9e5;
   box-shadow:
     0 3px 0 #d3e4de,
-    0 10px 18px rgba(20, 58, 60, 0.06);
+    0 10px 18px rgba(35, 29, 69, 0.06);
 }
 /* A teal bar on each card, like the rest of the record. */
 .wc-order .wc-node::before {
@@ -544,7 +544,7 @@ onBeforeUnmount(stopWatching)
   border-radius: 0 3px 3px 0;
 }
 .wc-order .wc-node small {
-  color: #45746d;
+  color: #00a19a;
 }
 .wc-record {
   position: relative;
@@ -584,7 +584,7 @@ onBeforeUnmount(stopWatching)
   padding-top: 4px;
   font-size: 11px;
   font-weight: 700;
-  color: #006f6a;
+  color: #00a19a;
 }
 
 .wc-bottom {
@@ -617,7 +617,7 @@ onBeforeUnmount(stopWatching)
   background: #f4f9f7;
 }
 .wc-order .wc-bottom b {
-  color: #006f6a;
+  color: #00a19a;
 }
 
 .wc-progress {
@@ -796,13 +796,13 @@ onBeforeUnmount(stopWatching)
     background 0.18s;
 }
 .wc-controls button:hover:not(:disabled) {
-  color: #006f6a;
+  color: #00857f;
   border-color: #00a19a;
 }
 .wc-controls button[aria-pressed='true'] {
-  color: #006f6a;
+  color: #00a19a;
   background: #e5f4ee;
-  border-color: #73ccc8;
+  border-color: #00a19a;
 }
 .wc-controls button:disabled {
   cursor: default;

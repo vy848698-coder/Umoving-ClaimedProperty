@@ -96,7 +96,7 @@ const STAGES = [
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #00736f;
+  color: #00a19a;
   background: #e7f3f0;
   border-radius: 8px;
 }
@@ -104,7 +104,7 @@ const STAGES = [
   padding: 2px 6px;
   font-size: 12px;
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 5px;
 }
 .ft-card h3 {

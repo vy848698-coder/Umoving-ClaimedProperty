@@ -1004,8 +1004,8 @@ function matchPillClass(score) {
 }
 function matchStrokeColor(score) {
   if (score >= 75) return '#00A19A'
-  if (score >= 55) return '#4CBFB4'
-  return '#7FD0CB'
+  if (score >= 55) return '#00a19a'
+  return '#00a19a'
 }
 
 onMounted(async () => {
@@ -1895,6 +1895,8 @@ const groupedHistory = computed(() => {
 }
 
 .ppv-ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   border-radius: 999px;
   filter: blur(48px);
   opacity: 0.16;
@@ -1920,8 +1922,8 @@ const groupedHistory = computed(() => {
   inset: 0;
   opacity: 0.02;
   background-image:
-    linear-gradient(rgba(18, 42, 72, 0.8) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 42, 72, 0.8) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.8) 1px, transparent 1px);
   background-size: 36px 36px;
   mask-image: linear-gradient(180deg, #000, transparent 86%);
 }
@@ -1977,7 +1979,7 @@ const groupedHistory = computed(() => {
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   border: 1px solid rgba(0, 161, 154, 0.3);
   border-radius: 6px;
@@ -2005,12 +2007,12 @@ const groupedHistory = computed(() => {
 }
 
 .hsw-links button:hover {
-  color: #0c2342;
+  color: #231d45;
   background: rgba(0, 161, 154, 0.08);
 }
 
 .hsw-links button.active {
-  color: #00857f;
+  color: #00a19a;
   background: rgba(0, 161, 154, 0.1);
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.24);
 }
@@ -2042,7 +2044,7 @@ const groupedHistory = computed(() => {
 .hsw-tour:hover {
   background: #f2faf8;
   border-color: #b2e4e1;
-  color: #007e78;
+  color: #00857f;
 }
 
 .hsw-back {
@@ -2054,7 +2056,7 @@ const groupedHistory = computed(() => {
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #0c2342;
+  color: #231d45;
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -2091,7 +2093,7 @@ const groupedHistory = computed(() => {
   align-items: center;
   gap: 8px;
   margin: 0 0 10px;
-  color: #00857f;
+  color: #00a19a;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.16em;
@@ -2130,7 +2132,7 @@ const groupedHistory = computed(() => {
   object-fit: contain;
   flex-shrink: 0;
   margin-top: -8px;
-  filter: drop-shadow(0 24px 36px rgba(31, 61, 98, 0.16));
+  filter: drop-shadow(0 24px 36px rgba(35, 29, 69, 0.16));
   pointer-events: none;
   user-select: none;
 }
@@ -2244,12 +2246,12 @@ const groupedHistory = computed(() => {
 }
 
 .passport-card {
-  /* background: linear-gradient(135deg, #00a19a 0%, #00d4c3 100%); */
+  /* background: linear-gradient(135deg, #00a19a 0%, #00a19a 100%); */
   /* border-radius: 20px; */
   padding: 24px 24px;
   color: white;
   min-width: 280px;
-  /* box-shadow: 0 8px 24px rgba(0, 184, 169, 0.3); */
+  /* box-shadow: 0 8px 24px rgba(0, 161, 154, 0.3); */
   position: relative;
 }
 
@@ -2361,7 +2363,7 @@ const groupedHistory = computed(() => {
 .progress-fill {
   position: relative;
   height: 100%;
-  background: linear-gradient(90deg, #00a19a 0%, #00d4c3 100%);
+  background: #00a19a;
   transition: width 0.3s ease;
   border-radius: 8px;
   z-index: 2;
@@ -2531,8 +2533,8 @@ const groupedHistory = computed(() => {
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.25s ease, border-color 0.25s ease;
-  box-shadow: 0 1px 2px rgba(15, 36, 62, 0.04),
-    0 8px 22px rgba(15, 36, 62, 0.05);
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.04),
+    0 8px 22px rgba(35, 29, 69, 0.05);
   position: relative;
   overflow: hidden;
 }
@@ -2543,7 +2545,7 @@ const groupedHistory = computed(() => {
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: linear-gradient(90deg, #00a19a 0%, #00d4c3 100%);
+  background: #00a19a;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -2551,7 +2553,7 @@ const groupedHistory = computed(() => {
 .step-card:hover {
   transform: translateY(-4px);
   border-color: #d8ece9;
-  box-shadow: 0 1px 2px rgba(15, 36, 62, 0.04),
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.04),
     0 18px 38px rgba(0, 161, 154, 0.14);
 }
 
@@ -2599,7 +2601,7 @@ const groupedHistory = computed(() => {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: #0f2440;
+  color: #231d45;
   overflow-wrap: break-word;
 }
 
@@ -2676,7 +2678,7 @@ const groupedHistory = computed(() => {
 .pp-my-orders-link button {
   background: none;
   border: none;
-  color: #00726c;
+  color: #00a19a;
   font-weight: 700;
   font-size: 13px;
   cursor: pointer;
@@ -2755,10 +2757,10 @@ const groupedHistory = computed(() => {
 }
 .pp-tab.active {
   background: white;
-  color: #1f7a66;
+  color: #00a19a;
   box-shadow:
-    0 1px 4px rgba(15, 23, 42, 0.1),
-    0 0 0 1px rgba(15, 23, 42, 0.04);
+    0 1px 4px rgba(35, 29, 69, 0.1),
+    0 0 0 1px rgba(35, 29, 69, 0.04);
 }
 .pp-tab-icon {
   font-size: 14px;
@@ -2768,7 +2770,7 @@ const groupedHistory = computed(() => {
   font-size: 12px;
 }
 .pp-tab-badge {
-  background: #1f7a66;
+  background: #00a19a;
   color: white;
   font-size: 9px;
   font-weight: 800;
@@ -2798,8 +2800,8 @@ const groupedHistory = computed(() => {
   overflow: hidden;
   margin-bottom: 14px;
   border: 1px solid #eef2f7;
-  box-shadow: 0 1px 2px rgba(15, 36, 62, 0.04),
-    0 8px 22px rgba(15, 36, 62, 0.05);
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.04),
+    0 8px 22px rgba(35, 29, 69, 0.05);
 }
 .pp-street-row {
   display: flex;
@@ -2833,11 +2835,11 @@ const groupedHistory = computed(() => {
   font-size: 20px;
   flex-shrink: 0;
   background: #f1f5f9;
-  box-shadow: inset 0 0 0 1px rgba(15, 36, 62, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(35, 29, 69, 0.05);
 }
 .pp-street-icon img { width: 44px; height: 44px; object-fit: contain; }
 .pp-street-row.is-published .pp-street-icon {
-  background: linear-gradient(135deg, #e8f7f2 0%, #d6f0ea 100%);
+  background: #e8f7f2;
   box-shadow: inset 0 0 0 1px rgba(0, 161, 154, 0.18);
 }
 .pp-street-row.is-started .pp-street-icon {
@@ -2851,7 +2853,7 @@ const groupedHistory = computed(() => {
 .pp-street-addr {
   font-size: 14.5px;
   font-weight: 700;
-  color: #0f2440;
+  color: #231d45;
   letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
@@ -2897,7 +2899,7 @@ const groupedHistory = computed(() => {
 }
 .pp-street-badge.published {
   background: #e7f6f1;
-  color: #0f7a63;
+  color: #00a19a;
 }
 .pp-street-badge.started {
   background: #fdf3e0;
@@ -2935,8 +2937,8 @@ const groupedHistory = computed(() => {
   padding: 18px;
   margin-bottom: 14px;
   border: 1px solid #eef2f7;
-  box-shadow: 0 1px 2px rgba(15, 36, 62, 0.04),
-    0 8px 22px rgba(15, 36, 62, 0.05);
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.04),
+    0 8px 22px rgba(35, 29, 69, 0.05);
 }
 .pp-stats-head {
   display: flex;
@@ -2952,7 +2954,7 @@ const groupedHistory = computed(() => {
   place-items: center;
   flex-shrink: 0;
   color: #00a19a;
-  background: linear-gradient(135deg, #f1f9f7 0%, #e4f4f1 100%);
+  background: #f1f9f7;
 }
 .pp-stats-pin svg {
   width: 19px;
@@ -2961,7 +2963,7 @@ const groupedHistory = computed(() => {
 .pp-stats-title {
   font-size: 15.5px;
   font-weight: 800;
-  color: #0f2440;
+  color: #231d45;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -3000,12 +3002,12 @@ const groupedHistory = computed(() => {
 .pp-stat-val {
   font-size: 26px;
   font-weight: 800;
-  color: #0f2440;
+  color: #231d45;
   letter-spacing: -0.02em;
   line-height: 1.05;
 }
 .pp-stat.brand .pp-stat-val {
-  color: #0f8a76;
+  color: #00a19a;
 }
 .pp-stat.green .pp-stat-val {
   color: #17a34a;
@@ -3036,7 +3038,7 @@ const groupedHistory = computed(() => {
   line-height: 1.4;
 }
 .pp-street-tip strong {
-  color: #0f2440;
+  color: #231d45;
   font-weight: 700;
 }
 
@@ -3061,7 +3063,7 @@ const groupedHistory = computed(() => {
   gap: 8px;
   font-size: 11px;
   font-weight: 800;
-  color: #008a84;
+  color: #00a19a;
   letter-spacing: 1.4px;
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -3071,7 +3073,7 @@ const groupedHistory = computed(() => {
   height: 26px;
   border-radius: 8px;
   background: #e9f6f5;
-  color: #008a84;
+  color: #00a19a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3108,7 +3110,7 @@ const groupedHistory = computed(() => {
   height: 32px;
   border-radius: 9px;
   background: #e9f6f5;
-  color: #008a84;
+  color: #00a19a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3140,7 +3142,7 @@ const groupedHistory = computed(() => {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #00b8b0, #008a84);
+  background: #00a19a;
   color: #fff;
   font-size: 20px;
   font-weight: 800;
@@ -3178,7 +3180,7 @@ const groupedHistory = computed(() => {
   border-radius: 100px;
   margin-top: 8px;
   background: #e9f6f5;
-  color: #008a84;
+  color: #00a19a;
 }
 .pp-buyer-pill--possible { background: #f5f7f9; color: #4a5876; }
 .pp-buyer-star { width: 12px; height: 12px; }
@@ -3202,7 +3204,7 @@ const groupedHistory = computed(() => {
   justify-content: center;
   font-size: 13px;
   font-weight: 900;
-  color: #008a84;
+  color: #00a19a;
   letter-spacing: -0.3px;
 }
 .pp-buyer-gauge-num small { font-size: 8px; font-weight: 800; margin-left: 1px; }
@@ -3219,7 +3221,7 @@ const groupedHistory = computed(() => {
   align-items: center;
   gap: 12px;
   width: 100%;
-  background: linear-gradient(135deg, #00a19a, #00a19a);
+  background: #00a19a;
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -3279,14 +3281,7 @@ const groupedHistory = computed(() => {
 
 /* ── Premium Passport hero (prototype-matching) ───────────────────── */
 .pp-hero {
-  background:
-    radial-gradient(
-      circle at 18% 30%,
-      rgba(0, 161, 154, 0.08),
-      transparent 50%
-    ),
-    radial-gradient(circle at 90% 90%, rgba(35, 29, 69, 0.04), transparent 50%),
-    linear-gradient(180deg, #f4fbfa 0%, #fff 100%);
+  background: #f4fbfa;
   border: 1px solid #e2f1ea;
   border-radius: 22px;
   padding: 24px 26px;
@@ -3298,7 +3293,7 @@ const groupedHistory = computed(() => {
   overflow: hidden;
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 18px 40px rgba(31, 61, 98, 0.08);
+    0 18px 40px rgba(35, 29, 69, 0.08);
 }
 .pp-hero-glow {
   position: absolute;
@@ -3306,7 +3301,7 @@ const groupedHistory = computed(() => {
   right: 12px;
   width: 40px;
   height: 40px;
-  background: radial-gradient(circle, rgba(0, 161, 154, 0.18), transparent 70%);
+  background: transparent;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -3316,7 +3311,7 @@ const groupedHistory = computed(() => {
   display: flex;
   align-items: stretch;
   justify-content: center;
-  filter: drop-shadow(0 12px 26px rgba(0, 140, 134, 0.3));
+  filter: drop-shadow(0 12px 26px rgba(0, 161, 154, 0.3));
 }
 .pp-hero-book :deep(.passport-card) {
   padding: 0;
@@ -3447,7 +3442,7 @@ const groupedHistory = computed(() => {
 }
 .pp-hero-dash-fill {
   height: 100%;
-  background: linear-gradient(90deg, #00a19a, #00b5ad);
+  background: #00a19a;
   border-radius: 999px;
   transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
@@ -3582,12 +3577,12 @@ const groupedHistory = computed(() => {
 .vault-legend-ico.public { background: #00a19a; }
 .vault-legend-row b { color: #231d45; font-weight: 800; }
 .vault-row { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 10px; padding: 14px; background: #fff; border: 1px solid #e4e5ed; border-radius: 14px; box-shadow: 0 2px 8px rgba(35, 29, 69, 0.05); }
-.vault-ico { width: 40px; height: 40px; border-radius: 11px; background: #e5f4f2; color: #008a84; display: flex; align-items: center; justify-content: center; font-size: 1.125rem; flex-shrink: 0; overflow: hidden; }
+.vault-ico { width: 40px; height: 40px; border-radius: 11px; background: #e5f4f2; color: #00a19a; display: flex; align-items: center; justify-content: center; font-size: 1.125rem; flex-shrink: 0; overflow: hidden; }
 .vault-ico img { width: 26px; height: 26px; object-fit: contain; display: block; }
 .vault-info { flex: 1; min-width: 0; }
 .vault-name { font-size: 0.875rem; font-weight: 800; color: #231d45; }
 .vault-vis-meta { font-size: 0.6563rem; font-weight: 700; margin-top: 3px; line-height: 1.35; }
-.vault-row.public .vault-vis-meta { color: #008a84; }
+.vault-row.public .vault-vis-meta { color: #00a19a; }
 .vault-row.private .vault-vis-meta { color: #6b7089; }
 .vis-seg { display: flex; gap: 2px; background: #f5f6fa; border: 1px solid #e4e5ed; border-radius: 100px; padding: 3px; flex-shrink: 0; align-self: center; }
 .vis-opt { display: flex; align-items: center; gap: 4px; padding: 6px 11px; border-radius: 100px; font-size: 0.6875rem; font-weight: 800; color: #6b7089; cursor: pointer; transition: all 0.12s; }
@@ -3611,7 +3606,7 @@ const groupedHistory = computed(() => {
   transition: border-color 0.15s;
 }
 .vault-doc-row:hover { border-color: #00a19a; }
-.vault-doc-ic { width: 38px; height: 38px; border-radius: 11px; background: #e5f4f2; color: #008a84; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.vault-doc-ic { width: 38px; height: 38px; border-radius: 11px; background: #e5f4f2; color: #00a19a; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .vault-doc-info { flex: 1; min-width: 0; }
 .vault-doc-name { font-size: 14px; font-weight: 800; color: #231d45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vault-doc-meta { font-size: 11px; color: #9c98ad; margin-top: 2px; }
@@ -3625,13 +3620,13 @@ const groupedHistory = computed(() => {
 }
 .badge-private { background: #f1f0f6; color: #6b7089; }
 .badge-selected { background: rgba(217, 154, 43, 0.16); color: #c98a1e; }
-.badge-eligible { background: rgba(0, 161, 154, 0.12); color: #008a84; }
+.badge-eligible { background: rgba(0, 161, 154, 0.12); color: #00a19a; }
 .vault-doc-chevron { width: 16px; height: 16px; color: #c9c7d4; flex-shrink: 0; }
 
 /* ── Timeline tab ──────────────────────────────────────────────── */
 .tl-intro { margin: 8px 0 0; padding: 13px 15px; background: #f2faf8; border: 1px solid #e5f4f2; border-radius: 13px; font-size: 12px; font-weight: 600; color: #6b7089; line-height: 1.55; display: flex; gap: 9px; align-items: flex-start; }
 .tl-intro .lockico { font-size: 16px; flex-shrink: 0; }
-.tl-intro b { color: #008a84; font-weight: 800; }
+.tl-intro b { color: #00a19a; font-weight: 800; }
 .tl-stage { margin: 14px 0 0; padding: 16px 14px 12px; background: #fff; border: 1px solid #e4e5ed; border-radius: 16px; box-shadow: 0 2px 8px rgba(35, 29, 69, 0.05); }
 .tl-stage-h { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #a8a9ad; margin-bottom: 14px; }
 .tl-steps { display: flex; align-items: flex-start; }
@@ -3642,7 +3637,7 @@ const groupedHistory = computed(() => {
 .tl-step.now::before { background: #00a19a; }
 .tl-dot { width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2.5px solid #e4e5ed; z-index: 1; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; color: #a8a9ad; }
 .tl-step.done .tl-dot { background: #00a19a; border-color: #00a19a; color: #fff; }
-.tl-step.now .tl-dot { border-color: #00a19a; color: #008a84; box-shadow: 0 0 0 4px #e5f4f2; }
+.tl-step.now .tl-dot { border-color: #00a19a; color: #00a19a; box-shadow: 0 0 0 4px #e5f4f2; }
 .tl-step-lbl { font-size: 9px; font-weight: 800; color: #a8a9ad; margin-top: 7px; text-align: center; line-height: 1.2; letter-spacing: 0.2px; }
 .tl-step.done .tl-step-lbl,
 .tl-step.now .tl-step-lbl { color: #231d45; }
@@ -3659,8 +3654,8 @@ const groupedHistory = computed(() => {
 .tl-who { font-size: 11px; font-weight: 600; color: #6b7089; margin-top: 2px; }
 .tl-stamp { display: inline-flex; align-items: center; gap: 6px; margin-top: 9px; padding: 5px 9px; background: #f2faf8; border: 1px solid #e5f4f2; border-radius: 8px; }
 .tl-stamp-lock { font-size: 11px; }
-.tl-stamp-txt { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; color: #008a84; letter-spacing: 0.3px; }
-.tl-stamp-verif { font-size: 9px; font-weight: 800; color: #008a84; letter-spacing: 0.4px; text-transform: uppercase; margin-left: 2px; }
+.tl-stamp-txt { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; color: #00a19a; letter-spacing: 0.3px; }
+.tl-stamp-verif { font-size: 9px; font-weight: 800; color: #00a19a; letter-spacing: 0.4px; text-transform: uppercase; margin-left: 2px; }
 
 /* ── History tab (replaces Timeline) ─────────────────────────────── */
 .hist-intro { margin: 8px 0 18px; }
@@ -3675,7 +3670,7 @@ const groupedHistory = computed(() => {
 .hist-day { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 800; color: #a8a9ad; margin: 18px 0 10px; }
 .hist-day:first-child { margin-top: 0; }
 .hist-item { position: relative; display: flex; gap: 12px; padding: 0 0 14px; }
-.hist-dot { width: 26px; height: 26px; border-radius: 9px; background: #eaf8f7; color: #008b85; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.hist-dot { width: 26px; height: 26px; border-radius: 9px; background: #eaf8f7; color: #00a19a; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
 .hist-dot.gold { background: #fff5e5; color: #a87d32; }
 .hist-dot.navy { background: #eeedf4; color: #231d45; }
 .hist-entry { flex: 1; min-width: 0; border: 1px solid #e4e5ed; border-radius: 13px; padding: 13px 15px; background: #fff; }
@@ -3683,7 +3678,7 @@ const groupedHistory = computed(() => {
 .hist-entry-top b { color: #231d45; font-size: 13px; line-height: 1.35; }
 .hist-time { white-space: nowrap; color: #a8a9ad; font-size: 10px; font-weight: 700; flex-shrink: 0; }
 .hist-by { margin: 6px 0 0; color: #777382; font-size: 11px; }
-.hist-view { border: 0; background: none; color: #007f79; padding: 0; font-size: 11px; font-weight: 800; margin-top: 9px; cursor: pointer; }
+.hist-view { border: 0; background: none; color: #00a19a; padding: 0; font-size: 11px; font-weight: 800; margin-top: 9px; cursor: pointer; }
 .hist-loadmore { display: block; margin: 8px auto 0; border: 1px solid #e4e5ed; background: #fff; color: #231d45; font-weight: 700; font-size: 12px; padding: 10px 18px; border-radius: 10px; cursor: pointer; }
 .hist-side { display: flex; flex-direction: column; gap: 16px; }
 .hist-panel { background: #fff; border: 1px solid #e4e5ed; border-radius: 16px; padding: 20px; }
@@ -3696,12 +3691,12 @@ const groupedHistory = computed(() => {
 .hist-todo-icon { width: 22px; height: 22px; flex: none; border-radius: 7px; background: #fff4df; color: #98702b; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; }
 .hist-todo b { font-size: 11px; line-height: 1.4; color: #231d45; display: block; }
 .hist-todo small { display: block; color: #6b7089; margin-top: 2px; font-size: 10px; }
-.hist-link { border: 0; background: none; color: #007f79; font-size: 11px; font-weight: 800; padding: 0; margin-top: 16px; cursor: pointer; }
+.hist-link { border: 0; background: none; color: #00a19a; font-size: 11px; font-weight: 800; padding: 0; margin-top: 16px; cursor: pointer; }
 .hist-link-row { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .hist-link-row .hist-link { margin-top: 0; }
 .hist-panel--privacy .hist-link-row { margin-top: 16px; }
-.hist-overlay { position: fixed; inset: 0; background: rgba(24, 19, 43, 0.66); z-index: 60; display: flex; justify-content: flex-end; }
-.hist-drawer { background: #fff; width: min(100%, 460px); height: 100%; overflow: auto; box-shadow: -12px 0 40px rgba(23, 19, 38, 0.23); padding: 26px 28px 40px; }
+.hist-overlay { position: fixed; inset: 0; background: rgba(35, 29, 69, 0.66); z-index: 60; display: flex; justify-content: flex-end; }
+.hist-drawer { background: #fff; width: min(100%, 460px); height: 100%; overflow: auto; box-shadow: -12px 0 40px rgba(35, 29, 69, 0.23); padding: 26px 28px 40px; }
 .hist-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; border-bottom: 1px solid #e4e5ed; padding-bottom: 16px; }
 .hist-drawer-head h2 { margin: 0; color: #231d45; font-size: 19px; letter-spacing: -0.4px; }
 .hist-drawer-close { background: #f2f1f3; border: 0; border-radius: 9px; width: 32px; height: 32px; color: #231d45; font-size: 18px; cursor: pointer; flex-shrink: 0; }
@@ -3754,7 +3749,7 @@ const groupedHistory = computed(() => {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: linear-gradient(140deg, #f3fbfa 0%, #f1f9f4 100%);
+  background: #f3fbfa;
   border: 1px solid #e2f1ea;
   display: grid;
   place-items: center;
@@ -3799,7 +3794,7 @@ const groupedHistory = computed(() => {
 }
 .pp-section-pct.full {
   background: #d1fae5;
-  color: #1f7a66;
+  color: #00a19a;
   border-color: #a7f3d0;
 }
 .pp-section-chev {
@@ -3968,10 +3963,7 @@ const groupedHistory = computed(() => {
 
 /* ── Dark hero ─────────────────────────────────────────────────────── */
 .pp-hero {
-  background:
-    radial-gradient(circle at 88% 12%, rgba(0, 212, 195, 0.16), transparent 42%),
-    radial-gradient(circle at 6% 92%, rgba(90, 76, 240, 0.16), transparent 46%),
-    linear-gradient(135deg, #241e4c 0%, #14102f 60%, #0d0924 100%);
+  background: #231d45;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 24px;
   padding: 30px 34px;
@@ -3980,7 +3972,7 @@ const groupedHistory = computed(() => {
   align-items: center;
   gap: 34px;
   overflow: hidden;
-  box-shadow: 0 26px 64px rgba(13, 9, 36, 0.3);
+  box-shadow: 0 26px 64px rgba(35, 29, 69, 0.3);
 }
 .pp-hero-book {
   /* The book is the page's hero object and the address is printed on it, so
@@ -3989,7 +3981,7 @@ const groupedHistory = computed(() => {
      edges. Height stays auto so each cover keeps its own proportions. */
   width: 220px;
   flex-shrink: 0;
-  filter: drop-shadow(0 22px 40px rgba(0, 140, 134, 0.45));
+  filter: drop-shadow(0 22px 40px rgba(0, 161, 154, 0.45));
 }
 /* Let the book render at its natural 965×1362 aspect ratio so the baked-in
    layout and the overlaid address stay aligned (a forced fixed height was
@@ -4010,7 +4002,7 @@ const groupedHistory = computed(() => {
   min-width: 0;
 }
 .pp-hero-eyebrow {
-  color: #38dccc;
+  color: #00a19a;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 0.16em;
@@ -4058,9 +4050,9 @@ const groupedHistory = computed(() => {
   height: 13px;
 }
 .pp-hero-switch:hover {
-  background: rgba(47, 208, 198, 0.14);
-  border-color: rgba(47, 208, 198, 0.45);
-  color: #2fd0c6;
+  background: rgba(0, 161, 154, 0.14);
+  border-color: rgba(0, 161, 154, 0.45);
+  color: #00857f;
 }
 .pp-hero-stats {
   margin-top: 20px;
@@ -4106,7 +4098,7 @@ const groupedHistory = computed(() => {
   box-shadow: 0 10px 24px rgba(0, 161, 154, 0.4);
 }
 .pp-hero-btn--primary:hover {
-  background: #00b3ab;
+  background: #00857f;
 }
 .pp-hero-btn--primary:disabled {
   opacity: 0.7;
@@ -4135,8 +4127,8 @@ const groupedHistory = computed(() => {
   filter: brightness(0) invert(1);
 }
 .pp-hero-btn-badge {
-  background: #00d4c3;
-  color: #0d0924;
+  background: #00a19a;
+  color: #231d45;
   font-size: 11px;
   font-weight: 900;
   padding: 1px 7px;
@@ -4186,25 +4178,25 @@ const groupedHistory = computed(() => {
 
 /* ── Resume banner — dark ──────────────────────────────────────────── */
 .pp-resume-cta {
-  background: linear-gradient(135deg, #241e4c, #14102f 70%);
+  background: #231d45;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 16px;
   padding: 15px 18px;
-  box-shadow: 0 12px 32px rgba(20, 16, 47, 0.26);
+  box-shadow: 0 12px 32px rgba(35, 29, 69, 0.26);
   margin-bottom: 4px;
 }
 .pp-resume-cta:hover {
-  box-shadow: 0 16px 40px rgba(20, 16, 47, 0.32);
+  box-shadow: 0 16px 40px rgba(35, 29, 69, 0.32);
 }
 .pp-resume-ic {
-  background: rgba(0, 212, 195, 0.16);
-  color: #3fe0d2;
+  background: rgba(0, 161, 154, 0.16);
+  color: #00a19a;
 }
 .pp-resume-sub {
   color: rgba(255, 255, 255, 0.6);
 }
 .pp-resume-continue {
-  color: #3fe0d2;
+  color: #00a19a;
   font-size: 13px;
   font-weight: 800;
   flex-shrink: 0;
@@ -4223,7 +4215,7 @@ const groupedHistory = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #00857f;
+  color: #00a19a;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.14em;
@@ -4232,7 +4224,7 @@ const groupedHistory = computed(() => {
 }
 .pp-sec-title {
   margin: 0;
-  color: #1b2340;
+  color: #231d45;
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -4343,7 +4335,7 @@ const groupedHistory = computed(() => {
   letter-spacing: 0.1em;
 }
 .pp-hero-main .pp-hero-dash-pct {
-  color: #2fd0c6;
+  color: #00a19a;
   font-size: 14px;
 }
 .pp-hero-main .pp-hero-dash-bar {
@@ -4351,7 +4343,7 @@ const groupedHistory = computed(() => {
   background: rgba(255, 255, 255, 0.12);
 }
 .pp-hero-main .pp-hero-dash-fill {
-  background: linear-gradient(90deg, #2fd0c6, #00a19a);
+  background: #00a19a;
 }
 .pp-hero-main .pp-hero-dash-man {
   width: 26px !important;
@@ -4363,8 +4355,8 @@ const groupedHistory = computed(() => {
   font-size: 10.5px;
 }
 .pp-hero-main .pp-hero-dash-dot {
-  background: #2fd0c6;
-  box-shadow: 0 0 0 2.5px rgba(47, 208, 198, 0.18);
+  background: #00a19a;
+  box-shadow: 0 0 0 2.5px rgba(0, 161, 154, 0.18);
 }
 /* Not yet published - amber, so "Draft" never reads as "issued". */
 .pp-hero-main .pp-hero-dash-issued--draft { color: rgba(255, 200, 140, 0.85); }
@@ -4380,7 +4372,7 @@ const groupedHistory = computed(() => {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(20, 16, 44, 0.55);
+  background: rgba(35, 29, 69, 0.55);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -4390,7 +4382,7 @@ const groupedHistory = computed(() => {
   background: #fff;
   border-radius: 16px;
   padding: 22px;
-  box-shadow: 0 24px 60px rgba(20, 16, 44, 0.3);
+  box-shadow: 0 24px 60px rgba(35, 29, 69, 0.3);
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 .pp-share-head {
@@ -4447,10 +4439,10 @@ const groupedHistory = computed(() => {
   flex-shrink: 0;
   height: 42px;
   padding: 0 16px;
-  border: 1px solid #00857f;
+  border: 1px solid #00a19a;
   border-radius: 10px;
   background: #fff;
-  color: #00665f;
+  color: #00a19a;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
@@ -4676,5 +4668,10 @@ const groupedHistory = computed(() => {
   .pp-stats-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.hist-primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

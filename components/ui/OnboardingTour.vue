@@ -519,6 +519,7 @@ defineExpose({ start, finish, skip, hasSeen })
   transition: transform 0.12s, box-shadow 0.15s;
 }
 .tour-next:hover {
+  background: #00857f;
   transform: translateY(-1px);
 }
 

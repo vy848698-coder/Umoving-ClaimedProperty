@@ -111,7 +111,7 @@ onMounted(() => stashOnboardingAction('claim-property'))
 }
 .join-art .join-cert {
   border-radius: 6px;
-  box-shadow: 0 8px 22px rgba(20, 30, 60, 0.18);
+  box-shadow: 0 8px 22px rgba(35, 29, 69, 0.18);
 }
 
 .join-offer {
@@ -135,7 +135,7 @@ onMounted(() => stashOnboardingAction('claim-property'))
   margin: 0;
   font-size: 15px;
   font-weight: 800;
-  color: #00857f;
+  color: #00a19a;
 }
 .join-price-text {
   margin: 3px 0 0;
@@ -194,7 +194,7 @@ onMounted(() => stashOnboardingAction('claim-property'))
   width: 14px;
   height: 14px;
   flex-shrink: 0;
-  color: #00857f;
+  color: #00a19a;
 }
 
 /* Beside the form: larger, with one benefit per row, so the offer fills the

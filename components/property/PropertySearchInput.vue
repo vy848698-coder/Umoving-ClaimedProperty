@@ -582,7 +582,7 @@ defineExpose({ clearQuery, closeDropdown, focus, getQuery })
   stroke: rgba(255, 255, 255, 0.5);
 }
 .psi-wrap--dark .psi-input:focus {
-  border-color: #3dbda3;
+  border-color: #00a19a;
   background: rgba(255, 255, 255, 0.12);
 }
 .psi-wrap--dark .psi-input::placeholder {
@@ -727,7 +727,7 @@ defineExpose({ clearQuery, closeDropdown, focus, getQuery })
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: #00817c;
+  color: #00a19a;
 }
 .psi-drop-passport-ic {
   width: 20px;

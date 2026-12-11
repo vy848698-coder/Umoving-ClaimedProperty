@@ -115,7 +115,7 @@ onBeforeUnmount(() => observer?.disconnect())
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .la h2 {
   margin-top: 12px;

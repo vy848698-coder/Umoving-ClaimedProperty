@@ -380,7 +380,7 @@ const securityLabel = computed(() => {
   --fx-aqua: #00a19a;
   --fx-blue: #2f9bdf;
   --fx-indigo: #4f4ff2;
-  --fx-text: #1f2b3f;
+  --fx-text: #231d45;
   --fx-panel-border: rgba(193, 215, 237, 0.72);
   min-height: 100dvh;
   background: #f3f2ef;
@@ -392,7 +392,7 @@ const securityLabel = computed(() => {
 /* match landing-page cream navbar on this page */
 .st-page :deep(.webtop-nav) {
   background: rgba(243, 242, 239, 0.86);
-  border-bottom: 1px solid rgba(40, 95, 150, 0.08);
+  border-bottom: 1px solid rgba(35, 29, 69, 0.08);
 }
 
 .mesh {
@@ -401,13 +401,15 @@ const securityLabel = computed(() => {
   pointer-events: none;
   opacity: 0.025;
   background-image:
-    linear-gradient(rgba(90, 126, 170, 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(90, 126, 170, 0.7) 1px, transparent 1px);
+    linear-gradient(rgba(35, 29, 69, 0.7) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35, 29, 69, 0.7) 1px, transparent 1px);
   background-size: 38px 38px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.72), transparent 92%);
 }
 
 .ambient {
+  /* Off: blurred colour blobs read as a gradient wash (brand rule, 2026-12-11). */
+  display: none;
   position: fixed;
   border-radius: 999px;
   filter: blur(60px);
@@ -433,7 +435,7 @@ const securityLabel = computed(() => {
   border-radius: 12px;
   border: 1px solid #d4dfeb;
   background: #fff;
-  color: #1f2b3f;
+  color: #231d45;
   font-family: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -444,7 +446,7 @@ const securityLabel = computed(() => {
   border: 1px solid transparent;
   color: #fff;
   background: #00a19a;
-  box-shadow: 0 12px 24px rgba(26, 121, 200, 0.2);
+  box-shadow: 0 12px 24px rgba(0, 161, 154, 0.2);
 }
 
 .st-body {
@@ -500,10 +502,10 @@ const securityLabel = computed(() => {
 
 .st-strength-card {
   border-radius: 22px;
-  border: 1px solid rgba(46, 40, 92, 0.5);
-  background: linear-gradient(155deg, #211d44 0%, #1a1838 55%, #15132e 100%);
+  border: 1px solid rgba(35, 29, 69, 0.5);
+  background: #231d45;
   box-shadow:
-    0 18px 44px rgba(18, 22, 60, 0.32),
+    0 18px 44px rgba(35, 29, 69, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   padding: 24px 26px;
   display: flex;
@@ -520,7 +522,7 @@ const securityLabel = computed(() => {
   border: 1px solid #dfeae6;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 22px rgba(0, 150, 160, 0.16);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.16);
 }
 .st-strength-shield img { width: 58px; height: 58px; object-fit: contain; }
 .st-strength-check {
@@ -530,13 +532,13 @@ const securityLabel = computed(() => {
   width: 24px;
   height: 24px;
   border-radius: 8px;
-  background: #14c08a;
+  background: #00a19a;
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   display: grid;
   place-items: center;
-  border: 2px solid #1a1838;
+  border: 2px solid #231d45;
 }
 .st-strength-body { flex: 1; min-width: 0; }
 .st-strength-title {
@@ -560,7 +562,7 @@ const securityLabel = computed(() => {
   color: rgba(214, 221, 245, 0.72);
   margin-top: 12px;
 }
-.st-strength-pct { color: #2fe0bd; font-weight: 800; font-size: 14px; }
+.st-strength-pct { color: #00a19a; font-weight: 800; font-size: 14px; }
 .st-strength-bar {
   height: 6px;
   background: rgba(255, 255, 255, 0.12);
@@ -570,7 +572,7 @@ const securityLabel = computed(() => {
 }
 .st-strength-fill {
   height: 100%;
-  background: linear-gradient(90deg, #14c08a, var(--fx-aqua));
+  background: #00a19a;
   border-radius: 4px;
   transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -586,8 +588,8 @@ const securityLabel = computed(() => {
 .st-card {
   border-radius: 22px;
   border: 1px solid var(--fx-panel-border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(248, 252, 255, 0.95) 100%);
-  box-shadow: 0 12px 30px rgba(15, 44, 76, 0.07);
+  background: #f8fcff;
+  box-shadow: 0 12px 30px rgba(35, 29, 69, 0.07);
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -613,7 +615,7 @@ const securityLabel = computed(() => {
   font-weight: 800;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: #16314a;
+  color: #231d45;
 }
 
 .st-group {
@@ -662,7 +664,7 @@ const securityLabel = computed(() => {
 .st-row-label {
   font-size: 14px;
   font-weight: 700;
-  color: #17314a;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .st-row-meta {
@@ -699,7 +701,7 @@ const securityLabel = computed(() => {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.st-toggle.on { background: linear-gradient(120deg, #14c08a 0%, var(--fx-aqua) 100%); }
+.st-toggle.on { background: #00a19a; }
 .st-toggle.on::after { transform: translateX(20px); }
 
 .st-segment {
@@ -722,8 +724,8 @@ const securityLabel = computed(() => {
 }
 .st-segment-btn.active {
   background: #fff;
-  color: #17314a;
-  box-shadow: 0 2px 6px rgba(15, 44, 76, 0.12);
+  color: #231d45;
+  box-shadow: 0 2px 6px rgba(35, 29, 69, 0.12);
 }
 
 /* ── Privacy promo card (dark) ──────────────────────────── */
@@ -731,9 +733,9 @@ const securityLabel = computed(() => {
 .st-promo {
   border-radius: 22px;
   padding: 28px 26px;
-  background: linear-gradient(155deg, #211d44 0%, #1a1838 55%, #15132e 100%);
-  border: 1px solid rgba(46, 40, 92, 0.6);
-  box-shadow: 0 18px 44px rgba(18, 22, 60, 0.28);
+  background: #231d45;
+  border: 1px solid rgba(35, 29, 69, 0.6);
+  box-shadow: 0 18px 44px rgba(35, 29, 69, 0.28);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -767,14 +769,14 @@ const securityLabel = computed(() => {
 .st-promo-btn {
   border: none;
   border-radius: 12px;
-  background: linear-gradient(120deg, #16b8a6 0%, #0e9c92 100%);
+  background: #00a19a;
   color: #ffffff;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   padding: 10px 18px;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(0, 150, 160, 0.3);
+  box-shadow: 0 10px 22px rgba(0, 161, 154, 0.3);
 }
 
 /* ── Trust strip ────────────────────────────────────────── */
@@ -790,8 +792,8 @@ const securityLabel = computed(() => {
   gap: 14px;
   border-radius: 18px;
   border: 1px solid var(--fx-panel-border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(248, 252, 255, 0.94) 100%);
-  box-shadow: 0 10px 24px rgba(15, 44, 76, 0.06);
+  background: #f8fcff;
+  box-shadow: 0 10px 24px rgba(35, 29, 69, 0.06);
   padding: 18px 20px;
 }
 .st-trust-card--link {
@@ -800,7 +802,7 @@ const securityLabel = computed(() => {
 }
 .st-trust-card--link:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(15, 44, 76, 0.1);
+  box-shadow: 0 14px 30px rgba(35, 29, 69, 0.1);
 }
 .st-trust-icon {
   width: 44px;
@@ -815,7 +817,7 @@ const securityLabel = computed(() => {
 .st-trust-title {
   font-size: 14px;
   font-weight: 800;
-  color: #17314a;
+  color: #231d45;
   letter-spacing: -0.2px;
 }
 .st-trust-text {
@@ -833,7 +835,7 @@ const securityLabel = computed(() => {
   bottom: 32px;
   transform: translateX(-50%);
   z-index: 40;
-  background: #17314a;
+  background: #231d45;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -860,7 +862,7 @@ const securityLabel = computed(() => {
   --fx-indigo: #4f4ff2;
   position: fixed;
   inset: 0;
-  background: rgba(14, 40, 64, 0.42);
+  background: rgba(35, 29, 69, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -870,26 +872,26 @@ const securityLabel = computed(() => {
 .st-modal {
   width: 100%;
   max-width: 28rem;
-  background: linear-gradient(180deg, #f8fbff 0%, #f4f8ff 100%);
+  background: #f8fbff;
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   max-height: 92vh;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(14, 40, 64, 0.3);
+  box-shadow: 0 30px 70px rgba(35, 29, 69, 0.3);
   animation: st-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes st-pop { from { transform: translateY(14px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
 .st-modal-handle { display: none; }
 .st-modal-header { display: flex; align-items: center; padding: 18px 20px 10px; }
-.st-modal-title { flex: 1; font-size: 18px; font-weight: 800; color: #17314a; letter-spacing: -0.4px; }
+.st-modal-title { flex: 1; font-size: 18px; font-weight: 800; color: #231d45; letter-spacing: -0.4px; }
 .st-modal-close {
   width: 30px;
   height: 30px;
   border-radius: 12px;
   border: none;
   background: rgba(228, 247, 243, 0.96);
-  color: #067a74;
+  color: #00a19a;
   font-size: 20px;
   cursor: pointer;
   font-family: inherit;
@@ -901,7 +903,7 @@ const securityLabel = computed(() => {
 .st-modal-footer {
   padding: 12px 20px 18px;
   border-top: 1px solid #dfe8f3;
-  background: linear-gradient(180deg, #f8fbff 0%, #f4f8ff 100%);
+  background: #f8fbff;
   display: flex;
   gap: 8px;
 }
@@ -937,14 +939,14 @@ const securityLabel = computed(() => {
   padding: 11px 12px;
   font-family: inherit;
   font-size: 14px;
-  color: #17314a;
+  color: #231d45;
   outline: none;
 }
-.st-field-input:focus { border-color: #7da7cf; }
+.st-field-input:focus { border-color: #00a19a; }
 .st-btn-secondary {
   flex: 1;
   background: #fff;
-  color: #17314a;
+  color: #231d45;
   border: 1px solid #d6e3f0;
   border-radius: 12px;
   padding: 11px 14px;
@@ -967,7 +969,7 @@ const securityLabel = computed(() => {
   font-weight: 800;
   letter-spacing: -0.2px;
   cursor: pointer;
-  box-shadow: 0 14px 24px rgba(58, 87, 206, 0.28);
+  box-shadow: 0 14px 24px rgba(0, 161, 154, 0.28);
 }
 .st-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 
@@ -975,7 +977,7 @@ const securityLabel = computed(() => {
 .st-footer {
   position: relative;
   z-index: 1;
-  background: linear-gradient(155deg, #1a1838 0%, #15132e 100%);
+  background: #231d45;
   color: #fff;
   padding: 56px 0 28px;
 }
@@ -1019,7 +1021,7 @@ const securityLabel = computed(() => {
   text-align: left;
   transition: color 0.15s;
 }
-.st-footer-col button:hover { color: #2fe0bd; }
+.st-footer-col button:hover { color: #00857f; }
 .st-footer-bottom {
   padding-top: 22px;
   font-size: 12px;
@@ -1071,5 +1073,12 @@ const securityLabel = computed(() => {
     transition: none;
     animation: none;
   }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.st-quick-btn.solid:hover:not(:disabled),
+.st-promo-btn:hover:not(:disabled),
+.st-btn-primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

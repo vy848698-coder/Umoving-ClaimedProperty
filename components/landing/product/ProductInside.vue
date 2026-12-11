@@ -208,7 +208,7 @@ function onKey(event: KeyboardEvent) {
   padding: 5px;
   background: #fff;
   border-radius: 12px;
-  box-shadow: 0 10px 24px rgba(20, 58, 60, 0.06);
+  box-shadow: 0 10px 24px rgba(35, 29, 69, 0.06);
 }
 .pi-tab {
   min-height: 40px;
@@ -232,7 +232,7 @@ function onKey(event: KeyboardEvent) {
 }
 .pi-tab[aria-selected='true'] {
   color: #fff;
-  background: #00857f;
+  background: #00a19a;
 }
 
 .pi-panel {
@@ -269,7 +269,7 @@ function onKey(event: KeyboardEvent) {
 }
 .pi-item.is-open {
   background: #fff;
-  box-shadow: 0 12px 26px rgba(20, 58, 60, 0.07);
+  box-shadow: 0 12px 26px rgba(35, 29, 69, 0.07);
 }
 .pi-item h4 {
   margin: 0;
@@ -296,7 +296,7 @@ function onKey(event: KeyboardEvent) {
 }
 .pi-item button:hover,
 .is-open button {
-  color: #007a74;
+  color: #00857f;
 }
 .pi-num {
   font-size: 12px;
@@ -353,7 +353,7 @@ function onKey(event: KeyboardEvent) {
   border-radius: 24px;
   box-shadow:
     0 6px 0 #d3e4de,
-    0 22px 34px rgba(20, 58, 60, 0.08);
+    0 22px 34px rgba(35, 29, 69, 0.08);
 }
 .pi-label {
   margin: 0;
@@ -401,7 +401,7 @@ function onKey(event: KeyboardEvent) {
 
 .pi-tab:focus-visible,
 .pi-item button:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 2px;
 }
 

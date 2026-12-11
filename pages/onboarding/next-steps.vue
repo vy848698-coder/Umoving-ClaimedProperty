@@ -231,7 +231,7 @@ definePageMeta({
   background: #fff;
   border: 1px solid #eef0f5;
   border-radius: 22px;
-  box-shadow: 0 18px 44px rgba(17, 52, 88, 0.06);
+  box-shadow: 0 18px 44px rgba(35, 29, 69, 0.06);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -285,7 +285,7 @@ definePageMeta({
 .jn-btn--outline {
   border: 1.5px solid #00a19a;
   background: #fff;
-  color: #00857f;
+  color: #00a19a;
 }
 .jn-btn--outline:hover { background: #f0fdfa; }
 

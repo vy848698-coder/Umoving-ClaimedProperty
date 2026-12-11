@@ -87,14 +87,14 @@ const emit = defineEmits(['update:modelValue', 'continue'])
 // of small rotated rounded-rect "confetti" pieces and sparkle characters
 // scattered around the coin icon, matching the prototype.
 const confetti = [
-  { shape: 'rect', style: 'left:8%; top:18%; background:#14b8a6; transform:rotate(-18deg);' },
+  { shape: 'rect', style: 'left:8%; top:18%; background:#00a19a; transform:rotate(-18deg);' },
   { shape: 'rect', style: 'left:22%; top:6%; background:#a78bfa; transform:rotate(24deg);' },
-  { shape: 'spark', style: 'left:16%; top:34%; color:#5eead4;' },
+  { shape: 'spark', style: 'left:16%; top:34%; color:#00a19a;' },
   { shape: 'rect', style: 'left:6%; top:48%; background:#38bdf8; transform:rotate(10deg);' },
   { shape: 'spark', style: 'left:30%; top:50%; color:#fbbf24;' },
   { shape: 'rect', style: 'right:8%; top:20%; background:#38bdf8; transform:rotate(16deg);' },
   { shape: 'rect', style: 'right:20%; top:6%; background:#fbbf24; transform:rotate(-20deg);' },
-  { shape: 'spark', style: 'right:12%; top:36%; color:#5eead4;' },
+  { shape: 'spark', style: 'right:12%; top:36%; color:#00a19a;' },
   { shape: 'rect', style: 'right:6%; top:50%; background:#a78bfa; transform:rotate(-12deg);' },
   { shape: 'spark', style: 'right:28%; top:52%; color:#fbbf24;' },
 ]
@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
   gap: 4px;
   background: none;
   border: none;
-  color: #00817c;
+  color: #00a19a;
   font-size: 16px;
   font-weight: 700;
   font-family: inherit;
@@ -236,7 +236,7 @@ onBeforeUnmount(() => {
   top: -40px;
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(0, 161, 154, 0.12), transparent 60%);
+  background: transparent;
   pointer-events: none;
 }
 
@@ -295,7 +295,7 @@ onBeforeUnmount(() => {
   margin: 0 0 20px;
 }
 .scc-sub-accent {
-  color: #00817c;
+  color: #00a19a;
   font-weight: 700;
 }
 
@@ -341,7 +341,7 @@ onBeforeUnmount(() => {
 }
 .scc-stat-badge--total {
   background: #e5f4f2;
-  color: #00817c;
+  color: #00a19a;
 }
 .scc-stat-label {
   font-size: 13px;
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
 .scc-stat-value {
   font-size: 20px;
   font-weight: 800;
-  color: #00817c;
+  color: #00a19a;
 }
 .scc-stat-value--total {
   font-size: 24px;
@@ -375,7 +375,7 @@ onBeforeUnmount(() => {
   margin: 4px 0 0;
 }
 .scc-tip-icon {
-  color: #00817c;
+  color: #00a19a;
 }
 
 .scc-redirect {
@@ -391,7 +391,7 @@ onBeforeUnmount(() => {
   height: 30px;
   border-radius: 50%;
   border: 3px solid #d7e9e8;
-  border-top-color: #00817c;
+  border-top-color: #00a19a;
   flex-shrink: 0;
   animation: scc-spin 0.9s linear infinite;
 }

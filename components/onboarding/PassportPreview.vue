@@ -141,7 +141,7 @@ function onKey(e: KeyboardEvent, i: number) {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .pp-head h2 {
   margin: 0 0 14px;
@@ -167,13 +167,13 @@ function onKey(e: KeyboardEvent, i: number) {
   background: #fff;
   border: 1px solid #eef0f5;
   border-radius: 16px;
-  box-shadow: 0 18px 44px rgba(17, 52, 88, 0.06);
+  box-shadow: 0 18px 44px rgba(35, 29, 69, 0.06);
 }
 .pp-tabs button {
   border: 0;
   border-radius: 11px;
   background: transparent;
-  color: #00857f;
+  color: #00a19a;
   font-family: inherit;
   font-size: 15px;
   font-weight: 800;
@@ -200,7 +200,7 @@ function onKey(e: KeyboardEvent, i: number) {
   background: #fff;
   border: 1px solid #eef0f5;
   border-radius: 22px;
-  box-shadow: 0 18px 44px rgba(17, 52, 88, 0.06);
+  box-shadow: 0 18px 44px rgba(35, 29, 69, 0.06);
 }
 
 .pp-copy { text-align: left; }
@@ -283,7 +283,7 @@ function onKey(e: KeyboardEvent, i: number) {
   max-width: 100%;
   max-height: 440px;
   object-fit: contain;
-  filter: drop-shadow(0 18px 30px rgba(17, 52, 88, 0.12));
+  filter: drop-shadow(0 18px 30px rgba(35, 29, 69, 0.12));
 }
 
 /* Transitions */

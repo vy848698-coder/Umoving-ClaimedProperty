@@ -400,7 +400,7 @@ function friendlyError(err: any, fallback: string): string {
 .bad-head { padding: 14px 22px 6px; }
 .bad-eyebrow {
   font-size: 10px; font-weight: 800;
-  color: #008a84;
+  color: #00a19a;
   letter-spacing: 1.4px; text-transform: uppercase;
   margin-bottom: 6px;
 }
@@ -444,7 +444,7 @@ function friendlyError(err: any, fallback: string): string {
 }
 .bad-slot-day {
   font-size: 11px; font-weight: 800;
-  color: #008a84;
+  color: #00a19a;
   letter-spacing: 0.2px; text-transform: uppercase;
 }
 .bad-slot-time {
@@ -499,7 +499,7 @@ function friendlyError(err: any, fallback: string): string {
   color: #231d45;
 }
 .bad-btn.primary {
-  background: linear-gradient(135deg, #00a19a, #008a84);
+  background: #00a19a;
   color: #fff;
   border: none;
   box-shadow: 0 4px 14px rgba(0, 161, 154, 0.3);
@@ -540,5 +540,10 @@ function friendlyError(err: any, fallback: string): string {
   .bad-grip { display: none; }
   .bad-enter-from .bad-sheet,
   .bad-leave-to .bad-sheet { transform: translateY(18px) scale(0.98); }
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.bad-btn.primary:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

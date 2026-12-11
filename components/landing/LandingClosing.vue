@@ -40,7 +40,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .lc h2 {
   margin: 12px auto 0;
@@ -78,12 +78,12 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   white-space: nowrap;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .lc-btn:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 .lc-btn span {
   transition: transform 0.18s;
@@ -92,7 +92,7 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   transform: translateX(3px);
 }
 .lc-btn:focus-visible {
-  outline: 2px solid #00857f;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

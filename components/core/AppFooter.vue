@@ -363,13 +363,13 @@ const zoomClass = computed(() => {
 }
 .af-powered a span {
   margin-left: 3px;
-  color: #6adccc;
+  color: #00a19a;
 }
 .af-powered a:hover {
-  color: #6adccc;
+  color: #00857f;
 }
 .af-powered a:focus-visible {
-  outline: 2px solid #6adccc;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 
@@ -384,12 +384,12 @@ const zoomClass = computed(() => {
   font-weight: 700;
   color: #fff;
   text-decoration: none;
-  background: #00857f;
+  background: #00a19a;
   border-radius: 12px;
   transition: background 0.18s;
 }
 .af-join:hover {
-  background: #006f6a;
+  background: #00857f;
 }
 
 /* ── Link columns ─────────────────────────────────────────────────── */
@@ -405,7 +405,7 @@ const zoomClass = computed(() => {
   font-weight: 700;
   line-height: 1.3;
   letter-spacing: -0.1px;
-  color: #6adccc;
+  color: #00a19a;
   white-space: nowrap;
 }
 
@@ -427,13 +427,13 @@ const zoomClass = computed(() => {
 }
 
 .af-link:hover {
-  color: #6adccc;
+  color: #00857f;
 }
 
 .af-brand:focus-visible,
 .af-join:focus-visible,
 .af-link:focus-visible {
-  outline: 2px solid #6adccc;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

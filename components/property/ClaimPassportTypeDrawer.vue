@@ -313,4 +313,9 @@ function choose(type: PassportType) {
 .cpt-fade-leave-to .cpt-card {
   transform: scale(0.94);
 }
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.cpt-opt-btn.seller:hover:not(:disabled) {
+  background: #00857f;
+}
 </style>

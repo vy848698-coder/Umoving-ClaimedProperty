@@ -51,7 +51,7 @@ defineEmits(['continue'])
 }
 
 .continue-button:hover:not(:disabled) {
-  background-color: rgba(0, 161, 154, 0.9);
+  background-color: #00857f;
 }
 
 .continue-button--disabled {

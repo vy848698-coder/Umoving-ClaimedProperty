@@ -49,7 +49,7 @@ const line2 = computed(() =>
   gap: 14px;
   padding: 12px 14px 12px 12px;
   border-radius: 18px;
-  background: linear-gradient(160deg, #ffffff 0%, #f2fbf9 100%);
+  background: #f2fbf9;
   border: 1px solid rgba(0, 161, 154, 0.32);
   box-shadow: 0 12px 28px rgba(0, 161, 154, 0.12);
   text-align: left;
@@ -77,7 +77,7 @@ const line2 = computed(() =>
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 .sac-eyebrow svg {
   width: 12px;
@@ -107,7 +107,7 @@ const line2 = computed(() =>
   border-radius: 10px;
   border: 1px solid #d8e3ee;
   background: #fff;
-  color: #00857f;
+  color: #00a19a;
   font-family: inherit;
   font-size: 13px;
   font-weight: 800;

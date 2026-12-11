@@ -101,7 +101,7 @@ watch(knownAddress, syncAnswer)
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
   margin-bottom: 8px;
 }
 .uprn-row {

@@ -585,7 +585,7 @@ const formatValue = (rawValue, option) => {
   align-items: center;
   gap: 6px;
   margin: 0 0 4px;
-  color: #00857f;
+  color: #00a19a;
   font-weight: 800;
   font-size: 14px;
   line-height: 1.2;
@@ -709,7 +709,7 @@ const formatValue = (rawValue, option) => {
 .date-text {
   font-size: 14.5px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   position: relative;
   z-index: 1;
   pointer-events: none;
@@ -735,7 +735,7 @@ const formatValue = (rawValue, option) => {
 .date-affix {
   font-size: 14.5px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   white-space: nowrap;
 }
 .date-badge--text:focus-within {
@@ -753,7 +753,7 @@ const formatValue = (rawValue, option) => {
   font-family: inherit;
   font-size: 14.5px;
   font-weight: 700;
-  color: #00857f;
+  color: #00a19a;
   text-align: right;
   /* Width follows the text (placeholder or answer), so the £ / % sits right
      against the number; the size attribute is the fallback elsewhere. */

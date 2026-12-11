@@ -175,12 +175,12 @@ onBeforeUnmount(() => {
   --ink-2: #4a5268;
   --ink-3: #8a90a6;
   --brand: #00a19a;
-  --brand-deep: #00756f;
+  --brand-deep: #00a19a;
   --brand-wash: #eafaf8;
   --line: rgba(35, 29, 69, 0.08);
   min-height: 100dvh;
   background: #f3f2ef;
-  color: #1f2b3f;
+  color: #231d45;
   font-family: 'Plus Jakarta Sans', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -250,9 +250,9 @@ onBeforeUnmount(() => {
 .lgp-glance {
   padding: 26px;
   border-radius: 22px;
-  background: linear-gradient(145deg, #241e4c, #14102f 75%);
+  background: #231d45;
   color: #fff;
-  box-shadow: 0 22px 48px rgba(20, 16, 47, 0.24);
+  box-shadow: 0 22px 48px rgba(35, 29, 69, 0.24);
 }
 .lgp-glance-title {
   margin: 0 0 16px;
@@ -260,7 +260,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5eead4;
+  color: #00a19a;
 }
 .lgp-glance ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .lgp-glance li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #c9c5e6; }
@@ -272,8 +272,8 @@ onBeforeUnmount(() => {
   border-radius: 9px;
   display: grid;
   place-items: center;
-  background: rgba(94, 234, 212, 0.14);
-  color: #5eead4;
+  background: rgba(0, 161, 154, 0.14);
+  color: #00a19a;
 }
 .lgp-glance-ic svg,
 .lgp-glance-ic .iconify { width: 16px; height: 16px; }
@@ -350,7 +350,7 @@ onBeforeUnmount(() => {
   text-decoration: none;
   transition: background 0.15s ease;
 }
-.lgp-contact-btn:hover { background: #018e88; }
+.lgp-contact-btn:hover { background: #00857f; }
 .lgp-contact-btn svg,
 .lgp-contact-btn .iconify { width: 16px; height: 16px; }
 
@@ -378,7 +378,7 @@ onBeforeUnmount(() => {
   border-radius: 20px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(26, 21, 53, 0.03), 0 8px 22px rgba(26, 21, 53, 0.04);
+  box-shadow: 0 1px 2px rgba(35, 29, 69, 0.03), 0 8px 22px rgba(35, 29, 69, 0.04);
   scroll-margin-top: 90px;
 }
 .lgp-sec h2 {
@@ -415,7 +415,7 @@ onBeforeUnmount(() => {
   color: var(--brand-deep);
   font-weight: 700;
   text-decoration: none;
-  border-bottom: 1px solid rgba(0, 117, 111, 0.35);
+  border-bottom: 1px solid rgba(0, 161, 154, 0.35);
 }
 .lgp-sec a:hover { border-bottom-color: var(--brand-deep); }
 .lgp-sec strong { color: var(--ink); font-weight: 800; }

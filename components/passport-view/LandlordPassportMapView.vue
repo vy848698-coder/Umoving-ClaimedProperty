@@ -400,7 +400,7 @@ const ladyPosition = computed(() => {
 }
 
 .map-placeholder {
-  background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+  background: #e8f5e9;
   border-radius: 16px;
   padding: 40px 20px;
   min-height: 500px;
@@ -530,8 +530,8 @@ const ladyPosition = computed(() => {
 }
 
 .step-platform.status-completed .map-shadow-tile {
-  filter: drop-shadow(0 8px 14px rgba(0, 212, 195, 0.5))
-    drop-shadow(0 0 12px rgba(59, 245, 228, 0.5));
+  filter: drop-shadow(0 8px 14px rgba(0, 161, 154, 0.5))
+    drop-shadow(0 0 12px rgba(0, 161, 154, 0.5));
 }
 
 .step-platform.status-completed .map-background-tile {
@@ -632,7 +632,7 @@ const ladyPosition = computed(() => {
 
 /* ── Currently viewing card ──────────────────────────────────── */
 .map-now-card {
-  background: linear-gradient(135deg, #f4fbfa, #fff);
+  background: #f4fbfa;
   border: 1px solid #e2f1ea;
   border-radius: 14px;
   padding: 12px 14px;
@@ -745,7 +745,7 @@ const ladyPosition = computed(() => {
   transition: stroke-dashoffset 0.6s ease;
 }
 .map-step-ring-fg--done {
-  stroke: #008a84;
+  stroke: #00a19a;
 }
 .map-step-ring-text {
   position: absolute;
@@ -758,7 +758,12 @@ const ladyPosition = computed(() => {
   color: #00a19a;
 }
 .map-step-ring-text--done {
-  color: #008a84;
+  color: #00a19a;
   font-size: 14px;
+}
+
+/* Brand hover: aqua buttons darken to #00857f. */
+.map-now-cta:hover:not(:disabled) {
+  background: #00857f;
 }
 </style>

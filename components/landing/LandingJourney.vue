@@ -206,7 +206,7 @@ onBeforeUnmount(() => observer?.disconnect())
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #7be0d5;
+  color: #00a19a;
 }
 .lj h2 {
   margin-top: 12px;
@@ -257,12 +257,12 @@ onBeforeUnmount(() => observer?.disconnect())
   cursor: pointer;
 }
 .lj-step:hover {
-  background: #2e2850;
+  background: #231d45;
 }
 /* Only the step that opens fades in; the one before it closes at once. */
 .lj-step[aria-current] {
-  background: #007a74;
-  box-shadow: 0 5px 0 #00504c;
+  background: #00a19a;
+  box-shadow: 0 5px 0 #231d45;
   transition:
     background 0.25s,
     box-shadow 0.25s;
@@ -275,12 +275,12 @@ onBeforeUnmount(() => observer?.disconnect())
   height: 40px;
   font-size: 14px;
   font-weight: 800;
-  color: #7be0d5;
+  color: #00a19a;
   background: #403a63;
   border-radius: 10px;
 }
 .lj-step[aria-current] .lj-number {
-  color: #007a74;
+  color: #00a19a;
   background: #fff;
 }
 .lj-step strong,
@@ -306,7 +306,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .lj-timer {
   display: block;
   height: 100%;
-  background: #00857f;
+  background: #00a19a;
   transform: scaleX(0);
   transform-origin: left;
   animation: lj-fill 5s linear paused forwards;
@@ -337,7 +337,7 @@ onBeforeUnmount(() => observer?.disconnect())
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #007a74;
+  color: #00a19a;
 }
 .lj-top span:last-child {
   font-weight: 700;
@@ -390,13 +390,13 @@ onBeforeUnmount(() => observer?.disconnect())
   border-radius: 2px;
 }
 .lj-progress .is-done {
-  background: #00857f;
+  background: #00a19a;
 }
 .lj-meta {
   margin-top: 10px !important;
   font-size: 13px;
   font-weight: 700;
-  color: #007a74;
+  color: #00a19a;
 }
 .lj-milestone {
   margin-top: 18px;
@@ -460,7 +460,7 @@ onBeforeUnmount(() => observer?.disconnect())
   color: #c9c5de;
 }
 .lj-step:focus-visible {
-  outline: 2px solid #7be0d5;
+  outline: 2px solid #00a19a;
   outline-offset: 3px;
 }
 

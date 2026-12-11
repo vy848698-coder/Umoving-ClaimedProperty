@@ -104,7 +104,7 @@ withDefaults(
 }
 .hh-title em {
   font-style: normal;
-  color: #007a74;
+  color: #00a19a;
 }
 
 .hh-lede {
@@ -135,7 +135,7 @@ withDefaults(
   display: block;
   width: min(100%, calc(400px * var(--art-scale, 1)));
   height: auto;
-  filter: drop-shadow(0 26px 30px rgba(20, 58, 60, 0.16));
+  filter: drop-shadow(0 26px 30px rgba(35, 29, 69, 0.16));
 }
 .hh-art.is-flat img {
   filter: none;
@@ -146,7 +146,7 @@ withDefaults(
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00857f;
+  color: #00a19a;
 }
 
 @media (max-width: 1100px) {

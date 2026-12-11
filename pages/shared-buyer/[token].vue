@@ -302,8 +302,8 @@ function normaliseSof(raw: any): { label: string; amount: number }[] {
 .sb-content { display: flex; flex-direction: column; gap: 12px; }
 
 .sb-hero { border-radius: 22px; padding: 22px 22px 24px; color: #fff; position: relative; overflow: hidden; }
-.sb-hero--basic { background: linear-gradient(135deg, #4dd4ce 0%, #00a19a 60%, #006e68 100%); }
-.sb-hero--verified { background: linear-gradient(135deg, #00a19a 0%, #00857f 60%, #00514d 100%); }
+.sb-hero--basic { background: #00a19a; }
+.sb-hero--verified { background: #00a19a; }
 .sb-hero--premium { background: linear-gradient(135deg, #f0b460 0%, #d4822a 50%, #7a3a05 100%); }
 .sb-tier-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .sb-tier-badge { background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 16px; font-size: 10px; font-weight: 900; letter-spacing: 1.5px; }
@@ -324,7 +324,7 @@ function normaliseSof(raw: any): { label: string; amount: number }[] {
 .sb-card-emoji { font-size: 18px; }
 .sb-card-title { font-size: 14px; font-weight: 800; color: #231d45; flex: 1; }
 .sb-pill { font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 100px; letter-spacing: 0.5px; }
-.sb-pill--ok { background: #e6f7f6; color: #00857f; }
+.sb-pill--ok { background: #e6f7f6; color: #00a19a; }
 .sb-pill--pending { background: #f5f5f7; color: #6b6783; }
 .sb-kv { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f5f5f7; font-size: 13px; }
 .sb-kv:last-child { border-bottom: none; }

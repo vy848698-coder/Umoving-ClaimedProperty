@@ -114,7 +114,7 @@ const acceptTerms = () => {
 }
 
 .page__button {
-  @apply w-full h-14 bg-brand-aqua hover:bg-brand-aqua/90 text-white font-semibold text-lg rounded-xl transition-colors shadow-lg;
+  @apply w-full h-14 bg-brand-aqua hover:bg-[#00857f] text-white font-semibold text-lg rounded-xl transition-colors shadow-lg;
 }
 </style>
 
