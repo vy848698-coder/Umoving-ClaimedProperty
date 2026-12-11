@@ -3,11 +3,11 @@
     <div class="tr-inner">
       <div class="tr-head">
         <div>
-          <p class="tr-eyebrow">Trust. Transparency. Progress.</p>
+          <p class="tr-eyebrow">Trust. Transparency. Progress</p>
           <h2 id="tr-title">Changing property <TypedPhrase text="for good" /></h2>
         </div>
         <div class="tr-side">
-          <p class="tr-lede">Working with industry towards a more connected property market.</p>
+          <p class="tr-lede">Working with industry towards a more connected property market</p>
           <!-- Until Why Now has its own page its tab points at this section. -->
           <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
             Why now? Explore the reform story <span aria-hidden="true">→</span>
@@ -103,21 +103,21 @@ const orgs = [
     logo: 'opda.png',
     height: 56,
     href: 'https://openpropdata.org.uk/',
-    text: 'Industry membership: OpenProperty (the network behind Umovingu).',
+    text: 'Industry membership: OpenProperty (the network behind Umovingu)',
   },
   {
     kind: 'Industry reform',
     name: 'Project 28 Charter',
     logo: 'project28.png',
     height: 58,
-    text: 'An industry initiative focused on improving the home moving process.',
+    text: 'An industry initiative focused on improving the home moving process',
   },
   {
     kind: 'Industry reform',
     name: 'DPMSG',
     logo: 'DPMSG.png',
     height: 56,
-    text: 'Digital Property Market Steering Group.',
+    text: 'Digital Property Market Steering Group',
   },
   {
     kind: 'Government engagement',
@@ -125,7 +125,7 @@ const orgs = [
     logo: 'department.png',
     height: 72,
     href: 'https://www.gov.uk/government/organisations/department-for-business-and-trade',
-    text: 'Engagement on Smart Data and property reform.',
+    text: 'Engagement on Smart Data and property reform',
   },
   {
     kind: 'Ownership checks',
@@ -135,7 +135,7 @@ const orgs = [
     // The file has blank space on its left.
     shift: -16,
     href: 'https://www.gov.uk/government/organisations/land-registry',
-    text: 'Registered ownership checks in England and Wales.',
+    text: 'Registered ownership checks in England and Wales',
   },
 ]
 
@@ -308,7 +308,8 @@ onBeforeUnmount(() => {
     0 6px 0 #00a19a,
     0 24px 38px rgba(35, 29, 69, 0.18);
   cursor: default;
-  transform: none;
+  /* Lifts above its neighbours as it comes to the front. */
+  transform: translateY(-14px);
 }
 .tr-card.is-away {
   opacity: 0;
