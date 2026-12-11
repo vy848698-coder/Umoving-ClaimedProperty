@@ -1053,8 +1053,11 @@ const onPrimary = () => {
     padding: calc(var(--signin-pad) * var(--signin-zoom))
       calc(48px * var(--signin-zoom));
   }
+  /* The top row runs through the panel's right padding, so the tagline ends
+     on the line between the two panels (the page's centre), not short of it. */
   .signin-aside-top {
     height: 42px;
+    margin-right: -48px;
     margin-bottom: calc(var(--signin-lead) + 14px);
   }
   .signin-aside-body {

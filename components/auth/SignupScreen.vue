@@ -632,8 +632,11 @@ const handleSubmit = async () => {
     padding: calc(var(--signup-pad) * var(--signup-zoom))
       calc(48px * var(--signup-zoom));
   }
+  /* The top row runs through the panel's right padding, so the tagline ends
+     on the line between the two panels (the page's centre), not short of it. */
   .signup-aside-top {
     height: 42px;
+    margin-right: -48px;
     margin-bottom: calc(var(--signup-lead) + 14px);
   }
   .signup-aside-body {
