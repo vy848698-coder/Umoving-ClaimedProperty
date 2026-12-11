@@ -1,6 +1,6 @@
 <template>
   <section class="hh" aria-labelledby="hh-title">
-    <div class="wn-inner hh-inner">
+    <div class="wn-inner hh-inner" :class="{ 'has-passport': !art }">
       <div class="hh-copy">
         <p class="wn-eyebrow">{{ eyebrow }}</p>
         <h1 id="hh-title" class="hh-title">
@@ -14,8 +14,13 @@
         <p class="hm-micro hh-micro">{{ micro }}</p>
       </div>
 
-      <!-- The client's Passport artwork, with its caption. -->
+      <!-- No artwork given: the Product page's Passport with its three cards,
+           so the book looks the same on every page. -->
+      <PassportArt v-if="!art" />
+
+      <!-- The page's own artwork (buyers, landlords), with its caption. -->
       <figure
+        v-else
         class="hh-art"
         :class="{ 'is-flat': art.shadow === false }"
         :style="{ '--art-scale': art.scale ?? 1 }"
@@ -39,6 +44,7 @@
 // the client's words for that audience beside the Passport artwork.
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
+import PassportArt from '~/components/landing/PassportArt.vue'
 
 withDefaults(
   defineProps<{
@@ -54,7 +60,8 @@ withDefaults(
     micro?: string
     caption?: string
     /**
-     * The artwork beside the copy; defaults to the green Property Passport.
+     * Artwork of the page's own beside the copy; without it, the Product
+     * page's Property Passport (PassportArt).
      * `scale` enlarges art whose file has room around the book; `shadow: false`
      * for art that carries its own shadow.
      */
@@ -71,12 +78,7 @@ withDefaults(
     free: false,
     micro: 'Founding eligibility and verification apply.',
     caption: 'Property Passport · Available now',
-    art: () => ({
-      src: '/landing/product-passport.webp',
-      alt: 'Property Passport artwork',
-      width: 640,
-      height: 698,
-    }),
+    art: undefined,
   },
 )
 </script>
@@ -88,6 +90,22 @@ withDefaults(
   align-items: center;
   gap: 48px;
   padding: 56px 0 88px;
+}
+/* The Passport with its cards takes the Product hero's equal columns. */
+.hh-inner.has-passport {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+}
+@media (min-width: 1181px) and (max-width: 1366px) {
+  .hh-inner.has-passport {
+    gap: 44px;
+  }
+}
+@media (max-width: 1180px) {
+  .hh-inner.has-passport {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
 }
 
 .hh-title {
