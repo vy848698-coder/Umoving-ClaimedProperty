@@ -74,7 +74,7 @@ const steps = [
 .wf-panel {
   /* Copy and screen side by side, the screen only as wide as it needs. */
   display: grid;
-  grid-template-columns: minmax(0, 600px) minmax(0, 440px);
+  grid-template-columns: minmax(0, 620px) minmax(0, 440px);
   justify-content: center;
   align-items: center;
   gap: 56px;
@@ -87,8 +87,9 @@ const steps = [
   color: #9ddbd8;
 }
 .wf-panel .wn-title {
-  max-width: 600px;
+  max-width: 620px;
   margin-top: 10px !important;
+  text-wrap: pretty;
   font-size: 52px;
   line-height: 1.06;
   letter-spacing: -0.04em;
@@ -183,7 +184,7 @@ const steps = [
   align-items: center;
   gap: 14px;
   min-height: 42px;
-  padding: 0 14px;
+  padding: 9px 14px;
   background: #f5f8f7;
   border-radius: 10px;
 }
