@@ -388,7 +388,7 @@ const SHARE = [
   margin: 0;
 }
 .pa-vault {
-  top: 150px;
+  top: 206px;
   right: 0;
   width: 250px;
   animation-delay: -2s;
