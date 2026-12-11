@@ -14,7 +14,7 @@
             When you’re ready to move, your home is too. That’s the future we’re building towards.
           </p>
           <ClaimLink class="wf-cta">
-            Claim my Property Passport <span aria-hidden="true">→</span>
+            Become a founding homeowner <span aria-hidden="true">→</span>
           </ClaimLink>
         </div>
 
