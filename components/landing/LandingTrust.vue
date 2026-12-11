@@ -419,8 +419,8 @@ onBeforeUnmount(() => {
   outline-offset: 3px;
 }
 
-.tr-notes {
-  margin-top: 56px;
+.tr .tr-notes {
+  margin-top: 64px;
   text-align: center;
   font-size: 14px;
   font-weight: 600;
