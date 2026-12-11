@@ -9,16 +9,18 @@
     <main class="hm-main">
       <AudienceHero
         eyebrow="For sellers"
-        title="Your offer is accepted."
+        title="Your offer is accepted"
         accent="Now the uncertainty begins"
         lede="You have found a buyer. Perhaps you have found your next home, too. You are already imagining life there, spending money and making plans. But your move may now depend on information you have never seen, people you have never met and questions nobody thought to ask before the offer."
+        type-accent
         cta="Prepare my property"
       />
       <SellersCost />
       <SellersChain />
       <AudienceScenarios
         eyebrow="The questions that can change everything"
-        title="Why find out weeks after the offer?"
+        title="Why find out"
+        typed="weeks after the offer?"
         lead="Imagine spending weeks negotiating, paying for professional advice and planning your move, only to discover something that could have been investigated before you put your home on the market."
         :items="SCENARIOS"
         answer-label="Start earlier"
@@ -28,12 +30,14 @@
       <SellersJourney />
       <AudienceBenefits
         eyebrow="Take back some control"
-        title="Prepare before the questions arrive"
+        title="Prepare before the"
+        typed="questions arrive"
         lead="Give your buyer greater confidence before they make an offer. A well-organised Property Passport helps you understand what information is available, what is missing and what needs attention, while there is still time to do something about it."
         :items="BENEFITS"
       />
       <AudienceClosing
-        title="Start before you put your home on the market"
+        title="Start before you put your home"
+        typed="on the market"
         text="Your home’s story is already being written. Keep its documents, improvements and answers together now, so you are better prepared whenever you decide to sell. Share relevant information with the people you choose, when you choose."
       />
     </main>

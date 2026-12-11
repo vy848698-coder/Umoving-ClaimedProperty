@@ -5,7 +5,7 @@
         <p class="wn-eyebrow">{{ eyebrow }}</p>
         <h1 id="hh-title" class="hh-title">
           <span>{{ title }}</span>
-          <em>{{ accent }}</em>
+          <em><TypedPhrase v-if="typeAccent" :text="accent" flow /><template v-else>{{ accent }}</template></em>
         </h1>
         <p class="hh-lede">{{ lede }}</p>
         <component :is="free ? FreeAccountLink : ClaimLink" class="hm-btn hh-btn">
@@ -45,6 +45,7 @@
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
 import PassportArt from '~/components/landing/PassportArt.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 withDefaults(
   defineProps<{
@@ -53,6 +54,8 @@ withDefaults(
     title: string
     /** Its second line, in teal. */
     accent: string
+    /** Type the teal line in, like the other site headlines. */
+    typeAccent?: boolean
     lede: string
     cta: string
     /** The button opens a free account instead of a claim. */
@@ -76,6 +79,7 @@ withDefaults(
   }>(),
   {
     free: false,
+    typeAccent: false,
     micro: 'Founding eligibility and verification apply.',
     caption: 'Property Passport · Available now',
     art: undefined,

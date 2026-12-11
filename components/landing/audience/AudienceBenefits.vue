@@ -2,7 +2,7 @@
   <section class="hr" aria-labelledby="hr-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">{{ eyebrow }}</p>
-      <h2 id="hr-title" class="wn-title">{{ title }}</h2>
+      <h2 id="hr-title" class="wn-title">{{ title }} <TypedPhrase v-if="typed" :text="typed" flow /></h2>
       <p class="wn-text hr-lead">{{ lead }}</p>
 
       <div class="hr-cards">
@@ -20,12 +20,15 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 // Three numbered benefit cards under a heading, on a "Who it's for" page.
 import { useReveal } from '~/composables/useReveal'
 
 defineProps<{
   eyebrow: string
   title: string
+  /** The headline's teal ending, typed in after the title. */
+  typed?: string
   lead: string
   items: { title: string; text: string }[]
 }>()

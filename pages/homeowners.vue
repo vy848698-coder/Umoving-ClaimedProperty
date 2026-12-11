@@ -12,16 +12,19 @@
         title="You own your home."
         accent="Own its story"
         lede="Your home is more than an address. It is years of care, improvements and investment. Give its important information a permanent place, whether or not you ever plan to move."
+        type-accent
         cta="Become a founding homeowner"
       />
       <AudienceBenefits
         eyebrow="Property, made clearer"
-        title="Your home deserves a record of its own"
+        title="Your home deserves a"
+        typed="record of its own"
         lead="Keep the evidence of the work you have done and the documents you may need, so you do not have to start again when circumstances change."
         :items="BENEFITS"
       />
       <AudienceClosing
-        title="The Founding Homeowners opportunity"
+        title="The Founding"
+        typed="Homeowners opportunity"
         text="Join the first million eligible homeowners. Start your home’s Property Passport for the one‑off founding claim price of £19.99, subject to identity and ownership checks."
       />
     </main>

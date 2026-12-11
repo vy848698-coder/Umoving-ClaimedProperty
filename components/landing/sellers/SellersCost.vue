@@ -4,7 +4,7 @@
   <section class="sc" aria-labelledby="sc-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">The real cost of uncertainty</p>
-      <h2 id="sc-title" class="wn-title">An accepted offer is only the beginning</h2>
+      <h2 id="sc-title" class="wn-title">An accepted offer is <TypedPhrase text="only the beginning" flow /></h2>
       <p class="wn-text sc-lead">
         The longer you wait for answers, the more time there is for plans to change, costs to build
         and a move to unravel.
@@ -34,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.2)

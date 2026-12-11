@@ -4,7 +4,9 @@
   <section class="ho" aria-labelledby="ho-title">
     <div class="wn-inner ho-inner">
       <p class="wn-eyebrow">Available now</p>
-      <h2 id="ho-title" class="ho-title">{{ title }}</h2>
+      <h2 id="ho-title" class="ho-title">
+        {{ title }} <TypedPhrase v-if="typed" :text="typed" flow />
+      </h2>
       <p class="wn-text ho-text">{{ text }}</p>
       <ClaimLink class="hm-btn ho-btn">
         Claim my Property Passport <span aria-hidden="true">→</span>
@@ -18,10 +20,16 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 // The closing call to claim, on a "Who it's for" page.
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 
-defineProps<{ title: string; text: string }>()
+defineProps<{
+  title: string
+  /** The headline's teal ending, typed in after the title. */
+  typed?: string
+  text: string
+}>()
 </script>
 
 <style scoped>

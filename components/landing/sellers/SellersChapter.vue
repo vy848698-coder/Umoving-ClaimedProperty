@@ -2,7 +2,7 @@
   <section class="sp" aria-labelledby="sp-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">More than a transaction</p>
-      <h2 id="sp-title" class="wn-title">You have already started your next chapter</h2>
+      <h2 id="sp-title" class="wn-title">You have already started your <TypedPhrase text="next chapter" flow /></h2>
       <p class="wn-text sp-lead">
         You may have pictured your furniture in the next home, planned school journeys or told your
         family you are moving. You may also have paid for legal work, a survey and mortgage
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.2)

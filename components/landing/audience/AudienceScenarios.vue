@@ -2,7 +2,7 @@
   <section class="sq" aria-labelledby="sq-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">{{ eyebrow }}</p>
-      <h2 id="sq-title" class="wn-title">{{ title }}</h2>
+      <h2 id="sq-title" class="wn-title">{{ title }} <TypedPhrase v-if="typed" :text="typed" flow /></h2>
       <p class="wn-text sq-lead">{{ lead }}</p>
 
       <div class="sq-grid">
@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 // Four "what if" cards, each with what to do earlier, on a "Who it's for"
 // page (Sellers: "Start earlier", Buyers: "Ask earlier").
 import { useReveal } from '~/composables/useReveal'
@@ -33,6 +34,8 @@ import { useReveal } from '~/composables/useReveal'
 defineProps<{
   eyebrow: string
   title: string
+  /** The headline's teal ending, typed in after the title. */
+  typed?: string
   lead: string
   /** `label` names the card's answer, in place of answerLabel. */
   items: { tag: string; quote: string; story: string; answer: string; label?: string }[]

@@ -3,8 +3,7 @@
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">You are not always moving alone</p>
       <h2 id="sch-title" class="wn-title">
-        Your move. Someone else’s move.<br />
-        One chain
+        Your move, someone else’s move, <TypedPhrase text="one chain" />
       </h2>
       <p class="wn-text sch-lead">
         You might be completely prepared, but if you are buying another home, your plans can depend
@@ -39,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import AudiencePull from '~/components/landing/audience/AudiencePull.vue'
 import { useReveal } from '~/composables/useReveal'
 import { siteLink } from '~/utils/landingSections'
