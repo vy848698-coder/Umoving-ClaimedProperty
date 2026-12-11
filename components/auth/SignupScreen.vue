@@ -495,7 +495,7 @@ const handleSubmit = async () => {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 3px 14px;
+  gap: 3px 28px;
   padding-left: 15px;
 }
 .signup-aside-intro::before {

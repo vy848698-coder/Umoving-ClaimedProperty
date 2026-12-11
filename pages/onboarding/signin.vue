@@ -925,7 +925,7 @@ const onPrimary = () => {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 3px 14px;
+  gap: 3px 28px;
   padding-left: 15px;
 }
 .signin-aside-intro::before {
