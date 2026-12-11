@@ -68,9 +68,9 @@ const STEPS = [
 
 .pv-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  gap: 72px;
+  gap: 40px;
   padding: 64px 64px;
   color: #fff;
   background: #231d45;
@@ -80,18 +80,18 @@ const STEPS = [
   color: #9ddbd8;
 }
 .pv-panel .wn-title {
-  max-width: 560px;
+  max-width: 640px;
   margin-top: 12px !important;
-  font-size: 54px;
+  font-size: 60px;
   line-height: 1.04;
   letter-spacing: -0.04em;
   color: #fff;
   text-wrap: balance;
 }
 .pv-lede {
-  max-width: 520px;
+  max-width: 600px;
   margin-top: 26px !important;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.01em;
@@ -99,18 +99,18 @@ const STEPS = [
   text-wrap: pretty;
 }
 .pv-text {
-  max-width: 520px;
+  max-width: 600px;
   margin-top: 14px !important;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.7;
   color: #cfcbe2;
   text-wrap: pretty;
 }
 .pv-note {
-  max-width: 520px;
+  max-width: 600px;
   margin-top: 28px !important;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.6;
   color: #9d97bd;
@@ -120,17 +120,17 @@ const STEPS = [
    between them): a large gold numeral sets the order, the words do the rest. */
 .pv-path {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .pv-path li {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 38px minmax(0, 1fr);
   align-items: start;
-  gap: 18px;
-  padding: 26px 30px 28px 26px;
+  gap: 12px;
+  padding: 18px 22px 20px 20px;
   background: rgba(255, 255, 255, 0.055);
   border-radius: 18px;
   transition: background-color 0.25s ease;
@@ -139,7 +139,7 @@ const STEPS = [
   background: rgba(255, 255, 255, 0.085);
 }
 .pv-num {
-  font-size: 34px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
@@ -147,24 +147,24 @@ const STEPS = [
   color: #edcd83;
 }
 .pv-step {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #9ddbd8;
 }
 .pv-path h3 {
-  margin: 8px 0 8px;
-  font-size: 22px;
+  margin: 6px 0 6px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.025em;
   color: #fff;
 }
 .pv-step-text {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #cfcbe2;
   text-wrap: pretty;
 }

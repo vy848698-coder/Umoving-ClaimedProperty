@@ -3,7 +3,8 @@
     <div class="wn-inner pz-inner">
       <p class="wn-eyebrow">Your home. Your record</p>
       <h2 id="pz-title" class="pz-title">
-        Everything about your home. <TypedPhrase text="Finally, where it belongs" flow />
+        Everything about your home<br />
+        Finally, <TypedPhrase text="where it belongs" />
       </h2>
       <p class="wn-text pz-lede">
         Start building your Property Passport today. One-off founding offer: £19.99.
@@ -29,7 +30,7 @@ import TypedPhrase from '~/components/landing/TypedPhrase.vue'
   padding-bottom: 80px;
   text-align: center;
 }
-/* One line on laptops and up; wraps on smaller screens. */
+/* Two lines on laptops and up; each wraps on smaller screens. */
 .pz-title {
   margin-top: 12px !important;
   font-size: 46px;
