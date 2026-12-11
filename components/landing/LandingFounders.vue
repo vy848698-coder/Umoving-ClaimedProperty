@@ -276,19 +276,21 @@ const benefits = [
   scroll-margin-top: 100px;
 }
 .lf-promise .lf-eyebrow {
+  font-size: 12.5px;
   color: #f4c76b;
 }
 .lf-promise h3 {
   --tp-color: #7be0d5;
-  margin-top: 10px;
-  font-size: 34px;
-  line-height: 1.15;
+  margin-top: 12px;
+  font-size: 42px;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .lf-promise .lf-text {
-  margin-top: 14px !important;
-  font-size: 15px;
+  margin-top: 16px !important;
+  font-size: 16px;
+  text-wrap: pretty;
   color: #e4e1f0;
 }
 .lf-small {
@@ -425,8 +427,10 @@ const benefits = [
     font-size: clamp(26px, 8.4vw, 40px);
   }
   .lf-promise h3 {
-  --tp-color: #7be0d5;
-    font-size: 27px;
+    font-size: 30px;
+  }
+  .lf-promise .lf-text {
+    font-size: 15px;
   }
   .lf-offer {
     gap: 22px;
