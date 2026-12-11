@@ -918,11 +918,14 @@ const onPrimary = () => {
   gap: 16px;
 }
 
-/* Top left of the brand panel: two lines hung on a slim teal rule. */
+/* Top left of the brand panel: eyebrow and tagline on one line beside a slim
+   teal rule; the tagline wraps under on a phone that is too narrow. */
 .signin-aside-intro {
   position: relative;
-  display: grid;
-  gap: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
   padding-left: 15px;
 }
 .signin-aside-intro::before {
