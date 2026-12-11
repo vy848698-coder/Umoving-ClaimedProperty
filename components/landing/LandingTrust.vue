@@ -309,7 +309,7 @@ onBeforeUnmount(() => {
     0 24px 38px rgba(35, 29, 69, 0.18);
   cursor: default;
   /* Lifts above its neighbours as it comes to the front. */
-  transform: translateY(-10px);
+  transform: translateY(-14px);
 }
 .tr-card.is-away {
   opacity: 0;
