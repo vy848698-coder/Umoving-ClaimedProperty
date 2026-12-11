@@ -253,7 +253,7 @@ onBeforeUnmount(() => {
 /* The scale, in the headline type: navy then teal, like the title. */
 .lh-scale {
   margin-top: 22px !important;
-  font-size: 25px;
+  font-size: 28px;
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.025em;
@@ -396,7 +396,7 @@ onBeforeUnmount(() => {
   }
   .lh-scale {
     margin-top: 18px !important;
-    font-size: 22px;
+    font-size: 25px;
   }
   .lh-facts {
     gap: 16px;
