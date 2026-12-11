@@ -5,8 +5,7 @@
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">{{ eyebrow }}</p>
       <h2 id="bm-title" class="wn-title">
-        <template v-for="(line, i) in lines" :key="line"><br v-if="i" />{{ line }}</template>
-        <TypedPhrase v-if="typed" :text="typed" flow />
+        <template v-for="(line, i) in lines" :key="line"><br v-if="i" />{{ line }}</template><template v-if="typed">{{ ' ' }}<TypedPhrase :text="typed" flow /></template>
       </h2>
       <p class="wn-text bm-lead">{{ lead }}</p>
 

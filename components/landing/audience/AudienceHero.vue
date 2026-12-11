@@ -123,8 +123,9 @@ withDefaults(
   letter-spacing: -0.045em;
   color: #231d45;
 }
-.hh-title span,
-.hh-title em {
+/* Only the two lines: the typed phrase inside the teal line stays inline. */
+.hh-title > span,
+.hh-title > em {
   display: block;
 }
 .hh-title em {
