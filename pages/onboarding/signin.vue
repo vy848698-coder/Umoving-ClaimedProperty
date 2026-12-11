@@ -918,13 +918,16 @@ const onPrimary = () => {
   gap: 16px;
 }
 
-/* Top left of the brand panel: eyebrow and tagline on one line beside a slim
-   teal rule; the tagline wraps under on a phone that is too narrow. */
+/* Across the top of the brand panel: eyebrow on the left beside a slim teal
+   rule, tagline pinned to the panel's right edge (never past it into the form).
+   Too narrow for both, the tagline wraps under the eyebrow. */
 .signin-aside-intro {
   position: relative;
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: space-between;
   gap: 3px 28px;
   padding-left: 15px;
 }
