@@ -10,13 +10,13 @@
       <AudienceHero
         eyebrow="For homeowners"
         title="You own your home."
-        accent="Own its story."
+        accent="Own its story"
         lede="Your home is more than an address. It is years of care, improvements and investment. Give its important information a permanent place, whether or not you ever plan to move."
         cta="Claim your Property Passport"
       />
       <AudienceBenefits
         eyebrow="Property, made clearer"
-        title="Your home deserves a record of its own."
+        title="Your home deserves a record of its own"
         lead="Keep the evidence of the work you have done and the documents you may need, so you do not have to start again when circumstances change."
         :items="BENEFITS"
       />

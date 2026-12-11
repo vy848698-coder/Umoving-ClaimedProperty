@@ -91,32 +91,32 @@ defineProps<{ panel?: boolean }>()
 const steps = [
   {
     name: 'Claim your home',
-    summary: 'Verify identity and ownership.',
-    title: 'Your founding place.',
+    summary: 'Verify identity and ownership',
+    title: 'Your founding place',
     text: 'Create an account and complete the checks to establish your relationship with your home.',
     stage: 'Claim',
     milestone: 'Milestone: verified homeowner',
   },
   {
     name: 'Start your Passport',
-    summary: 'Add your first information and documents.',
-    title: 'Your record begins.',
+    summary: 'Add your first information and documents',
+    title: 'Your record begins',
     text: 'Add your first document or key piece of property information. Every useful detail is a step forward.',
     stage: 'Build',
     milestone: 'Milestone idea: first document added',
   },
   {
     name: 'Build a better record',
-    summary: 'Keep it current and make progress.',
-    title: 'A home that keeps its history.',
+    summary: 'Keep it current and make progress',
+    title: 'A home that keeps its history',
     text: 'Add improvements, guarantees and important records as things change. Review what is still missing.',
     stage: 'Maintain',
     milestone: 'Milestone idea: Passport preparation',
   },
   {
     name: 'Share when you’re ready',
-    summary: 'Prepare for a future move, on your terms.',
-    title: 'Ready when you need it.',
+    summary: 'Prepare for a future move, on your terms',
+    title: 'Ready when you need it',
     text: 'Choose what to share with the people who need it when you prepare to move.',
     stage: 'Share',
     milestone: 'Milestone idea: first move with a Passport',
@@ -126,14 +126,14 @@ const campaigns = [
   {
     label: 'Future milestone campaign',
     title: 'Passport Pioneers',
-    text: 'Recognising homeowners who prepare their property record.',
+    text: 'Recognising homeowners who prepare their property record',
     // Passport
     icon: 'M6 3h12v18H6zM9 12l3-2.6 3 2.6v3.6H9zM9.5 6h5',
   },
   {
     label: 'Future milestone campaign',
     title: 'First moves',
-    text: 'Celebrating early moves using a Property Passport.',
+    text: 'Celebrating early moves using a Property Passport',
     // Key
     icon: 'M2.5 12a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M11.5 12h10v4M17.5 12v3',
   },

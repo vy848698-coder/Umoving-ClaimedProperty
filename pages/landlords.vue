@@ -10,7 +10,7 @@
       <AudienceHero
         eyebrow="For landlords"
         title="Your investment."
-        accent="Someone else's home."
+        accent="Someone else's home"
         lede="Whether you let one property or several, you are responsible for a home that someone else depends on. Keep its story, important documents and evidence of the care you take together in one permanent Property Passport."
         cta="Claim my Property Passport"
         micro="£19.99 founding verification offer per property."
@@ -33,18 +33,18 @@
       <LandlordsRecord />
       <AudienceScenarios
         eyebrow="Real life as a landlord"
-        title="Small details can become expensive problems."
+        title="Small details can become expensive problems"
         lead="An empty property, a missing report or an unexpected repair can affect your rental income as well as the people living in the home."
         :items="SCENARIOS"
       >
         <AudiencePull
-          title="A better experience for the people who live there."
+          title="A better experience for the people who live there"
           text="A well organised property record is not just about protecting an investment. It can help you respond to questions, give tenants relevant information and demonstrate the care you take. Always provide required documents directly and on time, and protect personal information."
         />
       </AudienceScenarios>
       <AudienceBenefits
-        eyebrow="One home. One permanent record."
-        title="One property or a portfolio."
+        eyebrow="One home. One permanent record"
+        title="One property or a portfolio"
         lead="Every home you own can have its own Property Passport. The same green Passport is designed for the property itself, whether you live in it or let it. Keep the information with the home throughout its ownership, and stay organised as your circumstances change."
         :items="BENEFITS"
       >
@@ -93,17 +93,17 @@ definePageMeta({
 const STAGES = [
   {
     when: 'Before letting',
-    title: 'Know what is ready.',
+    title: 'Know what is ready',
     text: 'Bring together available safety records, energy information and details of the property. Identify missing evidence and arrange any necessary checks before someone moves in.',
   },
   {
     when: 'During the tenancy',
-    title: 'Keep its story up to date.',
+    title: 'Keep its story up to date',
     text: 'Record maintenance, improvements and relevant certificates as the property changes. Keep evidence of work completed, rather than relying on old emails and invoices.',
   },
   {
     when: 'When things change',
-    title: 'Keep control of the record.',
+    title: 'Keep control of the record',
     text: "Changing agents, preparing for a new tenancy or selling? Keep the property's history with you and share relevant information when appropriate.",
   },
 ]
@@ -129,7 +129,7 @@ const SCENARIOS = [
   },
   {
     tag: 'Changing letting agents',
-    quote: "We haven't received the documents.",
+    quote: "We haven't received the documents",
     story:
       "You appoint a new agent and discover that the important property records are scattered across your old agent's files, emails and contractor records.",
     label: 'Stay in control',

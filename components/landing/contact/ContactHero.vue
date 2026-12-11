@@ -5,7 +5,7 @@
         <p class="wn-eyebrow">Contact</p>
         <h1 id="ch-title" class="ch-title">
           <span>Let's start a</span>
-          <em>conversation.</em>
+          <em>conversation</em>
         </h1>
         <p class="ch-lede">
           Whether you're curious about Umovingu, need a little help with your Property Passport or

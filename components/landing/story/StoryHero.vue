@@ -5,7 +5,7 @@
         <p class="wn-eyebrow">Our story</p>
         <h1 id="sh-title" class="sh-title">
           <span>Three decades of experience.</span>
-          <em>One determination to change things.</em>
+          <em>One determination to change things</em>
         </h1>
         <p class="sh-lede">
           Umovingu was born out of the housing market itself. Not from observing it from the
@@ -42,9 +42,9 @@
         <div class="sh-stat">
           <p class="sh-num">32</p>
           <div>
-            <p class="sh-stat-title">Years in property.</p>
+            <p class="sh-stat-title">Years in property</p>
             <p class="sh-stat-text">
-              Experience across estate agency, new homes and business ownership.
+              Experience across estate agency, new homes and business ownership
             </p>
           </div>
         </div>

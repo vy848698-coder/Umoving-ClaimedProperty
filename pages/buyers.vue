@@ -10,7 +10,7 @@
       <AudienceHero
         eyebrow="For buyers"
         title="Buying blind"
-        accent="is cancelled."
+        accent="is cancelled"
         lede="You walk through the door and can already imagine living there. But the photographs, floor plan and viewing only tell you so much. Why should you commit to one of the biggest purchases of your life before you understand what you are buying?"
         cta="Create my free account"
         free
@@ -33,7 +33,7 @@
       <BuyersLook />
       <AudienceScenarios
         eyebrow="The questions you wish you had asked"
-        title="Imagine finding out before, not after."
+        title="Imagine finding out before, not after"
         lead="These are the kinds of things that can change whether a home is right for you, or what you are willing and able to pay."
         :items="SCENARIOS"
         answer-label="Ask earlier"
@@ -48,7 +48,7 @@
       </AudienceScenarios>
       <AudienceBenefits
         eyebrow="Property, made clearer"
-        title="Know more before you fall in love with a home."
+        title="Know more before you fall in love with a home"
         lead="The seller’s Property Passport brings together the information they hold about their home. Ask to see the relevant records before you make an offer, where the owner has made them available. Understand what is known, what is missing and what deserves a closer look."
         :items="BENEFITS"
       />
@@ -84,17 +84,17 @@ definePageMeta({
 const STAGES = [
   {
     when: 'Before the offer',
-    title: 'What you can see.',
+    title: 'What you can see',
     text: 'The rooms, the garden, the location and the asking price. You ask questions, but the answers and supporting evidence may not be available yet.',
   },
   {
     when: 'After the offer',
-    title: 'What you start to discover.',
+    title: 'What you start to discover',
     text: "Lease conditions, charges, missing approvals, access rights or problems with the property's condition. You may already have paid for a survey, searches or legal work.",
   },
   {
     when: 'The decision',
-    title: 'What it could cost you.',
+    title: 'What it could cost you',
     text: 'Can you afford the extra work or charges? Will your lender accept the property? Do you renegotiate or walk away? If you are in a chain, the decision can affect other households too.',
   },
 ]
@@ -102,7 +102,7 @@ const STAGES = [
 const SCENARIOS = [
   {
     tag: 'Leasehold and affordability',
-    quote: 'There are major works planned.',
+    quote: 'There are major works planned',
     story:
       'You have budgeted for the mortgage and service charge. Weeks later, you discover a large building repair is proposed and you may have to contribute.',
     answer:
@@ -118,7 +118,7 @@ const SCENARIOS = [
   },
   {
     tag: 'Rights of access and title',
-    quote: 'That driveway may be shared.',
+    quote: 'That driveway may be shared',
     story:
       'You thought there was unrestricted parking. A title question arises and the arrangements may not suit the way you planned to use the home.',
     answer:
@@ -126,7 +126,7 @@ const SCENARIOS = [
   },
   {
     tag: 'Condition and running costs',
-    quote: 'The work may cost more than we thought.',
+    quote: 'The work may cost more than we thought',
     story:
       'A survey raises concerns about the roof or damp. The energy costs could also be higher than you expected. Your renovation budget suddenly looks different.',
     answer:

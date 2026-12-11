@@ -2,7 +2,7 @@
   <section class="sp" aria-labelledby="sp-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">More than a transaction</p>
-      <h2 id="sp-title" class="wn-title">You have already started your next chapter.</h2>
+      <h2 id="sp-title" class="wn-title">You have already started your next chapter</h2>
       <p class="wn-text sp-lead">
         You may have pictured your furniture in the next home, planned school journeys or told your
         family you are moving. You may also have paid for legal work, a survey and mortgage
@@ -30,17 +30,17 @@ const { el, state } = useReveal(0.2)
 const STAGES = [
   {
     when: 'Before you sell',
-    title: 'Get to know your own home.',
+    title: 'Get to know your own home',
     text: 'Collect answers, documents and evidence of the work you have done. Give yourself time to seek advice where you need it.',
   },
   {
     when: 'When you market',
-    title: 'Let buyers ask better questions.',
+    title: 'Let buyers ask better questions',
     text: 'Share relevant information with your estate agent and potential buyers through the access you choose. Help them understand what they are considering before committing.',
   },
   {
     when: 'When a sale is agreed',
-    title: 'Do not start from nothing.',
+    title: 'Do not start from nothing',
     text: 'Invite your chosen professionals to relevant records. Identify what is missing or needs to be updated, rather than searching for everything from scratch.',
   },
 ]

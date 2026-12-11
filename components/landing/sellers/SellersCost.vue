@@ -4,7 +4,7 @@
   <section class="sc" aria-labelledby="sc-title">
     <div ref="el" class="wn-inner hm-section" :class="state">
       <p class="wn-eyebrow">The real cost of uncertainty</p>
-      <h2 id="sc-title" class="wn-title">An accepted offer is only the beginning.</h2>
+      <h2 id="sc-title" class="wn-title">An accepted offer is only the beginning</h2>
       <p class="wn-text sc-lead">
         The longer you wait for answers, the more time there is for plans to change, costs to build
         and a move to unravel.
@@ -50,7 +50,7 @@ const STATS = [
   },
   {
     figure: '120 days',
-    text: 'Average time from an accepted offer to completion, according to the Government.',
+    text: 'Average time from an accepted offer to completion, according to the Government',
     source: 'Source: Government reform roadmap',
     href: ROADMAP,
   },

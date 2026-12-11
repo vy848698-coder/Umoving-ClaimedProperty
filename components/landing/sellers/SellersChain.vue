@@ -4,7 +4,7 @@
       <p class="wn-eyebrow">You are not always moving alone</p>
       <h2 id="sch-title" class="wn-title">
         Your move. Someone else’s move.<br />
-        One chain.
+        One chain
       </h2>
       <p class="wn-text sch-lead">
         You might be completely prepared, but if you are buying another home, your plans can depend
@@ -29,7 +29,7 @@
       </div>
 
       <AudiencePull
-        title="It works both ways."
+        title="It works both ways"
         text="Give the people buying your home the information you would want when buying theirs. If the owner of your next home has a Property Passport too, you can ask them to share relevant information earlier. You cannot control the whole chain, but you can start with the part that belongs to you."
         link-label="See how a Property Passport helps buyers"
         :to="siteLink('Buyers')"
@@ -49,12 +49,12 @@ const CHAIN = [
   {
     tag: 'Your sale',
     title: 'Your buyer',
-    text: 'Waiting for answers about your home, and possibly for their own sale.',
+    text: 'Waiting for answers about your home, and possibly for their own sale',
   },
   {
     tag: 'In the middle',
     title: 'You',
-    text: 'Selling one home, buying another, making plans and carrying the uncertainty.',
+    text: 'Selling one home, buying another, making plans and carrying the uncertainty',
     you: true,
   },
   {

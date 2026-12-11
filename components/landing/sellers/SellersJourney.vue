@@ -3,7 +3,7 @@
     <div class="wn-inner hm-section">
       <!-- The client's kicker, split into the eyebrow and the small print. -->
       <p class="wn-eyebrow">Explore two illustrative journeys</p>
-      <h2 id="sj-title" class="wn-title">Preparation changes the starting point.</h2>
+      <h2 id="sj-title" class="wn-title">Preparation changes the starting point</h2>
       <p class="wn-text sj-lead">
         Follow two illustrative routes from accepting an offer to completion. One begins with
         information still to find; the other starts with an organised record.

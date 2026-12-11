@@ -10,7 +10,7 @@
       <AudienceHero
         eyebrow="For sellers"
         title="Your offer is accepted."
-        accent="Now the uncertainty begins."
+        accent="Now the uncertainty begins"
         lede="You have found a buyer. Perhaps you have found your next home, too. You are already imagining life there, spending money and making plans. But your move may now depend on information you have never seen, people you have never met and questions nobody thought to ask before the offer."
         cta="Prepare my property"
       />
@@ -28,7 +28,7 @@
       <SellersJourney />
       <AudienceBenefits
         eyebrow="Take back some control"
-        title="Prepare before the questions arrive."
+        title="Prepare before the questions arrive"
         lead="Give your buyer greater confidence before they make an offer. A well-organised Property Passport helps you understand what information is available, what is missing and what needs attention, while there is still time to do something about it."
         :items="BENEFITS"
       />
@@ -74,7 +74,7 @@ const SCENARIOS = [
   },
   {
     tag: 'Ownership and title',
-    quote: 'There is a restriction on the title.',
+    quote: 'There is a restriction on the title',
     story:
       'A historic charge, access right or boundary question comes to light after the sale is agreed. Your solicitor may need further documents, consent or advice before you can proceed.',
     answer:
@@ -82,7 +82,7 @@ const SCENARIOS = [
   },
   {
     tag: 'Condition, searches and lending',
-    quote: 'We need to reconsider our offer.',
+    quote: 'We need to reconsider our offer',
     story:
       'A survey, search or lender requirement reveals something the buyer was not expecting. The agreed price may be questioned, or the buyer may decide not to proceed.',
     answer:

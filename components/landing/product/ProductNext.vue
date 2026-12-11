@@ -4,7 +4,7 @@
       <div class="pn-head">
         <div>
           <p class="wn-eyebrow">What comes next</p>
-          <h2 id="pn-title" class="wn-title">More than a Passport.</h2>
+          <h2 id="pn-title" class="wn-title">More than a Passport</h2>
         </div>
         <p class="wn-text">
           We’re building a family of tools to help people understand homes, make better-informed
@@ -50,7 +50,7 @@ const TOOLS = [
   {
     key: 'explore',
     title: 'Explore',
-    text: 'A new way to discover property information.',
+    text: 'A new way to discover property information',
     art: '/landing/explore.webp',
     artAlt: 'House with a map and magnifying glass',
     artSize: [471, 530],
@@ -66,7 +66,7 @@ const TOOLS = [
   {
     key: 'rewards',
     title: 'Rewards Wallet',
-    text: 'Future homeowner benefits, rewards and savings in one place, with exclusive founding benefits for our first million.',
+    text: 'Future homeowner benefits, rewards and savings in one place, with exclusive founding benefits for our first million',
     art: '/landing/founding-rewards.webp',
     artAlt: 'Illustrative Founding Rewards wallet on a phone',
     artSize: [1122, 1402],

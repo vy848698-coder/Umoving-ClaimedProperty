@@ -8,7 +8,7 @@
         <p class="fo-label">The founding offer</p>
         <p class="fo-amount">£19.99</p>
         <h2 id="fo-title" class="fo-title">
-          22 million homes available to claim. Just 1 million founding places.
+          22 million homes available to claim. Just 1 million founding places
         </h2>
         <p class="wn-text fo-text">
           Claim yours today for just £19.99. This covers the cost of verifying your identity and
@@ -18,7 +18,7 @@
         <ClaimLink class="fd-btn fo-btn">
           Become a Founding Homeowner <span aria-hidden="true">→</span>
         </ClaimLink>
-        <p class="fo-scope">England and Wales · First million eligible claims only.</p>
+        <p class="fo-scope">England and Wales · First million eligible claims only</p>
       </article>
 
       <div class="fo-benefits">
@@ -47,25 +47,25 @@ const BENEFITS = [
   {
     num: '01',
     label: 'Recognition',
-    title: 'You were here first.',
+    title: 'You were here first',
     text: 'Your unique founder number and Founding Homeowner certificate mark your place among the first million. A recognition that can never be earned again once the founding offer closes.',
   },
   {
     num: '02',
     label: 'Ownership',
-    title: 'A home. A history. A legacy.',
+    title: 'A home. A history. A legacy',
     text: 'Every improvement, every investment, every chapter of your home’s history. Finally, a permanent record that belongs to the property, not just its current owner.',
   },
   {
     num: '03',
     label: 'Early access',
-    title: 'The future. Before everyone else.',
+    title: 'The future. Before everyone else',
     text: 'Get early access to new innovations as Umovingu transforms what it means to own a home. Discover what’s next before the wider market.',
   },
   {
     num: '04',
     label: 'Your voice',
-    title: 'Don’t just witness change. Drive it.',
+    title: 'Don’t just witness change. Drive it',
     text: 'For too long, homeowners have had to adapt to a system that wasn’t designed around them. Now you have an opportunity to influence what comes next.',
   },
 ]

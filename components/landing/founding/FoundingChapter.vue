@@ -4,7 +4,7 @@
       <div class="fc-head">
         <div>
           <p class="wn-eyebrow">The next chapter</p>
-          <h2 id="fc-title" class="wn-title">Every change starts with someone going first.</h2>
+          <h2 id="fc-title" class="wn-title">Every change starts with someone going first</h2>
         </div>
         <p class="wn-text">
           Our first million are more than the first people to claim a Passport. They are the

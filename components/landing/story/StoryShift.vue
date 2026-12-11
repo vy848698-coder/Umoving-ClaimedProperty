@@ -8,7 +8,7 @@
         <div class="ss-head">
           <div>
             <p class="wn-eyebrow">The shift</p>
-            <h2 id="ss-title" class="wn-title">From starting again to homeownership.</h2>
+            <h2 id="ss-title" class="wn-title">From starting again to homeownership</h2>
           </div>
           <div>
             <p class="ss-lede">The owners change. The property doesn’t.</p>
@@ -52,9 +52,9 @@ const { el, state } = useReveal(0.3)
 // Illustrative: what each owner adds, in the letter's own words. `from` is
 // the record they're handed, `add` what they put in.
 const OWNERS = [
-  { who: 'First owner', adds: 'Surveys, searches and guarantees.', from: '0%', add: '34%' },
-  { who: 'Next owner', adds: 'Improvements and investments.', from: '34%', add: '33%' },
-  { who: 'You', adds: 'Every chapter, still with the home.', from: '67%', add: '33%' },
+  { who: 'First owner', adds: 'Surveys, searches and guarantees', from: '0%', add: '34%' },
+  { who: 'Next owner', adds: 'Improvements and investments', from: '34%', add: '33%' },
+  { who: 'You', adds: 'Every chapter, still with the home', from: '67%', add: '33%' },
 ]
 </script>
 

@@ -3,7 +3,7 @@
     <div class="wn-inner pf-inner">
       <div class="pf-card">
         <div class="pf-copy">
-          <h2 id="pf-title">One home. More possibilities.</h2>
+          <h2 id="pf-title">One home. More possibilities</h2>
           <p class="wn-text">
             Our growing family of Buyer, Landlord and Tenant Passports will open new ways to manage
             your property journey. Future products are planned, with separate pricing where

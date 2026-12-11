@@ -4,7 +4,7 @@
   <section class="sm" aria-labelledby="sm-title">
     <div class="wn-inner sm-inner">
       <p class="wn-eyebrow">A bigger mission</p>
-      <h2 id="sm-title" class="sm-title">One day, every home will have a Property Passport.</h2>
+      <h2 id="sm-title" class="sm-title">One day, every home will have a Property Passport</h2>
       <p class="wn-text sm-text">
         We believe every property deserves a permanent record, every homeowner deserves control over
         their information, and every future owner deserves to inherit its story.

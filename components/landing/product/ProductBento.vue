@@ -4,7 +4,7 @@
       <div class="pb-head">
         <div>
           <p class="wn-eyebrow">Designed around your life</p>
-          <h2 id="pb-title" class="wn-title">A smarter way to own a home.</h2>
+          <h2 id="pb-title" class="wn-title">A smarter way to own a home</h2>
         </div>
         <p class="wn-text">
           Four steps, taken at your own pace: know what you own, keep it together, control who
@@ -70,25 +70,25 @@ const STEPS = [
   {
     key: 'know',
     verb: 'Know',
-    title: 'Know what you own.',
-    text: 'Ownership details, boundaries, planning, alterations and the information that makes your home unique.',
+    title: 'Know what you own',
+    text: 'Ownership details, boundaries, planning, alterations and the information that makes your home unique',
   },
   {
     key: 'keep',
     verb: 'Keep',
-    title: 'Keep your home’s record together.',
+    title: 'Keep your home’s record together',
     text: 'Use your Vault for guarantees, records and important paperwork, ready to find whenever you need them.',
   },
   {
     key: 'control',
     verb: 'Control',
-    title: 'Your information. Your rules.',
+    title: 'Your information. Your rules',
     text: 'Decide what to share, with whom and when. Invite collaborators when you need them.',
   },
   {
     key: 'prepare',
     verb: 'Prepare',
-    title: 'Whatever comes next, you’re already one step ahead.',
+    title: 'Whatever comes next, you’re already one step ahead',
     text: 'Build your record gradually and keep it ready for whatever comes next. Professional checks may still be required.',
   },
 ]

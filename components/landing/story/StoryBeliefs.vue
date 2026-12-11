@@ -7,7 +7,7 @@
         <p class="wn-eyebrow">What we believe</p>
         <h2 id="sb-title" class="wn-title">
           <span>People first.</span>
-          <span>Information in their hands.</span>
+          <span>Information in their hands</span>
         </h2>
       </div>
 
@@ -25,15 +25,15 @@
 <script setup lang="ts">
 const BELIEFS = [
   {
-    title: 'Ownership means control.',
+    title: 'Ownership means control',
     text: 'Homeowners should be able to build their own record and decide what to share.',
   },
   {
-    title: 'Knowledge comes first.',
+    title: 'Knowledge comes first',
     text: 'Important property information should be available earlier, not after people have committed.',
   },
   {
-    title: 'Progress is shared.',
+    title: 'Progress is shared',
     text: 'Consumers and property professionals can work towards a more connected, transparent experience.',
   },
 ]

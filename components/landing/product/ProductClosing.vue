@@ -1,8 +1,8 @@
 <template>
   <section class="pz" aria-labelledby="pz-title">
     <div class="wn-inner pz-inner">
-      <p class="wn-eyebrow">Your home. Your record.</p>
-      <h2 id="pz-title" class="pz-title">Everything about your home. Finally, where it belongs.</h2>
+      <p class="wn-eyebrow">Your home. Your record</p>
+      <h2 id="pz-title" class="pz-title">Everything about your home. Finally, where it belongs</h2>
       <p class="wn-text pz-lede">
         Start building your Property Passport today. One-off founding offer: £19.99.
       </p>

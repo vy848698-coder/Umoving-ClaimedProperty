@@ -6,7 +6,7 @@
       <div class="pv-panel">
         <div class="pv-copy">
           <p class="wn-eyebrow">Every investment tells a story</p>
-          <h2 id="pv-title" class="wn-title">Your home is more than its last sale price.</h2>
+          <h2 id="pv-title" class="wn-title">Your home is more than its last sale price</h2>
           <p class="pv-lede">
             Two homes on the same street can have very different stories. The new roof. The
             extension. The energy improvements.
@@ -39,17 +39,17 @@ const { el, state } = useReveal(0.2)
 const STEPS = [
   {
     step: '01 / Record',
-    title: 'Show the work.',
+    title: 'Show the work',
     text: 'Keep invoices, certificates, approvals and photographs together.',
   },
   {
     step: '02 / Preserve',
-    title: 'Keep the evidence.',
+    title: 'Keep the evidence',
     text: 'Build a record of improvements, maintenance and guarantees.',
   },
   {
     step: '03 / Demonstrate',
-    title: 'Make your investment visible.',
+    title: 'Make your investment visible',
     text: 'Share relevant evidence with an estate agent, surveyor or valuer when you choose. A better-documented home can support a better-informed valuation alongside market evidence and professional judgement.',
   },
 ]

@@ -5,7 +5,7 @@
         <p class="wn-eyebrow">The Property Passport</p>
         <h1 id="ph-title" class="ph-title">
           <span>Your home has a story.</span>
-          <em>Now it has a passport.</em>
+          <em>Now it has a passport</em>
         </h1>
         <p class="ph-lede">
           Every document. Every improvement. Every investment. One permanent record that grows with
@@ -27,7 +27,7 @@
             <dt>£19.99</dt>
             <dd>
               <b>Exclusive founding offer</b>The one-off cost of verifying your identity and
-              property ownership.
+              property ownership
             </dd>
           </div>
           <div>
@@ -36,7 +36,7 @@
           </div>
           <div>
             <dt>1 million</dt>
-            <dd><b>Just 1 million founding places</b>22 million homes available to claim.</dd>
+            <dd><b>Just 1 million founding places</b>22 million homes available to claim</dd>
           </div>
         </dl>
         <p class="ph-small">

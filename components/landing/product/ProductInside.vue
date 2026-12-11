@@ -3,7 +3,7 @@
   <section id="inside" class="pi" aria-labelledby="pi-title">
     <div class="wn-inner">
       <p class="wn-eyebrow">Take a look inside</p>
-      <h2 id="pi-title" class="wn-title">Everything in its place.</h2>
+      <h2 id="pi-title" class="wn-title">Everything in its place</h2>
       <p class="wn-text pi-lede">
         Explore the Passport screens. Select a tab to see how your home record works.
       </p>
@@ -99,7 +99,7 @@ const TABS: { key: TabKey; label: string; title: string; text: string; shot: str
   {
     key: 'overview',
     label: 'Your Passport',
-    title: 'Know your home.',
+    title: 'Know your home',
     text: 'See progress at a glance. Bring together the information you have and identify what still needs completing.',
     shot: '/landing/inside-overview.webp',
     alt: 'The Passport card: documents, sections, progress, collaborators and Manage visibility',
@@ -107,7 +107,7 @@ const TABS: { key: TabKey; label: string; title: string; text: string; shot: str
   {
     key: 'sections',
     label: 'Build its record',
-    title: 'Build its story.',
+    title: 'Build its story',
     text: 'Work through ownership, boundaries, alterations, planning, guarantees and other sections. Add supporting information as you go.',
     shot: '/landing/inside-sections.webp',
     alt: 'Passport sections, each with its documents, questions answered and progress',
@@ -115,7 +115,7 @@ const TABS: { key: TabKey; label: string; title: string; text: string; shot: str
   {
     key: 'control',
     label: 'Manage & share',
-    title: 'Your information. Your choice.',
+    title: 'Your information. Your choice',
     text: 'Access your Vault and History from within your Passport. Invite collaborators and use Manage Visibility to choose what you share.',
     shot: '/landing/inside-share.webp',
     alt: 'Passport visibility: Private or Public passport',

@@ -23,7 +23,7 @@
 
         <div class="cm-form">
           <p class="wn-eyebrow">We're listening</p>
-          <h2 id="cm-title" class="cm-title">Tell us what's on your mind.</h2>
+          <h2 id="cm-title" class="cm-title">Tell us what's on your mind</h2>
           <p class="wn-text cm-sub">Choose a topic and tell us a little about how we can help.</p>
 
           <div class="cm-fields">
@@ -99,29 +99,29 @@ const TOPICS = [
   {
     value: 'Homeowner support',
     title: "I'm a homeowner",
-    text: 'Help with your account, claiming a home or managing your Passport.',
+    text: 'Help with your account, claiming a home or managing your Passport',
   },
   {
     value: 'Product enquiry',
     title: "I'm exploring Umovingu",
-    text: 'Find out what the Property Passport can do for your home.',
+    text: 'Find out what the Property Passport can do for your home',
   },
   {
     value: 'Founding Homeowners',
     title: "I'm joining the million",
-    text: 'Questions about the founding offer, recognition or future rewards.',
+    text: 'Questions about the founding offer, recognition or future rewards',
   },
   {
     value: 'Partnership enquiry',
     title: "I'd like to work with you",
-    text: 'Industry, community and partnership enquiries.',
+    text: 'Industry, community and partnership enquiries',
   },
   {
     value: 'Press & media',
     title: 'Press & media',
-    text: 'Interviews, press enquiries and the story behind Umovingu.',
+    text: 'Interviews, press enquiries and the story behind Umovingu',
   },
-  { value: 'Other', title: 'Something else', text: 'Anything we haven’t listed here.' },
+  { value: 'Other', title: 'Something else', text: 'Anything we haven’t listed here' },
 ]
 
 const topic = ref(TOPICS[0].value)
