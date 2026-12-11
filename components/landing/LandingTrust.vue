@@ -4,7 +4,7 @@
       <div class="tr-head">
         <div>
           <p class="tr-eyebrow">Trust. Transparency. Progress.</p>
-          <h2 id="tr-title">Changing property. For good.</h2>
+          <h2 id="tr-title">Changing property <TypedPhrase text="for good" /></h2>
           <!-- Until Why Now has its own page its tab points at this section. -->
           <SiteNavLink v-if="siteLink('Why Now') !== '#trust'" :to="siteLink('Why Now')" class="tr-why">
             Why now? Explore the reform story <span aria-hidden="true">→</span>
@@ -90,6 +90,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { siteLink } from '~/utils/landingSections'
 
 // height: display height of each logo, so they look the same size side by side.
@@ -235,7 +236,6 @@ onBeforeUnmount(() => {
   color: #00857f;
 }
 .tr h2 {
-  max-width: 620px;
   margin-top: 12px;
   font-size: 46px;
   font-weight: 800;

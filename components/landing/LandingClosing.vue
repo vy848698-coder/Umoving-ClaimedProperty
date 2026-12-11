@@ -2,7 +2,7 @@
   <section class="lc" aria-labelledby="lc-title">
     <div class="lc-inner">
       <p class="lc-eyebrow">Founding Homeowners</p>
-      <h2 id="lc-title">There will only ever be one first million.</h2>
+      <h2 id="lc-title">There will only ever be <TypedPhrase text="one first million" /></h2>
       <p class="lc-lede">
         <strong>Anyone can follow. Not everyone can be first.</strong>
         Give your home something it’s never had before. A permanent Property Passport that stays
@@ -16,6 +16,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 </script>
 

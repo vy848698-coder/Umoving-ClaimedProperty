@@ -3,7 +3,7 @@
   <section id="core-products" class="lp" aria-labelledby="lp-title">
     <div class="lp-inner">
       <p class="lp-eyebrow">One home. More possibilities.</p>
-      <h2 id="lp-title">Get to know umovingu</h2>
+      <h2 id="lp-title">Get to know <TypedPhrase text="umovingu" /></h2>
       <p class="lp-lede">
         A growing family of products to help you understand your home, look after it and be ready
         for whatever comes next
@@ -117,7 +117,7 @@
       <div id="audiences" class="lp-register">
         <div>
           <p class="lp-eyebrow">Free to join</p>
-          <h3>Your next property journey starts here.</h3>
+          <h3>Your next property journey starts here</h3>
           <p class="lp-register-text">
             Buying, renting, selling or letting? Exciting new products are coming to Umovingu.
             Create your free account today and be part of what comes next.
@@ -137,6 +137,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 import { siteLink } from '~/utils/landingSections'
 
@@ -184,7 +185,7 @@ const products = [
     id: 'buyer-passport',
     label: 'Buyer Passport',
     badge: 'Coming soon',
-    title: 'Be ready when you find the one.',
+    title: 'Be ready when you find the one',
     text: 'A smarter way to prepare for buying your next home.',
     artAlt: 'Orange Buyer Passport on a white stand',
     artSize: [308, 336],
@@ -623,7 +624,8 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  margin-top: 120px;
+  /* The demo's spacing below the carousel hint. */
+  margin-top: 42px;
   padding: 32px 36px;
   background: #fff;
   border-radius: 22px;
@@ -709,7 +711,6 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 640px) {
   .lp-register {
-    margin-top: 80px;
     padding: 26px 22px;
   }
   .lp-register h3 {

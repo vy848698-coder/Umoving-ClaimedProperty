@@ -5,7 +5,7 @@
   <section id="founders" class="lf" aria-labelledby="lf-title">
     <div class="lf-inner">
       <p class="lf-eyebrow lf-eyebrow--section">Project One Million</p>
-      <h2 id="lf-title">One day, every home will have a Property Passport.</h2>
+      <h2 id="lf-title">One day, every home will have a <TypedPhrase text="Property Passport" /></h2>
       <p class="lf-lede">
         Why shouldn’t yours be one of the first? Give your home a permanent record of its own. Join
         the pioneers of a new way to own a home.
@@ -16,7 +16,7 @@
           <img src="/founder/founder-seal.png" alt="" width="340" height="334" loading="lazy" />
           <p class="lf-eyebrow">01 / The founding offer</p>
           <p class="lf-amount">£19.99</p>
-          <h3>22 million homes available to claim. Just 1 million founding places.</h3>
+          <h3>22 million homes available to claim. Just 1 million founding places</h3>
           <p class="lf-text">
             Claim yours today for just £19.99. This covers the cost of verifying your identity and
             property ownership. No ongoing core Property Passport subscription fee. Additional
@@ -48,7 +48,7 @@
       <article id="founding-promise" class="lf-promise">
         <div>
           <p class="lf-eyebrow">The Founding Homeowner promise</p>
-          <h3>Being first has its rewards.</h3>
+          <h3>Being first has <TypedPhrase text="its rewards" /></h3>
           <p class="lf-text">
             You don’t need to be moving to benefit. Your Umovingu Rewards Wallet will bring
             homeowner benefits, rewards and savings together in one place.
@@ -89,6 +89,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { siteLink } from '~/utils/landingSections'
 
 const benefitsPage = siteLink('Founding Homeowners')
@@ -96,22 +97,22 @@ const benefitsPage = siteLink('Founding Homeowners')
 const benefits = [
   {
     label: '01 / Recognition',
-    title: 'You were here first.',
+    title: 'You were here first',
     text: 'Your unique founder number and Founding Homeowner certificate mark your place among the first million. A recognition that can never be earned again once the founding offer closes.',
   },
   {
     label: '02 / Ownership',
-    title: 'A home. A history. A legacy.',
+    title: 'A home. A history. A legacy',
     text: 'Every improvement, every investment, every chapter of your home’s history. Finally, a permanent record that belongs to the property, not just its current owner.',
   },
   {
     label: '03 / Early access',
-    title: 'The future. Before everyone else.',
+    title: 'The future. Before everyone else',
     text: 'Get early access to new innovations as Umovingu transforms what it means to own a home. Discover what’s next before the wider market.',
   },
   {
     label: '04 / Your voice',
-    title: 'Don’t just witness change. Drive it.',
+    title: 'Don’t just witness change. Drive it',
     text: 'For too long, homeowners have had to adapt to a system that wasn’t designed around them. Now you have an opportunity to influence what comes next.',
   },
 ]
@@ -149,7 +150,6 @@ const benefits = [
   letter-spacing: 0.1em;
 }
 .lf h2 {
-  max-width: 760px;
   margin-top: 12px;
   font-size: 46px;
   font-weight: 800;
@@ -279,6 +279,7 @@ const benefits = [
   color: #f4c76b;
 }
 .lf-promise h3 {
+  --tp-color: #7be0d5;
   margin-top: 10px;
   font-size: 34px;
   line-height: 1.15;
@@ -424,6 +425,7 @@ const benefits = [
     font-size: clamp(26px, 8.4vw, 40px);
   }
   .lf-promise h3 {
+  --tp-color: #7be0d5;
     font-size: 27px;
   }
   .lf-offer {

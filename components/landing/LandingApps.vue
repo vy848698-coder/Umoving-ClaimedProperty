@@ -3,7 +3,7 @@
     <div class="la-inner">
       <div>
         <p class="la-eyebrow">Coming soon</p>
-        <h2 id="la-title">Your home<br />Wherever you are</h2>
+        <h2 id="la-title">Your home <TypedPhrase text="wherever you are" /></h2>
         <p class="la-lede">
           One umovingu experience across iPhone, Android and the full web application. Claim your
           home now and discover more as the platform rolls out.
@@ -36,6 +36,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
 const stores = [

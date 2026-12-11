@@ -49,8 +49,8 @@ definePageMeta({
 
 const campaign = [
   { title: "1,000,000", text: "Founding places", sub: "Once they’re gone, they’re gone" },
-  { title: "One home.", text: "One evolving", sub: "property record" },
-  { title: "Your control.", text: "Choose what you", sub: "want to share" },
+  { title: "One home", text: "One evolving", sub: "property record" },
+  { title: "Your control", text: "Choose what you", sub: "want to share" },
 ];
 const credibility = [
   { text: "Industry collaboration for a more connected property market." },
