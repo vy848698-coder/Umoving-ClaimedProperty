@@ -8,12 +8,6 @@
     <!-- ── Left brand panel (light) ── -->
     <aside class="signin-aside">
       <div class="signin-aside-top">
-        <NuxtLink :to="LANDING_PATH" class="signin-logo">
-          <span class="signin-logo-mark"
-            ><img src="/op-icons/logo.png" alt="umu"
-          /></span>
-          <strong>umovingu</strong>
-        </NuxtLink>
         <div class="signin-aside-intro">
           <p class="signin-eyebrow">Your umovingu</p>
           <p class="signin-tagline">You own the home. Own its story.</p>
@@ -919,34 +913,12 @@ const onPrimary = () => {
 .signin-aside-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   margin-bottom: 24px;
   gap: 16px;
 }
 
-/* Same lockup as sign-up and verification: the mark plus the wordmark. */
-.signin-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 13px;
-}
-.signin-logo-mark {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.signin-logo-mark img {
-  width: 42px;
-  height: 42px;
-  display: block;
-}
-.signin-logo strong {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: #231d45;
-}
-/* Top right, across from the logo: two lines hung on a slim teal rule. */
+/* Top left of the brand panel: two lines hung on a slim teal rule. */
 .signin-aside-intro {
   position: relative;
   display: grid;
@@ -1674,19 +1646,6 @@ const onPrimary = () => {
   }
 }
 
-/* Split layout on a narrow window (tablet landscape): each panel is ~450-550px
-   wide and the tagline had no room beside the logo, so it ran into it. */
-@media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
-  .signin-tagline {
-    font-size: 12.5px;
-  }
-}
-@media (min-width: 881px) and (max-width: 989px) and (orientation: landscape) {
-  .signin-tagline {
-    display: none;
-  }
-}
-
 /* ── Big screens ──
    The laptop page scaled by window width, like the claim pages, so the empty
    space beside the content keeps its laptop share on every monitor. */
@@ -1802,8 +1761,8 @@ const onPrimary = () => {
     max-width: none;
     zoom: var(--signin-tab);
   }
-  /* Leaves room for the Back button; the tagline drops under the logo when
-     the row runs out of width. */
+  /* Leaves room for the Back button; the tagline wraps when the row runs out
+     of width. */
   .signin-aside-top {
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -1884,22 +1843,12 @@ const onPrimary = () => {
   .signin-aside {
     padding: 20px 20px 22px;
   }
-  /* Tagline on its own line under the logo. */
+  /* Tagline block at the top of the compact header. */
   .signin-aside-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
     margin-bottom: 20px;
-  }
-  .signin-logo {
-    gap: 10px;
-  }
-  .signin-logo-mark img {
-    width: 34px;
-    height: 34px;
-  }
-  .signin-logo strong {
-    font-size: 20px;
   }
   .signin-tagline {
     font-size: 14px;

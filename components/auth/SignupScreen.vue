@@ -12,10 +12,6 @@
     <!-- ── Left brand panel (light) ── -->
     <aside class="signup-aside">
       <div class="signup-aside-top">
-        <NuxtLink :to="LANDING_PATH" class="signup-logo">
-          <span class="signup-logo-mark"><img src="/op-icons/logo.png" alt="umu" /></span>
-          <strong>umovingu</strong>
-        </NuxtLink>
         <div class="signup-aside-intro">
           <p class="signup-eyebrow">{{ eyebrow }}</p>
           <p class="signup-tagline">You own the home. Own its story.</p>
@@ -487,35 +483,12 @@ const handleSubmit = async () => {
 .signup-aside-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   margin-bottom: 24px;
   gap: 16px;
 }
 
-/* Same lockup as sign-in and verification: the mark plus the wordmark. */
-.signup-logo {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 13px;
-}
-.signup-logo-mark {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-.signup-logo-mark img {
-  width: 42px;
-  height: 42px;
-  display: block;
-}
-.signup-logo strong {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  color: #231d45;
-}
-/* Top right, across from the logo: two lines hung on a slim teal rule. */
+/* Top left of the brand panel: two lines hung on a slim teal rule. */
 .signup-aside-intro {
   position: relative;
   display: grid;
@@ -550,7 +523,7 @@ const handleSubmit = async () => {
   text-align: left;
 }
 
-/* Small heading beside the logo - same style as sign-in. */
+/* Small heading above the tagline - same style as sign-in. */
 .signup-eyebrow {
   margin: 0;
   font-size: 12px;
@@ -1063,11 +1036,8 @@ const handleSubmit = async () => {
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* Split layout on a narrow window (tablet landscape): each panel is ~450-550px
-   wide and the tagline had no room beside the logo, so it ran into it. */
+   wide, so the founder promo tightens up. */
 @media (min-width: 881px) and (max-width: 1099px) and (orientation: landscape) {
-  .signup-tagline {
-    font-size: 12.5px;
-  }
   .signup-aside .signup-founder-promo {
     gap: 18px;
   }
@@ -1076,11 +1046,6 @@ const handleSubmit = async () => {
   }
   .signup-founder-promo :deep(.fp-compact-title) {
     font-size: 16px;
-  }
-}
-@media (min-width: 881px) and (max-width: 989px) and (orientation: landscape) {
-  .signup-tagline {
-    display: none;
   }
 }
 
@@ -1200,8 +1165,8 @@ const handleSubmit = async () => {
     max-width: none;
     zoom: var(--signup-tab);
   }
-  /* Leaves room for the Back button; the tagline drops under the logo when
-     the row runs out of width. */
+  /* Leaves room for the Back button; the tagline wraps when the row runs out
+     of width. */
   .signup-aside-top {
     flex-wrap: wrap;
     justify-content: flex-start;
@@ -1282,22 +1247,12 @@ const handleSubmit = async () => {
   .signup-aside {
     padding: 20px 20px 22px;
   }
-  /* Tagline on its own line under the logo. */
+  /* Tagline block at the top of the compact header. */
   .signup-aside-top {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
     margin-bottom: 20px;
-  }
-  .signup-logo {
-    gap: 10px;
-  }
-  .signup-logo-mark img {
-    width: 34px;
-    height: 34px;
-  }
-  .signup-logo strong {
-    font-size: 20px;
   }
   .signup-tagline {
     font-size: 14px;
