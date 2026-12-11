@@ -140,13 +140,17 @@ const SHARE = [
 .ph-more {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #231d45;
-  text-decoration: none;
+  gap: 9px;
+  min-height: 48px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #00a19a;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
   border-radius: 6px;
+  transition: color 0.18s;
 }
 .ph-more:hover {
   color: #00857f;
