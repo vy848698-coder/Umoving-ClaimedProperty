@@ -24,7 +24,7 @@
           </div>
 
           <ClaimLink class="fd-btn fp-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
+            Become a founding homeowner <span aria-hidden="true">→</span>
           </ClaimLink>
           <p class="fp-small">Rewards programme terms apply.</p>
         </div>

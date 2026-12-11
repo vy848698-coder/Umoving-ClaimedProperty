@@ -13,9 +13,6 @@
           your home and stays with it, whoever owns it.
         </p>
         <div class="ph-actions">
-          <ClaimLink class="ph-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
-          </ClaimLink>
           <a href="#inside" class="ph-more" @click.exact="scrollToSection">
             Explore your Passport <span aria-hidden="true">↓</span>
           </a>
@@ -59,7 +56,6 @@
 </template>
 
 <script setup lang="ts">
-import ClaimLink from '~/components/landing/ClaimLink.vue'
 import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { scrollToSection } from '~/utils/landingSections'
 
@@ -138,30 +134,8 @@ const SHARE = [
   gap: 14px 26px;
   margin-top: 28px;
 }
-.ph-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
-  font-size: 15.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #fff;
-  text-decoration: none;
-  background: #00a19a;
-  border-radius: 12px;
-  transition: background 0.18s;
-}
-.ph-btn:hover {
-  background: #00857f;
-}
-.ph-btn span,
 .ph-more span {
   transition: transform 0.18s;
-}
-.ph-btn:hover span {
-  transform: translateX(3px);
 }
 .ph-more {
   display: inline-flex;
@@ -374,10 +348,6 @@ const SHARE = [
   .ph-lede {
     margin-top: 20px !important;
     font-size: 16.5px;
-  }
-  .ph-btn {
-    justify-content: center;
-    width: 100%;
   }
 
   /* Phones: the book on its own, the three cards listed under it. */

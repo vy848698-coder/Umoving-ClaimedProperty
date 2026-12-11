@@ -13,9 +13,6 @@
           way things have always been done.
         </p>
         <div class="sh-actions">
-          <ClaimLink class="sh-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
-          </ClaimLink>
           <a href="#founder" class="sh-more" @click.exact="scrollToSection">
             Read the founder’s letter <span aria-hidden="true">↓</span>
           </a>
@@ -54,7 +51,6 @@
 </template>
 
 <script setup lang="ts">
-import ClaimLink from '~/components/landing/ClaimLink.vue'
 import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { scrollToSection } from '~/utils/landingSections'
 </script>
@@ -103,30 +99,8 @@ import { scrollToSection } from '~/utils/landingSections'
   gap: 14px 26px;
   margin-top: 32px;
 }
-.sh-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
-  font-size: 15.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #fff;
-  text-decoration: none;
-  background: #00a19a;
-  border-radius: 12px;
-  transition: background 0.18s;
-}
-.sh-btn:hover {
-  background: #00857f;
-}
-.sh-btn span,
 .sh-more span {
   transition: transform 0.18s;
-}
-.sh-btn:hover span {
-  transform: translateX(3px);
 }
 .sh-more {
   display: inline-flex;
@@ -234,12 +208,6 @@ import { scrollToSection } from '~/utils/landingSections'
   }
   .sh-lede {
     font-size: 16px;
-  }
-  .sh-btn {
-    width: 100%;
-    justify-content: center;
-    padding: 0 8px;
-    font-size: clamp(13.5px, 4.2vw, 15px);
   }
   .sh-card {
     padding: 8px;
