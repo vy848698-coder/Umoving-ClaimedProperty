@@ -12,7 +12,8 @@
             <div>
               <p class="wn-eyebrow">From the founder</p>
               <h2 id="sl-title" class="sl-title">
-                You own the home. So why does everyone else seem to have control?
+                You own the home. So why does everyone else
+                <TypedPhrase text="seem to have control?" />
               </h2>
             </div>
             <p class="sl-hook">
@@ -67,6 +68,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '~/composables/useReveal'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 // A low threshold: the card is taller than a landscape phone's screen.
 const { el, state } = useReveal(0.06)

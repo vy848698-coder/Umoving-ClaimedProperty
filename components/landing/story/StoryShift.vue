@@ -8,7 +8,7 @@
         <div class="ss-head">
           <div>
             <p class="wn-eyebrow">The shift</p>
-            <h2 id="ss-title" class="wn-title">From starting again to homeownership</h2>
+            <h2 id="ss-title" class="wn-title">From starting again to <TypedPhrase text="homeownership" /></h2>
           </div>
           <div>
             <p class="ss-lede">The owners change. The property doesn’t.</p>
@@ -46,6 +46,7 @@
 
 <script setup lang="ts">
 import { useReveal } from '~/composables/useReveal'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 const { el, state } = useReveal(0.3)
 

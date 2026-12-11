@@ -4,7 +4,9 @@
   <section class="sm" aria-labelledby="sm-title">
     <div class="wn-inner sm-inner">
       <p class="wn-eyebrow">A bigger mission</p>
-      <h2 id="sm-title" class="sm-title">One day, every home will have a Property Passport</h2>
+      <h2 id="sm-title" class="sm-title">
+        One day, every home will have a <TypedPhrase text="Property Passport" />
+      </h2>
       <p class="wn-text sm-text">
         We believe every property deserves a permanent record, every homeowner deserves control over
         their information, and every future owner deserves to inherit its story.
@@ -22,6 +24,7 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { siteLink } from '~/utils/landingSections'
 </script>
@@ -36,10 +39,11 @@ import { siteLink } from '~/utils/landingSections'
   padding-bottom: 80px;
   text-align: center;
 }
+/* One line on laptops and up; wraps on smaller screens. */
 .sm-title {
-  max-width: 900px;
   margin-top: 12px !important;
-  font-size: 54px;
+  font-size: 46px;
+  white-space: nowrap;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -87,6 +91,12 @@ import { siteLink } from '~/utils/landingSections'
 
 .sm-link {
   margin-top: 20px;
+}
+
+@media (max-width: 1180px) {
+  .sm-title {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 640px) {

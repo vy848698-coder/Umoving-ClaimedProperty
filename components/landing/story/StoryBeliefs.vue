@@ -7,7 +7,7 @@
         <p class="wn-eyebrow">What we believe</p>
         <h2 id="sb-title" class="wn-title">
           <span>People first.</span>
-          <span>Information in their hands</span>
+          <span>Information <TypedPhrase text="in their hands" /></span>
         </h2>
       </div>
 
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 const BELIEFS = [
   {
     title: 'Ownership means control',
@@ -51,11 +52,8 @@ const BELIEFS = [
   align-self: center;
   padding-right: 24px;
 }
-.sb-head .wn-title span {
+.sb-head .wn-title > span {
   display: block;
-}
-.sb-head .wn-title span + span {
-  color: #00a19a;
 }
 
 .sb-card {

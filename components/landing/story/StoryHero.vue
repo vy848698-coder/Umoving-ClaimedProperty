@@ -5,7 +5,7 @@
         <p class="wn-eyebrow">Our story</p>
         <h1 id="sh-title" class="sh-title">
           <span>Three decades of experience.</span>
-          <em>One determination to change things</em>
+          <em>One determination to <TypedPhrase text="change things" /></em>
         </h1>
         <p class="sh-lede">
           Umovingu was born out of the housing market itself. Not from observing it from the
@@ -55,6 +55,7 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { scrollToSection } from '~/utils/landingSections'
 </script>
 
@@ -83,7 +84,6 @@ import { scrollToSection } from '~/utils/landingSections'
 }
 .sh-title em {
   font-style: normal;
-  color: #00a19a;
 }
 
 .sh-lede {
