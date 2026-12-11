@@ -929,15 +929,6 @@ const onPrimary = () => {
   align-items: baseline;
   justify-content: space-between;
   gap: 3px 28px;
-  padding-left: 15px;
-}
-.signin-aside-intro::before {
-  content: "";
-  position: absolute;
-  inset: 2px auto 2px 0;
-  width: 3px;
-  border-radius: 2px;
-  background: #00a19a;
 }
 .signin-tagline {
   margin: 0;

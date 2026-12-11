@@ -216,9 +216,7 @@ async function send(): Promise<void> {
 }
 .cm-topic:has(.cm-radio:checked) {
   background: #fff;
-  box-shadow:
-    inset 4px 0 0 #00a19a,
-    0 10px 24px rgba(35, 29, 69, 0.06);
+  box-shadow: 0 10px 24px rgba(35, 29, 69, 0.06);
 }
 .cm-topic:has(.cm-radio:focus-visible) {
   outline: 2px solid #00a19a;

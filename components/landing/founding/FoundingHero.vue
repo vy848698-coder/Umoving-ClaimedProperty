@@ -68,12 +68,10 @@ import { scrollToSection } from '~/utils/landingSections'
 .fh-lede {
   max-width: 580px;
   margin-top: 24px !important;
-  padding-left: 16px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.6;
   color: #231d45;
-  border-left: 3px solid #00a19a;
   text-wrap: pretty;
 }
 .fh-text {

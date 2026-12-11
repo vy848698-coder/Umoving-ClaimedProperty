@@ -253,12 +253,10 @@ const BEATS = [
   text-wrap: pretty;
 }
 .sl-why {
-  padding-left: 18px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.6;
   color: #231d45;
-  border-left: 3px solid #00a19a;
   text-wrap: pretty;
 }
 .sl-why strong {
@@ -392,7 +390,6 @@ const BEATS = [
     padding-bottom: 26px;
   }
   .sl-why {
-    padding-left: 14px;
     font-size: 16px;
   }
   .sl-sign img {

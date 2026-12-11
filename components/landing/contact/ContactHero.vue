@@ -73,12 +73,10 @@ import { scrollToSection } from '~/utils/landingSections'
 .ch-lede {
   max-width: 600px;
   margin-top: 24px !important;
-  padding-left: 16px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.6;
   color: #231d45;
-  border-left: 3px solid #00a19a;
   text-wrap: pretty;
 }
 

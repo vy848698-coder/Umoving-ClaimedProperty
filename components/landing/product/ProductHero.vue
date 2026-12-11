@@ -144,12 +144,10 @@ const SHARE = [
 .ph-lede {
   max-width: 560px;
   margin-top: 22px !important;
-  padding-left: 16px;
   font-size: 17px;
   font-weight: 600;
   line-height: 1.6;
   color: #231d45;
-  border-left: 3px solid #00a19a;
   text-wrap: pretty;
 }
 
@@ -435,7 +433,6 @@ const SHARE = [
   }
   .ph-lede {
     margin-top: 20px !important;
-    padding-left: 14px;
     font-size: 16.5px;
   }
   .ph-btn {

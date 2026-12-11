@@ -532,17 +532,6 @@ onBeforeUnmount(stopWatching)
     0 3px 0 #d3e4de,
     0 10px 18px rgba(35, 29, 69, 0.06);
 }
-/* A teal bar on each card, like the rest of the record. */
-.wc-order .wc-node::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 0;
-  width: 3px;
-  background: #00a19a;
-  border-radius: 0 3px 3px 0;
-}
 .wc-order .wc-node small {
   color: #00a19a;
 }

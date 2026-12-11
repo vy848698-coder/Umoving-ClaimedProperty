@@ -405,11 +405,10 @@ onMounted(() => dialog.value?.showModal())
 }
 .wa blockquote {
   margin: 20px 0 0;
-  padding: 4px 0 4px 18px;
+  padding: 4px 0;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.5;
-  border-left: 3px solid #00a19a;
 }
 .wa blockquote small {
   display: block;
