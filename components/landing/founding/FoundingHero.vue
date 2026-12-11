@@ -18,7 +18,7 @@
         </p>
         <div class="fh-actions">
           <ClaimLink class="fd-btn">
-            Become a founding member <span aria-hidden="true">→</span>
+            Become a founding homeowner <span aria-hidden="true">→</span>
           </ClaimLink>
           <a href="#offer" class="fh-more" @click.exact="scrollToSection">
             See the founding offer <span aria-hidden="true">↓</span>

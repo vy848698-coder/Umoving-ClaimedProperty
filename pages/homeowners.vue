@@ -12,7 +12,7 @@
         title="You own your home."
         accent="Own its story"
         lede="Your home is more than an address. It is years of care, improvements and investment. Give its important information a permanent place, whether or not you ever plan to move."
-        cta="Claim your Property Passport"
+        cta="Become a founding homeowner"
       />
       <AudienceBenefits
         eyebrow="Property, made clearer"
