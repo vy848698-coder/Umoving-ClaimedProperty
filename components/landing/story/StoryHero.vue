@@ -111,9 +111,7 @@ import { scrollToSection } from '~/utils/landingSections'
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #00a19a;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
+  text-decoration: none;
   border-radius: 6px;
   transition: color 0.18s;
 }
