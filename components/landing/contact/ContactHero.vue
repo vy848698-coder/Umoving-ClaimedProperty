@@ -4,15 +4,16 @@
       <div class="ch-copy">
         <p class="wn-eyebrow">Contact</p>
         <h1 id="ch-title" class="ch-title">
-          <span>Let's start a</span>
-          <em>conversation</em>
+          <span class="ch-line">Let's start a</span>
+          <span class="ch-line"><TypedPhrase text="conversation" /></span>
         </h1>
         <p class="ch-lede">
           Whether you're curious about Umovingu, need a little help with your Property Passport or
           want to be part of what's next, we'd love to hear from you.
         </p>
         <a href="#message" class="ch-more" @click.exact="scrollToSection">
-          Tell us what's on your mind <span aria-hidden="true">↓</span>
+          <span>Tell us what's on <TypedPhrase text="your mind" /></span>
+          <span class="ch-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
 
@@ -41,6 +42,7 @@
 
 <script setup lang="ts">
 import { scrollToSection } from '~/utils/landingSections'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 </script>
 
 <style scoped>
@@ -61,13 +63,8 @@ import { scrollToSection } from '~/utils/landingSections'
   letter-spacing: -0.045em;
   color: #231d45;
 }
-.ch-title span,
-.ch-title em {
+.ch-line {
   display: block;
-}
-.ch-title em {
-  font-style: normal;
-  color: #00a19a;
 }
 
 .ch-lede {
@@ -92,13 +89,13 @@ import { scrollToSection } from '~/utils/landingSections'
   text-decoration: none;
   border-radius: 6px;
 }
-.ch-more span {
+.ch-arrow {
   transition: transform 0.18s;
 }
 .ch-more:hover {
   color: #00857f;
 }
-.ch-more:hover span {
+.ch-more:hover .ch-arrow {
   transform: translateY(2px);
 }
 

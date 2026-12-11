@@ -23,7 +23,9 @@
 
         <div class="cm-form">
           <p class="wn-eyebrow">We're listening</p>
-          <h2 id="cm-title" class="cm-title">Tell us what's on your mind</h2>
+          <h2 id="cm-title" class="cm-title">
+            Tell us what's on <TypedPhrase text="your mind" />
+          </h2>
           <p class="wn-text cm-sub">Choose a topic and tell us a little about how we can help.</p>
 
           <div class="cm-fields">
@@ -94,6 +96,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 // The client's topics, in their order; `value` is the email's subject line.
 const TOPICS = [
   {
