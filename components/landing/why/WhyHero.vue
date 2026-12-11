@@ -37,9 +37,8 @@ const TEXT =
 </script>
 
 <style scoped>
-/* Copy and visual split the row in equal halves; the headline is sized so
-   each of its two sentences still fits one line in its half, and the lede
-   and paragraph fill the column under it. */
+/* Copy and visual split the row in equal halves; the headline is set large
+   and tight, as in the client's demo, and wraps within its half. */
 .wh-inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -50,16 +49,15 @@ const TEXT =
 
 .wh-title {
   margin-top: 14px !important;
-  font-size: clamp(30px, 2.45vw, 36px);
+  font-size: clamp(40px, 3.9vw, 58px);
   font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.035em;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   color: #231d45;
 }
 .wh-title span,
 .wh-title em {
   display: block;
-  white-space: nowrap;
 }
 .wh-title em {
   font-style: normal;
@@ -71,15 +69,11 @@ const TEXT =
   text-wrap: pretty;
 }
 .wh-lede {
-  margin-top: 24px !important;
-  padding-left: 16px;
-  font-size: 17.5px;
-  font-weight: 600;
-  line-height: 1.6;
+  margin-top: 28px !important;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
   color: #231d45;
-  /* Marks the lede as the point the headline makes. */
-  border-left: 3px solid #00a19a;
-  text-wrap: balance;
 }
 .wh-text {
   margin-top: 16px !important;
@@ -154,15 +148,14 @@ const TEXT =
   }
 }
 
-/* Narrow laptops and tablets: text above, visual below; the headline grows
-   back and still keeps one line per sentence. */
+/* Narrow laptops and tablets: text above, visual below. */
 @media (max-width: 1180px) {
   .wh-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 44px;
   }
   .wh-title {
-    font-size: clamp(34px, 4.6vw, 46px);
+    font-size: clamp(40px, 6vw, 58px);
   }
   .wh-lede,
   .wh-text {
@@ -170,14 +163,6 @@ const TEXT =
   }
 }
 
-/* Phones: the sentences wrap, balanced. */
-@media (max-width: 820px) {
-  .wh-title span,
-  .wh-title em {
-    white-space: normal;
-    text-wrap: balance;
-  }
-}
 @media (max-width: 640px) {
   .wh-inner {
     gap: 36px;
@@ -185,16 +170,15 @@ const TEXT =
   }
   .wh-title {
     margin-top: 12px !important;
-    font-size: clamp(30px, 8.6vw, 38px);
-    line-height: 1.14;
+    font-size: clamp(34px, 10vw, 44px);
+    line-height: 1.06;
   }
   .wh-title em {
     margin-top: 4px;
   }
   .wh-lede {
-    margin-top: 20px !important;
-    padding-left: 14px;
-    font-size: 16.5px;
+    margin-top: 22px !important;
+    font-size: 17px;
   }
   .wh-text {
     font-size: 15px;
