@@ -420,7 +420,7 @@ onBeforeUnmount(() => {
 }
 
 .tr .tr-notes {
-  margin-top: 64px;
+  margin-top: 32px;
   text-align: center;
   font-size: 14px;
   font-weight: 600;
