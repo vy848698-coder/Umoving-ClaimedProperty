@@ -25,7 +25,7 @@
           <ClaimLink class="lf-btn">
             Become a Founding Homeowner <span aria-hidden="true">→</span>
           </ClaimLink>
-          <p class="lf-scope">England and Wales · First million eligible claims only.</p>
+          <p class="lf-scope">England and Wales · First million eligible claims only</p>
         </article>
         <div class="lf-benefits">
           <article v-for="item in benefits" :key="item.label">

@@ -150,13 +150,13 @@ export const CHAOS_NODES: ChaosNode[] = [
 
 export const CHAOS_TOPICS: string[] = [
   'Management pack: who has paid?',
-  'Payment confirmed? Nobody agrees.',
+  'Payment confirmed? Nobody agrees',
   'Searches: ordered, received or outstanding?',
-  'Title, charges and restrictions: more enquiries.',
-  'Alterations, guarantees and missing evidence.',
-  'Lease terms, major works and lending conditions.',
-  'The chain is now chasing everyone.',
-  'Telephone tennis. Another day, another chase.'
+  'Title, charges and restrictions: more enquiries',
+  'Alterations, guarantees and missing evidence',
+  'Lease terms, major works and lending conditions',
+  'The chain is now chasing everyone',
+  'Telephone tennis. Another day, another chase'
 ]
 
 export const CHAOS_WIRES: Wire[] = [

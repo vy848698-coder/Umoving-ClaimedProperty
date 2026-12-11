@@ -2,7 +2,7 @@
   <!-- The hero's "See a sample" and the navbar's Product tab link here. -->
   <section id="core-products" class="lp" aria-labelledby="lp-title">
     <div class="lp-inner">
-      <p class="lp-eyebrow">One home. More possibilities.</p>
+      <p class="lp-eyebrow">One home. More possibilities</p>
       <h2 id="lp-title">Get to know <TypedPhrase text="umovingu" /></h2>
       <p class="lp-lede">
         A growing family of products to help you understand your home, look after it and be ready
@@ -186,7 +186,7 @@ const products = [
     label: 'Buyer Passport',
     badge: 'Coming soon',
     title: 'Be ready when you find the one',
-    text: 'A smarter way to prepare for buying your next home.',
+    text: 'A smarter way to prepare for buying your next home',
     artAlt: 'Orange Buyer Passport on a white stand',
     artSize: [308, 336],
   },

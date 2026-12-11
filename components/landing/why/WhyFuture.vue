@@ -7,7 +7,9 @@
       <div class="wf-panel">
         <div class="wf-copy">
           <p class="wn-eyebrow">Imagine the future</p>
-          <h2 id="wf-title" class="wn-title">What if selling your home started with a single click?</h2>
+          <h2 id="wf-title" class="wn-title">
+            What if selling your home started with <TypedPhrase text="a single click?" />
+          </h2>
           <p class="wf-text">
             When you’re ready to move, your home is too. That’s the future we’re building towards.
           </p>
@@ -51,15 +53,16 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 import { SIGNUP_PATH, stashOnboardingAction } from '~/utils/appFlow'
 
 const { el, state } = useReveal(0.3)
 
 const steps = [
-  { text: 'Your identity verified.' },
-  { text: 'Your ownership confirmed.' },
-  { text: 'Your home’s information already prepared.' },
+  { text: 'Your identity verified' },
+  { text: 'Your ownership confirmed' },
+  { text: 'Your home’s information already prepared' },
 ]
 </script>
 

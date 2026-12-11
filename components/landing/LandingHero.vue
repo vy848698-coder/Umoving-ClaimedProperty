@@ -40,7 +40,7 @@
             <strong>£19.99</strong>
             <p>
               <b class="lh-teal">Exclusive founding offer</b>
-              The one-off cost of verifying your identity and property ownership.
+              The one-off cost of verifying your identity and property ownership
               <b class="lh-first">You only get to be first once</b>
             </p>
           </div>
@@ -88,7 +88,7 @@ const copy = ref<HTMLElement | null>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 let observer: IntersectionObserver | undefined
 
-const PLACES = 'Just 1 million founding places.'
+const PLACES = 'Just 1 million founding places'
 const typedPlaces = ref(PLACES)
 let placesTimer: ReturnType<typeof setTimeout> | undefined
 

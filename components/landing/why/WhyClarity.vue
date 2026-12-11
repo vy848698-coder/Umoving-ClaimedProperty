@@ -2,7 +2,9 @@
   <section id="chaos-clarity" class="wc" aria-labelledby="wc-title">
     <div class="wn-inner">
       <p class="wn-eyebrow">From chaos to clarity</p>
-      <h2 id="wc-title" class="wn-title">Everyone has a piece of the puzzle. Why start again?</h2>
+      <h2 id="wc-title" class="wn-title">
+        Everyone has a piece of the puzzle. <TypedPhrase text="Why start again?" />
+      </h2>
       <p class="wn-text wc-lede">See how a prepared property record could change the experience.</p>
 
       <!-- The client's animation: 32s of a sale's chasing and repeated
@@ -23,8 +25,8 @@
         <div class="wc-scene wc-chaos" aria-hidden="true">
           <div class="wc-head">
             <div>
-              <strong>The same questions. Over and over.</strong>
-              <small>Information scattered across people, paperwork and systems.</small>
+              <strong>The same questions. Over and over</strong>
+              <small>Information scattered across people, paperwork and systems</small>
             </div>
             <span class="wc-status">Today</span>
           </div>
@@ -88,7 +90,7 @@
           </div>
           <div class="wc-bottom">
             <div>
-              <b>Everyone is waiting. Nobody sees the whole picture.</b>
+              <b>Everyone is waiting. Nobody sees the whole picture</b>
               <small class="wc-dialogue wc-topic">
                 <span
                   v-for="(topic, t) in CHAOS_TOPICS"
@@ -107,8 +109,8 @@
         <div class="wc-scene wc-order" aria-hidden="true">
           <div class="wc-head">
             <div>
-              <strong>One home. One organised record.</strong>
-              <small>Prepare information before it becomes a problem.</small>
+              <strong>One home. One organised record</strong>
+              <small>Prepare information before it becomes a problem</small>
             </div>
             <span class="wc-status">With umovingu</span>
           </div>
@@ -133,14 +135,14 @@
             <div class="wc-record">
               <img src="/landing/clarity-passport.webp" alt="" width="154" height="168" />
               <b>Property<br />Passport</b>
-              <small>One permanent place for your home’s story.</small>
+              <small>One permanent place for your home’s story</small>
               <span>Shared with your permission</span>
             </div>
           </div>
           <div class="wc-bottom">
             <div>
-              <b>Know what you have. See what’s missing. Share what you choose.</b>
-              <small>Earlier preparation. Greater visibility. Less avoidable uncertainty.</small>
+              <b>Know what you have. See what’s missing. Share what you choose</b>
+              <small>Earlier preparation. Greater visibility. Less avoidable uncertainty</small>
             </div>
           </div>
         </div>
@@ -163,6 +165,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { CHAOS_NODES, CHAOS_TOPICS, CHAOS_WIRES, STORM } from '~/components/landing/why/clarityData'
 
 // Where each "Today" card sits (x %, y %, tilt), in CHAOS_NODES order: the

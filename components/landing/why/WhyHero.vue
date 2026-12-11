@@ -7,7 +7,7 @@
         <p class="wn-eyebrow">Why now</p>
         <h1 id="wh-title" class="wh-title">
           <span>We’ve owned homes for generations.</span>
-          <em>Why are we still losing their stories?</em>
+          <em><TypedPhrase text="Why are we still losing their stories?" flow /></em>
         </h1>
         <p class="wh-lede">{{ LEDE }}</p>
         <p class="wn-text wh-text">{{ TEXT }}</p>
@@ -27,6 +27,7 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import WhyHeroVisual from '~/components/landing/why/WhyHeroVisual.vue'
 import { scrollToSection } from '~/utils/landingSections'
 

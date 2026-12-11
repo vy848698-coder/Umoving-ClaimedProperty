@@ -53,10 +53,10 @@ const campaign = [
   { title: "Your control", text: "Choose what you", sub: "want to share" },
 ];
 const credibility = [
-  { text: "Industry collaboration for a more connected property market." },
-  { text: "Connecting property information throughout its lifetime." },
-  { text: "Registered ownership checked against official records." },
-  { text: "Identity and ownership checked separately." },
+  { text: "Industry collaboration for a more connected property market" },
+  { text: "Connecting property information throughout its lifetime" },
+  { text: "Registered ownership checked against official records" },
+  { text: "Identity and ownership checked separately" },
 ];
 
 // The marketing site links here with ?action=claim-property or

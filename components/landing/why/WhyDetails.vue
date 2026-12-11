@@ -3,7 +3,9 @@
     <div class="wn-inner wd-inner">
       <div class="wd-copy">
         <p class="wn-eyebrow">Know what you don’t know</p>
-        <h2 id="wd-title" class="wn-title">Small details.<br />Big consequences.</h2>
+        <h2 id="wd-title" class="wn-title">
+          Small details.<br /><TypedPhrase text="Big consequences" />
+        </h2>
         <p class="wn-text">
           A missing document. An unexpected charge. A question nobody can answer. What seems like a
           small detail today could delay your move, cost you money or put an entire property chain
@@ -36,6 +38,7 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 
 const items = [
   {

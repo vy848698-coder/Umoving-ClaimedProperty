@@ -5,7 +5,7 @@
         <div>
           <p class="wn-eyebrow">The direction of travel · Government reform</p>
           <h2 id="wr-title" class="wn-title">
-            The future of property is changing. We’re already building it.
+            The future of property is changing. <TypedPhrase text="We’re already building it" flow />
           </h2>
         </div>
         <p class="wn-text">
@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.25)
@@ -56,17 +57,17 @@ const phases = [
   {
     step: 'Phase 1',
     title: 'Prepare',
-    text: 'Voluntary upfront information and improved data access.',
+    text: 'Voluntary upfront information and improved data access',
   },
   {
     step: 'Phase 2',
     title: 'Adopt',
-    text: 'Support wider use of trusted digital property records.',
+    text: 'Support wider use of trusted digital property records',
   },
   {
     step: 'Future',
     title: 'Standardise',
-    text: 'Proposed legislation, subject to parliamentary time.',
+    text: 'Proposed legislation, subject to parliamentary time',
   },
 ]
 </script>

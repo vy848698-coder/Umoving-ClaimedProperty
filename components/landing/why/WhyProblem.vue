@@ -2,7 +2,9 @@
   <section class="wp" aria-labelledby="wp-title">
     <div ref="el" class="wn-inner" :class="state">
       <p class="wn-eyebrow">The problem</p>
-      <h2 id="wp-title" class="wn-title">Our homes have been missing something fundamental.</h2>
+      <h2 id="wp-title" class="wn-title">
+        Our homes have been missing <TypedPhrase text="something fundamental" flow />
+      </h2>
 
       <div class="wp-grid">
         <article
@@ -21,17 +23,18 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.2)
 
 const cards = [
   {
-    title: 'A lifetime of information. Nowhere permanent to keep it.',
+    title: 'A lifetime of information. Nowhere permanent to keep it',
     text: 'Every improvement, guarantee and certificate tells part of your home’s story. Yet that information is often scattered, forgotten or lost.',
   },
   {
-    title: 'You don’t know what you don’t know.',
+    title: 'You don’t know what you don’t know',
     text: 'From boundaries and planning to energy performance and hidden risks. How much do you really know about your home?',
   },
   {

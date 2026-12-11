@@ -1,7 +1,7 @@
 <template>
   <section class="wz" aria-labelledby="wz-title">
     <div class="wn-inner wz-inner">
-      <h2 id="wz-title" class="wz-title">You own your home. Own its story.</h2>
+      <h2 id="wz-title" class="wz-title">You own your home. <TypedPhrase text="Own its story" /></h2>
       <p class="wn-text wz-lede">
         Build your home’s permanent record. Be ready for whatever comes next. Be among the first.
       </p>
@@ -18,6 +18,7 @@
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { siteLink } from '~/utils/landingSections'
 </script>
 

@@ -17,7 +17,7 @@
     <!-- Copy is the client's sample (updated 2026-12-08). -->
     <div v-if="id === 'story'" class="wa-body" tabindex="0">
       <p class="wa-eyebrow">Illustrative story · Coventry</p>
-      <h2 id="wa-title">Imagine Aisha’s <span>two-bed</span> selling in <span class="wa-accent">fourteen days.</span></h2>
+      <h2 id="wa-title">Imagine Aisha’s <span>two-bed</span> selling in <span class="wa-accent">fourteen days</span></h2>
       <p>Fictional homeowner scenario · 5 min read</p>
 
       <div class="wa-stats">
@@ -28,7 +28,7 @@
 
       <section>
         <p class="wa-eyebrow">01 · Before</p>
-        <h3>Why she started early.</h3>
+        <h3>Why she started early</h3>
         <p>
           Aisha had watched her parents lose a sale four years ago. The buyer’s solicitor asked for
           FENSA certificates her mother couldn’t find. After two months of searching, the buyer
@@ -46,7 +46,7 @@
 
       <section>
         <p class="wa-eyebrow">02 · During</p>
-        <h3>A passport, ready before the first viewing.</h3>
+        <h3>A passport, ready before the first viewing</h3>
         <p>
           In the supplied scenario, Aisha set up her Property Passport before putting her home on
           the market. Title information, planning results and the FENSA certificate were gathered
@@ -57,7 +57,7 @@
 
       <section>
         <p class="wa-eyebrow">03 · After</p>
-        <h3>Fourteen days, start to finish.</h3>
+        <h3>Fourteen days, start to finish</h3>
         <p>
           Two viewings on the first weekend. An offer at the asking price by Wednesday. The buyer’s
           solicitor downloaded Aisha’s Passport on Thursday and raised two enquiries about the loft
@@ -72,7 +72,7 @@
 
       <section>
         <p class="wa-eyebrow">Ready when you are</p>
-        <h3>Prepare your home before you move.</h3>
+        <h3>Prepare your home before you move</h3>
         <ClaimLink class="wa-btn">
           Claim my Property Passport <span aria-hidden="true">→</span>
         </ClaimLink>
@@ -81,7 +81,7 @@
 
     <div v-else class="wa-body" tabindex="0">
       <p class="wa-eyebrow">Why we built it</p>
-      <h2 id="wa-title">UK home sales<br />are broken.</h2>
+      <h2 id="wa-title">UK home sales<br />are broken</h2>
       <p>
         A third of all sales collapse before they reach completion. The Government’s reform roadmap
         puts the average time from an accepted offer to completion at around 120 days, with missing
@@ -163,7 +163,7 @@
         <p class="wa-eyebrow">What’s changing</p>
         <div class="wa-card wa-navy">
           <p class="wa-eyebrow">Policy update</p>
-          <h3>The future of property is changing.</h3>
+          <h3>The future of property is changing</h3>
           <p>
             The case for upfront information has been understood at a policy level for some time.
             <b>The government intends to legislate</b> to embed digital property records in the home
@@ -183,7 +183,7 @@
           <p class="wa-eyebrow">From the founder</p>
           <h3>
             I’ve spent over 32 years in this industry. I’ve watched the same thing happen, again and
-            again.
+            again
           </h3>
           <p>
             I’ve seen heartbreak. I’ve seen tears. I’ve watched people lose homes they’d already
@@ -228,7 +228,7 @@
 
       <section>
         <p class="wa-eyebrow">This is what UMU is for</p>
-        <h3>Start with your Property Passport.</h3>
+        <h3>Start with your Property Passport</h3>
         <p>Join the first million Founding Homeowners.</p>
         <ClaimLink class="wa-btn">
           Claim my Property Passport <span aria-hidden="true">→</span>
