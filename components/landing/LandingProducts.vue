@@ -2,14 +2,12 @@
   <!-- The hero's "See a sample" and the navbar's Product tab link here. -->
   <section id="core-products" class="lp" aria-labelledby="lp-title">
     <div class="lp-inner">
-      <div class="lp-head">
-        <p class="lp-eyebrow">One home. More possibilities.</p>
-        <h2 id="lp-title">Get to know <TypedPhrase text="umovingu" /></h2>
-        <p class="lp-lede">
-          A growing family of products to help you understand your home, look after it and be
-          ready for whatever comes next
-        </p>
-      </div>
+      <p class="lp-eyebrow">One home. More possibilities.</p>
+      <h2 id="lp-title">Get to know <TypedPhrase text="umovingu" /></h2>
+      <p class="lp-lede">
+        A growing family of products to help you understand your home, look after it and be ready
+        for whatever comes next
+      </p>
 
       <div
         ref="carousel"
@@ -312,25 +310,21 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   color: #007a74;
 }
-.lp-head {
-  text-align: center;
-}
 .lp h2 {
   margin-top: 12px;
-  font-size: 54px;
+  font-size: 46px;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 .lp-lede {
-  max-width: 620px;
-  margin: 16px auto 0 !important;
-  font-size: 16px;
+  max-width: 590px;
+  margin-top: 14px !important;
+  font-size: 15.5px;
   font-weight: 500;
   line-height: 1.6;
   color: #55506e;
-  text-wrap: balance;
 }
 
 /* ── Ring of cards ── */
@@ -735,7 +729,7 @@ onBeforeUnmount(() => {
     letter-spacing: 0.06em;
   }
   .lp h2 {
-    font-size: clamp(28px, 9vw, 44px);
+    font-size: clamp(26px, 8.4vw, 40px);
   }
   .lp-track {
     --card: min(100% - 16px, 400px);
