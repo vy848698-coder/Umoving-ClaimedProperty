@@ -58,10 +58,6 @@
             rewards programme rolls out. That’s more than twice your initial £19.99 verification
             cost.
           </p>
-          <ClaimLink class="lf-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
-          </ClaimLink>
-          <p class="lf-small">Rewards programme terms apply.</p>
           <p class="lf-target">
             <strong>£40</strong>
             <span>
@@ -69,6 +65,10 @@
               <small>As we roll out · subject to terms</small>
             </span>
           </p>
+          <ClaimLink class="lf-btn lf-promise-btn">
+            Become a Founding Homeowner <span aria-hidden="true">→</span>
+          </ClaimLink>
+          <p class="lf-small">Rewards programme terms apply.</p>
         </div>
         <figure>
           <img
@@ -292,6 +292,9 @@ const benefits = [
   font-size: 16px;
   text-wrap: pretty;
   color: #e4e1f0;
+}
+.lf-promise-btn {
+  margin-top: 26px;
 }
 .lf-small {
   margin-top: 12px !important;

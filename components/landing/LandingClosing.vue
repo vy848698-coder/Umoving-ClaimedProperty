@@ -9,7 +9,7 @@
         with it for generations. Exclusive founding offer: £19.99, one payment.
       </p>
       <ClaimLink class="lc-btn">
-        Claim my Property Passport <span aria-hidden="true">→</span>
+        Become a Founding Homeowner <span aria-hidden="true">→</span>
       </ClaimLink>
     </div>
   </section>
@@ -70,9 +70,9 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
-  margin-top: 24px;
-  padding: 0 24px;
+  min-height: 54px;
+  margin-top: 28px;
+  padding: 0 30px;
   font-size: 15.5px;
   font-weight: 700;
   white-space: nowrap;
