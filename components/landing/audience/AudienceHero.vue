@@ -15,12 +15,16 @@
       </div>
 
       <!-- The client's Passport artwork, with its caption. -->
-      <figure class="hh-art">
+      <figure
+        class="hh-art"
+        :class="{ 'is-flat': art.shadow === false }"
+        :style="{ '--art-scale': art.scale ?? 1 }"
+      >
         <img
-          src="/landing/product-passport.webp"
-          alt="Property Passport artwork"
-          width="640"
-          height="698"
+          :src="art.src"
+          :alt="art.alt"
+          :width="art.width"
+          :height="art.height"
           fetchpriority="high"
           decoding="async"
         />
@@ -49,11 +53,30 @@ withDefaults(
     free?: boolean
     micro?: string
     caption?: string
+    /**
+     * The artwork beside the copy; defaults to the green Property Passport.
+     * `scale` enlarges art whose file has room around the book; `shadow: false`
+     * for art that carries its own shadow.
+     */
+    art?: {
+      src: string
+      alt: string
+      width: number
+      height: number
+      scale?: number
+      shadow?: boolean
+    }
   }>(),
   {
     free: false,
     micro: 'Founding eligibility and verification apply.',
     caption: 'Property Passport · Available now',
+    art: () => ({
+      src: '/landing/product-passport.webp',
+      alt: 'Property Passport artwork',
+      width: 640,
+      height: 698,
+    }),
   },
 )
 </script>
@@ -110,9 +133,12 @@ withDefaults(
 }
 .hh-art img {
   display: block;
-  width: min(100%, 400px);
+  width: min(100%, calc(400px * var(--art-scale, 1)));
   height: auto;
   filter: drop-shadow(0 26px 30px rgba(20, 58, 60, 0.16));
+}
+.hh-art.is-flat img {
+  filter: none;
 }
 .hh-art figcaption {
   margin-top: 22px;
@@ -133,7 +159,7 @@ withDefaults(
     max-width: 660px;
   }
   .hh-art img {
-    width: min(100%, 340px);
+    width: min(100%, calc(340px * var(--art-scale, 1)));
   }
 }
 @media (max-width: 640px) {
@@ -152,7 +178,7 @@ withDefaults(
     margin-top: 28px;
   }
   .hh-art img {
-    width: min(78%, 300px);
+    width: min(78%, calc(300px * var(--art-scale, 1)));
   }
   .hh-art figcaption {
     font-size: 11px;

@@ -15,6 +15,14 @@
         cta="Claim my Property Passport"
         micro="£19.99 founding verification offer per property."
         caption="Property Passport · For every home you own"
+        :art="{
+          src: '/landing/landlord-passport.webp',
+          alt: 'Landlord Passport artwork',
+          width: 704,
+          height: 614,
+          scale: 1.18,
+          shadow: false,
+        }"
       />
       <AudienceStages
         eyebrow="The life of a rental property"

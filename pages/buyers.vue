@@ -16,6 +16,13 @@
         free
         micro="Free to register. Upcoming products are not yet available."
         caption="Property Passport · Discover the benefits"
+        :art="{
+          src: '/landing/buyer-passport.webp',
+          alt: 'Orange Buyer Passport artwork',
+          width: 308,
+          height: 336,
+          scale: 0.85,
+        }"
       />
       <AudienceStages
         eyebrow="The moment everything changes"
