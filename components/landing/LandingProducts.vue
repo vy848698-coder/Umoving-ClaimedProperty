@@ -624,8 +624,10 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   gap: 40px;
+  /* As wide as the ring of cards above it, edge to edge. */
+  max-width: 1150px;
   /* The demo's spacing below the carousel hint. */
-  margin-top: 42px;
+  margin: 42px auto 0;
   padding: 32px 36px;
   background: #fff;
   border-radius: 22px;
@@ -704,6 +706,10 @@ onBeforeUnmount(() => {
   }
   .lp-track {
     zoom: 0.85;
+  }
+  /* The ring is at 85% here, so the card under it narrows to match. */
+  .lp-register {
+    max-width: 980px;
   }
 }
 
