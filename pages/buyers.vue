@@ -11,6 +11,7 @@
         eyebrow="For buyers"
         title="Buying blind"
         accent="is cancelled"
+        type-accent="cancelled"
         lede="You walk through the door and can already imagine living there. But the photographs, floor plan and viewing only tell you so much. Why should you commit to one of the biggest purchases of your life before you understand what you are buying?"
         cta="Create my free account"
         free
@@ -26,14 +27,16 @@
       />
       <AudienceStages
         eyebrow="The moment everything changes"
-        :lines="['You have fallen in love.', 'Now you need the facts.']"
+        :lines="['You have fallen in love.', 'Now you']"
+        typed="need the facts"
         lead="You make an offer based on what you know at the time. Then the legal work, searches and survey begin. You may have spent money, imagined your future and even agreed a sale on your own home before the answers arrive."
         :stages="STAGES"
       />
       <BuyersLook />
       <AudienceScenarios
         eyebrow="The questions you wish you had asked"
-        title="Imagine finding out before, not after"
+        title="Imagine finding out before,"
+        typed="not after"
         lead="These are the kinds of things that can change whether a home is right for you, or what you are willing and able to pay."
         :items="SCENARIOS"
         answer-label="Ask earlier"
@@ -48,12 +51,14 @@
       </AudienceScenarios>
       <AudienceBenefits
         eyebrow="Property, made clearer"
-        title="Know more before you fall in love with a home"
+        title="Know more before you fall in"
+        typed="love with a home"
         lead="The seller’s Property Passport brings together the information they hold about their home. Ask to see the relevant records before you make an offer, where the owner has made them available. Understand what is known, what is missing and what deserves a closer look."
         :items="BENEFITS"
       />
       <AudienceComingSoon
-        title="Meet your future Buyer Passport"
+        title="Meet your future"
+        typed="Buyer Passport"
         text="The green Property Passport belongs to the home. The orange Buyer Passport is about you. We’re building a separate, private way to prepare for buying your next home, bringing together relevant personal information when you choose to share it. The Buyer Passport is coming soon. You can register for free today."
         :art="{
           src: '/landing/buyer-passport.webp',

@@ -6,6 +6,7 @@
       <p class="wn-eyebrow">{{ eyebrow }}</p>
       <h2 id="bm-title" class="wn-title">
         <template v-for="(line, i) in lines" :key="line"><br v-if="i" />{{ line }}</template>
+        <TypedPhrase v-if="typed" :text="typed" flow />
       </h2>
       <p class="wn-text bm-lead">{{ lead }}</p>
 
@@ -23,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 // Three numbered navy stage cards under a heading, on a "Who it's for" page
 // (the client's dark bands: Buyers' moment, Landlords' rental life).
 import { useReveal } from '~/composables/useReveal'
@@ -31,6 +33,8 @@ defineProps<{
   eyebrow: string
   /** The heading, one line each. */
   lines: string[]
+  /** The headline's teal ending, typed in after the last line. */
+  typed?: string
   lead: string
   stages: { when: string; title: string; text: string }[]
 }>()

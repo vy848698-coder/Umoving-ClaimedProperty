@@ -2,7 +2,7 @@
   <section class="bl" aria-labelledby="bl-title">
     <div class="wn-inner hm-section">
       <p class="wn-eyebrow">Look beyond the listing</p>
-      <h2 id="bl-title" class="wn-title">What could you know before making an offer?</h2>
+      <h2 id="bl-title" class="wn-title">What could you know before <TypedPhrase text="making an offer?" flow /></h2>
       <p class="wn-text bl-lead">
         A home's story is more than its photographs. Where the owner shares relevant information,
         the Property Passport can help you ask more informed questions about the things that matter
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import AudienceAccordion from '~/components/landing/audience/AudienceAccordion.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { siteLink } from '~/utils/landingSections'

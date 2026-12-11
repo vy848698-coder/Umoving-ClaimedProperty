@@ -11,6 +11,7 @@
         eyebrow="For landlords"
         title="Your investment."
         accent="Someone else's home"
+        type-accent="else's home"
         lede="Whether you let one property or several, you are responsible for a home that someone else depends on. Keep its story, important documents and evidence of the care you take together in one permanent Property Passport."
         cta="Claim my Property Passport"
         micro="£19.99 founding verification offer per property."
@@ -26,14 +27,16 @@
       />
       <AudienceStages
         eyebrow="The life of a rental property"
-        :lines="['Tenants change. Agents change.', 'The property stays.']"
+        :lines="['Tenants change. Agents change.']"
+        typed="The property stays"
         lead="Certificates, repairs and important records can end up with different people over the years. When a tenancy changes, a letting agent moves on or you decide to sell, why should you have to piece everything together again?"
         :stages="STAGES"
       />
       <LandlordsRecord />
       <AudienceScenarios
         eyebrow="Real life as a landlord"
-        title="Small details can become expensive problems"
+        title="Small details can become"
+        typed="expensive problems"
         lead="An empty property, a missing report or an unexpected repair can affect your rental income as well as the people living in the home."
         :items="SCENARIOS"
       >
@@ -44,21 +47,20 @@
       </AudienceScenarios>
       <AudienceBenefits
         eyebrow="One home. One permanent record"
-        title="One property or a portfolio"
+        title="One property or"
+        typed="a portfolio"
         lead="Every home you own can have its own Property Passport. The same green Passport is designed for the property itself, whether you live in it or let it. Keep the information with the home throughout its ownership, and stay organised as your circumstances change."
         :items="BENEFITS"
       >
         <div class="ll-actions">
-          <ClaimLink class="hm-btn">
-            Claim my Property Passport <span aria-hidden="true">→</span>
-          </ClaimLink>
           <SiteNavLink :to="siteLink('Product')" class="wn-link">
             Explore the Property Passport <span aria-hidden="true">→</span>
           </SiteNavLink>
         </div>
       </AudienceBenefits>
       <AudienceComingSoon
-        title="Meet your future Landlord Passport"
+        title="Meet your future"
+        typed="Landlord Passport"
         text="Your Property Passport is about the home. Your future Landlord Passport is about you as a landlord. We are developing a separate personal record to help you organise your landlord responsibilities. This is not part of the initial release. Start with the properties you already own, or register for free to be part of what comes next."
         :art="{
           src: '/landing/landlord-passport.webp',
@@ -80,7 +82,6 @@ import AudienceHero from '~/components/landing/audience/AudienceHero.vue'
 import AudiencePull from '~/components/landing/audience/AudiencePull.vue'
 import AudienceScenarios from '~/components/landing/audience/AudienceScenarios.vue'
 import AudienceStages from '~/components/landing/audience/AudienceStages.vue'
-import ClaimLink from '~/components/landing/ClaimLink.vue'
 import LandingNav from '~/components/landing/LandingNav.vue'
 import LandlordsRecord from '~/components/landing/landlords/LandlordsRecord.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'

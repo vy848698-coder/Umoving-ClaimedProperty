@@ -5,7 +5,9 @@
         <p class="wn-eyebrow">{{ eyebrow }}</p>
         <h1 id="hh-title" class="hh-title">
           <span>{{ title }}</span>
-          <em><TypedPhrase v-if="typeAccent" :text="accent" flow /><template v-else>{{ accent }}</template></em>
+          <em v-if="typeof typeAccent === 'string'">{{ accent.slice(0, -typeAccent.length) }}<TypedPhrase :text="typeAccent" flow /></em>
+          <em v-else-if="typeAccent"><TypedPhrase :text="accent" flow /></em>
+          <em v-else>{{ accent }}</em>
         </h1>
         <p class="hh-lede">{{ lede }}</p>
         <component :is="free ? FreeAccountLink : ClaimLink" class="hm-btn hh-btn">
@@ -54,8 +56,9 @@ withDefaults(
     title: string
     /** Its second line, in teal. */
     accent: string
-    /** Type the teal line in, like the other site headlines. */
-    typeAccent?: boolean
+    /** Type the teal line in, like the other site headlines; a string types
+     *  only that ending of it. */
+    typeAccent?: boolean | string
     lede: string
     cta: string
     /** The button opens a free account instead of a claim. */

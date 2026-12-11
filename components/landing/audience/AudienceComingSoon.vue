@@ -5,7 +5,7 @@
     <div class="wn-inner bp-inner">
       <div class="bp-copy">
         <p class="wn-eyebrow">Coming soon</p>
-        <h2 id="bp-title" class="wn-title">{{ title }}</h2>
+        <h2 id="bp-title" class="wn-title">{{ title }} <TypedPhrase v-if="typed" :text="typed" flow /></h2>
         <p class="wn-text bp-text">{{ text }}</p>
         <FreeAccountLink class="hm-btn bp-btn">
           Register for free <span aria-hidden="true">→</span>
@@ -31,10 +31,13 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import FreeAccountLink from '~/components/landing/FreeAccountLink.vue'
 
 defineProps<{
   title: string
+  /** The headline's teal ending, typed in after the title. */
+  typed?: string
   text: string
   /**
    * `scale` enlarges art whose file has room around the book (so the books

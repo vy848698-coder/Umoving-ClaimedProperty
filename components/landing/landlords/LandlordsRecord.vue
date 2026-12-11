@@ -3,7 +3,7 @@
     <div class="wn-inner hm-section lr-inner">
       <div class="lr-head">
         <p class="wn-eyebrow">Look after the home and your investment</p>
-        <h2 id="lr-title" class="wn-title">What belongs in your property's record?</h2>
+        <h2 id="lr-title" class="wn-title">What belongs in your <TypedPhrase text="property's record?" flow /></h2>
         <p class="wn-text lr-lead">
           A Property Passport gives you somewhere to organise the information you hold, see what you
           still need to gather and share relevant evidence with the people who need it.
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import AudienceAccordion from '~/components/landing/audience/AudienceAccordion.vue'
 
 const ITEMS = [
