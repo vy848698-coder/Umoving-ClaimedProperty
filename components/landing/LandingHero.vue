@@ -21,12 +21,17 @@
         <p class="lh-lede">
           It doesn’t have to be this way. Introducing the <b>Property Passport</b>. One digital
           record that follows a property throughout its lifetime.
+          <b>A property can have many owners. But it has only one story.</b>
         </p>
-        <p class="lh-story">A property can have many owners. But it has only one story.</p>
 
+        <!-- The second line is typed in, as in the client's demo; the full
+             text holds the space so nothing below moves. -->
         <p class="lh-scale">
           <span>22 million homes available to claim.</span>
-          <span class="lh-teal">Just 1 million founding places.</span>
+          <span class="lh-places lh-type">
+            <span class="lh-type-full">{{ PLACES }}</span>
+            <span class="lh-type-now" aria-hidden="true">{{ typedPlaces }}</span>
+          </span>
         </p>
 
         <!-- The offer: two aligned rows, no card and no rule. -->
@@ -83,9 +88,27 @@ const copy = ref<HTMLElement | null>(null)
 let timer: ReturnType<typeof setTimeout> | undefined
 let observer: IntersectionObserver | undefined
 
+const PLACES = 'Just 1 million founding places.'
+const typedPlaces = ref(PLACES)
+let placesTimer: ReturnType<typeof setTimeout> | undefined
+
 function showAll() {
   clearTimeout(timer)
+  clearTimeout(placesTimer)
   typedTitle.value = [...TITLE]
+  typedPlaces.value = PLACES
+}
+
+// The demo's timing for the founding line: 65ms a letter after 180ms, then
+// again 18s later.
+function playPlaces() {
+  typedPlaces.value = ''
+  let n = 0
+  const tick = () => {
+    typedPlaces.value = PLACES.slice(0, ++n)
+    placesTimer = n < PLACES.length ? setTimeout(tick, 65) : setTimeout(playPlaces, 18000)
+  }
+  placesTimer = setTimeout(tick, 180)
 }
 
 function play() {
@@ -112,7 +135,10 @@ function play() {
 let onScreen = false
 function restart() {
   showAll()
-  if (onScreen && !document.hidden) play()
+  if (onScreen && !document.hidden) {
+    play()
+    playPlaces()
+  }
 }
 const onVisibility = restart
 
@@ -133,6 +159,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   clearTimeout(timer)
+  clearTimeout(placesTimer)
   observer?.disconnect()
   document.removeEventListener('visibilitychange', onVisibility)
 })
@@ -222,16 +249,6 @@ onBeforeUnmount(() => {
 .lh-lede + .lh-lede {
   margin-top: 8px !important;
 }
-/* The one-line moral: a short teal rule sets it apart, no box. */
-.lh-story {
-  margin-top: 14px !important;
-  padding-left: 14px;
-  border-left: 3px solid #00857f;
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.45;
-  color: #231d45;
-}
 
 /* The scale, in the headline type: navy then teal, like the title. */
 .lh-scale {
@@ -242,8 +259,24 @@ onBeforeUnmount(() => {
   letter-spacing: -0.025em;
   color: #231d45;
 }
-.lh-scale span {
+.lh-scale > span {
   display: block;
+}
+/* The founding line a step larger than the one above, as in the demo. */
+.lh-places {
+  margin-top: 4px;
+  font-size: 1.24em;
+  line-height: 1.15;
+  color: #00857f;
+}
+/* Unlike the title, the full text stays readable to screen readers and the
+   typed copy may wrap with it on a narrow phone. */
+.lh-places .lh-type-full {
+  visibility: visible;
+  opacity: 0;
+}
+.lh-places .lh-type-now {
+  white-space: normal;
 }
 
 /* ── Numbers: two aligned rows ── */
@@ -358,8 +391,7 @@ onBeforeUnmount(() => {
     margin-top: 16px;
     font-size: 20px;
   }
-  .lh-lede,
-  .lh-story {
+  .lh-lede {
     font-size: 14.5px;
   }
   .lh-scale {
