@@ -43,7 +43,7 @@
             </a>
           </p>
           <ClaimLink v-if="onSite" class="af-join">
-            Claim my Property Passport <span aria-hidden="true">↗</span>
+            Become a founding homeowner <span aria-hidden="true">↗</span>
           </ClaimLink>
           <NuxtLink v-else :to="FLOW_HOME" class="af-join" @click.exact="topIfHere(FLOW_HOME)">
             Claim your property <span aria-hidden="true">↗</span>
