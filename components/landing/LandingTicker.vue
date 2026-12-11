@@ -64,34 +64,34 @@ withDefaults(
 .lt li {
   display: flex;
   align-items: center;
-  gap: 16px;
-  min-height: 84px;
+  gap: 12px;
+  min-height: 56px;
   white-space: nowrap;
 }
 /* Diamond between messages. */
 .lt li::after {
   content: '';
-  width: 7px;
-  height: 7px;
-  margin: 0 40px 0 28px;
+  width: 6px;
+  height: 6px;
+  margin: 0 28px 0 20px;
   background: #00a69d;
   border-radius: 1px;
   transform: rotate(45deg);
 }
 .lt strong {
-  font-size: 28px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.03em;
   color: #7be0d5;
 }
 .lt span {
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1.45;
 }
 .lt small {
   display: block;
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 500;
   color: #c9c5de;
 }
@@ -101,9 +101,12 @@ withDefaults(
   background: #007a74;
 }
 .lt-slim li {
-  min-height: 56px;
+  gap: 16px;
 }
 .lt-slim li::after {
+  width: 7px;
+  height: 7px;
+  margin: 0 40px 0 28px;
   background: #7be0d5;
 }
 .lt-slim span {
@@ -119,24 +122,17 @@ withDefaults(
 }
 
 @media (max-width: 640px) {
-  .lt li {
+  /* The indigo band is already at its slim size; only the teal one shrinks. */
+  .lt-slim li {
     gap: 12px;
-    min-height: 72px;
+    min-height: 50px;
   }
-  .lt li::after {
+  .lt li::after,
+  .lt-slim li::after {
     margin: 0 24px 0 12px;
   }
-  .lt strong {
-    font-size: 23px;
-  }
-  .lt span {
+  .lt-slim span {
     font-size: 13.5px;
-  }
-  .lt small {
-    font-size: 12.5px;
-  }
-  .lt-slim li {
-    min-height: 50px;
   }
 }
 
