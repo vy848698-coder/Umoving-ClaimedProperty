@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 </script>
 

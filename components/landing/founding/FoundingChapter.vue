@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { useReveal } from '~/composables/useReveal'
 
 const { el, state } = useReveal(0.2)

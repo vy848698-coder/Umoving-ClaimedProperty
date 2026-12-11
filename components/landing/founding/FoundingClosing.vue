@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import ClaimLink from '~/components/landing/ClaimLink.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { siteLink } from '~/utils/landingSections'

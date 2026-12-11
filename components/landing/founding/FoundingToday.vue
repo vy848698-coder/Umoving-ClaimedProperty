@@ -32,6 +32,7 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import SiteNavLink from '~/components/landing/SiteNavLink.vue'
 import { useReveal } from '~/composables/useReveal'
 import { siteLink } from '~/utils/landingSections'
