@@ -2,7 +2,9 @@
   <section class="pz" aria-labelledby="pz-title">
     <div class="wn-inner pz-inner">
       <p class="wn-eyebrow">Your home. Your record</p>
-      <h2 id="pz-title" class="pz-title">Everything about your home. Finally, where it belongs</h2>
+      <h2 id="pz-title" class="pz-title">
+        Everything about your home. <TypedPhrase text="Finally, where it belongs" flow />
+      </h2>
       <p class="wn-text pz-lede">
         Start building your Property Passport today. One-off founding offer: £19.99.
       </p>
@@ -15,6 +17,7 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 </script>
 
 <style scoped>
@@ -26,14 +29,14 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
   padding-bottom: 80px;
   text-align: center;
 }
+/* One line on laptops and up; wraps on smaller screens. */
 .pz-title {
-  max-width: 1000px;
   margin-top: 12px !important;
-  font-size: 54px;
+  font-size: 46px;
+  white-space: nowrap;
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
-  text-wrap: balance;
   color: #231d45;
 }
 .pz-lede {
@@ -66,6 +69,13 @@ import ClaimLink from '~/components/landing/ClaimLink.vue'
 }
 .pz-btn:hover span {
   transform: translateX(3px);
+}
+
+@media (max-width: 1180px) {
+  .pz-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
 }
 
 @media (max-width: 640px) {

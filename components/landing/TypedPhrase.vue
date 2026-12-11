@@ -92,7 +92,8 @@ onBeforeUnmount(() => {
 .tp--flow {
   position: static;
   display: inline;
-  white-space: normal;
+  /* The headline's own wrapping: normal, nowrap, or pre-line to keep a "\n". */
+  white-space: inherit;
 }
 .tp-rest {
   color: transparent;

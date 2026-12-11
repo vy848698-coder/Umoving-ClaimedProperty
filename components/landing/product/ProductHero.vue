@@ -5,7 +5,8 @@
         <p class="wn-eyebrow">The Property Passport</p>
         <h1 id="ph-title" class="ph-title">
           <span>Your home has a story.</span>
-          <em>Now it has a passport</em>
+          <!-- Three lines, to stand as tall as the artwork beside it. -->
+          <em><TypedPhrase :text="TYPED" flow /></em>
         </h1>
         <p class="ph-lede">
           Every document. Every improvement. Every investment. One permanent record that grows with
@@ -19,30 +20,6 @@
             Explore your Passport <span aria-hidden="true">↓</span>
           </a>
         </div>
-
-        <!-- The founding offer, word for word from the home page: three
-             figures, type only. -->
-        <dl class="ph-facts">
-          <div>
-            <dt>£19.99</dt>
-            <dd>
-              <b>Exclusive founding offer</b>The one-off cost of verifying your identity and
-              property ownership
-            </dd>
-          </div>
-          <div>
-            <dt class="ph-teal">£40</dt>
-            <dd><b>Future homeowner benefits for founders</b>As we roll out · subject to terms</dd>
-          </div>
-          <div>
-            <dt>1 million</dt>
-            <dd><b>Just 1 million founding places</b>22 million homes available to claim</dd>
-          </div>
-        </dl>
-        <p class="ph-small">
-          No ongoing core Property Passport subscription fee for Founding Homeowners. Additional
-          services may carry separate charges. Eligibility and verification apply.
-        </p>
       </div>
 
       <!-- The book with three cards of what it keeps, in the client's words
@@ -83,7 +60,12 @@
 
 <script setup lang="ts">
 import ClaimLink from '~/components/landing/ClaimLink.vue'
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
 import { scrollToSection } from '~/utils/landingSections'
+
+// The line break splits the teal half over two lines (TypedPhrase flow
+// keeps it).
+const TYPED = 'Now it has\na passport'
 
 const ART_LABEL =
   'The Property Passport, with your Vault, visibility settings and the story of your home'
@@ -120,13 +102,10 @@ const SHARE = [
   gap: 56px;
   padding: 48px 0 72px;
 }
-.ph-teal {
-  color: #00a19a;
-}
 
 .ph-title {
   margin-top: 14px !important;
-  font-size: 54px;
+  font-size: 62px;
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -138,6 +117,7 @@ const SHARE = [
 }
 .ph-title em {
   font-style: normal;
+  white-space: pre-line;
   color: #00a19a;
 }
 
@@ -199,46 +179,6 @@ const SHARE = [
 }
 .ph-more:hover span {
   transform: translateY(2px);
-}
-
-/* ── The founding figures ── */
-.ph-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 600px;
-  margin: 40px 0 0;
-}
-.ph-facts dt {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-  color: #231d45;
-}
-.ph-facts dt.ph-teal {
-  color: #00a19a;
-}
-.ph-facts dd {
-  margin: 8px 0 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.45;
-  color: #635f7b;
-}
-.ph-facts b {
-  display: block;
-  font-weight: 700;
-  color: #231d45;
-}
-.ph-small {
-  max-width: 560px;
-  margin-top: 18px !important;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: #635f7b;
 }
 
 /* ── Shared art parts ── */
@@ -404,7 +344,7 @@ const SHARE = [
     gap: 44px;
   }
   .ph-title {
-    font-size: 50px;
+    font-size: 58px;
   }
 }
 
@@ -438,22 +378,6 @@ const SHARE = [
   .ph-btn {
     justify-content: center;
     width: 100%;
-  }
-  .ph-facts {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .ph-facts > div {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    align-items: center;
-    gap: 12px;
-  }
-  .ph-facts dt {
-    font-size: 26px;
-  }
-  .ph-facts dd {
-    margin: 0;
   }
 
   /* Phones: the book on its own, the three cards listed under it. */
