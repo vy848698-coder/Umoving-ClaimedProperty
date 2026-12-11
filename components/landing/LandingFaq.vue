@@ -3,7 +3,7 @@
     <div class="lq-inner">
       <div>
         <p class="lq-eyebrow">The details</p>
-        <h2 id="lq-title">Good to know</h2>
+        <h2 id="lq-title">Good to <TypedPhrase text="know" /></h2>
         <p class="lq-lede">Everything you need to know before claiming your home</p>
       </div>
       <div class="lq-list">
@@ -23,6 +23,8 @@
 </template>
 
 <script setup lang="ts">
+import TypedPhrase from '~/components/landing/TypedPhrase.vue'
+
 // The client's answers (2026-12-08).
 const questions = [
   {
