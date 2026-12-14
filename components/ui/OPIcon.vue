@@ -107,7 +107,7 @@ const iconMap: Record<string, string> = {
   services: '/passport-seller-and-buyer-icon/services.png',
   transactionInformation: '/passport-seller-and-buyer-icon/transactionInformation.png',
   fixturesAndFittings: '/passport-seller-and-buyer-icon/fixturesAndFittings.png',
-  leasehold: '/op-icons/passportview/leasehold.svg',
+  leasehold: '/op-icons/passportview/leasehold.png',
   titleDeedsAndPlan: '/passport-seller-and-buyer-icon/titleDeedsAndPlan.png',
   searches: '/passport-seller-and-buyer-icon/searches.png',
   // From demo-umu-frontend's public/op-icons/passportview/surveys.png, cropped
