@@ -152,9 +152,7 @@
                     "
                   >
                     <option value="" disabled selected>Select…</option>
-                    <option value="Freehold">Freehold</option>
-                    <option value="Leasehold">Leasehold</option>
-                    <option value="Commonhold">Commonhold</option>
+                    <option v-for="t in TENURE_OPTIONS" :key="t" :value="t">{{ t }}</option>
                   </select>
                   <div v-else class="cl-tile-v">{{ tenureDisplay }}</div>
                 </div>
@@ -758,10 +756,46 @@
               </div>
             </div>
 
+            <!-- Mandatory tenure gate — HM Land Registry couldn't confirm the
+                 tenure, and the backend now hard-blocks activation until one
+                 is self-declared (POST /property/:id/self-declare). Shown
+                 here (rather than as a generic error) so the Issue button
+                 stays disabled with a clear next action, matching the
+                 phone-number gate above. -->
+            <div v-if="tenureGateRequired" class="cl-card cl-mb-sm" role="alert">
+              <div class="cl-eyebrow cl-mb-xs">Tenure needed to issue your Passport</div>
+              <p class="cl-body" style="margin-bottom: 10px">
+                HM Land Registry could not automatically determine this
+                property's tenure. Please confirm it below before issuing
+                your Passport.
+              </p>
+              <select
+                class="cl-tile-select"
+                style="width: 100%; padding: 10px 12px"
+                :disabled="savingSelfDeclare"
+                @change="
+                  onSelfDeclare(
+                    'tenure',
+                    ($event.target as HTMLSelectElement).value,
+                  )
+                "
+              >
+                <option value="" disabled :selected="!selectedProperty?.tenure">Select tenure…</option>
+                <option
+                  v-for="t in TENURE_OPTIONS"
+                  :key="t"
+                  :value="t"
+                  :selected="selectedProperty?.tenure === t"
+                >
+                  {{ t }}
+                </option>
+              </select>
+            </div>
+
             <div v-if="issueError" class="cl-err-banner">
               <span>{{ issueError }}</span>
               <button
-                v-if="!needsPhone"
+                v-if="!needsPhone && !tenureGateRequired"
                 class="cl-err-retry"
                 @click="issuePassport"
               >
@@ -949,6 +983,7 @@ import AddressHelp from "~/components/claim/AddressHelp.vue";
 import { toTitleCase } from "~/utils/form-helpres";
 import { FLOW_HOME } from "~/utils/appFlow";
 import { CLAIM_STEPS } from "~/utils/claimSteps";
+import { TENURE_OPTIONS } from "~/utils/tenureOptions";
 definePageMeta({ middleware: "auth", title: "Claim your Property Passport" });
 
 type ClaimStep =
@@ -1079,9 +1114,40 @@ async function loadProperty() {
     if (data && data.id) {
       selectedProperty.value = data;
       step.value = "confirm";
+      ensurePropertyEnriched();
     }
   } catch {
     // Property not found — remain on search step
+  }
+}
+
+// Properties fresh from OS/Land-Registry search (or a raw /property/:id row
+// pre-dating the EPC enrichment pipeline) can have null tenure/propertyType,
+// which left this screen's "Tenure"/"Type" tiles permanently stuck on "Not
+// available". The enrichment endpoint's real tenure/propertyType live
+// nested under `epcCert` (EpcCert), not at the response's top level. Fired
+// non-blockingly so "Is this your property?" still renders immediately;
+// tiles fill in reactively once/if the fetch resolves. This also makes sure
+// the data is available server-side (saved onto Property) by the time the
+// passport is issued, matching the other UMU frontends' claim flows.
+async function ensurePropertyEnriched() {
+  const p = selectedProperty.value;
+  const id = p?.id;
+  if (!id) return;
+  if (p.propertyType && p.tenure) return; // already have both, nothing to backfill
+  try {
+    const enrichment = await $fetch<any>(`${base}/property/${id}/enrichment`);
+    const epc = enrichment?.epcCert;
+    if (epc && typeof epc === "object" && selectedProperty.value?.id === id) {
+      selectedProperty.value = {
+        ...selectedProperty.value,
+        propertyType:
+          selectedProperty.value.propertyType || epc.propertyType || null,
+        tenure: selectedProperty.value.tenure || epc.tenure || null,
+      };
+    }
+  } catch {
+    // non-critical — tiles just keep showing "Not available"
   }
 }
 
@@ -1089,6 +1155,11 @@ async function loadProperty() {
 // for this address (a genuine gap in those registers). Only ever fills a
 // currently-null field on the backend — see self-declare endpoint.
 const savingSelfDeclare = ref(false);
+// Hard tenure gate (backend, 2026-12): activate now 400s with "Tenure could
+// not be resolved automatically..." when neither Land Registry nor
+// self-declare has resolved Property.tenure yet - see issuePassport's catch
+// below. Blocks "Issue my Passport" until self-declare resolves it.
+const tenureGateRequired = ref(false);
 async function onSelfDeclare(field: "tenure" | "propertyType", value: string) {
   if (!value || !selectedProperty.value?.id) return;
   savingSelfDeclare.value = true;
@@ -1099,6 +1170,12 @@ async function onSelfDeclare(field: "tenure" | "propertyType", value: string) {
       body: { [field]: value },
     });
     selectedProperty.value = { ...selectedProperty.value, [field]: value };
+    // Tenure now resolved — lift the mandatory gate blocking "Issue my
+    // Passport". Does not auto-retry activation: the user taps Issue again.
+    if (field === "tenure" && tenureGateRequired.value) {
+      tenureGateRequired.value = false;
+      issueError.value = "";
+    }
   } catch (e: any) {
     verificationError.value =
       e?.data?.message ||
@@ -1196,6 +1273,7 @@ const lrAddressDisplay = computed(() => {
 // ── Search step ───────────────────────────────────────────────
 function onPropertySelect(p: any) {
   selectedProperty.value = p;
+  ensurePropertyEnriched();
 }
 function clearSelection() {
   selectedProperty.value = null;
@@ -1243,7 +1321,11 @@ const ctaLabel = computed(() => {
     case "kyc-verified":
       return "Verify property ownership →";
     case "lr-found":
-      return issueLoading.value ? "Issuing…" : "Issue my Passport →";
+      if (issueLoading.value) return "Issuing…";
+      if (tenureGateRequired.value && !selectedProperty.value?.tenure) {
+        return "Select tenure above to continue →";
+      }
+      return "Issue my Passport →";
     default:
       return "Continue →";
   }
@@ -1254,6 +1336,10 @@ const ctaDisabled = computed(() => {
   switch (step.value) {
     case "search":
       return !selectedProperty.value;
+    case "lr-found":
+      // Mandatory tenure gate — user must self-declare before they can tap
+      // "Issue my Passport" again (see issuePassport's catch above).
+      return tenureGateRequired.value && !selectedProperty.value?.tenure;
     default:
       return false;
   }
@@ -1983,10 +2069,18 @@ async function issuePassport() {
       await navigateTo(issuedPassportPath.value, { replace: true });
     }
   } catch (e: any) {
-    issueError.value =
-      e?.data?.message ||
-      e?.message ||
-      "Could not issue your Passport. Please try again.";
+    const serverMessage: string = e?.data?.message || "";
+    // Surface the self-declare picker as a required gate rather than a
+    // generic retryable error - see tenureGateRequired above.
+    if (/tenure could not be resolved automatically/i.test(serverMessage)) {
+      tenureGateRequired.value = true;
+      issueError.value = "";
+    } else {
+      issueError.value =
+        serverMessage ||
+        e?.message ||
+        "Could not issue your Passport. Please try again.";
+    }
   } finally {
     issueLoading.value = false;
   }

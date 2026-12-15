@@ -43,7 +43,7 @@ const DEPENDENT_QUESTIONS: { number: number; showFor: string }[] = [
 // The ownership-type question is recognised by its options rather than an
 // id, which differs per passport: it offers Leasehold, Shared Ownership
 // and Commonhold.
-function isOwnershipTypeQuestion(q: Question) {
+export function isOwnershipTypeQuestion(q: Question) {
   if (!Array.isArray(q?.options)) return false
   const labels = new Set(q.options.map((o) => norm(o?.label ?? o?.value)))
   return labels.has(LEASEHOLD) && labels.has(SHARED_OWNERSHIP) && labels.has(COMMONHOLD)

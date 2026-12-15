@@ -42,6 +42,31 @@ export const usePassportApi = () => {
       headers: headers(),
     })
 
+  // Correcting the (locked, prefilled) Ownership Profile tenure question.
+  // Preview tells the caller whether confirming will add/remove the
+  // Leasehold section before they commit; confirm actually applies it.
+  const previewTenureCorrection = (questionId: string, value: string) =>
+    $fetch<{ willAddSection: boolean; willRemoveSection: boolean }>(
+      `${base}/questions/${questionId}/tenure-correction/preview`,
+      {
+        method: 'POST',
+        headers: { ...headers(), 'Content-Type': 'application/json' },
+        body: { value },
+      },
+    )
+
+  const confirmTenureCorrection = (questionId: string, value: string) =>
+    $fetch<{
+      success: boolean
+      sectionAdded: boolean
+      sectionRemoved: boolean
+      updatedSiblings?: unknown
+    }>(`${base}/questions/${questionId}/tenure-correction/confirm`, {
+      method: 'POST',
+      headers: { ...headers(), 'Content-Type': 'application/json' },
+      body: { value },
+    })
+
   const getPropertyImages = (passportId: string) =>
     $fetch<{ images: string[] }>(
       `${base}/passport/${passportId}/property-images`,
@@ -81,5 +106,7 @@ export const usePassportApi = () => {
     getPropertyImages,
     updatePropertyImages,
     uploadPropertyImage,
+    previewTenureCorrection,
+    confirmTenureCorrection,
   }
 }

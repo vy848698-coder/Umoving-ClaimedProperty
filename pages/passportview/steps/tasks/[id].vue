@@ -261,6 +261,7 @@
                     @update="updateAnswer"
                     @part-ready-to-advance="onPartReadyToAdvance"
                     @order-cta="navigateToServiceOrderForTask"
+                    @corrected="onTenureCorrected"
                   />
                 </div>
                 <component
@@ -284,6 +285,7 @@
                   @update="updateAnswer"
                   @part-ready-to-advance="onPartReadyToAdvance"
                   @order-cta="navigateToServiceOrderForTask"
+                  @corrected="onTenureCorrected"
                 />
 
                 <div v-if="hasAdditionalInfo" class="question-card">
@@ -915,6 +917,19 @@ onMounted(async () => {
   // left off" CTA on the passport view routes them straight back here.
   recordLastVisited()
 })
+
+// After a tenure correction is confirmed (ChipsQuestion.vue's correction
+// flow for the locked Ownership Profile question), the Leasehold section may
+// have just been added or removed - this is rare and heavier than a normal
+// answer save, so rather than patch local state we just reload the passport's
+// section list and re-fetch this section's questions from scratch, same as
+// the initial mount above.
+async function onTenureCorrected() {
+  await loadPassport(route.query.propertyId)
+  setCurrentStep(stepId)
+  setCurrentTask(taskId)
+  await loadSectionQuestions(stepId, taskId)
+}
 
 async function recordLastVisited() {
   const passportId = route.query.propertyId
