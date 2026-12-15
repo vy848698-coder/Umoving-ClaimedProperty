@@ -8,14 +8,7 @@
          journey belongs on the coming Product page. -->
     <main class="fhp-main">
       <LandingHero />
-      <LandingTicker label="Founding Homeowners campaign" :items="campaign" :seconds="26" />
       <LandingTrust />
-      <LandingTicker
-        label="Industry collaboration and verification"
-        :items="credibility"
-        :seconds="38"
-        slim
-      />
       <LandingFounders />
       <LandingProducts />
       <LandingApps />
@@ -33,7 +26,6 @@ import LandingFounders from "~/components/landing/LandingFounders.vue";
 import LandingHero from "~/components/landing/LandingHero.vue";
 import LandingNav from "~/components/landing/LandingNav.vue";
 import LandingProducts from "~/components/landing/LandingProducts.vue";
-import LandingTicker from "~/components/landing/LandingTicker.vue";
 import LandingTrust from "~/components/landing/LandingTrust.vue";
 import { stashOnboardingAction } from "~/utils/appFlow";
 
@@ -46,18 +38,6 @@ definePageMeta({
   // straight into a form (2026-09-29 — see middleware/founding-guest.ts).
   middleware: "founding-guest",
 });
-
-const campaign = [
-  { title: "1,000,000", text: "Founding places", sub: "Once they’re gone, they’re gone" },
-  { title: "One home", text: "One evolving", sub: "property record" },
-  { title: "Your control", text: "Choose what you", sub: "want to share" },
-];
-const credibility = [
-  { text: "Industry collaboration for a more connected property market" },
-  { text: "Connecting property information throughout its lifetime" },
-  { text: "Registered ownership checked against official records" },
-  { text: "Identity and ownership checked separately" },
-];
 
 // The marketing site links here with ?action=claim-property or
 // ?action=join-umu (client request, 2026-09-29) — stashed now so it

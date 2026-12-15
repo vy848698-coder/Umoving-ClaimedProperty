@@ -4,7 +4,7 @@
   <section id="offer" class="fo" aria-labelledby="fo-title">
     <div ref="el" class="wn-inner fd-section fo-inner" :class="state">
       <article class="fo-price">
-        <img src="/founder/founder-seal.png" alt="" width="340" height="334" loading="lazy" />
+        <img src="/founder/founder-seal.png" alt="" width="354" height="348" loading="lazy" />
         <p class="fo-label">The founding offer</p>
         <p class="fo-amount">£19.99</p>
         <h2 id="fo-title" class="fo-title">
@@ -95,13 +95,18 @@ const BENEFITS = [
     0 6px 0 #d9a843,
     0 22px 34px rgba(35, 29, 69, 0.12);
 }
-/* The file is cut off at the top, so it hangs from the card's edge. */
 .fo-price img {
   position: absolute;
-  top: 0;
-  right: 28px;
-  width: 112px;
+  top: 40px;
+  right: 24px;
+  width: 116px;
   height: auto;
+}
+/* Narrow two-column cards: higher, so it clears the heading. */
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .fo-price img {
+    top: 20px;
+  }
 }
 .fo-label {
   font-size: 12px;
@@ -220,8 +225,9 @@ const BENEFITS = [
     border-radius: 18px;
   }
   .fo-price img {
-    right: 18px;
-    width: 80px;
+    top: 22px;
+    right: 16px;
+    width: 83px;
   }
   .fo-amount {
     font-size: 58px;

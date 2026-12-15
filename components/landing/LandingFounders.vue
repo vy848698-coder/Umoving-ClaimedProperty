@@ -13,7 +13,7 @@
 
       <div class="lf-offer">
         <article class="lf-price">
-          <img src="/founder/founder-seal.png" alt="" width="340" height="334" loading="lazy" />
+          <img src="/founder/founder-seal.png" alt="" width="354" height="348" loading="lazy" />
           <p class="lf-eyebrow">01 / The founding offer</p>
           <p class="lf-amount">£19.99</p>
           <h3>22 million homes available to claim. Just 1 million founding places</h3>
@@ -208,13 +208,18 @@ const benefits = [
   padding: 34px 32px 30px;
   background: linear-gradient(160deg, #fff4d9, #fbdd9b);
 }
-/* The file is cut off at the top, so it hangs from the card's edge. */
 .lf-price img {
   position: absolute;
-  top: 0;
-  right: 28px;
-  width: 112px;
+  top: 40px;
+  right: 24px;
+  width: 116px;
   height: auto;
+}
+/* Narrow two-column cards: higher, so it clears the heading. */
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .lf-price img {
+    top: 20px;
+  }
 }
 .lf-price .lf-eyebrow {
   color: #6f4706;
@@ -445,8 +450,9 @@ const benefits = [
     padding: 26px 22px;
   }
   .lf-price img {
-    right: 18px;
-    width: 80px;
+    top: 22px;
+    right: 16px;
+    width: 83px;
   }
   .lf-price,
   .lf-promise {

@@ -10,6 +10,7 @@
           `hw-card--${card.tone}`,
           {
             'hw-card--tall': card.tallArt,
+            'hw-card--story': card.id === 'story',
             'is-active': slotOf(card.id) === 0,
             'is-leaving': leaving === card.id,
           },
@@ -72,11 +73,7 @@
               </span>
             </div>
             <div v-else-if="card.id === 'story'" class="hw-detail">
-              <strong class="hw-figure">14 days</strong>
-              <span>
-                Illustrative offer-to-completion scenario · not a measured result
-                <small>Illustrative scenario · not an actual customer outcome</small>
-              </span>
+              <strong class="hw-figure">14 <small>days</small></strong>
             </div>
             <dl v-else-if="card.id === 'market'" class="hw-stats">
               <div><dt>Avg sale</dt><dd>120 days</dd></div>
@@ -186,7 +183,7 @@ interface WalletCard {
   artAlt: string
   artSize: [number, number]
   wideArt?: boolean
-  // A tall picture (a phone) down the whole right side of the card.
+  // The picture runs down the whole right side of the card.
   tallArt?: boolean
   // None = "Coming soon".
   actions?: CardAction[]
@@ -270,11 +267,11 @@ const CARDS: WalletCard[] = [
     summary: 'Imagine what preparation could make possible',
     badge: '5 min read',
     title: 'Imagine being ready before your first viewing',
-    text: 'In this illustrative scenario, Aisha built her Property Passport before selling. Documents ready. Information organised. Her home was prepared before her buyer arrived.',
+    text: 'Aisha built her Property Passport before selling. Documents ready. Information organised. Her home was prepared before her buyer arrived.',
     art: '/landing/story.webp',
     artAlt: 'Keys on a house keyring',
     artSize: [510, 406],
-    actions: [{ label: 'Read the illustrative story', article: 'story' }],
+    actions: [{ label: 'Read her story', article: 'story' }],
   },
   {
     id: 'market',
@@ -709,11 +706,9 @@ function select(id?: string, moveFocus = false) {
   display: flex;
   flex-direction: column-reverse;
   padding: 0 18px;
-  border-left: 1px solid var(--line);
 }
 .hw-stats div:first-child {
   padding-left: 0;
-  border-left: 0;
 }
 .hw-stats dd {
   margin: 0;
@@ -782,7 +777,7 @@ function select(id?: string, moveFocus = false) {
   background: var(--chip);
 }
 
-/* ── Tall picture: the rewards phone ── */
+/* ── Picture down the side: rewards ── */
 /* The picture runs down the whole right side; copy, figure and button
    stack on the left. */
 .hw-card--tall .hw-face {
@@ -809,6 +804,16 @@ function select(id?: string, moveFocus = false) {
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
+}
+
+/* ── Story: the figure stands alone, so it is sized to balance the button ── */
+.hw-card--story .hw-figure {
+  font-size: 36px;
+}
+.hw-card--story .hw-figure small {
+  margin-left: -3px;
+  font-size: 18px;
+  letter-spacing: -0.02em;
 }
 
 /* ── Controls ── */
@@ -1021,6 +1026,15 @@ function select(id?: string, moveFocus = false) {
     align-items: stretch;
     gap: 12px;
     padding-top: 0;
+  }
+  /* Short figure: it fits beside the button. */
+  .hw-card--story .hw-foot {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .hw-card--story .hw-actions {
+    flex: 1;
   }
   /* Small enough that the three lines beside it don't wrap. */
   .hw-ring {

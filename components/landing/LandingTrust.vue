@@ -216,7 +216,8 @@ onBeforeUnmount(() => {
 .tr-inner {
   width: min(1320px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 72px 0 56px;
+  /* Same background as the hero above, so the two paddings read as one gap. */
+  padding: 16px 0 56px;
 }
 .tr p,
 .tr h2,
@@ -457,7 +458,7 @@ onBeforeUnmount(() => {
 @media (max-width: 640px) {
   .tr-inner {
     width: calc(100% - 32px);
-    padding: 48px 0 40px;
+    padding: 8px 0 40px;
   }
   .tr-eyebrow {
     font-size: 11px;
