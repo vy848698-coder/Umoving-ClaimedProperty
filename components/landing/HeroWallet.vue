@@ -74,6 +74,10 @@
             </div>
             <div v-else-if="card.id === 'story'" class="hw-detail">
               <strong class="hw-figure">14 <small>days</small></strong>
+              <span>
+                vs UK average <b>179 days</b><br />
+                <b>£0</b> in lost survey fees
+              </span>
             </div>
             <dl v-else-if="card.id === 'market'" class="hw-stats">
               <div><dt>Avg sale</dt><dd>120 days</dd></div>
@@ -806,7 +810,16 @@ function select(id?: string, moveFocus = false) {
   gap: 14px;
 }
 
-/* ── Story: the figure stands alone, so it is sized to balance the button ── */
+/* ── Story: the figure is as tall as the two lines beside it ── */
+.hw-card--story .hw-detail {
+  gap: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.hw-card--story .hw-detail b {
+  font-weight: 800;
+}
 .hw-card--story .hw-figure {
   font-size: 36px;
 }
@@ -1026,15 +1039,6 @@ function select(id?: string, moveFocus = false) {
     align-items: stretch;
     gap: 12px;
     padding-top: 0;
-  }
-  /* Short figure: it fits beside the button. */
-  .hw-card--story .hw-foot {
-    flex-direction: row;
-    align-items: center;
-    gap: 20px;
-  }
-  .hw-card--story .hw-actions {
-    flex: 1;
   }
   /* Small enough that the three lines beside it don't wrap. */
   .hw-ring {
