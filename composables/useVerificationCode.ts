@@ -3,6 +3,12 @@ import { useAuth, storeTokens } from '~/composables/useAuth'
 import { useSession } from '~/composables/useSession'
 import { setSessionFlag } from '~/composables/useSessionFlag'
 import { JOIN_PATH, SIGNUP_PATH, consumeOnboardingAction, markJourney } from '~/utils/appFlow'
+import {
+  SIGNUP_PROOF_EXPIRED_MESSAGE,
+  isSignupProofError,
+  signupTokenFrom,
+  withSignupToken,
+} from '~/utils/signupToken'
 
 // The sign-up form's saved fields (never the password), so "Edit email" can
 // send the customer back without making them retype everything.
@@ -89,13 +95,17 @@ export const useVerificationCode = () => {
 
     isLoading.value = true
     error.value = ''
+    // Only a register failure may mean "proof expired" - verify-otp also
+    // answers 401 for a wrong code.
+    let registering = false
 
     try {
-      await verifyOtp(resolvedEmail, verificationCode.value)
+      const verifyRes = await verifyOtp(resolvedEmail, verificationCode.value)
 
       const resolvedPendingSignup = resolvePendingSignup()
       if (resolvedPendingSignup) {
         const { firstName, lastName, phone, postcode, password } = resolvedPendingSignup
+        registering = true
         const regRes: any = await register({
           email: resolvedEmail,
           firstName,
@@ -103,6 +113,8 @@ export const useVerificationCode = () => {
           ...(phone ? { phone } : {}),
           ...(postcode ? { postcode } : {}),
           password,
+          // Single-use proof from the verify-otp call just above.
+          ...withSignupToken(signupTokenFrom(verifyRes)),
         })
         storeTokens(regRes)
         setSessionFlag()
@@ -132,7 +144,10 @@ export const useVerificationCode = () => {
         await navigateTo('/onboarding/signup')
       }
     } catch (err: any) {
-      error.value = parseApiError(err)
+      error.value =
+        registering && isSignupProofError(err)
+          ? SIGNUP_PROOF_EXPIRED_MESSAGE
+          : parseApiError(err)
       verificationCode.value = ''
     } finally {
       isLoading.value = false

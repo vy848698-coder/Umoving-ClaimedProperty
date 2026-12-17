@@ -45,6 +45,20 @@ describe('useAuth', () => {
     )
   })
 
+  it('register sends the verify-otp signupToken in the body (proof of email ownership)', async () => {
+    ;(globalThis as any).$fetch.mockResolvedValue({ token: 'jwt-123' })
+    const { register } = useAuth()
+    await register({ email: 'a@b.com', password: 'pw', firstName: 'A', signupToken: 'fictional-signup-token' })
+
+    expect((globalThis as any).$fetch).toHaveBeenCalledWith(
+      expect.stringContaining('/auth/register'),
+      expect.objectContaining({
+        headers: { 'X-Umu-App': 'integration' },
+        body: { email: 'a@b.com', password: 'pw', firstName: 'A', signupToken: 'fictional-signup-token' },
+      }),
+    )
+  })
+
   it('register propagates a validation error instead of swallowing it', async () => {
     ;(globalThis as any).$fetch.mockRejectedValue({ statusCode: 400, message: 'Email already in use' })
     const { register } = useAuth()
